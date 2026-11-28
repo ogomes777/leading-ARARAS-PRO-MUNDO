@@ -1,0 +1,22 @@
+# SET77 LOGBOOK™ — ARARAS WORLD™
+
+*Nothing learned is lost.*
+
+## 28/11/2026 — BETA 0.9.0
+**Feito**
+- Tela de carregamento oficial (arte SET77 × Araras) depois do túnel, com barra dourada e porcentagem real: montagem da floresta, cachoeira e palmeiras, texturas pendentes e compilação de shaders. Botão de tentar novamente em falhas.
+- Menu principal provisório (Jogar, Ranking global, Perfil, Configurações, Sobre o jogo), selo BETA, assinatura SET77 Labs e Araras Bar.
+- Marca d'água 777 discreta no gameplay.
+- Perfil de visitante (apelido, segredo local, código de recuperação), recorde local, fila offline e sincronização.
+- SQL do backend do ranking com validações.
+- Correções: poças falsas na água, faixas no céu ao olhar para cima, temas noite e pôr do sol, mesa rochosa maior com encostas de pedra, lago da cachoeira ligado ao rio por um canal, grama sem quadriculado, anéis contam nos dois sentidos, bônus de pirueta no anel e combo arrancada + pirueta, companheiras acompanham a pirueta, resolução maior no desktop.
+
+**Bloqueio**
+- Criação do projeto Supabase "ARARAS WORLD" (org SET77 LABS) negada pela política de permissões da sessão. Ranking global aguarda autorização.
+
+**Testes**
+- Navegador sem GPU (desktop e celular simulado): túnel → carregamento → menu → apelido → jogo → encerrar partida → resultado → ranking (estado "em ativação"). Sem erros de console. Recorde local gravado.
+- Não testado: ranking real com dois jogadores, persistência no servidor, outro aparelho (dependem do backend).
+
+**Próximo**
+- Autorizar e criar o projeto Supabase, aplicar o SQL, preencher `aw-config.js`, validar os 10 critérios do briefing no board `dev`.
