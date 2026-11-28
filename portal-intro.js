@@ -107,7 +107,7 @@
   function fitGame(){if(!game)return;const portrait=coarse.matches&&innerHeight>innerWidth;
     game.style.cssText=portrait?'position:fixed;left:50%;top:50%;width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg);border:0;z-index:4;opacity:'+game.style.opacity
       :'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:4;opacity:'+game.style.opacity;}
-  function loadGame(){if(game)return;game=document.createElement('iframe');game.title='Araras World';game.allow='fullscreen; autoplay';game.src='assets/jogo/?embed=1&v=2';
+  function loadGame(){if(game)return;game=document.createElement('iframe');game.title='Araras World';game.allow='fullscreen; autoplay';game.src='assets/jogo/?embed=1&v=3';
     game.style.opacity='0';game.style.pointerEvents='none';layer.appendChild(game);fitGame();}
   function landscape(){if(!coarse.matches)return;const el=document.documentElement;
     (el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):Promise.reject()).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});}
