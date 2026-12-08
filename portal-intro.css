@@ -383,4 +383,4 @@ body:has(#flightDialog[open]) { overflow: hidden; }
 
 /* Araras World dentro da experiência */
 #flightDialog.game-on .flight-scroll,#flightDialog.game-on .flight-story,#flightDialog.game-on #vineScene{display:none!important}
-#flightDialog.game-on .flight-top{z-index:20}
+#flightDialog.game-on .flight-top{display:none!important}

@@ -165,12 +165,14 @@ body.embed #quest{top:calc(64px + env(safe-area-inset-top,0px))}
 .mbtns button:not(#mPlay){padding:11px}
 #menu.panelOpen .mcard{visibility:hidden}
 @media (max-height:520px){.mcard{max-height:calc(100% - 16px);overflow:auto;gap:6px;padding:12px 16px}.mtag,.mfoot{display:none}.mbtns{grid-template-columns:1fr 1fr;gap:6px}#mPlay{grid-column:1/-1;padding:11px}.mbtns button{padding:9px!important}.mlogo{width:38px}.mcard h1{font-size:18px}.mpanel{max-height:calc(100% - 16px);padding:14px;gap:7px}.big{font-size:32px!important}}
+#exitBtn{position:fixed;left:calc(142px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));width:36px;height:36px;border-radius:50%;color:var(--cream);display:grid;place-items:center;cursor:pointer;padding:0;z-index:8}
 </style>
 </head><body><canvas id="view"></canvas>
 <div id="veil"></div>
 <div id="cap"></div>
 <button id="gear" class="glass" aria-label="Configurações"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <button id="helpBtn" class="glass" aria-label="Como jogar">?</button>
+<button id="exitBtn" class="glass" aria-label="Sair do jogo" title="Sair"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4v16h6M13 8l4 4-4 4M8 12h13"/></svg></button>
 <button id="valBtn" class="glass" aria-label="Valor das recompensas"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></button>
 <div id="values" class="glass" hidden><h2>Recompensas</h2><ul>
 <li><i style="background:#ffd34d"></i><b>Pena dourada</b><span>10 pts · a cada 8 penas: +velocidade</span></li>
@@ -219,5 +221,5 @@ body.embed #quest{top:calc(64px + env(safe-area-inset-top,0px))}
 <div id="loading">Carregando…</div>
 <img id="wm" src="set77.png" alt="SET77 Labs" title="Developed by SET77 Labs">
 <script type="importmap">{"imports":{"three":"../vendor/three170/build/three.module.js","three/addons/":"../vendor/three170/examples/jsm/"}}</script>
-<script type="module" src="game.js?v=1795896257"></script>
+<script type="module" src="game.js?v=1796760844"></script>
 </body></html>
