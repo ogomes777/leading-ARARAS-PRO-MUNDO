@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "name": "1913 Brut Baby 187 ml",
+    "category": "Espumantes",
+    "volume": 187,
+    "thumb": "assets/menu-acervo/vinho-01-1913-brut-baby-187ml-245.webp",
+    "src": "assets/menu-acervo/vinho-01-1913-brut-baby-187ml-820.webp",
+    "width": 405,
+    "height": 1350
+  },
+  {
+    "id": 2,
+    "name": "1913 Moscatel Baby 187 ml",
+    "category": "Espumantes",
+    "volume": 187,
+    "thumb": "assets/menu-acervo/vinho-02-1913-moscatel-baby-187ml-245.webp",
+    "src": "assets/menu-acervo/vinho-02-1913-moscatel-baby-187ml-820.webp",
+    "width": 402,
+    "height": 1350
+  },
+  {
+    "id": 3,
+    "name": "1913 Brut",
+    "category": "Espumantes",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-03-1913-brut-245.webp",
+    "src": "assets/menu-acervo/vinho-03-1913-brut-820.webp",
+    "width": 391,
+    "height": 1349
+  },
+  {
+    "id": 4,
+    "name": "1913 Moscatel",
+    "category": "Espumantes",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-04-1913-moscatel-245.webp",
+    "src": "assets/menu-acervo/vinho-04-1913-moscatel-820.webp",
+    "width": 365,
+    "height": 1350
+  },
+  {
+    "id": 5,
+    "name": "Vulcanici Brut",
+    "category": "Espumantes",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-05-vulcanici-brut-245.webp",
+    "src": "assets/menu-acervo/vinho-05-vulcanici-brut-820.webp",
+    "width": 451,
+    "height": 1350
+  },
+  {
+    "id": 6,
+    "name": "La Vid Branco",
+    "category": "Brancos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-06-la-vid-branco-245.webp",
+    "src": "assets/menu-acervo/vinho-06-la-vid-branco-820.webp",
+    "width": 314,
+    "height": 1350
+  },
+  {
+    "id": 7,
+    "name": "1550 Bras Reserva Chardonnay",
+    "category": "Brancos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-07-1550-bras-reserva-chardonnay-245.webp",
+    "src": "assets/menu-acervo/vinho-07-1550-bras-reserva-chardonnay-820.webp",
+    "width": 366,
+    "height": 1350
+  },
+  {
+    "id": 8,
+    "name": "Casal da Seara Branco",
+    "category": "Brancos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-08-casal-da-seara-branco-245.webp",
+    "src": "assets/menu-acervo/vinho-08-casal-da-seara-branco-820.webp",
+    "width": 315,
+    "height": 1349
+  },
+  {
+    "id": 9,
+    "name": "Bellavista Rosé",
+    "category": "Rosés",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-09-bellavista-rose-245.webp",
+    "src": "assets/menu-acervo/vinho-09-bellavista-rose-820.webp",
+    "width": 335,
+    "height": 1349
+  },
+  {
+    "id": 10,
+    "name": "Casal da Seara Rosé",
+    "category": "Rosés",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-10-casal-da-seara-rose-245.webp",
+    "src": "assets/menu-acervo/vinho-10-casal-da-seara-rose-820.webp",
+    "width": 315,
+    "height": 1350
+  },
+  {
+    "id": 11,
+    "name": "Vidigueira Vila Ruiva Rosé",
+    "category": "Rosés",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-11-vidigueira-vila-ruiva-rose-245.webp",
+    "src": "assets/menu-acervo/vinho-11-vidigueira-vila-ruiva-rose-820.webp",
+    "width": 314,
+    "height": 1350
+  },
+  {
+    "id": 12,
+    "name": "La Vid Tinto",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-12-la-vid-tinto-245.webp",
+    "src": "assets/menu-acervo/vinho-12-la-vid-tinto-820.webp",
+    "width": 325,
+    "height": 1350
+  },
+  {
+    "id": 13,
+    "name": "Vasco Viejo Malbec",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-13-vasco-viejo-malbec-245.webp",
+    "src": "assets/menu-acervo/vinho-13-vasco-viejo-malbec-820.webp",
+    "width": 315,
+    "height": 1349
+  },
+  {
+    "id": 14,
+    "name": "Jean Bousquet Malbec",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-14-jean-bousquet-malbec-245.webp",
+    "src": "assets/menu-acervo/vinho-14-jean-bousquet-malbec-820.webp",
+    "width": 352,
+    "height": 1350
+  },
+  {
+    "id": 15,
+    "name": "Malacara Malbec",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-15-malacara-malbec-245.webp",
+    "src": "assets/menu-acervo/vinho-15-malacara-malbec-820.webp",
+    "width": 341,
+    "height": 1349
+  },
+  {
+    "id": 16,
+    "name": "Alma Joven Merlot Tannat",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-16-alma-joven-merlot-tannat-245.webp",
+    "src": "assets/menu-acervo/vinho-16-alma-joven-merlot-tannat-820.webp",
+    "width": 329,
+    "height": 1350
+  },
+  {
+    "id": 17,
+    "name": "Esperança Alentejo Tinto",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-17-esperanca-alentejo-tinto-245.webp",
+    "src": "assets/menu-acervo/vinho-17-esperanca-alentejo-tinto-820.webp",
+    "width": 305,
+    "height": 1350
+  },
+  {
+    "id": 18,
+    "name": "Vidigueira Vila Ruiva Tinto",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-18-vidigueira-vila-ruiva-tinto-245.webp",
+    "src": "assets/menu-acervo/vinho-18-vidigueira-vila-ruiva-tinto-820.webp",
+    "width": 311,
+    "height": 1348
+  },
+  {
+    "id": 19,
+    "name": "Le Petit Maynne Bordeaux",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-19-le-petit-maynne-bordeaux-245.webp",
+    "src": "assets/menu-acervo/vinho-19-le-petit-maynne-bordeaux-820.webp",
+    "width": 340,
+    "height": 1350
+  },
+  {
+    "id": 20,
+    "name": "Château Chaubinet",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-20-chateau-chaubinet-245.webp",
+    "src": "assets/menu-acervo/vinho-20-chateau-chaubinet-820.webp",
+    "width": 332,
+    "height": 1349
+  },
+  {
+    "id": 21,
+    "name": "Casas del Maipo Carménère",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-21-casas-del-maipo-carmenere-245.webp",
+    "src": "assets/menu-acervo/vinho-21-casas-del-maipo-carmenere-820.webp",
+    "width": 333,
+    "height": 1350
+  },
+  {
+    "id": 22,
+    "name": "Casas del Maipo Cabernet Sauvignon",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-22-casas-del-maipo-cabernet-sauvignon-245.webp",
+    "src": "assets/menu-acervo/vinho-22-casas-del-maipo-cabernet-sauvignon-820.webp",
+    "width": 338,
+    "height": 1350
+  },
+  {
+    "id": 23,
+    "name": "Ribera Reserva Merlot",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-23-ribera-reserva-merlot-245.webp",
+    "src": "assets/menu-acervo/vinho-23-ribera-reserva-merlot-820.webp",
+    "width": 366,
+    "height": 1350
+  },
+  {
+    "id": 24,
+    "name": "1550 Bras Reserva Merlot",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-24-1550-bras-reserva-merlot-245.webp",
+    "src": "assets/menu-acervo/vinho-24-1550-bras-reserva-merlot-820.webp",
+    "width": 356,
+    "height": 1350
+  },
+  {
+    "id": 25,
+    "name": "1550 Bras Reserva Cabernet Sauvignon",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-25-1550-bras-reserva-cabernet-sauvignon-245.webp",
+    "src": "assets/menu-acervo/vinho-25-1550-bras-reserva-cabernet-sauvignon-820.webp",
+    "width": 356,
+    "height": 1350
+  },
+  {
+    "id": 26,
+    "name": "Vulcanici Sangiovese",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-26-vulcanici-sangiovese-245.webp",
+    "src": "assets/menu-acervo/vinho-26-vulcanici-sangiovese-820.webp",
+    "width": 330,
+    "height": 1350
+  },
+  {
+    "id": 27,
+    "name": "Vulcanici Cabernet Sauvignon",
+    "category": "Tintos",
+    "volume": 750,
+    "thumb": "assets/menu-acervo/vinho-27-vulcanici-cabernet-sauvignon-245.webp",
+    "src": "assets/menu-acervo/vinho-27-vulcanici-cabernet-sauvignon-820.webp",
+    "width": 333,
+    "height": 1350
+  }
+]

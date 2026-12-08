@@ -1,0 +1,191 @@
+#experience .section.wine-room {
+ --wine-cream:#fff1dc;--wine-brass:#f0cb8f;--wine-wood:url("assets/adega-madeira.svg?v=2");
+ --wine-surround:var(--house-blue,#124c85);--wine-surround-ink:#fff7e9;--wine-surround-accent:#ffdb61;--wine-surround-control:#113e70;
+ padding:clamp(34px,5.5vw,76px) clamp(10px,4vw,72px);
+ color:var(--wine-surround-ink);background:var(--wine-surround);
+}
+body.yellow-theme #experience .section.wine-room {
+ --wine-surround:#e8b323;--wine-surround-ink:#123e69;--wine-surround-accent:#123e69;--wine-surround-control:#ffdf89;
+}
+.wine-intro {text-align:center;margin:0 auto clamp(16px,3vw,35px)}
+.wine-intro h2 em {color:var(--wine-surround-accent);text-shadow:0 0 22px #ffcc5445}
+.wine-intro h2 {font-size:clamp(36px,5.6vw,76px);line-height:1}
+.wine-cabinet {max-width:1280px;margin-inline:auto}
+.wine-cabinet [hidden] {display:none!important}
+.wine-theater {
+ --frame:clamp(6px,1.5vw,22px);--crown:45px;position:relative;isolation:isolate;overflow:clip;
+ padding:var(--crown) var(--frame) var(--frame);background:linear-gradient(96deg,#190d11b8,transparent 20% 80%,#190d11b8),var(--wine-wood) center/420px auto;
+ color:var(--wine-cream);border:1px solid #ca9b62;border-radius:5px;box-shadow:0 19px 45px #0c080b72,0 0 22px #ffcb662c,inset 0 0 0 3px #251619,inset 0 0 0 5px #bd8a5260;
+}
+.wine-theater::before {
+ content:"";position:absolute;top:18px;left:var(--frame);right:var(--frame);height:11px;
+ background:linear-gradient(#ffd797,#a96c3e 27%,#492620 48%,#b77b46 72%,#f2b974);box-shadow:0 3px 5px #160c11,0 0 10px #ffc1762e;
+}
+.wine-case {
+ --shelf-height:clamp(76px,8.4vw,112px);--case-gap:clamp(7px,1.4vw,21px);
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:var(--case-gap);
+ padding:clamp(6px,1vw,14px);min-height:calc(3 * var(--shelf-height) + 70px);
+ background:radial-gradient(ellipse at 50% 30%,#632d37,#2e1922 55%,#120b10 93%);box-shadow:inset 0 0 28px #09060a;
+}
+.wine-rack {
+ --rack-in:calc(57.5% + var(--case-gap));--rack-top:9px;position:relative;z-index:1;
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:var(--shelf-height);align-content:start;
+ padding:var(--rack-top) 5px 41px;overflow:hidden;border:1px solid #bd8b58;border-radius:3px;
+ background:linear-gradient(transparent calc(100% - 7px),#edb87b calc(100% - 7px),#8c552e calc(100% - 5px),#40241c 100%) 0 var(--rack-top)/100% var(--shelf-height) repeat-y,
+ linear-gradient(#efac6420,#281618b2 68%,#351c1a50),var(--wine-wood) center/275px auto;
+ box-shadow:inset 0 0 0 3px #301e20,inset 0 0 22px #110909,0 9px 16px #10080bba;
+ transition:transform .71s cubic-bezier(.65,.04,.20,1);
+}
+.wine-rack-left {grid-area:1/1;transform:translateX(var(--rack-in))}
+.wine-rack-right {grid-area:1/3;transform:translateX(calc(-1 * var(--rack-in)))}
+.wine-theater.is-open .wine-rack {transform:none;transition-delay:.81s}
+.wine-rack::after {
+ content:"";position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;
+ background:linear-gradient(#b47c53a0 1px,#2f171b60 4px,#1b0c1250),var(--wine-wood) center 74%/410px auto;
+ border-top:2px solid #a9724b;box-shadow:0 -3px 7px #130b0e80;
+}
+.wine-rack::before {
+ content:"";position:absolute;z-index:1;bottom:10px;left:50%;width:clamp(25px,5vw,58px);height:11px;
+ transform:translateX(-50%);border:2px solid #e9b580;border-radius:2px 2px 6px 6px;box-shadow:0 3px 4px #160b10,0 0 8px #edb4774d,inset 0 0 5px #f5bc8142;
+}
+.wine-tile {
+ min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);justify-items:center;align-items:end;
+ padding:5px 3px 7px;isolation:isolate;border:0;background:none;cursor:pointer;
+}
+.wine-tile img {display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;filter:drop-shadow(2px 4px 3px #090408);transition:transform .22s}
+.wine-tile:is(:hover,:focus-visible,[aria-pressed=true]) {background:radial-gradient(ellipse at 50% 66%,#e9a65c7a,transparent 66%)}
+.wine-tile:hover img {transform:translateY(-3px)}
+.wine-stage {
+ position:relative;grid-area:1/2;isolation:isolate;min-width:0;text-align:center;
+ background:#100910 url("assets/adega-palco-460.webp") center/100% 100%;
+ background-image:image-set(url("assets/adega-palco-460.webp") 1x,url("assets/adega-palco-920.webp") 2x,url("assets/adega-palco-3072.webp") 4x);
+ border:1px solid #6e3c3c75;box-shadow:inset 0 0 38px 7px #070408a8;
+ opacity:0;transition:opacity .4s;overflow:hidden;
+}
+.wine-theater.is-open .wine-stage {opacity:1;transition-delay:1s}
+.wine-stage::before {
+ content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,transparent 42%,#07050960);
+ pointer-events:none;
+}
+.wine-spotlight {
+ position:absolute;inset:0;pointer-events:none;opacity:.35;transition:opacity .68s ease;
+ background:radial-gradient(ellipse at 50% 72%,#ffd4966e,transparent 43%);
+}
+.wine-spotlight::before,.wine-spotlight::after {content:"";position:absolute;pointer-events:none}
+.wine-spotlight::before {
+ inset:0 0 18%;
+ background:conic-gradient(from 0deg at 50% -7%,transparent 0 148deg,#eab28a26 154deg,#ffdb9e60 168deg,#fff0c198 179deg,#ffda9e66 190deg,#eab28a24 205deg,transparent 212deg);
+ mask-image:linear-gradient(#000 0%,#000b 52%,transparent 100%);
+}
+.wine-spotlight::after {
+ top:0;left:50%;width:17%;height:11px;transform:translateX(-50%);
+ background:radial-gradient(ellipse at 50% 0,#fff5cf 0%,#ffe7b1 24%,#c566377f 43%,transparent 73%);
+}
+.wine-theater.is-lit .wine-spotlight {opacity:1}
+.wine-dust,.wine-dust::after {
+ position:absolute;inset:2% 8% 14%;pointer-events:none;opacity:.36;
+ background:url("assets/po-dourado.svg") center/100% 100% no-repeat;
+ transition:opacity .6s ease;
+}
+.wine-dust::after {content:"";inset:6% 4% 1%;transform:scaleX(-1) translateY(4%);opacity:.76}
+.wine-theater.is-open .wine-dust {opacity:.9;animation:araras-dust-drift 6s ease-in-out infinite alternate}
+.wine-theater.is-open .wine-dust::after {animation:araras-dust-cross 9s ease-in-out infinite alternate}
+.wine-theater:not(.is-in-view) .wine-dust,.wine-theater:not(.is-in-view) .wine-dust::after {animation-play-state:paused}
+@keyframes araras-dust-drift {
+ from {transform:translate(5px,15px) scale(.98);opacity:.62}
+ to {transform:translate(-7px,-16px) scale(1.04);opacity:1}
+}
+@keyframes araras-dust-cross {
+ from {transform:translate(-5px,15px) scaleX(-1);opacity:.44}
+ to {transform:translate(9px,-12px) scaleX(-1);opacity:.88}
+}
+#wine-bottle {
+ position:absolute;left:50%;bottom:27.6%;height:64%;width:70%;max-height:none;max-width:none;transform:translateX(-50%);
+ object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 4px #14090bd9) drop-shadow(0 0 11px #ffc0846e);
+}
+#wine-stage-hint {position:absolute;inset:auto 0 1%;margin:0 4px;color:#f5d2a1;font:italic clamp(13px,1.8vw,21px) Georgia,serif}
+.wine-doors {position:absolute;inset:var(--crown) var(--frame) var(--frame);z-index:2;perspective:1300px;pointer-events:none}
+.wine-engraving-defs {position:absolute}
+.wine-door {
+ position:absolute;top:0;bottom:0;width:50%;display:grid;place-items:center;
+ background:linear-gradient(106deg,#1c0e1266,transparent 30% 67%,#1b0c1399),var(--wine-wood) center/540px 100% repeat-x;
+ background-color:#40221e;border:1px solid #be865a;backface-visibility:hidden;
+ box-shadow:inset 0 0 0 3px #30191a,inset 0 0 0 5px #c8955b85,inset 0 0 26px #250f14,0 8px 14px #11090d;
+ transition:transform .75s cubic-bezier(.63,.08,.24,1) .38s;
+}
+.wine-door-left {left:0;transform-origin:left}
+.wine-door-right {right:0;transform-origin:right;background-position:right center}
+.wine-theater.is-open .wine-door {transition-delay:0s}
+.wine-theater.is-open .wine-door-left {transform:rotateY(-101deg)}
+.wine-theater.is-open .wine-door-right {transform:rotateY(101deg)}
+.wine-door-panel {
+ position:absolute;inset:6% 10%;display:grid;place-items:start center;padding-top:9%;
+ border:1px solid #cd986d77;border-radius:46% 46% 4px 4px / 15% 15% 4px 4px;
+ background:linear-gradient(112deg,#1c0c1269,transparent 38%,#190a12a3);
+ box-shadow:inset 0 0 0 4px #291618,inset 0 0 0 6px #c2845c70,0 1px #f0b98c66;
+}
+.wine-door-panel svg {width:min(47%,143px);height:auto;fill:#d19a601c;stroke:#ffd59c9f;stroke-width:1.5;filter:drop-shadow(1px 2px 1px #1a0b10)}
+.wine-handle {
+ position:absolute;top:63%;width:clamp(6px,1vw,13px);height:14%;border-radius:99px;
+ background:linear-gradient(90deg,#774425,#ca8e53 16%,#fff2c0 35%,#dfad6f 47%,#a6683c 76%,#593226);
+ box-shadow:2px 3px 5px #180b12,0 0 9px #ffd18e65,inset 0 2px 2px #ffe1a5;
+}
+.wine-door-left .wine-handle {right:4%}
+.wine-door-right .wine-handle {left:4%}
+.wine-open,.wine-close {position:absolute;z-index:3;color:#fff0d8;cursor:pointer;min-height:44px}
+.wine-open {
+ bottom:calc(var(--frame) + 4%);left:calc(50% + clamp(24px,4.6vw,62px));padding:0 6px 0 19px;
+ border:0;background:none;white-space:nowrap;font:400 12px/1 system-ui,sans-serif;letter-spacing:.045em;
+ text-shadow:0 1px 3px #16090e,0 0 8px #ffd3958f;
+}
+.wine-open::before {
+ content:"";position:absolute;top:50%;left:3px;width:8px;height:14px;pointer-events:none;
+ background:currentColor;clip-path:polygon(50% 0,100% 31%,90% 38%,56% 14%,56% 100%,43% 100%,43% 14%,10% 38%,0 31%);
+ transform:translateY(-63%) rotate(-40deg);filter:drop-shadow(0 0 4px #ffca85);
+}
+.wine-open:hover {color:#fffaf0}
+.wine-theater.is-open .wine-open {visibility:hidden;pointer-events:none}
+.wine-open:disabled {opacity:.69;cursor:wait}
+.wine-close {right:var(--frame);top:3px;padding:0 10px;border:1px solid #d29e66;background:#26151df0;border-radius:3px;font:inherit;font-size:12px}
+.wine-room button:focus-visible,.wine-room select:focus-visible {outline:2px solid #ffdf9c;outline-offset:3px}
+.wine-flying-bottle {position:absolute;z-index:5;max-width:none;max-height:none;object-fit:contain;object-position:center bottom;pointer-events:none;transform-origin:top left;filter:drop-shadow(8px 7px 6px #12070b)}
+.wine-load-status {text-align:center;color:inherit}
+.wine-navigation {display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,250px) auto;align-items:end;gap:12px;margin-top:20px}
+.wine-navigation .house-tabs {justify-content:flex-start;color:var(--wine-surround-ink)}
+.wine-navigation .house-tabs button[aria-pressed=true] {background:var(--wine-surround-accent);color:var(--wine-surround)}
+.wine-navigation label {display:grid;gap:5px;color:var(--wine-surround-ink);font-size:12px}
+.wine-navigation select {min-width:0;min-height:44px;padding:6px 9px;border:1px solid currentColor;border-radius:4px;background:var(--wine-surround-control);color:inherit;font:inherit;font-size:16px}
+.wine-shelf-label,.wine-shelf-controls {display:flex;align-items:center;gap:8px}
+.wine-shelf-label p {margin:0;color:inherit;font-size:12px}
+.wine-shelf-controls button {width:44px;height:44px;background:none;color:inherit;border:1px solid currentColor;border-radius:50%;font:inherit;cursor:pointer}
+.wine-shelf-controls button:disabled {opacity:.4;cursor:default}
+.wine-copy {text-align:center}
+.wine-copy:not(:empty) {max-width:650px;margin:clamp(17px,3vw,30px) auto 0}
+.wine-identity {display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:3px 10px}
+.wine-copy h3 {font:400 clamp(23px,3.5vw,43px)/1.08 var(--house-serif);margin:0;text-wrap:balance;text-shadow:0 0 14px #ffca725e}
+.wine-copy :is(.wine-meta,.wine-pairing-label) {color:var(--wine-surround-accent);font-size:12px}
+.wine-pairing-note {max-width:54ch;margin:6px auto 10px}
+.wine-pairing-label {margin:0 auto 6px}
+.wine-pairings {display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+.wine-pairings button {display:grid;gap:4px;width:clamp(94px,24vw,145px);padding:5px 5px 8px;border:0;border-radius:2px;background:#fff2d8;color:#183c5e;font:inherit;font-size:12px;line-height:1.15;text-align:center;cursor:pointer;box-shadow:1px 5px 12px #10161b47;transform:rotate(-2deg)}
+.wine-pairings button:nth-child(even) {transform:rotate(2deg)}
+.wine-pairings button:hover {transform:translateY(-3px);box-shadow:0 0 12px #f4bd6f80}
+.wine-pairings img {display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:900px) {
+ .wine-navigation {grid-template-columns:minmax(0,1fr) auto}
+ .wine-navigation .house-tabs {grid-column:1/-1}
+}
+@media(max-width:620px) {
+ .wine-case {--shelf-height:50px;--case-gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,.95fr) minmax(0,1fr);min-height:calc(7 * var(--shelf-height) + 53px)}
+ .wine-rack {--rack-in:calc(47.5% + var(--case-gap));--rack-top:6px;grid-template-columns:repeat(2,minmax(0,1fr));padding:var(--rack-top) 2px 34px}
+ .wine-tile {padding:3px 2px 7px}
+ .wine-stage {align-self:center;height:73%;min-height:240px}
+ .wine-navigation {grid-template-columns:minmax(0,1fr)}
+ .wine-navigation .house-tabs {grid-column:auto}
+ .wine-shelf-label {justify-content:space-between}
+ .wine-close {background:#211319;padding:0 7px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce) {
+ .wine-room :is(.wine-door,.wine-rack,.wine-stage,.wine-spotlight,.wine-tile img) {transition:none}
+ .wine-theater.is-open .wine-dust,.wine-theater.is-open .wine-dust::after {animation:none}
+}

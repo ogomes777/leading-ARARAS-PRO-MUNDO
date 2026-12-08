@@ -5,7 +5,5 @@
   es:{flavorKicker:'EXPERIENCIA GASTRONÓMICA',flavorTitle:'El sabor de Minas.<br><em>Al estilo Araras.</em>',flavorIntro:'Recetas de Minas, porciones originales y queso Canastra en nuestra cocina.',navFlavors:'Experiencia gastronómica'}
  };
  Object.entries(updates).forEach(([language,values])=>Object.assign(translations[language],values));
- const food=document.getElementById('pairing-food'),drink=document.getElementById('pairing-drink');
- function update(){document.getElementById('pairing-result').textContent=food.value+' + '+drink.value;}
- food.onchange=drink.onchange=update;update();render();
+ render();
 })();

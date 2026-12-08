@@ -2,6 +2,7 @@
  const journey=document.querySelector('.opening-journey');
  const stage=journey.querySelector('.opening-stage');
  const deck=stage.querySelector('.deck');
+ if(!deck)return;
  const header=document.querySelector('#experience > header');
  const cards=[...deck.querySelectorAll('.card')];
  const exit=stage.querySelector('.opening-continue');
@@ -267,6 +268,3 @@
   motion.addEventListener('change', redraw);
   select(0, false);
 })();
-
-
-

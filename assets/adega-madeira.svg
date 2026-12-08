@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="780" viewBox="0 0 540 780" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="base" x2="1" y2=".13">
+      <stop stop-color="#2d1412"/><stop offset=".16" stop-color="#51302a"/>
+      <stop offset=".39" stop-color="#673b30"/><stop offset=".64" stop-color="#46251f"/>
+      <stop offset=".85" stop-color="#5c3225"/><stop offset="1" stop-color="#301815"/>
+    </linearGradient>
+    <filter id="fiber" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".083 .006" numOctaves="4" seed="18" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="growth" width="194" height="390" patternUnits="userSpaceOnUse" patternTransform="rotate(2)">
+      <g fill="none" stroke="#f5bb8d" stroke-opacity=".11">
+        <path d="M9-12C28 90-9 143 17 215C42 286 1 346 9 402M13-13C35 91-3 146 22 216C53 291 4 345 13 402M19-10C42 92 3 149 29 214C63 294 9 345 19 405"/>
+        <path d="M62-10C71 74 46 134 68 189S58 315 63 407M65-10C77 75 53 133 74 188S61 313 66 408M72-12C89 84 59 135 80 189S67 313 74 408"/>
+        <path d="M120-18C108 83 151 135 133 206S115 348 120 409M127-19C114 84 157 139 138 209S121 347 127 408M132-17C120 85 164 142 144 213S128 348 133 405"/>
+        <path d="M177-14C165 92 167 138 179 219S164 315 177 404M182-13C169 97 173 141 185 221S168 319 182 403"/>
+      </g>
+    </pattern>
+  </defs>
+  <path fill="url(#base)" d="M0 0h540v780H0z"/>
+  <path fill="#8f6956" opacity=".54" filter="url(#fiber)" style="mix-blend-mode:soft-light" d="M0 0h540v780H0z"/>
+  <path fill="url(#growth)" d="M0 0h540v780H0z"/>
+</svg>

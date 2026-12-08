@@ -1,0 +1,476 @@
+/* The later chapters and the menu share the Araras typography. */
+#experience {--house-blue:#124c85;--house-gold:#ffdb61;--house-paper:#fff7e9;--house-serif:'Bodoni Moda',Georgia,serif}
+#experience .section:is(.wine-room,.house-story,.house-awards,.house-team,.house-reservation,.house-quiz) {
+ padding:clamp(48px,8vw,112px) clamp(18px,7vw,112px);
+ scroll-margin-top:var(--header-offset,82px);
+}
+.nav-reserve {
+ display:inline-flex;align-items:center;gap:5px;min-height:36px;color:inherit;text-decoration:none;
+ border:1px solid currentColor;border-radius:99px;padding:3px 9px;font-size:12px;white-space:nowrap
+}
+.nav-reserve svg {width:16px;height:16px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.5}
+@media(max-width:850px){.nav-reserve span{display:none}.nav-reserve{padding:0;width:33px;justify-content:center;border:0}}
+@media(max-width:430px){
+ #experience>header{padding-inline:4%}
+ #experience>header .nav-reserve{width:26px}
+ #experience>header .utilities{gap:3px}
+ #experience>header #photoSearchToggle,#experience>header #menuToggle{width:29px}
+ #experience>header .logo{width:clamp(63px,22vw,93px)}
+}
+@media(max-width:350px){
+ #experience>header .nav-reserve,#experience>header #photoSearchToggle,#experience>header #menuToggle{width:23px}
+ #experience>header #audioToggle{width:32px}
+ #experience>header .logo{width:63px}
+}
+.footer-account {font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;min-height:27px}
+
+.gastro-menu-section:is(.drink-chapter,.beverage-chapter) {padding-block:clamp(34px,5vw,78px)}
+.drink-chapter .menu-beverages,.beverage-chapter .menu-beverages {width:min(100%,1210px);margin:0 auto}
+.menu-beverages>h2 {font:400 clamp(36px,6vw,78px)/1 var(--house-serif);text-align:center;margin:0 0 22px}
+.beverage-controls {display:grid;justify-items:center;gap:10px;margin-bottom:13px}
+.beverage-controls>div {max-width:100%}
+.drink-options,.house-tabs {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.drink-option,.house-tabs button {
+ background:none;border:1px solid var(--gastro-line,currentColor);border-radius:99px;padding:4px 13px;
+ color:inherit;cursor:pointer;font:inherit;line-height:1.15;min-height:42px
+}
+.drink-option[aria-pressed=true] {background:var(--gastro-accent);color:var(--gastro-surface);border-color:var(--gastro-accent)}
+.beverage-controls>.drink-options .drink-option {min-width:96px}
+.beverage-subcategories .drink-option {font-size:12px;min-height:38px}
+.menu-beverages [hidden] {display:none!important}
+.beverage-preview {margin:0 auto clamp(12px,2vw,26px);scroll-margin-top:calc(var(--header-offset,82px) + 10px)}
+.menu-beverages .menu-drink-list {
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:20px 16px;
+ padding:14px clamp(5px,2vw,21px) 19px;
+}
+.beverage-pick {
+ --angle:-2deg;--tape:-8deg;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;
+ justify-items:center;align-items:end;gap:5px;min-width:0;
+ height:clamp(142px,16vw,187px);padding:7px 7px 10px;border:0;border-radius:1px;
+ background:#fff2d9;color:#163e67;font:inherit;font-size:13px;text-align:center;
+ cursor:pointer;transform:rotate(var(--angle));box-shadow:2px 5px 12px #071b3957;
+}
+.beverage-pick[data-tilt="1"] {--angle:2deg;--tape:10deg}
+.beverage-pick[data-tilt="2"] {--angle:-1deg;--tape:4deg}
+.beverage-pick::before,.menu-drink-item::before {
+ content:"";position:absolute;z-index:2;top:-6px;left:50%;width:36px;height:13px;
+ transform:translateX(-50%) rotate(var(--tape,-8deg));pointer-events:none;
+ background:repeating-linear-gradient(90deg,#a9703328 0 1px,transparent 1px 3px),#eed09cbf;
+ clip-path:polygon(2% 0,96% 1%,100% 23%,95% 42%,99% 62%,95% 100%,0 98%,4% 75%,0 60%,5% 32%);
+}
+.beverage-pick img {
+ display:block;width:100%;height:100%;min-height:0;padding:5px;object-fit:contain;
+ background:radial-gradient(ellipse at 50% 59%,#fff8e8,#ead9b7);filter:drop-shadow(2px 3px 3px #42230f20);
+}
+.beverage-pick span {grid-row:2;overflow-wrap:anywhere;line-height:1.14}
+.beverage-pick:is(:hover,.is-current) {background:#fff8e7;box-shadow:0 0 0 1px #e2bb68,1px 5px 12px #071b3968}
+.beverage-pick:focus-visible {outline:2px solid #174f85;outline-offset:-3px}
+.menu-beverages .menu-drink-item {
+ position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);
+ width:min(100%,460px);margin:0 auto;padding:10px;border:0;border-radius:2px;
+ background:#fff2d9;color:#153e68;text-align:center;box-shadow:0 14px 31px #0b254c44;
+}
+.menu-drink-item .drink-option {border-color:#1745754f}
+.menu-drink-item .drink-option[aria-pressed=true] {background:#174f85;color:#fff7e7;border-color:#174f85}
+.menu-drink-photo,.drink-carousel {
+ min-width:0;width:100%;height:clamp(175px,34vw,320px);
+ background:radial-gradient(ellipse at 50% 57%,#fffaf1,#ead8b2);
+}
+.menu-drink-photo {display:grid;place-items:center;padding:12px 15px}
+.drink-photo-pending {max-width:16ch;text-align:center;color:#443326;font-size:12px}
+.menu-beverages .menu-drink-photo img {width:100%;height:100%;max-height:100%;min-height:0;object-fit:contain;filter:drop-shadow(5px 6px 4px #58352044)}
+.menu-drink-copy {padding:10px 7px 5px;min-width:0}
+.drink-classification {display:block;margin-bottom:4px;color:#7e4b2b;font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.menu-drink-copy h4 {font:400 clamp(23px,4vw,37px)/1.05 var(--house-serif);overflow-wrap:anywhere;text-wrap:balance;margin:0 0 3px}
+.menu-drink-item .menu-drink-copy p {color:#4c3b30;font-size:13px;line-height:1.45;margin-inline:auto;max-width:38ch}
+.menu-drink-copy .drink-options {margin-top:7px}
+.menu-drink-copy .drink-option {font-size:12px;min-height:40px;padding:4px 8px}
+.drink-caipi .drink-options {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin:4px auto 0;
+ max-width:290px;padding:2px;border:1px solid #1745754f;border-radius:30px;
+}
+.drink-caipi .drink-option {min-height:36px;padding:3px 2px;border:0}
+.drink-caipi .drink-preparation {margin:5px 0 0;line-height:1.25}
+.drink-carousel {display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.drink-carousel::-webkit-scrollbar {display:none}
+.menu-beverages .drink-carousel img {flex:0 0 100%;min-width:0;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;padding:12px}
+.drink-chapter .menu-beverages {position:relative;isolation:isolate;text-align:center}
+.drink-chapter .cocktail-title {
+ display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 .16em;
+ width:max-content;max-width:100%;margin:0 auto 23px;font-size:clamp(47px,8.7vw,111px);
+ letter-spacing:-.052em;line-height:.97;text-wrap:balance;
+}
+.drink-chapter .cocktail-title em {text-shadow:0 0 .32em #ffc76b4d;letter-spacing:-.07em}
+.drink-chapter .beverage-controls {margin-bottom:clamp(21px,3vw,40px)}
+.drink-chapter .beverage-controls>.drink-options {gap:clamp(14px,4vw,46px)}
+.drink-chapter .beverage-controls>.drink-options .drink-option {
+ position:relative;min-width:0;padding:5px 2px 8px;border:0;border-radius:0;background:none;color:inherit;
+ font:400 clamp(17px,2.7vw,26px)/1.05 var(--house-serif);
+}
+.drink-chapter .beverage-controls>.drink-options .drink-option::after {
+ content:"";position:absolute;bottom:3px;left:50%;width:100%;height:1px;background:currentColor;
+ transform:translateX(-50%) scaleX(0);transition:transform .2s ease;
+}
+.drink-chapter .beverage-controls>.drink-options .drink-option:is(:hover,[aria-pressed=true]) {color:var(--gastro-accent)}
+.drink-chapter .beverage-controls>.drink-options .drink-option:is(:hover,[aria-pressed=true])::after {transform:translateX(-50%) scaleX(1)}
+.drink-chapter .menu-drink-item {
+ width:100%;max-width:1080px;padding:0;grid-template-columns:minmax(0,1fr) minmax(235px,340px) minmax(0,1fr);
+ grid-template-areas:"left photo right" ". options .";align-items:center;gap:6px 0;
+ background:none;box-shadow:none;color:inherit;
+}
+.drink-chapter .menu-drink-item::before {display:none}
+.cocktail-stage {
+ grid-area:photo;position:relative;isolation:isolate;min-width:0;
+ background:radial-gradient(ellipse 48% 48% at 50% 53%,#ffd38636,transparent 83%),
+ radial-gradient(ellipse 54% 52% at 50% 54%,#80bcff24,transparent 94%);
+}
+.drink-chapter .cocktail-stage :is(.menu-drink-photo,.drink-carousel) {height:clamp(225px,34vw,353px);background:none}
+.drink-chapter .cocktail-stage img {filter:drop-shadow(4px 10px 10px #061c366e)}
+.cocktail-notes {display:grid;align-content:center;gap:clamp(16px,3.5vw,44px);min-width:0;text-align:left}
+.cocktail-notes-left {grid-area:left;text-align:right}
+.cocktail-notes-right {grid-area:right}
+.cocktail-note {
+ --line-gap:clamp(12px,3vw,38px);--line-reach:clamp(24px,5.1vw,79px);position:relative;z-index:2;
+ padding-inline-start:calc(var(--line-gap) + 12px);animation:cocktail-annotation-in .45s ease both;
+}
+.cocktail-notes-left .cocktail-note {padding:0 calc(var(--line-gap) + 12px) 0 0}
+.cocktail-leader {
+ position:absolute;left:calc(-1 * var(--line-reach));top:-9px;
+ width:calc(var(--line-gap) + var(--line-reach));height:29px;overflow:visible;pointer-events:none;
+ color:var(--gastro-accent);opacity:.75;transform:scaleX(-1);
+}
+.cocktail-leader path {fill:none;stroke:currentColor;stroke-width:.9;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.cocktail-notes-left .cocktail-leader {left:auto;right:calc(-1 * var(--line-reach));transform:none}
+.cocktail-note:nth-child(2) {animation-delay:.075s}
+.cocktail-notes-right .cocktail-note {animation-delay:.13s}
+.cocktail-notes-right .cocktail-note:nth-child(2) {animation-delay:.2s}
+@keyframes cocktail-annotation-in {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.cocktail-note-label {display:block;color:var(--gastro-accent);font:500 10px/1.25 Manrope,system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase;margin-bottom:5px}
+.drink-chapter .cocktail-note h4 {font:400 clamp(21px,3.45vw,39px)/1.03 var(--house-serif);letter-spacing:-.027em;margin:0;overflow-wrap:anywhere;text-wrap:balance}
+.drink-chapter .cocktail-note p {color:inherit;margin:0;font-size:clamp(12px,1.35vw,15px);line-height:1.45}
+.cocktail-preparations {margin-top:5px}
+.drink-chapter .cocktail-preparations .drink-options {display:flex;justify-content:flex-start;gap:0 10px;border:0;padding:0;margin:0}
+.drink-chapter .cocktail-preparations .drink-option {
+ min-height:32px;padding:4px 0;border:0;border-radius:0;background:none;color:inherit;font-size:12px;text-underline-offset:4px;
+}
+.drink-chapter .cocktail-preparations .drink-option:is(:hover,[aria-pressed=true]) {background:none;color:var(--gastro-accent);text-decoration:underline}
+.drink-chapter .cocktail-preparations .drink-preparation {margin:3px 0 0;font-size:11px}
+.drink-chapter .menu-beverages .menu-drink-list {
+ position:relative;display:flex;gap:clamp(15px,2.3vw,32px);overflow-x:auto;overscroll-behavior-inline:contain;
+ scrollbar-width:none;padding:19px 16px 22px;cursor:grab;touch-action:pan-x pan-y;
+}
+.drink-chapter .menu-drink-list::-webkit-scrollbar {display:none}
+.drink-chapter .menu-beverages .menu-drink-list.is-dragging {cursor:grabbing;user-select:none}
+.drink-chapter .menu-drink-list.is-dragging .beverage-pick {cursor:grabbing}
+.drink-chapter .beverage-pick {--angle:-4deg;flex:0 0 clamp(119px,14.2vw,172px);height:clamp(147px,18vw,203px);font-size:12px}
+.drink-chapter .beverage-pick[data-tilt="1"] {--angle:3.5deg}
+.drink-chapter .beverage-pick[data-tilt="2"] {--angle:-1.8deg}
+.gastro-menu-section.sponsor-album {padding-block:clamp(24px,4vw,55px)}
+.sponsor-album h2 {text-align:center;font-size:clamp(27px,4vw,48px);margin-bottom:6px}
+.gastro-menu-section .moving-album {position:relative;display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow:clip;margin-inline:auto;cursor:grab;touch-action:pan-y}
+.gastro-menu-section .moving-album.full-bleed-album {
+ width:var(--album-page-width,100%);max-width:none;
+ margin-inline:calc((100% - var(--album-page-width,100%)) / 2);
+}
+.moving-album::-webkit-scrollbar {display:none}
+.moving-album.is-dragging,.moving-album.is-dragging [data-album-index] {cursor:grabbing;user-select:none}
+.sponsor-strip {gap:clamp(15px,2.5vw,33px);padding:15px 0 16px}
+.sponsor-polaroid {
+ position:relative;flex:0 0 clamp(100px,13vw,155px);aspect-ratio:1.14;
+ background:#fff3dd;border:0;padding:6px 6px 17px;transform:rotate(-2.6deg);box-shadow:2px 5px 10px #1032556b;
+}
+.sponsor-strip:nth-of-type(odd) .sponsor-polaroid {transform:rotate(2.3deg)}
+.sponsor-polaroid::before {content:"";position:absolute;inset:6px 6px 17px;background:#e8ddc5}
+.sponsor-polaroid::after {content:"";position:absolute;top:-5px;left:50%;width:32px;height:11px;transform:translateX(-50%) rotate(-8deg);background:#ebc990bf}
+.menu-album {max-width:1340px;margin-inline:auto}
+.menu-album .menu-photo-grid {gap:clamp(16px,2.6vw,35px);padding:16px 0 23px;align-items:flex-start;--dish-card-width:clamp(133px,17vw,218px)}
+.menu-album-chapter h3 {color:inherit;position:relative;z-index:1;margin:0 auto 5px;text-align:center}
+.menu-album .menu-polaroid-name {display:grid;min-height:2.45em;color:#194b77;font-size:clamp(14px,1.55vw,21px)}
+.menu-album .moving-album .menu-photo-tile {flex:0 0 var(--dish-card-width);--photo-angle:-2.7deg}
+.menu-album .moving-album .menu-photo-tile[data-tilt="1"] {--photo-angle:2.4deg}
+.menu-album .moving-album .menu-photo-tile[data-tilt="2"] {--photo-angle:-1deg}
+.menu-album .moving-album .menu-photo-tile::after {
+ content:"";position:absolute;inset:-5px auto auto 50%;width:30px;height:11px;background:#efd29cae;transform:translateX(-50%) rotate(-8deg);pointer-events:none;
+}
+.menu-album .house-specials h3 {font-size:clamp(32px,5vw,61px);color:var(--gastro-accent);text-shadow:0 1px 16px #efbe763b}
+.menu-album .house-specials .menu-photo-grid {--dish-card-width:clamp(182px,24vw,302px);padding-block:17px 25px}
+.menu-album .house-specials .menu-photo-tile img {object-fit:cover}
+@media(max-width:600px) {
+ .menu-beverages .menu-drink-list {grid-template-columns:repeat(auto-fill,minmax(min(100%,88px),1fr));gap:16px 12px}
+ .beverage-pick {height:126px;font-size:11px}
+ .drink-chapter .menu-drink-item {grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"photo photo" "left right" "options options";gap:16px 12px}
+ .cocktail-stage {justify-self:center;width:min(86%,300px)}
+ .cocktail-notes {gap:12px;align-content:start;align-self:start}
+ .cocktail-note {--line-gap:11px;--line-reach:3px}
+ .cocktail-leader {height:24px;top:-6px}
+ .drink-chapter .cocktail-notes {gap:13px}
+ .drink-chapter .cocktail-note {--line-gap:14px;--line-reach:3px}
+ .drink-chapter .cocktail-leader {height:27px;top:-8px}
+ .cocktail-note-label {letter-spacing:.12em}
+ .drink-chapter .cocktail-note h4 {font-size:clamp(19px,5.7vw,27px)}
+}
+@media(prefers-reduced-motion:reduce) {.cocktail-note {animation:none}.drink-chapter .beverage-controls>.drink-options .drink-option::after {transition:none}}
+
+.beer-fridge .menu-beverages .menu-drink-list {
+ display:flex;position:relative;align-items:end;overflow-x:auto;gap:20px;padding:22px 15px 18px;
+ justify-content:safe center;scrollbar-width:thin;scroll-snap-type:x proximity;
+ background:linear-gradient(180deg,#bcf7ff45 0 1px,transparent 7px,#c3edf525 100%),linear-gradient(145deg,#113b5e,#173c56 53%,#081e33);
+ border:1px solid #9ed9f67a;border-radius:6px;box-shadow:inset 0 2px 17px #91edff45,0 9px 28px #092e52a0;
+}
+.beer-fridge .beverage-pick {flex:0 0 clamp(124px,17vw,178px);scroll-snap-align:center}
+.beer-fridge .beverage-pick img,.beer-fridge .menu-drink-photo {background:radial-gradient(ellipse at 50% 60%,#f8fcff,#bbdae5)}
+.beer-fridge .menu-drink-list:focus-within {box-shadow:inset 0 2px 22px #91edff70,0 9px 28px #092e52a0}
+
+#experience #experiencias-araras {
+ position:relative;top:auto;width:auto;isolation:auto;container-type:normal;
+ padding-block:clamp(24px,4.5vw,66px);
+}
+#experiencias-araras :is(.features,.feature-rail,.feature-tabs) {position:relative;inset:auto;will-change:auto}
+#experiencias-araras .features {z-index:auto;max-width:1280px;margin-inline:auto}
+#experiencias-araras .feature-rail {display:block}
+#experiencias-araras .feature-tabs {height:auto;min-height:54px;gap:clamp(4px,3vw,30px);padding:0 0 5px}
+#experiencias-araras .feature-tabs button {padding:5px 6px;font-size:clamp(12px,1.5vw,16px)}
+#experiencias-araras .feature-tabs button[aria-pressed=true] {border-color:var(--gold);color:var(--gold)}
+#experiencias-araras .feature {height:auto;min-height:0}
+#experiencias-araras .ag-heading {padding:clamp(15px,2.5vw,34px) 0 10px;min-height:0}
+#experiencias-araras .ag-body {overflow:visible;min-height:0;padding:5px 0 18px}
+#experiencias-araras .feature[data-mode="0"] .ag-stage {min-height:clamp(220px,35vw,470px);align-items:center}
+#experiencias-araras .feature[data-mode="0"] .ag-viewer {height:auto;min-width:0}
+#experiencias-araras .feature[data-mode="0"] .ag-image {width:100%;max-height:min(51vh,490px)}
+@media(max-width:600px) {
+ #experiencias-araras .feature[data-mode="0"] .ag-stage {grid-template-columns:minmax(0,1fr)}
+}
+
+:is(#ar-hvh,#experiencias-araras) .table-actions {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px}
+:is(#ar-hvh,#experiencias-araras) .table-pairings {padding:9px 12px;margin-top:8px;border:1px solid var(--line);border-radius:9px}
+:is(#ar-hvh,#experiencias-araras) .table-pairings label {display:grid;gap:4px;max-width:340px}
+:is(#ar-hvh,#experiencias-araras) .table-pairings select {font:inherit;color:inherit;background:var(--gastro-tile);border:1px solid var(--line);min-height:40px;padding:3px 6px}
+:is(#ar-hvh,#experiencias-araras) .table-pairings p {margin:6px 0 0}
+
+.house-quiet {font-size:12px;line-height:1.5;opacity:.82}
+
+.house-story .story-intro {margin-bottom:clamp(24px,5vw,60px)}
+.house-chapters {display:grid;gap:clamp(36px,6vw,85px);max-width:1140px;margin:auto}
+.house-chapter {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,5vw,68px);align-items:center}
+.house-chapter:nth-child(2) .archive-placeholder {order:1}
+.archive-placeholder {
+ display:grid;place-items:center;aspect-ratio:1.65;padding:15px;text-align:center;border:1px dashed #164b7c78;color:#335675;
+ background:repeating-linear-gradient(135deg,#fff7ea 0 11px,#f9efdd 11px 22px);
+}
+.house-chapter h3 {font:400 clamp(25px,4vw,50px)/1.05 var(--house-serif);margin:8px 0}
+.territory-gallery figcaption strong {display:block;margin-bottom:5px}
+.house-awards {background:#102e50;color:#fff5e2}
+.house-awards .section-kicker,.house-awards em {color:#f7ca74}
+.trophy-shelf,.team-grid {list-style:none;margin:0 auto;padding:0;max-width:1100px;display:grid;gap:14px}
+.trophy-shelf {grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 6% 17px;border-bottom:11px solid #9a5f36;box-shadow:0 13px 20px -16px #04162d}
+.trophy-shelf li {display:grid;justify-items:center;gap:14px;text-align:center}
+.trophy-shelf strong {font:400 clamp(16px,2.2vw,28px)/1.1 var(--house-serif)}
+.trophy {position:relative;width:70%;max-width:112px;height:clamp(95px,15vw,166px)}
+.trophy::before,.trophy::after,.trophy i {content:'';position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(95deg,#b77134,#ffdf93 42%,#b57e46 94%)}
+.trophy::before{top:2%;width:73%;height:58%;border-radius:12% 12% 46% 46%;z-index:1}
+.trophy::after{bottom:0;width:88%;height:17%;border-radius:3px}
+.trophy i{bottom:12%;width:16%;height:35%}
+.trophy-portion::before {border-radius:50%;width:91%;height:47%;top:12%;border:4px double #3e27138c}
+.trophy-crowd::before {height:69%;width:100%;border-radius:0;clip-path:polygon(50% 0,64% 30%,100% 36%,75% 60%,80% 97%,50% 80%,20% 97%,25% 60%,0 36%,36% 30%)}
+.team-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.team-grid li {border-top:1px solid #164b7c55;padding:13px 4px 12px}
+.team-grid h3 {font:400 24px/1.12 var(--house-serif);margin:8px 0}
+.team-grid p,.team-grid small {margin:0}
+.team-grid small {display:inline-block;color:#5c4770}
+.team-stamp {
+ display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+ background:#164b7c;color:#ffdb61;font-size:12px;letter-spacing:.05em
+}
+.house-reservation {background:#0d3e6b;color:#fff6e7}
+.house-reservation :is(em,.section-kicker){color:#ffdb61}
+.reservation-layout,.house-quiz #araras-quiz {max-width:1100px;margin:auto}
+.reservation-layout {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,4vw,60px)}
+.reservation-tour>.house-tabs {justify-content:flex-start;margin-bottom:10px;color:#ffdb61}
+.reservation-tour>.house-tabs button[aria-pressed=true] {color:#133b63;background:#ffdb61;border-color:#ffdb61}
+.reservation-view {position:relative;overflow:hidden;aspect-ratio:2.3;background:#112d48;margin-bottom:9px}
+.reservation-view img {width:100%;height:100%;object-fit:cover;display:block}
+.reserve-tour-controls {display:flex;align-items:center;justify-content:space-between;gap:8px;position:absolute;inset:auto 0 0;padding:6px 9px;background:#08213edb;color:#fff7e9}
+.reserve-tour-controls button {border:1px solid #f7dcaa90;border-radius:50%;background:#0d385a;color:inherit;font:inherit;cursor:pointer;width:44px;height:44px}
+.reserve-tour-controls button:disabled {opacity:.42;cursor:default}
+.reservation-plan {
+ position:relative;aspect-ratio:1.6;min-height:190px;isolation:isolate;overflow:hidden;border:1px solid #9bb2c9;
+ background:linear-gradient(90deg,transparent 47%,#ffdb6130 47% 53%,transparent 53%),repeating-linear-gradient(0deg,#1c5480 0 15px,#1a507e 15px 17px)
+}
+.reservation-plan::before {content:'';position:absolute;inset:11% 7%;border:1px solid #b8d4e57d;border-radius:4px;z-index:-1}
+.reservation-plan p {position:absolute;bottom:1%;left:5%;margin:0;font-size:12px;color:#d6e4ee}
+.reservation-plan button {
+ position:absolute;transform:translate(-50%,-50%);min-width:46px;min-height:46px;border:1px solid #d5b867;
+ background:#12385b;color:#fff5df;border-radius:50%;font:inherit;font-size:12px;cursor:pointer
+}
+.reservation-plan button[aria-pressed=true] {background:#ffdb61;color:#14375a}
+.house-form {display:grid;align-content:start;gap:10px}
+.house-form h3 {font:400 27px/1.15 var(--house-serif);margin:0 0 8px}
+.house-form>label {display:grid;gap:4px;font-size:13px}
+.house-form input:not([type=radio]) {
+ width:100%;min-width:0;min-height:43px;border:1px solid #8ca4bc;border-radius:5px;
+ background:#fff8ee;color:#14375a;padding:7px 9px;font:inherit
+}
+.house-form p[role=status]:empty {display:none}
+.house-button,.house-link {
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ padding:4px 13px;cursor:pointer;font:inherit;text-align:center
+}
+.house-button {color:#123a63;background:#ffdb61;border:1px solid #ffdb61;border-radius:99px}
+.house-button:disabled {opacity:.55;cursor:default}
+.house-link {color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:.25em}
+.house-quiz {background:#fff7e9;color:#143e68}
+.house-quiz #araras-quiz {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#araras-quiz fieldset {display:grid;align-content:start;padding:10px;border:1px solid #124c855b;min-width:0}
+#araras-quiz label {min-height:42px;display:flex;align-items:center;gap:8px;cursor:pointer}
+#araras-quiz .quiz-actions,#araras-quiz p[role=status] {grid-column:1/-1}
+.quiz-actions,.welcome-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#experience [data-house-account][hidden],#experience [data-house-logout][hidden],#experience [data-welcome][hidden] {display:none!important}
+.house-welcome {width:min(94vw,550px);max-height:88svh;overflow:auto;border:1px solid #e7c17980;background:#103d69;color:#fff7e9;padding:clamp(16px,4vw,34px);border-radius:10px}
+.house-welcome::backdrop {background:#061b31ce}
+.welcome-top {display:flex;align-items:center;justify-content:space-between}
+.welcome-top img {width:108px}
+.welcome-close {background:none;border:0;color:inherit;cursor:pointer;font-size:26px;min-width:44px;min-height:44px}
+.house-welcome h2 {font:400 clamp(30px,7vw,59px)/1.05 var(--house-serif);margin:10px 0}
+.house-welcome h2 em,.review-stars {color:#ffdb61}
+.welcome-news {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.welcome-news p,.review-invite {border:1px solid #f9e5c75d;border-radius:5px;padding:10px;margin:4px 0 8px}
+.review-stars {font-size:23px;letter-spacing:.12em}
+.review-invite h3,.review-invite p {margin:1px 0}
+.review-invite .house-link {padding-inline:0}
+.sponsor-short {display:none}
+@media(max-width:700px){
+ .beverage-controls>.drink-options .drink-option {min-width:0}
+ .house-chapter,.reservation-layout,.house-quiz #araras-quiz {grid-template-columns:minmax(0,1fr)}
+ .house-chapter:nth-child(2) .archive-placeholder {order:0}
+ .menu-album-layout {grid-template-columns:minmax(0,1fr)}
+ .menu-sponsors {min-width:0;gap:5px}
+ .menu-sponsor {min-width:0;min-height:37px;aspect-ratio:auto}
+ .sponsor-full {display:none}
+ .sponsor-short {display:block}
+}
+@media(prefers-reduced-motion:reduce){.drink-carousel {scroll-behavior:auto}}
+
+/* Bartender without a product frame, and an editorial event selection. */
+:is(#ar-hvh,#experiencias-araras) .feature[data-mode="1"] {
+  color:var(--ink);
+  background:var(--paper);
+}
+:is(#ar-hvh,#experiencias-araras) .bartender-immersive {align-items:center;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4%}
+:is(#ar-hvh,#experiencias-araras) .bartender-stage {
+  min-width:0;display:grid;align-content:center;text-align:center;align-self:center;
+  background:none;border:0;padding:5px 9px;color:inherit;
+}
+:is(#ar-hvh,#experiencias-araras) .bartender-stage .bartender-result strong {
+  color:var(--gold);font:400 clamp(22px,3.6vw,44px)/1.06 'Bodoni Moda',Georgia,serif;
+}
+:is(#ar-hvh,#experiencias-araras) .bartender-stage .bartender-result span {margin-top:5px;font-size:12px}
+:is(#ar-hvh,#experiencias-araras) .bartender-stage .bartender-visual {position:relative;isolation:isolate}
+:is(#ar-hvh,#experiencias-araras) .bartender-stage .bartender-visual::before {
+  content:"";position:absolute;inset:5% 7%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 28% 40% at 50% 55%,#ffd29b56,#e7a36523 52%,transparent 100%);
+}
+:is(#ar-hvh,#experiencias-araras) .bartender-stage img {height:clamp(148px,39svh,345px);filter:drop-shadow(5px 8px 9px #081d3557)}
+:is(#ar-hvh,#experiencias-araras) .bartender-questions {padding:clamp(6px,2vw,20px) 0;align-self:center}
+:is(#ar-hvh,#experiencias-araras) .bartender-questions h4 {font:400 clamp(21px,3.2vw,36px)/1.08 'Bodoni Moda',Georgia,serif;margin:9px 0 13px}
+:is(#ar-hvh,#experiencias-araras) .bartender-chips {display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+:is(#ar-hvh,#experiencias-araras) .bartender-chips .ag-action {margin:0;padding:7px 12px}
+:is(#ar-hvh,#experiencias-araras) .bartender-steps {display:flex;gap:5px;max-width:175px}
+:is(#ar-hvh,#experiencias-araras) .bartender-steps span {flex:1;height:2px;background:#ffffff36}
+:is(#ar-hvh,#experiencias-araras) .bartender-steps .is-lit {background:#ffde93;box-shadow:0 0 8px #ffcb77ad}
+:is(#ar-hvh,#experiencias-araras) .featured-plates .ag-gallery {max-height:none}
+:is(#ar-hvh,#experiencias-araras) .featured-plates .ag-tile {flex-basis:clamp(114px,15vw,200px)}
+:is(#ar-hvh,#experiencias-araras) .featured-plates .ag-selector-head {font:400 clamp(18px,2.4vw,29px)/1.08 'Bodoni Moda',Georgia,serif;color:var(--gold);justify-content:center}
+:is(#ar-hvh,#experiencias-araras) .feature[data-mode="2"] .ag-heading {justify-content:center;text-align:center}
+:is(#ar-hvh,#experiencias-araras) .feature[data-mode="2"] {background:radial-gradient(ellipse at 50% 48%,var(--gastro-tile),var(--paper) 76%)}
+:is(#ar-hvh,#experiencias-araras) .table-builder {overflow-x:hidden;scrollbar-width:none}
+:is(#ar-hvh,#experiencias-araras) .table-builder::-webkit-scrollbar {display:none}
+:is(#ar-hvh,#experiencias-araras) .event-layout {
+ display:grid;grid-template-columns:minmax(230px,.76fr) minmax(0,1.24fr);
+ width:min(100%,1150px);margin:5px auto 0;gap:clamp(14px,3.6vw,54px);align-items:start;
+}
+:is(#ar-hvh,#experiencias-araras) .event-layout>section>h4 {margin:0 0 12px;font:400 clamp(20px,3.4vw,36px)/1.08 'Bodoni Moda',Georgia,serif;color:var(--gold)}
+:is(#ar-hvh,#experiencias-araras) .event-starter {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 9px}
+:is(#ar-hvh,#experiencias-araras) .event-preset {
+ position:relative;width:100%;min-width:0;align-self:start;padding:5px 5px 8px;
+ background:#fff3d9;color:#123e69;cursor:pointer;border:0;box-shadow:0 5px 13px #14283c35;
+ transform:rotate(-2deg);font:400 clamp(12px,1.4vw,19px)/1.1 'Bodoni Moda',Georgia,serif;
+}
+:is(#ar-hvh,#experiencias-araras) .event-preset:nth-child(even) {transform:rotate(2deg)}
+:is(#ar-hvh,#experiencias-araras) .event-preset::after {content:"";position:absolute;left:50%;top:-5px;width:25px;height:10px;background:#eac58cbf;transform:translateX(-50%) rotate(-7deg);pointer-events:none}
+:is(#ar-hvh,#experiencias-araras) .event-preset img {display:block;width:100%;aspect-ratio:1.42;object-fit:cover;margin-bottom:4px}
+:is(#ar-hvh,#experiencias-araras) .event-preset:is(:hover,[aria-pressed=true]) {transform:translateY(-3px);outline:1px solid #efc675;background:#fff9ec}
+:is(#ar-hvh,#experiencias-araras) .event-picks {display:flex;flex-wrap:wrap;gap:0 15px;margin:0 0 3px}
+:is(#ar-hvh,#experiencias-araras) .event-link,:is(#ar-hvh,#experiencias-araras) .event-generate {
+ min-height:39px;padding:3px 0;border:0;background:none;color:var(--gold);font:inherit;cursor:pointer;
+ text-decoration:underline;text-underline-offset:4px;
+}
+:is(#ar-hvh,#experiencias-araras) .event-link:hover,:is(#ar-hvh,#experiencias-araras) .event-generate:not(:disabled):hover {color:var(--ink)}
+:is(#ar-hvh,#experiencias-araras) .table-builder .table-count {text-align:left;margin:3px 0 9px}
+:is(#ar-hvh,#experiencias-araras) .event-mural {
+  display:flex;flex-wrap:wrap;justify-content:flex-start;gap:9px;
+  background:transparent;padding:3px 0;
+}
+:is(#ar-hvh,#experiencias-araras) .event-mural:empty {display:none}
+:is(#ar-hvh,#experiencias-araras) .event-polaroid {
+  flex:0 1 clamp(130px,13vw,185px);min-width:0;text-align:center;background:#fff4df;color:#204867;
+  padding:5px 5px 4px;border:0;border-radius:1px;
+  box-shadow:0 4px 10px #18202b38;
+}
+:is(#ar-hvh,#experiencias-araras) .event-polaroid img {width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;display:block}
+:is(#ar-hvh,#experiencias-araras) .event-polaroid.event-drink img {background:#1a3c5c;border-radius:3px;padding:4px}
+:is(#ar-hvh,#experiencias-araras) .event-polaroid h4 {font:400 15px/1.12 'Bodoni Moda',Georgia,serif;margin:5px 0 1px}
+:is(#ar-hvh,#experiencias-araras) .event-arrival {animation:event-photo-arrives .35s ease-out both}
+@keyframes event-photo-arrives {from{opacity:0;transform:translateY(8px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce) {:is(#ar-hvh,#experiencias-araras) .event-arrival {animation:none}}
+:is(#ar-hvh,#experiencias-araras) .event-quantity {display:flex;align-items:center;justify-content:space-between;gap:4px}
+:is(#ar-hvh,#experiencias-araras) .event-quantity button {background:none;color:inherit;border:0;padding:2px 5px;min-width:36px;min-height:36px;cursor:pointer}
+:is(#ar-hvh,#experiencias-araras) .table-builder .table-actions {justify-content:flex-start;gap:12px;margin-top:6px}
+:is(#ar-hvh,#experiencias-araras) .event-generate:disabled {opacity:.5;cursor:default}
+:is(#ar-hvh,#experiencias-araras) details.table-pairings {margin:0;border:0;padding:0}
+:is(#ar-hvh,#experiencias-araras) details.table-pairings summary {cursor:pointer}
+@media(max-width:700px){
+ :is(#ar-hvh,#experiencias-araras) .bartender-immersive {grid-template-columns:1fr;gap:5px}
+ :is(#ar-hvh,#experiencias-araras) .bartender-stage img {height:clamp(142px,29svh,225px);max-height:none}
+ :is(#ar-hvh,#experiencias-araras) .featured-plates .ag-tile {flex-basis:120px}
+ :is(#ar-hvh,#experiencias-araras) .event-layout {grid-template-columns:minmax(0,1fr);gap:19px}
+ :is(#ar-hvh,#experiencias-araras) .event-polaroid {flex-basis:calc((100% - 9px) / 2)}
+}
+
+.event-quote {
+  width:min(94vw,740px);max-height:90svh;border:1px solid #dce9f0;border-radius:8px;
+  padding:clamp(12px,4vw,26px);background:#fff9ee;color:#173c62;overflow:auto;
+  font:14px/1.45 Manrope,Arial,sans-serif;
+}
+.event-quote::backdrop {background:#091c36d9}
+.event-quote-top {display:flex;align-items:start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.event-quote h2,#event-quote-print h2 {font:400 clamp(25px,4vw,41px)/1.15 'Bodoni Moda',Georgia,serif;margin:0}
+.event-quote-editor {display:grid;gap:12px;margin-bottom:18px}
+.event-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+.event-quote label {display:grid;gap:4px}
+.event-quote input,.event-quote select {
+  width:100%;min-width:0;min-height:40px;padding:4px 7px;border:1px solid #173c6250;border-radius:5px;
+  font:inherit;color:inherit;background:white;
+}
+.event-quote-editor details label {margin-top:7px}
+.event-quote button {
+  min-height:40px;border:1px solid #173c6266;border-radius:25px;padding:5px 12px;
+  background:#fff9ee;color:#173c62;cursor:pointer;font:inherit;
+}
+.event-quote button.event-quote-print-button {background:#173c62;color:white;justify-self:start}
+.event-quote-sheet {
+  padding:clamp(13px,4vw,30px);background:#fff;border:1px solid #173c6238;color:#173c62;
+  font:14px/1.45 Manrope,Arial,sans-serif;
+}
+.event-brand {font-size:11px;letter-spacing:.14em}
+.event-quote-sheet ul {display:grid;gap:9px;list-style:none;margin:16px 0;padding:0}
+.event-quote-sheet li {display:flex;gap:11px;align-items:center;border-bottom:1px solid #d7dce4;padding-bottom:7px;break-inside:avoid}
+.event-quote-sheet img {width:min(35%,155px);height:auto;aspect-ratio:16/9;object-fit:contain}
+.event-quote-sheet li span,.event-quote-sheet li strong {display:block}
+.event-quote-total {font-weight:700}
+#event-quote-print {display:none}
+@media print {
+  body.printing-event-quote {background:white!important}
+  body.printing-event-quote > :not(#event-quote-print) {display:none!important}
+  body.printing-event-quote #event-quote-print {display:block!important;position:static!important}
+  #event-quote-print .event-quote-sheet {border:0;padding:0;print-color-adjust:exact}
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="velvet">
+      <stop stop-color="#13080e"/><stop offset=".19" stop-color="#270c1a"/><stop offset=".45" stop-color="#5c1835"/><stop offset=".61" stop-color="#3f1228"/><stop offset=".86" stop-color="#190911"/><stop offset="1" stop-color="#0c070c"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".75" y2=".45">
+      <stop stop-color="#160910"/><stop offset=".22" stop-color="#5a1d36"/><stop offset=".37" stop-color="#361022"/><stop offset=".52" stop-color="#651d3c"/><stop offset=".69" stop-color="#290e1c"/><stop offset="1" stop-color="#0e070d"/>
+    </linearGradient>
+    <pattern id="folds" width="118" height="640" patternUnits="userSpaceOnUse">
+      <path d="M0 0h118v640H0z" fill="url(#velvet)"/>
+      <path d="M54 0C59 150 47 270 39 405S36 559 55 640M69 0C68 165 59 298 55 435s1 145 12 205" fill="none" stroke="#a64f68" stroke-opacity=".19" stroke-width="3"/>
+    </pattern>
+    <radialGradient id="depth" cx=".5" cy=".53" r=".65">
+      <stop stop-color="#090507" stop-opacity=".06"/><stop offset=".64" stop-color="#0e070d" stop-opacity=".5"/><stop offset="1" stop-color="#07060a"/>
+    </radialGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#070609"/><stop offset=".55" stop-color="#251019"/><stop offset="1" stop-color="#10090e"/>
+    </linearGradient>
+    <filter id="nap" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".69 .43" numOctaves="3" seed="17"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="#100910" d="M0 0h600v660H0z"/>
+  <path fill="url(#folds)" d="M0 0h600v578H0z" opacity=".66"/>
+  <path fill="url(#floor)" d="M0 548h600v112H0z"/>
+  <g id="wing">
+    <path fill="url(#edge)" d="M0 0h169c-37 79-70 149-82 264-11 99 4 203 54 311C98 602 52 615 0 607z"/>
+    <path d="M152 0C106 122 78 179 70 319c-3 83 13 166 47 248M113 0C75 115 54 207 51 341c-2 90 10 161 30 244M72 0C39 120 25 266 28 405c1 62 5 122 19 185" fill="none" stroke="#9a405d" stroke-opacity=".33" stroke-width="5"/>
+    <path d="M131 0C86 129 68 227 61 341c-2 77 12 161 37 238M96 0C62 136 44 236 40 367c-1 87 9 174 18 223" fill="none" stroke="#140811" stroke-opacity=".72" stroke-width="11"/>
+    <path d="M0 599c62 1 105-14 136-31" fill="none" stroke="#aa4e67" stroke-opacity=".25" stroke-width="2.5"/>
+  </g>
+  <use href="#wing" transform="translate(600 0) scale(-1 1)"/>
+  <path fill="url(#depth)" d="M0 0h600v660H0z"/>
+  <path d="M0 0h600v660H0z" filter="url(#nap)" opacity=".21" style="mix-blend-mode:soft-light"/>
+</svg>
