@@ -6,6 +6,18 @@
   const manifest = JSON.parse(gallery.querySelector('.passage-photos').textContent);
   if (!Array.isArray(manifest) || manifest.length === 0) return;
   const photos = manifest.map(photo => typeof photo === 'string' ? { src: photo } : photo);
+  // iPhones before iOS 16 and some in-app browsers cannot decode AVIF: fall back to WebP copies.
+  let avif = true;
+  const toWebp = src => src && src.replace(/\.avif$/, '.webp');
+  const photoSrc = src => avif ? src : toWebp(src);
+  window.ararasPhotoSrc = photoSrc;
+  const probe = new Image();
+  probe.onload = () => { avif = probe.width > 0; if (!avif) refreshSources(); };
+  probe.onerror = () => { avif = false; refreshSources(); };
+  probe.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A=';
+  function refreshSources() {
+    document.querySelectorAll('img[src$=".avif"]').forEach(img => { img.src = toWebp(img.getAttribute('src')); });
+  }
 
   const scene = gallery.querySelector('.passage-scene');
   const perspective = gallery.querySelector('.passage-perspective');
@@ -98,6 +110,10 @@
         image.alt = '';
         image.draggable = false;
         image.decoding = 'async';
+        image.addEventListener('error', () => {
+          const src = image.getAttribute('src');
+          if (src && src.endsWith('.avif')) { avif = false; image.src = toWebp(src); }
+        });
         tile.append(image);
         element.append(tile);
         const panel = { tile, image, pose, ring, photo: null };
@@ -121,6 +137,14 @@
       const depth = nearest + (slot + 1) * spacing - phase;
       ring.z = lens - depth;
       ring.element.style.transform = `translateZ(${ring.z.toFixed(2)}px)`;
+      // Planes must never reach the camera: WebKit (iPhone) drops or smears them.
+      const edge = depth - spacing * .47;
+      const fade = Math.max(0, Math.min(1, (edge - 6) / (spacing * .35)));
+      for (const panel of ring.tiles) {
+        const value = fade.toFixed(3);
+        if (panel.tile.style.opacity !== value) panel.tile.style.opacity = value;
+        panel.tile.style.visibility = fade > 0 ? '' : 'hidden';
+      }
       if (ring.index === index) continue;
 
       // Reuse the ring that just left the camera instead of adding panels.
@@ -129,7 +153,8 @@
         const photoIndex = wrap(-index + tile * 3 + Math.floor(tile / 2), photos.length);
         const photo = photos[photoIndex];
         panel.photo = photo;
-        if (panel.image.getAttribute('src') !== photo.src) panel.image.src = photo.src;
+        const source = photoSrc(photo.src);
+        if (panel.image.getAttribute('src') !== source) panel.image.src = source;
         panel.tile.setAttribute('aria-label', photo.alt || 'Abrir foto ' + (photoIndex + 1) + ' do Araras');
       });
     }
@@ -323,7 +348,7 @@
     target = travel;
     opened = { panel, box: null, animation: null, closing: false };
     const state = opened;
-    viewerImage.src = panel.photo.src;
+    viewerImage.src = photoSrc(panel.photo.src);
     viewerImage.alt = panel.photo.alt || 'Foto do Araras';
     viewer.showModal();
     placeViewer();
@@ -338,7 +363,7 @@
     }
     if (panel.photo.full) {
       const detailedPhoto = new Image();
-      detailedPhoto.src = panel.photo.full;
+      detailedPhoto.src = photoSrc(panel.photo.full);
       detailedPhoto.decode().then(() => {
         if (opened === state && !state.closing) viewerImage.src = detailedPhoto.src;
       }).catch(() => {});
@@ -436,7 +461,7 @@
         const choice=document.createElement('button');
         choice.type='button';
         const image=document.createElement('img');
-        image.src=photo.src;
+        image.src=photoSrc(photo.src);
         image.alt='';
         image.loading='lazy';
         const label=document.createElement('span');

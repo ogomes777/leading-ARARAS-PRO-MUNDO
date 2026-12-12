@@ -76,7 +76,7 @@
    return {...wine,note,pairings:names.map(name=>houseDishes.get(name)).filter(Boolean)};
   });
   const categories=['Todos',...new Set(wines.map(wine=>wine.category))];
-  const foodFilter=$('#wine-food-filter');
+  const foodFilter=$('#wine-food-filter')||{value:'',append(){}};
   const theater=$('.wine-theater');
   const wineCase=$('#wine-case');
   const open=$('.wine-open');
@@ -250,7 +250,7 @@
     profile.hidden=false;
    };
    if(reduced.matches)reveal();
-   else openingTimer=setTimeout(reveal,1530);
+   else openingTimer=setTimeout(reveal,1250);
   };
   close.onclick=()=>{
    clearTimeout(openingTimer);
@@ -270,63 +270,7 @@
   $('.wine-load-status').textContent='Não foi possível carregar a carta de vinhos. Recarregue a página para tentar novamente.';
  });
 
- const zones=[
-  {name:'Entrada',caption:'Chegada à casa',view:'01',alt:'Fachada iluminada do Araras',tables:[['E1',2,24,34],['E2',4,74,33],['E3',4,28,68]]},
-  {name:'Salão',caption:'Mesas no centro do bar',view:'04',alt:'Madeira e mural no interior do Araras',tables:[['S1',4,23,29],['S2',4,76,29],['S3',6,23,68],['S4',8,76,68]]},
-  {name:'Parreiras',caption:'Mesas junto ao verde',view:'08',alt:'Vegetação iluminada na decoração do Araras',tables:[['P1',2,27,29],['P2',4,73,39],['P3',6,27,67]]}
- ];
- const form=$('#reservation-form');
- const plan=$('#reservation-plan');
- const people=form.elements.guests;
- const date=form.elements.date;
- const review=form.querySelector('button');
- const reserveStatus=form.querySelector('[role=status]');
- const tour=$('.reservation-view');
- const tourButtons=[...tour.querySelectorAll('[data-tour-step]')];
- let selected,zoneIndex=0;
- const dateInSaoPaulo=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts();
- const dateFields=Object.fromEntries(dateInSaoPaulo.map(x=>[x.type,x.value]));
- date.min=[dateFields.year,dateFields.month,dateFields.day].join('-');
- const moveToZone=switches($('#reserve-zones'),zones.map(zone=>zone.name),index=>{
-  zoneIndex=index;
-  selected=null;
-  review.disabled=true;
-  $('#reserve-table').textContent='Escolha uma mesa no mapa';
-  reserveStatus.textContent='';
-  const zone=zones[index];
-  const image=tour.querySelector('img');
-  image.src='assets/galeria-inicio/foto-'+zone.view+'-detalhe.avif';
-  image.alt=zone.alt;
-  tour.querySelector('span').textContent=zone.name;
-  tourButtons[0].disabled=index===0;
-  tourButtons[1].disabled=index===zones.length-1;
-  const tables=zone.tables.map(([id,seats,x,y])=>{
-   const table=control(id,()=>{
-    tables.forEach(button=>button.setAttribute('aria-pressed',String(button===table)));
-    selected={id,seats,zone:zone.name};
-    people.max=seats;
-    if(+people.value>seats)people.value=seats;
-    $('#reserve-table').textContent='Mesa '+id+' · '+seats+' lugares';
-    reserveStatus.textContent='';
-    review.disabled=false;
-   });
-   table.setAttribute('aria-pressed','false');
-   table.setAttribute('aria-label','Mesa '+id+', '+seats+' lugares');
-   table.style.left=x+'%';
-   table.style.top=y+'%';
-   return table;
-  });
-  plan.replaceChildren(...tables,element('p',zone.caption));
- });
- tourButtons.forEach(button=>{button.onclick=()=>moveToZone(zoneIndex+Number(button.dataset.tourStep))});
- form.oninput=()=>{reserveStatus.textContent=''};
- form.onsubmit=event=>{
-  event.preventDefault();
-  if(!selected)return;
-  const day=date.value.split('-').reverse().join('/');
-  reserveStatus.textContent='Prévia: mesa '+selected.id+' · '+selected.zone+' · '+people.value+' pessoa(s) · '+day+
-   ' às '+form.elements.time.value+'. A confirmação de reservas virá com o mapa oficial.';
- };
+ // A reserva agora vive em reserva.js (card rápido + mapa de mesas).
 
  async function api(action,data){
   const response=await fetch('/__araras_casa__/'+action,data===undefined?{cache:'no-store'}:{

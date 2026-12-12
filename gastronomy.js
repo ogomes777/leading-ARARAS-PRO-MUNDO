@@ -987,6 +987,7 @@ function renderBeverageLibrary(section,title,groups,rotate=false){
  let activeDrink=null;
  let revealObserver=null;
  let visibleDrinks=[],holdDrinkUntil=0;
+ if(rotate)list.classList.add('full-bleed-album');
  const album=rotate?makeMovingAlbum(list,{
   onCenter:index=>{
    if(performance.now()<holdDrinkUntil||preview.querySelector('.cocktail-preparations :focus'))return;

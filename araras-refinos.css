@@ -1,0 +1,272 @@
+/* Refinos de dezembro/2026: cardápio, drinks, adega e reserva. Carregado por último. */
+
+/* Porções: cards um pouco mais juntos */
+.menu-album .menu-photo-grid {gap:clamp(9px,1.6vw,24px)}
+.menu-album .house-specials .menu-photo-grid {gap:clamp(11px,1.9vw,28px)}
+
+/* Drinks: faixa infinita de ponta a ponta e cards maiores */
+.drink-chapter .menu-beverages .menu-drink-list.full-bleed-album {overflow:clip;padding-inline:0;padding-block:24px 30px}
+.drink-chapter .beverage-pick {flex:0 0 clamp(150px,17vw,236px);height:clamp(196px,22.5vw,300px);font-size:clamp(13px,1.1vw,15px)}
+.drink-chapter .beverage-pick img {padding:8px}
+@media(max-width:600px){
+ .drink-chapter .beverage-pick {flex-basis:46vw;height:60vw;font-size:13px}
+}
+
+/* ===== Adega: madeira nogueira, portas de vidro fumê, luzes e prateleiras ===== */
+#experience .section.wine-room {--wine-wood:url("assets/adega-nogueira.webp");--wine-back:url("assets/adega-fundo.webp")}
+.wine-theater {
+ --crown:clamp(34px,4vw,48px);
+ background:
+  linear-gradient(90deg,#0c0507c0,transparent 9% 91%,#0c0507c0),
+  linear-gradient(#ffd9a414,transparent 30%),
+  var(--wine-wood) center/360px auto;
+ border:1px solid #8a5a36;border-radius:6px;
+ box-shadow:0 30px 60px -18px #050208d0,0 0 0 1px #2a1410,inset 0 1px 0 #ffd6a040,inset 0 0 0 4px #1d0e0c,inset 0 0 0 5px #c08a5466;
+}
+/* cornija de latão */
+.wine-theater::before {
+ top:calc(var(--crown) * .38);height:7px;
+ background:linear-gradient(#fff0c4,#d9a35e 30%,#7b4a24 62%,#e7b56f);
+ box-shadow:0 2px 0 #1a0b08,0 6px 14px #ffb4572e;
+}
+/* interior: fundo em nogueira escura com luz quente vinda de cima */
+.wine-case {
+ background:
+  radial-gradient(ellipse 70% 55% at 50% 0%,#ffbf7a33,transparent 70%),
+  linear-gradient(90deg,#050203d9,transparent 14% 86%,#050203d9),
+  var(--wine-back) center/300px auto;
+ box-shadow:inset 0 12px 26px #000a,inset 0 -8px 20px #0008;
+ transition:filter .5s ease;
+ filter:brightness(.58) saturate(.8);
+}
+.wine-theater.is-open .wine-case {filter:none;transition:filter .55s ease .05s}
+/* prateleiras: sempre no lugar (o vidro mostra as garrafas antes de abrir) */
+.wine-rack,.wine-theater.is-open .wine-rack {transform:none;transition:none}
+.wine-rack {
+ border:1px solid #6d4327;border-radius:2px;
+ background:
+  /* tábua da prateleira com borda frontal iluminada */
+  linear-gradient(transparent calc(100% - 10px),#f3c487 calc(100% - 10px),#b9773f calc(100% - 8px),#6b3b1f calc(100% - 4px),#1a0b07 100%) 0 var(--rack-top)/100% var(--shelf-height) repeat-y,
+  /* fita de LED: brilho quente logo abaixo de cada tábua */
+  linear-gradient(#ffd79a5c,#ffb76a1c 22%,transparent 46%) 0 var(--rack-top)/100% var(--shelf-height) repeat-y,
+  linear-gradient(90deg,#0a0405b3,transparent 16% 84%,#0a0405b3),
+  var(--wine-back) center/240px auto;
+ box-shadow:inset 0 0 0 2px #1d0e0b,inset 0 10px 18px #000b,0 10px 18px #0a0406b0;
+}
+.wine-rack::after {background:linear-gradient(#e3a96d,#7b4824 3px,#2c140d 70%),var(--wine-wood) center 70%/360px auto;border-top:0;height:30px}
+.wine-rack::before {border-color:#f1c27e;box-shadow:0 2px 3px #0c0507,0 0 10px #ffc4794d}
+.wine-tile {position:relative}
+.wine-tile::after {content:"";position:absolute;z-index:-1;left:22%;right:22%;bottom:6px;height:7px;border-radius:50%;background:radial-gradient(#000d,transparent 70%)}
+.wine-tile img {filter:drop-shadow(0 3px 2px #050203) drop-shadow(0 0 1px #ffd9a060)}
+.wine-tile:is(:hover,:focus-visible,[aria-pressed=true]) {background:radial-gradient(ellipse at 50% 80%,#ffc47e55,transparent 64%)}
+.wine-tile:hover img {transform:translateY(-4px) scale(1.04)}
+.wine-stage {opacity:.32;filter:saturate(.7);transition:opacity .6s,filter .6s}
+.wine-theater.is-open .wine-stage {opacity:1;filter:none;transition-delay:.25s}
+
+/* portas: moldura em nogueira + vidro fumê com a uva gravada */
+.wine-doors {perspective:1600px}
+.wine-door {
+ background:none;
+ border:1px solid #2a140d;
+ box-shadow:inset 0 0 0 1px #d29a5f55,inset 0 0 18px #0009,0 10px 18px #0a0406;
+ transition:transform 1.05s cubic-bezier(.22,.72,.14,1) .05s,box-shadow 1.05s;
+}
+.wine-door::before {
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#00000038,transparent 12% 88%,#00000038),var(--wine-wood) center/330px auto;
+ -webkit-mask:var(--door-frame) center/100% 100% no-repeat;mask:var(--door-frame) center/100% 100% no-repeat;
+}
+.wine-doors {--door-frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0H100V100H0Z M9 94.5V19C9 9 30 5.5 50 5.5C70 5.5 91 9 91 19V94.5Z'/%3E%3C/svg%3E")}
+.wine-door::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#000);opacity:0;transition:opacity 1.05s;pointer-events:none}
+.wine-door-right::after {background:linear-gradient(-90deg,transparent,#000)}
+.wine-theater.is-open .wine-door {transition-delay:.42s}
+.wine-theater.is-open .wine-door::after {opacity:.55;transition-delay:.42s}
+.wine-theater.is-open .wine-door-left {transform:rotateY(-116deg)}
+.wine-theater.is-open .wine-door-right {transform:rotateY(116deg)}
+.wine-door-panel {
+ inset:5.5% 9% 5.5%;overflow:hidden;padding-top:11%;
+ border:2px solid #d8a463;border-radius:50% 50% 2px 2px / 14% 14% 2px 2px;
+ background:linear-gradient(180deg,#2a120c40,#0d050866 70%,#0d050890);
+ box-shadow:inset 0 0 0 1px #3a1c10,inset 0 0 30px #000a;
+}
+.wine-door-panel svg {position:relative;z-index:1;width:min(42%,128px);fill:#fff4e012;stroke:#ffe8c87a;stroke-width:1.2;filter:drop-shadow(0 0 3px #ffd9a03a)}
+.wine-glint {
+ position:absolute;inset:-20% -60%;pointer-events:none;
+ background:linear-gradient(112deg,transparent 40%,#fff6e626 46%,#ffffff12 49%,transparent 53%,transparent 60%,#fff6e60f 63%,transparent 66%);
+ transform:translateX(-30%);transition:transform 1.4s cubic-bezier(.3,.6,.2,1);
+}
+.wine-theater:hover .wine-glint,.wine-theater.is-open .wine-glint {transform:translateX(30%)}
+.wine-handle {height:22%;top:40%;width:clamp(5px,.8vw,10px)}
+
+/* botão de abrir: puxador de latão central */
+.wine-open {
+ left:50%;bottom:calc(var(--frame) + 5%);transform:translateX(-50%);
+ display:inline-flex;align-items:center;gap:9px;padding:0 18px;min-height:44px;border-radius:99px;
+ border:1px solid #e9b877;background:linear-gradient(#2a140dd9,#140807e6);
+ color:#ffe9c4;font:500 11px/1 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;
+ box-shadow:0 6px 18px #000a,0 0 18px #ffc4782e,inset 0 1px 0 #ffd9a050;
+ transition:box-shadow .3s,transform .3s;
+}
+.wine-open::before {
+ position:static;width:7px;height:7px;border-radius:50%;clip-path:none;transform:none;
+ background:#ffcf86;box-shadow:0 0 0 3px #ffcf8633,0 0 12px #ffcf86;animation:wine-pulse 2.4s ease-in-out infinite;
+}
+.wine-open:hover {box-shadow:0 8px 22px #000b,0 0 26px #ffc47860,inset 0 1px 0 #ffd9a070;transform:translateX(-50%) translateY(-2px)}
+@keyframes wine-pulse {50% {box-shadow:0 0 0 6px #ffcf8600,0 0 18px #ffcf86}}
+.wine-close {border-radius:99px;padding:0 14px;background:#1a0b0ae6;border-color:#c99158;letter-spacing:.08em}
+
+/* abaixo da adega: categorias só em texto, sem caixinhas, e sem "escolha um prato" */
+.wine-navigation {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 22px;margin-top:clamp(16px,2.4vw,26px)}
+.wine-navigation .wine-styles {display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(14px,2.6vw,30px);border:0;padding:0;background:none}
+.wine-navigation .wine-styles button,
+.wine-navigation .wine-styles button[aria-pressed=true] {
+ position:relative;min-height:40px;padding:4px 0;border:0;border-radius:0;background:none;box-shadow:none;
+ color:var(--wine-surround-ink);opacity:.72;font:400 clamp(15px,1.6vw,19px)/1 var(--house-serif,Georgia,serif);cursor:pointer;
+}
+.wine-navigation .wine-styles button::after {content:"";position:absolute;left:50%;bottom:4px;width:100%;height:1px;background:currentColor;transform:translateX(-50%) scaleX(0);transition:transform .3s}
+.wine-navigation .wine-styles button[aria-pressed=true] {opacity:1;color:var(--wine-surround-accent)}
+.wine-navigation .wine-styles button:is(:hover,[aria-pressed=true])::after {transform:translateX(-50%) scaleX(1)}
+.wine-shelf-label {gap:10px}
+.wine-shelf-label p {opacity:.7;letter-spacing:.06em}
+.wine-shelf-controls button {width:38px;height:38px;border-color:#ffffff40}
+.wine-copy:not(:empty) {margin-top:clamp(14px,2.4vw,24px)}
+@media(max-width:620px){
+ .wine-navigation {gap:2px 16px}
+ .wine-shelf-label {width:100%;justify-content:center}
+ .wine-door-panel {inset:4.5% 8%}
+ .wine-open {font-size:10px;letter-spacing:.18em;padding:0 14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .wine-door,.wine-door::after,.wine-case,.wine-glint,.wine-stage {transition:none!important}
+ .wine-open::before {animation:none}
+}
+
+/* ===== Reserva: card rápido ===== */
+.rsv-quick {
+ position:fixed;z-index:80;top:calc(var(--header-offset,82px) + 8px);right:max(16px,3vw);width:min(360px,calc(100vw - 32px));
+ padding:18px 18px 20px;border:1px solid #ffdb6170;border-radius:16px;
+ background:linear-gradient(160deg,#164c80,#0b2f55);color:#fff7e9;box-shadow:0 24px 60px #020c19b0,0 0 0 1px #0006;
+ opacity:0;transform:translateY(-10px) scale(.98);transform-origin:top right;transition:opacity .22s ease,transform .24s cubic-bezier(.2,.8,.2,1);
+}
+.rsv-quick.is-open {opacity:1;transform:none}
+.rsv-quick[hidden] {display:none}
+.rsv-quick-top {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.rsv-quick h2 {margin:0;font:400 26px/1.05 var(--house-serif,'Bodoni Moda',Georgia,serif)}
+.rsv-quick h2 em {color:#ffdb61}
+.rsv-quick-close {width:40px;height:40px;border:0;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer;border-radius:50%}
+.rsv-quick-close:hover {background:#ffffff14}
+.rsv-quick-form {display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.rsv-quick-form label {display:grid;gap:5px;font-size:12px;letter-spacing:.04em;color:#f5e6c8}
+.rsv-quick-form input {width:100%;min-width:0;min-height:46px;border:1px solid #ffffff38;border-radius:10px;background:#061d36;color:#fff7e9;padding:8px 10px;font:inherit;font-size:16px;color-scheme:dark}
+.rsv-quick-form input:focus-visible {outline:2px solid #ffdb61;outline-offset:1px}
+.rsv-people {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 12px;border:1px solid #ffffff2a;border-radius:12px;font-size:13px;color:#f5e6c8}
+.rsv-stepper {display:flex;align-items:center;gap:6px}
+.rsv-stepper button {width:42px;height:42px;border-radius:50%;border:1px solid #ffdb6190;background:#0a2a4c;color:#ffdb61;font-size:22px;line-height:1;cursor:pointer}
+.rsv-stepper button:disabled {opacity:.35;cursor:default}
+.rsv-stepper output {min-width:2ch;text-align:center;font:400 24px/1 var(--house-serif,Georgia,serif);color:#fff}
+.rsv-quick-error {grid-column:1/-1;margin:0;color:#ffcf9a;font-size:13px}
+.rsv-quick-error:empty {display:none}
+.rsv-quick-form .house-button {grid-column:1/-1;min-height:48px;font-weight:600;letter-spacing:.02em}
+@media(max-width:600px){
+ .rsv-quick {top:auto;bottom:0;right:0;left:0;width:auto;border-radius:20px 20px 0 0;border-bottom:0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));
+  transform:translateY(100%);transform-origin:bottom center}
+ .rsv-quick.is-open {transform:none}
+ .rsv-quick::before {content:"";display:block;width:42px;height:4px;margin:-6px auto 10px;border-radius:9px;background:#ffffff40}
+}
+
+/* ===== Reserva: seção com mapa das mesas ===== */
+.house-reservation .section-heading [tabindex="-1"]:focus {outline:none}
+.rsv-summary {
+ max-width:1180px;margin:0 auto clamp(14px,2vw,22px);display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;
+ padding:8px 8px 8px 18px;border:1px solid #ffdb6155;border-radius:99px;background:#082c4f80;
+}
+.rsv-summary p {margin:0;font-size:15px}
+.rsv-summary b {color:#ffdb61;font-weight:500}
+.rsv-edit {min-height:44px;padding:0 18px;border:1px solid #ffdb61;border-radius:99px;background:#ffdb61;color:#123a63;font:inherit;font-weight:600;cursor:pointer}
+.rsv-ready .rsv-edit {background:none;color:#ffdb61}
+.rsv-room {max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);gap:clamp(14px,3vw,36px);align-items:start}
+.rsv-stage {position:relative}
+.rsv-zone-tabs {display:flex;flex-wrap:wrap;gap:4px clamp(12px,2vw,24px);margin-bottom:10px}
+.rsv-zone-tabs button {position:relative;min-height:40px;padding:4px 0;border:0;background:none;color:#fff7e9;opacity:.7;font:400 clamp(15px,1.5vw,18px)/1 var(--house-serif,Georgia,serif);cursor:pointer}
+.rsv-zone-tabs button::after {content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .3s}
+.rsv-zone-tabs button[aria-pressed=true] {opacity:1;color:#ffdb61}
+.rsv-zone-tabs button[aria-pressed=true]::after,.rsv-zone-tabs button:hover::after {transform:scaleX(1)}
+.rsv-camera {
+ position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:16px;perspective:1000px;perspective-origin:50% 10%;
+ contain:paint;clip-path:inset(0 round 16px);
+ background:radial-gradient(ellipse 80% 70% at 50% 35%,#1c5c92,#0b2f54 62%,#061a30);box-shadow:inset 0 0 0 1px #ffdb6133,inset 0 -40px 60px #0006,0 18px 40px #03101f80;
+}
+.rsv-floor {
+ position:absolute;left:6%;right:6%;top:4%;bottom:8%;container-type:inline-size;
+ transform-style:preserve-3d;transform-origin:50% 55%;
+ transform:rotateX(40deg) scale(calc(var(--zoom,1) * 1.06)) translate(var(--pan-x,0%),var(--pan-y,0%));
+ transition:transform 1.1s cubic-bezier(.22,.7,.15,1);
+ border-radius:6px;box-shadow:0 0 0 2px #f3e3c266,0 30px 40px #0009;
+}
+.rsv-zone {position:absolute;transform-style:preserve-3d;box-shadow:inset 0 0 0 1px #f3e3c255,inset 0 0 30px #0007;transition:box-shadow .5s}
+.rsv-zone.is-focus {box-shadow:inset 0 0 0 2px #ffdb61aa,inset 0 0 30px #0006}
+.rsv-zone-entrada {background:repeating-linear-gradient(0deg,#0000 0 23px,#00000026 23px 24px),repeating-linear-gradient(90deg,#0000 0 23px,#00000026 23px 24px),linear-gradient(160deg,#8d6a52,#6c4c3a)}
+.rsv-zone-salao {background:repeating-linear-gradient(90deg,#0000 0 30px,#0000003a 30px 31px),linear-gradient(#ffffff0d,#0000001f),url("assets/adega-nogueira.webp") center/180px auto}
+.rsv-zone-parreiras {background:radial-gradient(circle at 8% 10%,#2f6b3a 0 8%,#0000 9%),radial-gradient(circle at 94% 40%,#2f6b3a 0 7%,#0000 8%),radial-gradient(circle at 10% 92%,#2f6b3a 0 9%,#0000 10%),repeating-linear-gradient(0deg,#0000 0 18px,#0000003a 18px 19px),linear-gradient(#7a5434,#5c3e26)}
+.rsv-zone-label {position:absolute;left:7%;top:5%;color:#fff3dc9c;font:400 clamp(11px,2.2cqw,20px)/1 var(--house-serif,Georgia,serif);letter-spacing:.06em;text-shadow:0 1px 2px #0008;pointer-events:none}
+.rsv-table {
+ --tw:clamp(30px,6.2cqw,66px);position:absolute;width:var(--tw);height:var(--tw);transform:translate(-50%,-50%);
+ padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;color:#fff7e9;-webkit-tap-highlight-color:transparent;
+}
+.rsv-table.seats-2 {--tw:clamp(26px,5cqw,54px)}
+.rsv-table.seats-6 {--tw:clamp(34px,7.2cqw,76px)}
+.rsv-table.seats-8 {--tw:clamp(38px,8.2cqw,86px)}
+.rsv-top {position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c99467,#7a4a2c 70%);box-shadow:0 3px 6px #0009,inset 0 0 0 1px #f2c58c80;transition:box-shadow .3s,background .3s}
+.rsv-table:is(.seats-6,.seats-8) .rsv-top {border-radius:22%}
+.rsv-chairs i {position:absolute;left:50%;top:50%;width:22%;height:22%;border-radius:35%;background:#ead8b4;box-shadow:0 2px 3px #0008;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-205%);transition:background .3s,opacity .3s}
+.rsv-pin {
+ position:absolute;left:50%;bottom:55%;display:flex;align-items:baseline;gap:5px;white-space:nowrap;pointer-events:none;
+ padding:3px 8px;border-radius:99px;border:1px solid #ffffff40;background:#08243fe6;color:#fff7e9;font-size:11px;line-height:1.2;
+ transform-origin:50% 100%;transform:translateX(-50%) rotateX(-40deg) translateY(-6px);transition:background .3s,border-color .3s,opacity .3s;
+}
+.rsv-pin b {font-weight:600;letter-spacing:.04em}
+.rsv-pin small {font-size:10px;opacity:.75}
+.rsv-table[data-state=free] .rsv-top {box-shadow:0 0 0 2px #ffdb61,0 0 16px #ffdb61aa,0 3px 6px #0009;animation:rsv-glow 2.6s ease-in-out infinite}
+.rsv-table[data-state=free] .rsv-pin {border-color:#ffdb61}
+.rsv-table[data-state=free]:hover .rsv-top {box-shadow:0 0 0 3px #ffe9a0,0 0 26px #ffdb61,0 3px 6px #0009}
+.rsv-table[data-state=mine] .rsv-top {background:radial-gradient(circle at 40% 35%,#fff0b8,#ffcf4a 70%);box-shadow:0 0 0 3px #fff,0 0 30px #ffdb61,0 3px 6px #0009}
+.rsv-table[data-state=mine] .rsv-chairs i {background:#ffdb61}
+.rsv-table[data-state=mine] .rsv-pin {background:#ffdb61;color:#123a63;border-color:#fff}
+.rsv-table:is([data-state=taken],[data-state=small]) {cursor:not-allowed}
+.rsv-table:is([data-state=taken],[data-state=small]) .rsv-top {background:radial-gradient(circle at 40% 35%,#6f6a66,#3e3a38 70%);box-shadow:0 3px 6px #0008}
+.rsv-table:is([data-state=taken],[data-state=small]) .rsv-chairs i {background:#7d7770;opacity:.7}
+.rsv-table:is([data-state=taken],[data-state=small]) .rsv-pin {opacity:.55}
+.rsv-table:focus-visible {outline:none}
+.rsv-table:focus-visible .rsv-top {box-shadow:0 0 0 3px #fff,0 0 0 6px #ffdb61}
+@keyframes rsv-glow {50% {box-shadow:0 0 0 2px #ffdb61,0 0 26px #ffdb61dd,0 3px 6px #0009}}
+.rsv-hint {position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;font-size:12px;letter-spacing:.08em;color:#fff3dcb0;pointer-events:none}
+.house-reservation:not(.rsv-ready) .rsv-hint {display:none}
+.rsv-panel {display:grid;gap:10px;align-content:start}
+.rsv-window {margin:0;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:16/10;background:#0a2a4c}
+.rsv-window img {width:100%;height:100%;object-fit:cover;display:block}
+.rsv-window figcaption {position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;background:linear-gradient(transparent,#041628d9);font-size:12px;letter-spacing:.05em}
+.rsv-legend {display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 0;padding:0;list-style:none;font-size:12px;opacity:.9}
+.rsv-legend li {display:flex;align-items:center;gap:6px}
+.rsv-legend i {width:11px;height:11px;border-radius:50%}
+.rsv-legend .is-free {box-shadow:0 0 0 2px #ffdb61,0 0 8px #ffdb61;background:#7a4a2c}
+.rsv-legend .is-taken {background:#55504c}
+.rsv-legend .is-mine {background:#ffdb61}
+.rsv-panel h3 {margin:6px 0 0;font:400 clamp(23px,2.4vw,30px)/1.1 var(--house-serif,Georgia,serif)}
+.rsv-table-info {margin:0;font-size:14px;opacity:.85}
+.rsv-table-info:empty,.rsv-status:empty {display:none}
+.rsv-confirm {justify-self:start;min-width:180px;min-height:48px;font-weight:600}
+.rsv-status {margin:0;padding:10px 12px;border-left:2px solid #ffdb61;background:#ffffff0d;font-size:13px;line-height:1.5}
+@media(max-width:760px){
+ .rsv-room {grid-template-columns:minmax(0,1fr)}
+ .rsv-summary {border-radius:16px;padding:10px 10px 10px 14px}
+ .rsv-camera {aspect-ratio:4/4.2}
+ .rsv-floor {left:3%;right:3%;top:12%;bottom:10%}
+ .rsv-pin small {display:none}
+ .rsv-panel {grid-template-columns:1fr}
+ .rsv-window {aspect-ratio:16/8}
+ .rsv-confirm {justify-self:stretch}
+}
+@media(prefers-reduced-motion:reduce){
+ .rsv-floor,.rsv-quick {transition:none}
+ .rsv-table[data-state=free] .rsv-top {animation:none}
+}

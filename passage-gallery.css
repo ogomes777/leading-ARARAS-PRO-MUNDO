@@ -22,15 +22,19 @@
 }
 .passage-scene:active {cursor:grabbing}
 .passage-perspective,.passage-world,.passage-ring,.passage-shade {position:absolute;inset:0;pointer-events:none}
-.passage-perspective {perspective-origin:50% 46%}
-.passage-world,.passage-ring {transform-style:preserve-3d}
+.passage-perspective {-webkit-perspective-origin:50% 46%;perspective-origin:50% 46%}
+.passage-world,.passage-ring {-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
 .passage-panel {
   position:absolute;
   top:46%;
   left:50%;
   margin:0;
   overflow:hidden;
+  -webkit-backface-visibility:hidden;
   backface-visibility:hidden;
+  -webkit-appearance:none;
+  appearance:none;
+  -webkit-tap-highlight-color:transparent;
   background:var(--passage-mid);
   border:1px solid var(--passage-frame);
   padding:0;
