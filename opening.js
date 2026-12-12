@@ -90,9 +90,8 @@
  });
  exit.onclick=event=>{
   event.preventDefault();
-  const next=document.getElementById('voo');
+  const next=document.getElementById('sabores');
   window.scrollTo({top:scrollY+next.getBoundingClientRect().top-header.offsetHeight,behavior:reduced.matches?'instant':'smooth'});
-  document.getElementById('portalTrigger').focus({preventScroll:true});
  };
  addEventListener('scroll',layout,{passive:true});
  addEventListener('resize',()=>{layout();request();});
