@@ -611,10 +611,11 @@
   });
 
   exit.addEventListener('click', event => {
-    const next = document.getElementById('sabores') || gallery.closest('section')?.nextElementSibling;
-    if (!next) return;
+    const portal = document.getElementById('voo');
+    if (!portal) return;
     event.preventDefault();
-    next.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    portal.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    document.getElementById('portalTrigger')?.focus({ preventScroll: true });
   });
 
   function sceneVisibility([entry]) {
