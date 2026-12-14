@@ -12,12 +12,12 @@ Na raiz do repositório, com Node.js 24:
 Abra http://127.0.0.1:4173/#cardapio e http://127.0.0.1:4173/painel.
 O usuário é `araras`; a senha está na janela do terminal. As duas opções
 começam fechadas em um banco novo. O piloto também pode ser aberto em
-http://127.0.0.1:4173/checkout, sem carregar a landing completa.
+http://127.0.0.1:4173/delivery, sem carregar a landing completa.
 
-1. Abra apenas retirada. No cardápio, selecione Traíra Desossada, adicione à
+1. Abra apenas retirada. No cardápio, selecione Linguiça Mineira, adicione à
    sacola e revise o prazo. Confirme o pedido e confira a fila no painel.
-2. Abra delivery. Adicione Linguiça Mineira, edite a variante e o adicional
-   na sacola. Escolha entrega, preencha `00000-001` ou `00000-002` com
+2. Abra delivery. Adicione Parmegiana de Filé de Tilápia, escolha o tamanho,
+   mude a quantidade e registre uma observação. Escolha entrega, preencha `00000-001` ou `00000-002` com
    um número fictício e revise subtotal, taxa, total e prazo antes de enviar.
 3. Teste `99999-999` para conferir a recusa fora da área. Feche o canal após
    cotar e verifique que o servidor rejeita a tentativa de pedido novo.
@@ -33,6 +33,25 @@ http://127.0.0.1:4173/checkout, sem carregar a landing completa.
 idempotência, estoque concorrente, cancelamento, persistência e restauração
 de uma cópia SQLite isolada.
 Não publique nem versione a pasta local `operacao/dados-teste`.
+
+## Referências do cardápio de delivery
+
+O piloto usa o [cardápio público do iFood](https://www.ifood.com.br/delivery/araxa-mg/araras-delivery-residencial-jardim-das-oliveiras/00226f03-060e-4855-a9c3-a8ad15eb468a) e o vídeo do PDV como fontes de referência separadas. Quando o mesmo produto aparece no iFood e no PDV com preços diferentes, o piloto usa o preço do iFood. A seleção do bairro usa os valores legíveis do PDV. Confirme a tabela própria antes de abrir pedidos reais.
+
+| Item | iFood | PDV |
+| --- | ---: | ---: |
+| Linguiça Mineira | R$ 61,00 | R$ 68,00 |
+| Picanha Família Premium | R$ 496,00 | R$ 458,00 |
+| Batata Frita Completa | R$ 45,00 | R$ 48,24 |
+| Parmegiana de Filé de Tilápia | A partir de R$ 26,01 | P R$ 26,00 · M R$ 30,00 · G R$ 36,00 |
+
+Para a parmegiana de tilápia, o piloto usa os três tamanhos legíveis do vídeo. Os itens cuja tela só mostra um valor de partida e cujas opções completas ainda não foram conferidas aparecem como **Opções em revisão**. O valor-base de R$ 0,01 do PDV não é tratado como preço do prato.
+
+## Tela de acompanhamento na TV
+
+Com o servidor do piloto em execução, use o mesmo valor de `ARARAS_DEMO_DATA` ao rodar `node operacao/tv.mjs`. Para abrir na TV, defina `ARARAS_TV_HOST` como o IPv4 do computador na rede local e abra a URL que o processo imprime no navegador da TV. A porta padrão é 4180. O computador e a TV precisam estar na mesma rede local.
+
+A tela atualiza os códigos e estados de entrega e retirada e a ocupação das mesas. Os endereços, valores e controles administrativos ficam no painel do caixa.
 
 ## Testar salão, caixa e gestão
 

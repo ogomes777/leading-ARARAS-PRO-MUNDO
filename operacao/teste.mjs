@@ -188,5 +188,16 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     assert.equal((await result(room('/estoque',adjustment,manager))).available,60);
     assert.equal((await result(room('/estoque',adjustment,manager))).available,60);
     assert.equal((await result(room('/estoque',undefined,manager)))[0].actor,'gestao');
+    await stop();await start();
+    const shop = await (await req('/api/loja/catalogo')).json();
+    assert.equal(shop.catalog.length,40);
+    const meal={mode:'delivery',address:{cep:'00000-001',number:'18'},lines:[{id:'parme-tilapia',qty:2,variant:'m',note:'Sem cebola'}]};
+    assert.equal((await req('/api/loja/cotacao',{data:{...meal,lines:[{id:'parme-tilapia',qty:1}]}})).status,400);
+    assert.equal((await req('/api/loja/cotacao',{data:{...meal,lines:[{id:'parme-frango',qty:1}]}})).status,409);
+    const mealQuote=await (await req('/api/loja/cotacao',{data:meal})).json();
+    assert.equal(mealQuote.total,6800);
+    const mealOrder={...meal,key:randomUUID(),quote:mealQuote.quote};
+    assert.equal((await req('/api/loja/pedidos',{data:mealOrder})).status,201);
+    assert.equal((await req('/api/loja/pedidos',{data:mealOrder})).status,200);
   }finally{await stop();await rm(dir,{recursive:true,force:true});}
 });

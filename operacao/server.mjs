@@ -5,6 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { basename, dirname, join, resolve, sep, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { catalog, roomCatalog, pickupMinutes, zones } from './catalogo-piloto.mjs';
+import { deliveryCatalog } from './delivery-catalog.mjs';
 import { localAccounts, roomRoutes, tables as cards } from './salao.mjs';
 
 if(process.env.NODE_ENV==='production')throw Error('O servidor do piloto usa catálogo e endereços fictícios.');
@@ -15,14 +16,15 @@ const password = process.env.ARARAS_DEMO_PASSWORD || randomBytes(18).toString('b
 const basic = Buffer.from('Basic ' + Buffer.from('araras:' + password).toString('base64'));
 const storeDir = process.env.ARARAS_DEMO_DATA || join(root, 'dados-teste');
 const storeFile = join(storeDir, 'pedidos.sqlite');
+const stockCatalog = new Map([...deliveryCatalog,...roomCatalog].map(item=>[item.id,item]));
 process.umask(0o077);
 function available(id){
   const adjusted=db.prepare('SELECT COALESCE(SUM(delta),0) AS units FROM stock_changes WHERE sku=?').get(id).units;
   const used=orders.filter(o=>o.status!=='cancelado'||o.stockReturned===false).reduce((sum,o)=>sum+o.details.items.filter(i=>i.id===id).reduce((n,i)=>n+i.qty,0),0);
-  return roomCatalog.find(p=>p.id===id).stock+adjusted-used;
+  return stockCatalog.get(id).stock+adjusted-used;
 }
 const files = {
-  '/':'checkout.html','/checkout':'checkout.html','/painel':'panel.html','/pdv':'pdv.html','/ticket':'ticket.html','/ticket.js':'ticket.js',
+  '/':'checkout.html','/checkout':'checkout.html','/delivery':'checkout.html','/painel':'panel.html','/pdv':'pdv.html','/ticket':'ticket.html','/ticket.js':'ticket.js',
   '/araras-operacao.css':'style.css','/checkout.js':'checkout.js','/panel.js':'panel.js','/araras-pedido.js':'../../araras-pedido.js','/araras-pedido.css':'../../araras-pedido.css',
   '/garcom':'salao.html','/caixa':'salao.html','/gestao':'salao.html','/via':'via.html','/salao.js':'salao.js','/via.js':'via.js',
   '/garcom.webmanifest':'garcom.webmanifest','/garcom-192.png':'garcom-192.png','/garcom-512.png':'garcom-512.png'
@@ -109,7 +111,7 @@ const signature=value=>createHash('sha256').update(JSON.stringify(value)).digest
 function receipt(order){
   return {id:order.id,total:order.details.total,paymentStatus:'nao_cobrado',status:order.status};
 }
-function getQuote(input, staff=false){
+function getQuote(input, staff=false, products=staff?roomCatalog:catalog){
   const {mode,lines}=input;
   if(!(staff?['table','counter']:['pickup','delivery']).includes(mode))throw fail(400,'Canal de pedido inválido.');
   if(mode==='table'&&!(typeof input.card==='string'&&Object.hasOwn(cards,input.card)))throw fail(400,'Selecione um cartão de comanda de teste.');
@@ -117,8 +119,10 @@ function getQuote(input, staff=false){
   const seen=new Set();
   const quantities=new Map();
   const items=lines.map(row=>{
-    const item=(staff?roomCatalog:catalog).find(p=>p.id===row?.id);
+    const item=products.find(p=>p.id===row?.id);
     if(!item||!Number.isInteger(row.qty)||row.qty<1||row.qty>20)throw fail(400,'Item ou quantidade inválida.');
+    if(item.pending)throw fail(409,'As opções de '+item.name+' ainda estão em revisão.');
+    if(item.variantRequired&&!row.variant)throw fail(400,'Escolha o tamanho de '+item.name+'.');
     const variantId=row.variant??item.variants[0]?.id??null;
     const variant=item.variants.find(option=>option.id===variantId);
     if(variantId!==null&&!variant)throw fail(400,'Variante inválida para '+item.name+'.');
@@ -154,11 +158,11 @@ function getQuote(input, staff=false){
 }
 function checkAvailability(mode,quantities,staff){
   if(!staff&&!storeStatus().channels[mode])throw fail(409,'Pedidos online fechados no momento.');
-  for(const [id,qty] of quantities)if(qty>available(id))throw fail(409,'Estoque insuficiente: '+roomCatalog.find(item=>item.id===id).name+'.');
+  for(const [id,qty] of quantities)if(qty>available(id))throw fail(409,'Estoque insuficiente: '+stockCatalog.get(id).name+'.');
 }
-function safeCheckout(input, staff=false) {
+function safeCheckout(input, staff=false, products) {
   const key=orderKey(input.key);
-  const {details,quantities,quote}=getQuote(input,staff);
+  const {details,quantities,quote}=getQuote(input,staff,products);
   const old=orders.find(o=>o.key===key&&(staff?['table','counter']:['pickup','delivery']).includes(o.details.mode));
   if(old){
     if(signature(old.details)!==quote)throw fail(409,'O identificador já pertence a outro pedido.');
@@ -196,6 +200,9 @@ const server=http.createServer(async(req,res)=>{
       }
     }
     if(req.method==='GET'&&path==='/api/catalogo')return json(res,200,{catalog:catalog.map(p=>({...p,available:available(p.id)})),zones,cards,open:storeStatus().open,channels:storeStatus().channels});
+    if(req.method==='GET'&&path==='/api/loja/catalogo'){
+      return json(res,200,{catalog:deliveryCatalog.map(({stock,...p})=>({...p,available:p.pending?0:available(p.id)})),channels:storeStatus().channels});
+    }
     if(req.method==='GET'&&path==='/api/status'){const {open,channels}=storeStatus();return json(res,200,{open,channels});}
     if(req.method==='GET'&&path==='/api/painel/loja')return json(res,200,storeStatus());
     if(req.method==='POST'&&path==='/api/painel/loja'){
@@ -210,8 +217,8 @@ const server=http.createServer(async(req,res)=>{
         return storeStatus();
       }));
     }
-    if(req.method==='POST'&&path==='/api/cotacao'){
-      const {details,quantities,quote}=getQuote(await read(req));
+    if(req.method==='POST'&&['/api/cotacao','/api/loja/cotacao'].includes(path)){
+      const {details,quantities,quote}=getQuote(await read(req),false,path.startsWith('/api/loja/')?deliveryCatalog:catalog);
       orders=all();
       checkAvailability(details.mode,quantities,false);
       const {subtotal,fee,total,minutes}=details;
@@ -223,7 +230,10 @@ const server=http.createServer(async(req,res)=>{
       if(!row)throw fail(404,'Pedido ainda não localizado.');
       return json(res,200,receipt(JSON.parse(row.payload)));
     }
-    if(req.method==='POST'&&path==='/api/pedidos'){const data=await read(req);return json(res,...tx(()=>safeCheckout(data)));}
+    if(req.method==='POST'&&['/api/pedidos','/api/loja/pedidos'].includes(path)){
+      const data=await read(req);
+      return json(res,...tx(()=>safeCheckout(data,false,path.startsWith('/api/loja/')?deliveryCatalog:catalog)));
+    }
     if(req.method==='POST'&&path==='/api/pdv'){
       const data=await read(req);
       if(data.mode!=='counter')throw fail(400,'Abra a comanda pela grade do salão para lançar numa mesa.');

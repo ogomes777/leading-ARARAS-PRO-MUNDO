@@ -13,8 +13,8 @@ const recover = by('pedido-recibo');
 const open = by('abrir-sacola');
 const money = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
 const brl = cents => money.format(cents / 100);
-const cartKey = 'araras-pedido-teste-cart-v2';
-const pendingKey = 'araras-pedido-teste-recibo';
+const cartKey = 'araras-delivery-cart-v1';
+const pendingKey = 'araras-delivery-recibo';
 const keyOf = line => JSON.stringify([line.id, line.variant, line.addons]);
 let products = new Map();
 let channels = {pickup:false, delivery:false};
@@ -23,18 +23,14 @@ let busy = false;
 let loadingCatalog = false;
 let quote = null;
 let pending = null;
+let category = 'Tudo';
+let catalogVersion = '';
 const cart = new Map();
 
 try {
   const saved = JSON.parse(localStorage.getItem(cartKey) || '[]');
   for (const line of saved) {
     if (typeof line.id === 'string' && Array.isArray(line.addons) && Number.isInteger(line.qty) && line.qty > 0 && line.qty <= 20) cart.set(keyOf(line), line);
-  }
-  for (const [id, qty] of JSON.parse(localStorage.getItem('araras-pedido-teste-v1') || '{}').cart || []) {
-    if (!localStorage.getItem(cartKey) && typeof id === 'string' && Number.isInteger(qty) && qty > 0 && qty <= 20) {
-      const line = {id, qty, variant:null, addons:[]};
-      cart.set(keyOf(line), line);
-    }
   }
   pending = sessionStorage.getItem(pendingKey);
 } catch {}
@@ -61,7 +57,13 @@ function button(text, action, label) {
   if (label) node.setAttribute('aria-label', label);
   return node;
 }
+function showCheckout() {
+  options.hidden = true;
+  by('pedido-checkout').hidden = false;
+  by('ar-sacola-title').textContent = 'Sua sacola';
+}
 function launch() {
+  showCheckout();
   if (!dialog.open) dialog.showModal();
   renderCart();
   refreshCatalog();
@@ -86,12 +88,19 @@ function updateLine(line, qty) {
   renderCardapio();
 }
 function selectOptions(product, oldLine) {
-  launch();
+  if (!dialog.open) dialog.showModal();
+  by('ar-sacola-title').textContent = product.name;
+  by('pedido-checkout').hidden = true;
   const variant = element('select');
   variant.id = 'pedido-variante';
-  const variantLabel = element('label', 'Variante');
+  const variantLabel = element('label', product.variantLabel || 'Versão');
   variantLabel.htmlFor = variant.id;
-  product.variants.forEach(option => variant.add(new Option(option.name + (option.cents ? ' · +' + brl(option.cents) : ''), option.id)));
+  product.variants.forEach(option => variant.add(new Option(
+    option.name + (product.variantRequired ? ' · '+brl(product.cents+option.cents) : option.cents ? ' · +'+brl(option.cents) : ''),
+    option.id
+  )));
+  if(product.variantRequired)variant.add(new Option('Selecione um tamanho',''),0);
+  if(product.variantRequired)variant.value='';
   if (oldLine?.variant) variant.value = oldLine.variant;
   const extras = product.addons.map(addon => {
     const input = element('input');
@@ -102,41 +111,73 @@ function selectOptions(product, oldLine) {
     return {label, input, id:addon.id};
   });
   const cancel = button('Voltar à sacola', () => {
-    options.hidden = true;
+    showCheckout();
     renderCart();
     if (oldLine) by('pedido-itens').querySelector('button')?.focus();
     else review.focus();
   });
+  let quantity = oldLine?.qty || 1;
+  const qty = element('output', quantity);
+  const breakdown = element('strong');
+  const maximum = Math.max(1, limitFor(product) - countProduct(product.id) + (oldLine?.qty || 0));
+  const minus = button('−', () => { quantity--; price(); }, 'Diminuir quantidade');
+  const plus = button('+', () => { quantity++; price(); }, 'Aumentar quantidade');
+  const amount = element('div');
+  amount.className = 'ar-pedido-quantidade';
+  amount.append(minus,qty,plus);
+  const observation = element('textarea');
+  observation.rows = 2;
+  observation.maxLength = 140;
+  observation.value = oldLine?.note || '';
+  const noteLabel = element('label','Observação (opcional)');
+  noteLabel.append(observation);
+  const inlineStatus = element('p');
+  inlineStatus.setAttribute('role','status');
   const apply = button(oldLine ? 'Salvar opções' : 'Adicionar à sacola', () => {
     const line = {
       id:product.id,
       variant:variant.value || null,
       addons:extras.filter(extra => extra.input.checked).map(extra => extra.id),
-      note:oldLine?.note
+      note:observation.value.trim()
     };
     const current = products.get(product.id);
-    if (!oldLine && (!current || countProduct(product.id) >= limitFor(current))) {
-      notice.textContent = 'Não há mais unidades disponíveis dessa porção.';
+    if (!current || countProduct(product.id) - (oldLine?.qty || 0) + quantity > limitFor(current)) {
+      inlineStatus.textContent = 'Não há unidades suficientes para esta quantidade.';
       return;
     }
     if (oldLine) cart.delete(keyOf(oldLine));
-    options.hidden = true;
-    updateLine(line, (cart.get(keyOf(line))?.qty || 0) + (oldLine?.qty || 1));
+    showCheckout();
+    updateLine(line, (cart.get(keyOf(line))?.qty || 0) + quantity);
     by('pedido-itens').querySelector('button')?.focus();
   });
-  options.replaceChildren(element('legend', product.name));
+  apply.className = 'ar-pedido-confirmar';
+  function price(){
+    qty.value = quantity;
+    minus.disabled = quantity<=1;
+    plus.disabled = quantity>=maximum;
+    apply.disabled = product.variantRequired&&!variant.value;
+    breakdown.textContent=apply.disabled?'Selecione o tamanho':brl(quantity*linePrice(product,{variant:variant.value,addons:extras.filter(extra=>extra.input.checked).map(extra=>extra.id)}));
+  }
+  variant.onchange=price;
+  for(const extra of extras)extra.input.onchange=price;
+  options.replaceChildren();
+  if(product.image){
+    const picture=element('img');picture.src='/'+product.image;picture.alt='';picture.className='ar-pedido-detalhe-foto';
+    options.append(picture);
+  }
+  options.append(element('p',product.note));
   if (product.variants.length) options.append(variantLabel, variant);
-  options.append(...extras.map(extra => extra.label), apply, cancel);
+  const footer=element('div');footer.className='ar-pedido-editor-footer';
+  footer.append(amount,breakdown);
+  options.append(...extras.map(extra => extra.label),noteLabel, inlineStatus, footer, apply, cancel);
   options.hidden = false;
+  price();
   renderCart();
-  (product.variants.length ? variant : extras[0]?.input)?.focus();
+  (product.variants.length ? variant : observation).focus();
 }
 function pick(product) {
   if (busy || countProduct(product.id) >= limitFor(product)) return;
-  if (product.variants.length || product.addons.length) return selectOptions(product);
-  const line = {id:product.id, variant:null, addons:[]};
-  updateLine(line, (cart.get(keyOf(line))?.qty || 0) + 1);
-  by('pedido-mensagem').textContent = 'Sacola atualizada.';
+  selectOptions(product);
 }
 function renderCardapio() {
   const hook = by('pedido-cardapio');
@@ -145,9 +186,9 @@ function renderCardapio() {
   const link = element('a', 'Pedir para entrega ou retirada ↓');
   link.className = 'ar-pedido-link';
   link.href = '#delivery';
-  const product = [...products.values()].find(item => item.menuName === name);
-  if (!product) return hook.replaceChildren(link);
-  const add = button(brl(product.cents) + ' · Adicionar à sacola', () => {
+  const product = [...products.values()].find(item => (item.menuName || item.name) === name);
+  if (!product || product.pending) return hook.replaceChildren(link);
+  const add = button('Pedir este prato · ' + brl(product.cents), () => {
     pick(product);
     if (!dialog.open) hook.querySelector('button')?.focus();
   }, 'Adicionar ' + product.name + ' à sacola');
@@ -155,13 +196,43 @@ function renderCardapio() {
   hook.replaceChildren(add, button(open.textContent, launch), link);
 }
 function renderProducts() {
-  by('pedido-produtos').replaceChildren(...[...products.values()].map(product => {
-    const row = element('article');
-    const add = button('Adicionar à sacola', () => pick(product), 'Adicionar ' + product.name + ' ao pedido');
-    add.disabled = product.available < 1;
-    row.append(element('h3', product.name), element('p', product.note), element('p', product.available ? brl(product.cents) : 'Esgotado'), add);
-    return row;
+  const groups = ['Tudo',...new Set([...products.values()].map(product=>product.group))];
+  by('pedido-filtros').hidden = !products.size;
+  by('pedido-sacola-fixa').hidden = !products.size;
+  by('pedido-categorias').replaceChildren(...groups.map(group=>{
+    const control=button(group,()=>{
+      category=group;
+      renderProducts();
+      by('pedido-categorias').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    });
+    control.setAttribute('aria-pressed',String(category===group));
+    return control;
   }));
+  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const term=normalize(by('pedido-busca').value.trim());
+  const filtered=[...products.values()].filter(item=>(category==='Tudo'||category===item.group)&&normalize(item.name+' '+item.note).includes(term));
+  const sections=[...new Set(filtered.map(item=>item.group))].map(group=>{
+    const section=element('section');
+    const grid=element('div');grid.className='ar-pedido-grade';
+    for(const product of filtered.filter(item=>item.group===group)){
+      const row=element('article');
+      const copy=element('div');
+      const price=(product.starting||product.variantRequired?'A partir de ':'')+brl(product.cents);
+      const choose=button(product.variantRequired?'Escolher tamanho':'Escolher',()=>pick(product),'Escolher '+product.name);
+      choose.className='ar-pedido-escolher';
+      const state=product.pending?'Opções em revisão':product.available<1?'Esgotado':null;
+      copy.append(element('h3',product.name),element('p',product.note),element('strong',price),state?element('small',state):choose);
+      row.append(copy);
+      if(product.image){
+        const image=element('img');image.alt='';image.src='/'+product.image;image.loading='lazy';image.decoding='async';
+        row.append(image);
+      }
+      grid.append(row);
+    }
+    section.append(element('h3',group),grid);
+    return section;
+  });
+  by('pedido-produtos').replaceChildren(...(sections.length?sections:products.size?[element('p','Nenhum item encontrado.')]:[]));
   renderCardapio();
 }
 function linePrice(product, line) {
@@ -170,7 +241,8 @@ function linePrice(product, line) {
   return product.cents + (variant?.cents || 0) + extras.reduce((sum, extra) => sum + extra.cents, 0);
 }
 function renderCart() {
-  open.textContent = 'Sacola (' + [...cart.values()].reduce((sum, line) => sum + line.qty, 0) + ')';
+  const count=[...cart.values()].reduce((sum,line)=>sum+line.qty,0);
+  open.textContent = count?'Ver sacola ('+count+')':'Ver sacola';
   let valid = cart.size > 0;
   let subtotal = 0;
   const rows = [...cart.values()].map(line => {
@@ -217,6 +289,7 @@ function renderCart() {
     return row;
   });
   by('pedido-itens').replaceChildren(...(rows.length ? rows : [element('p', 'Sua sacola está vazia.')]));
+  by('pedido-resumo').textContent=count?count+(count===1?' unidade · ':' unidades · ')+brl(subtotal):'Escolha algo no cardápio.';
   const delivery = mode.value === 'delivery';
   by('pedido-area').hidden = !delivery;
   for (const field of [cep, number]) {
@@ -257,7 +330,7 @@ async function refreshCatalog() {
   if (loadingCatalog) return;
   loadingCatalog = true;
   try {
-    const data = await getJson('/api/catalogo');
+    const data = await getJson('/api/loja/catalogo');
     products = new Map(data.catalog.map(product => [product.id, product]));
     for (const [key, line] of cart) {
       const product = products.get(line.id);
@@ -277,10 +350,14 @@ async function refreshCatalog() {
   } finally {
     loadingCatalog = false;
     by('pedido-estado').textContent = loaded
-      ? 'Retirada ' + (channels.pickup ? 'aberta' : 'fechada') + ' · Delivery ' + (channels.delivery ? 'aberto' : 'fechado') + ' · Ambiente de teste.'
+      ? 'Entrega ' + (channels.delivery ? 'aberta' : 'fechada') + ' · Retirada ' + (channels.pickup ? 'aberta' : 'fechada')
       : 'Pedidos pelo site indisponíveis no momento. Você ainda pode conferir o cardápio.';
-    renderCart();
-    renderProducts();
+    if(!options.hidden||document.activeElement?.closest('#pedido-itens')){
+      review.disabled ||= !channels[mode.value];
+      send.disabled ||= !channels[mode.value];
+    }else renderCart();
+    const nextVersion=JSON.stringify([...products]);
+    if(catalogVersion!==nextVersion){catalogVersion=nextVersion;renderProducts();}
   }
 }
 function showReceipt(result) {
@@ -293,9 +370,10 @@ function showReceipt(result) {
   notice.textContent = 'Pedido de teste ' + result.id + (result.status === 'cancelado' ? ' cancelado. ' : ' recebido. ') + 'Total ' + brl(result.total) + '. Nenhum pagamento foi feito.';
 }
 open.onclick = launch;
+by('pedido-busca').addEventListener('input',renderProducts);
 by('fechar-sacola').onclick = () => { if (!busy) dialog.close(); };
 dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
-dialog.addEventListener('close', () => { options.hidden = true; });
+dialog.addEventListener('close', showCheckout);
 for (const field of [mode, cep, number]) field.addEventListener(field === mode ? 'change' : 'input', () => {
   if (field === mode && mode.value === 'pickup') cep.value = number.value = '';
   clearQuote();
@@ -308,7 +386,7 @@ review.onclick = async () => {
   busy = true;
   renderCart();
   try {
-    quote = await getJson('/api/cotacao', content);
+    quote = await getJson('/api/loja/cotacao', content);
     notice.textContent = 'Confira o total e o prazo antes de enviar.';
   } catch (error) {
     notice.textContent = error.status ? error.message : 'Não foi possível calcular agora. Tente novamente.';
@@ -342,7 +420,7 @@ form.onsubmit = async event => {
   renderCart();
   notice.textContent = 'Enviando…';
   try {
-    showReceipt(await getJson('/api/pedidos', content));
+    showReceipt(await getJson('/api/loja/pedidos', content));
   } catch (error) {
     if (error.status && error.status < 500 && !wasPending) setPending(null);
     quote = null;
