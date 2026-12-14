@@ -1,0 +1,10 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Araras Bar · PDV de teste</title><link rel="stylesheet" href="/araras-operacao.css"></head><body data-pdv>
+<header><div class="shell head"><a class="brand" href="/">ARARAS<span>BAR • ARAXÁ</span></a><span class="badge">AMBIENTE DE TESTE</span></div></header>
+<main class="shell"><section class="intro"><p class="kicker">Operação local</p><h1>Comandas do Araras</h1><p>Selecione a comanda para simular o cartão do salão. Nenhuma cobrança será feita.</p></section>
+<div class="grid"><section class="card" aria-labelledby="menu-title"><h2 id="menu-title">Porções da casa</h2><div id="menu"></div></section>
+<form class="card" id="order"><h2>Revisão do pedido</h2><div id="review"></div><fieldset><legend>Onde o pedido foi feito?</legend>
+<label><input type="radio" name="mode" value="table" checked> Mesa</label><label><input type="radio" name="mode" value="counter"> Balcão</label></fieldset>
+<div id="zones" hidden><label for="zone">Cartão de comanda simulado</label><select id="zone" name="zone"></select></div>
+<dl><div><dt>Subtotal</dt><dd id="subtotal">R$ 0,00</dd></div><div><dt>Entrega</dt><dd id="fee">R$ 0,00</dd></div><div class="total"><dt>Total de teste</dt><dd id="total">R$ 0,00</dd></div></dl>
+<button class="primary" id="send" disabled>Confirmar pedido de teste</button><p role="status" id="message"></p></form></div>
+<footer><a href="/painel">Painel da equipe →</a></footer></main><script type="module" src="/checkout.js"></script></body></html>

@@ -1,0 +1,35 @@
+ARARAS BAR — CHECKOUT E PAINEL / AMBIENTE ISOLADO DE TESTE
+
+Este pacote não aceita pedidos reais, não faz cobrança e não publica nada.
+Cardápio, preços, estoque, zonas e comandas são fictícios. Não use dados pessoais.
+Requer Node.js 24 LTS. Execute node --test teste.mjs para rodar a integração.
+Windows: execute Abrir-teste.cmd. Outros sistemas: node server.mjs.
+Checkout em http://127.0.0.1:4173/, painel em /painel, comandas em /pdv.
+O usuário local é araras. O servidor gera e mostra uma senha local ao iniciar
+(ou lê ARARAS_DEMO_PASSWORD do ambiente). Não compartilhe credenciais.
+O painel inicia com pedidos online fechados em um banco novo. Ao ligar o
+controle de um canal, abre só aquele canal. Ao fechar, rejeita novos pedidos do canal;
+tentativas repetidas de pedidos já aceitos recuperam o mesmo identificador.
+O controle não fecha comandas internas ou balcão e persiste após reiniciar.
+
+SQLite transacional no disco: dados-teste/pedidos.sqlite (e arquivos WAL/SHM
+enquanto em execução). ARARAS_DEMO_DATA define outro diretório. O formato JSON
+do protótipo antigo é separado; dados antigos de teste não são migrados.
+Para simular agenda, ARARAS_HOURS_JSON aceita uma lista de [dia, "HH:MM","HH:MM"]
+com domingo=0, sábado=6, no horário de Araxá (America/Sao_Paulo). Intervalos
+atravessando meia-noite são aceitos; [] mantém fechado mesmo com o botão ligado,
+e omitir a variável deixa apenas o controle manual. Não inclui horários reais.
+
+Contrato do mesmo domínio:
+GET /api/catalogo -> catalog, zones, open (preços e taxas em centavos)
+GET /api/status -> open, channels {pickup,delivery}
+POST /api/pedidos -> key UUIDv4, mode pickup/delivery, zone, lines[{id,qty}]
+201/200 -> id e total em centavos. Erros -> error (JSON); 409 se fechado.
+GET/POST /api/painel/loja protegido, POST {channel:pickup/delivery,enabled:boolean}.
+Não exponha esse servidor local diretamente na internet.
+
+Para produção: catálogo e estoque aprovados, endereço/contato e zonas reais,
+política de dados, HTTPS no domínio, autenticação de equipe individual, controle
+de abuso, armazenamento e backup duráveis, homologação e, se fizer sentido,
+um provedor de pagamento com confirmação por webhook. Este piloto não recebe
+endereço/contato real, não integra a Saipos e não modifica o site público.
