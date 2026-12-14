@@ -8,7 +8,7 @@ try{
   if(o.status==='cancelado')throw Error('Não imprima: pedido cancelado.');
   const lines=o.details.items.flatMap(item=>[
     item.qty+' × '+item.name,
-    ...[item.variant?.name,...(item.addons||[]).map(addon=>addon.name)].filter(Boolean)
+    ...[item.variant?.name,...(item.addons||[]).map(addon=>addon.name),item.note].filter(Boolean)
   ]);
   const channel={delivery:'Delivery',pickup:'Retirada',table:'Mesa',counter:'Balcão'}[o.details.mode];
   for(const text of [o.id+' · '+channel,new Date(o.createdAt).toLocaleString('pt-BR'),...lines]){

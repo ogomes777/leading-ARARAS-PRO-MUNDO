@@ -16,7 +16,7 @@ function draw(){
     if(d.minutes)card.append(el('p','Prazo informado: '+d.minutes.join(' a ')+' min','note'));
     const list=el('ul');
     for(const item of d.items){
-      const options=[item.variant?.name,...(item.addons||[]).map(addon=>addon.name)].filter(Boolean);
+      const options=[item.variant?.name,...(item.addons||[]).map(addon=>addon.name),item.note].filter(Boolean);
       list.append(el('li',item.qty+' × '+item.name+(options.length?' · '+options.join(', '):'')));
     }
     card.append(list,el('p','Total de teste: '+cash(d.total)+' · Sem pagamento'));

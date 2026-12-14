@@ -1,0 +1,22 @@
+{
+  "id": "/garcom",
+  "name": "Araras Bar · Garçom",
+  "short_name": "Garçom Araras",
+  "start_url": "/garcom",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#081d2a",
+  "theme_color": "#081d2a",
+  "icons": [
+    {
+      "src": "/garcom-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/garcom-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

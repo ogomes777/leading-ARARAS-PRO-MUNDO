@@ -34,7 +34,7 @@ function draw(){
   $('zones').hidden=!needsPlace;
   $('zone').required=needsPlace;
   $('zone').disabled=!needsPlace||pending;
-  for(const radio of form.elements.mode)radio.disabled=pending;
+  for(const radio of form.querySelectorAll('[name="mode"]'))radio.disabled=pending;
   const sub=lines.reduce((sum,p)=>sum+counts.get(p.id)*p.cents,0);
   const fee=mode()==='delivery' && sub && zones[$('zone').value] ? zones[$('zone').value].cents : 0;
   $('subtotal').textContent=cash(sub);$('fee').textContent=cash(fee);$('total').textContent=cash(sub+fee);

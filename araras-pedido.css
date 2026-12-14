@@ -7,3 +7,9 @@
 .ar-pedido-item-text button{justify-self:start;padding:.25rem .45rem;font-size:.85rem}
 #pedido-revisar,#pedido-recibo,#pedido-enviar{width:100%;margin-top:.4rem}
 .ar-pedido-dialog p:last-child{font-size:.85rem;color:var(--o-soft)}
+.ar-atalhos{display:none}
+@media(max-width:720px){
+  .ar-atalhos{position:absolute;z-index:19;bottom:78px;left:50%;transform:translateX(-50%);display:flex;gap:.7rem;background:#082337e8;padding:0 .75rem;border-radius:.5rem}
+  .ar-atalhos a{display:grid;place-items:center;min-height:44px;color:#fff3dd;font:600 .81rem system-ui,sans-serif;text-decoration:none}
+  .ar-atalhos a:focus-visible{outline:2px solid #ffd17a;outline-offset:2px}
+}

@@ -9,7 +9,7 @@ import { randomUUID } from 'node:crypto';
 import net from 'node:net';
 import { backup, DatabaseSync } from 'node:sqlite';
 
-test('pedido do checkout chega ao painel, avança e persiste',async()=>{
+test('checkout e salão compartilham a operação sem duplicar pedido, pagamento ou impressão',async()=>{
   const socket=net.createServer();socket.listen(0,'127.0.0.1');await once(socket,'listening');
   const port=socket.address().port;await new Promise(resolve=>socket.close(resolve));
   const origin='http://127.0.0.1:'+port;
@@ -18,14 +18,15 @@ test('pedido do checkout chega ao painel, avança e persiste',async()=>{
   const auth='Basic '+Buffer.from('araras:'+password).toString('base64');
   let proc;
   async function start(extra={}){
-    proc=spawn(process.execPath,['server.mjs'],{cwd:new URL('.',import.meta.url),env:{...process.env,PORT:String(port),ARARAS_DEMO_DATA:dir,ARARAS_DEMO_PASSWORD:password,...extra},stdio:['ignore','pipe','pipe']});
+    proc=spawn(process.execPath,['server.mjs'],{cwd:new URL('.',import.meta.url),env:{...process.env,PORT:String(port),ARARAS_DEMO_DATA:dir,ARARAS_DEMO_PASSWORD:password,ARARAS_DEMO_PEDRO_PASSWORD:password,ARARAS_DEMO_FLAVIO_PASSWORD:password,ARARAS_DEMO_GESTAO_PASSWORD:password,...extra},stdio:['ignore','pipe','pipe']});
     const timeout=setTimeout(()=>proc.kill(),6000);
     try{const [chunk]=await Promise.race([once(proc.stdout,'data'),once(proc,'exit')]);assert.match(String(chunk),/Checkout:/);}
     finally{clearTimeout(timeout);}
   }
   async function stop(){if(!proc||proc.exitCode!==null||proc.signalCode!==null)return;const exit=once(proc,'exit');proc.kill();await exit;}
-  function req(path,{asStaff=false,data,from=origin}={}){
+  function req(path,{asStaff=false,cookie,data,from=origin}={}){
     const headers={};if(asStaff)headers.Authorization=auth;
+    if(cookie)headers.Cookie=cookie;
     if(data!==undefined)Object.assign(headers,{'Content-Type':'application/json',Origin:from});
     return fetch(origin+path,data===undefined?{headers}:{method:'POST',headers,body:JSON.stringify(data)});
   }
@@ -119,5 +120,73 @@ test('pedido do checkout chega ao painel, avança e persiste',async()=>{
       assert.equal(cancelled.status,'cancelado');
       assert.ok(restored.prepare('SELECT COUNT(*) AS n FROM channel_changes').get().n>0);
     } finally { restored.close(); }
+    const prefix='/api/salao';
+    const login=async user=>{
+      const response=await req(prefix+'/login',{data:{user,password}});
+      assert.equal(response.status,200);
+      return response.headers.get('set-cookie').split(';')[0];
+    };
+    assert.equal((await req(prefix+'/mesas')).status,401);
+    const waiter=await login('pedro'), cashier=await login('flavio'), manager=await login('gestao');
+    const room=(path,data,cookie=waiter)=>req(prefix+path,{data,cookie});
+    const result=async response=>{
+      const res=await response;
+      const data=await res.json();
+      assert.equal(res.status,200,JSON.stringify(data));
+      return data;
+    };
+    assert.equal((await result(room('/mesas'))).length,60);
+    const active=await Promise.all([room('/mesas/AR-M02/abrir',{}),room('/mesas/AR-M02/abrir',{},cashier)].map(result));
+    assert.equal(active[0].tab.id,active[1].tab.id);
+    const command='/comandas/'+active[0].tab.id;
+    const round={key:randomUUID(),lines:[{id:'picanha',qty:1,note:'Sem cebola'},{id:'lion',qty:1},{id:'cerveja',qty:1}]};
+    const [first,repeated]=await Promise.all([room(command+'/rodadas',round),room(command+'/rodadas',round)].map(result));
+    assert.equal(repeated.rounds.length,1);
+    assert.equal(first.rounds[0].actor,'pedro');
+    assert.deepEqual(first.rounds[0].jobs.map(job=>job.station),['balcao','caixa','cozinha']);
+    const roundStock=async id=>(await result(room('/catalogo'))).find(item=>item.id===id).available;
+    assert.equal(await roundStock('cerveja'),59);
+    for(const job of first.rounds[0].jobs){
+      const ticket=await result(room('/vias/'+job.id));
+      assert.equal(ticket.items.length,1);
+      assert.equal(ticket.items[0].station,job.station);
+    }
+    const ticket='/vias/'+first.rounds[0].jobs[1].id;
+    const mark={kind:'confirmacao',key:randomUUID()};
+    assert.equal((await result(room(ticket,mark))).reprints,0);
+    assert.equal((await result(room(ticket,mark))).reprints,0);
+    const reprint={kind:'reimpressao',key:randomUUID()};
+    assert.equal((await result(room(ticket,reprint))).reprints,1);
+    assert.equal((await result(room(ticket,reprint))).reprints,1);
+    const second=await result(room(command+'/rodadas',{key:randomUUID(),lines:[{id:'cerveja',qty:1}]}));
+    assert.equal(second.rounds.length,2);
+    assert.equal(second.rounds[1].jobs.length,1);
+    assert.notEqual(second.rounds[1].jobs[0].id,first.rounds[0].jobs[1].id);
+    assert.equal(await roundStock('cerveja'),58);
+    const payment={key:randomUUID(),method:'pix',cents:5000};
+    assert.equal((await room(command+'/pagamentos',payment)).status,403);
+    const partial=await result(room(command+'/pagamentos',payment,cashier));
+    assert.equal((await result(room(command+'/pagamentos',payment,cashier))).paid,5000);
+    assert.equal((await room(command+'/fechar',{},cashier)).status,409);
+    assert.equal((await result(room('/mesas')))[1].tab,active[0].tab.id);
+    await result(room(command+'/pagamentos',{key:randomUUID(),method:'cartao',cents:partial.due},cashier));
+    await result(room(command+'/fechar',{},cashier));
+    assert.equal((await result(room('/mesas')))[1].tab,null);
+    assert.equal((await result(room('/historico',undefined,cashier)))[0].id,active[0].tab.id);
+    const fresh=await result(room('/mesas/AR-M02/abrir',{}));
+    assert.notEqual(fresh.tab.id,active[0].tab.id);
+    assert.equal(fresh.rounds.length,0);
+    assert.equal((await result(room(command+'/rodadas',round))).rounds.length,2);
+    const freshPath='/comandas/'+fresh.tab.id;
+    for(const returned of [true,false]){
+      const added=await result(room(freshPath+'/rodadas',{key:randomUUID(),lines:[{id:'cerveja',qty:1}]}));
+      await result(room(freshPath+'/cancelar',{order:added.rounds.at(-1).id,returned},cashier));
+      assert.equal(await roundStock('cerveja'),returned?58:57);
+    }
+    const adjustment={key:randomUUID(),sku:'cerveja',kind:'entrada',quantity:3};
+    assert.equal((await room('/estoque',adjustment,cashier)).status,403);
+    assert.equal((await result(room('/estoque',adjustment,manager))).available,60);
+    assert.equal((await result(room('/estoque',adjustment,manager))).available,60);
+    assert.equal((await result(room('/estoque',undefined,manager)))[0].actor,'gestao');
   }finally{await stop();await rm(dir,{recursive:true,force:true});}
 });

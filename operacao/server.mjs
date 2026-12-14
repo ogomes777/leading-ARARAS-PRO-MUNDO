@@ -4,7 +4,8 @@ import { readFileSync, mkdirSync, createReadStream, statSync, realpathSync } fro
 import { DatabaseSync } from 'node:sqlite';
 import { basename, dirname, join, resolve, sep, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { catalog, pickupMinutes, zones } from './catalogo-piloto.mjs';
+import { catalog, roomCatalog, pickupMinutes, zones } from './catalogo-piloto.mjs';
+import { localAccounts, roomRoutes, tables as cards } from './salao.mjs';
 
 if(process.env.NODE_ENV==='production')throw Error('O servidor do piloto usa catálogo e endereços fictícios.');
 
@@ -15,20 +16,32 @@ const basic = Buffer.from('Basic ' + Buffer.from('araras:' + password).toString(
 const storeDir = process.env.ARARAS_DEMO_DATA || join(root, 'dados-teste');
 const storeFile = join(storeDir, 'pedidos.sqlite');
 process.umask(0o077);
-const cards={'AR-M01':'Mesa 1','AR-M02':'Mesa 2','AR-M03':'Mesa 3'};
 function available(id){
-  return catalog.find(p=>p.id===id).stock-orders.filter(o=>o.status!=='cancelado').reduce((sum,o)=>sum+o.details.items.filter(i=>i.id===id).reduce((n,i)=>n+i.qty,0),0);
+  const adjusted=db.prepare('SELECT COALESCE(SUM(delta),0) AS units FROM stock_changes WHERE sku=?').get(id).units;
+  const used=orders.filter(o=>o.status!=='cancelado'||o.stockReturned===false).reduce((sum,o)=>sum+o.details.items.filter(i=>i.id===id).reduce((n,i)=>n+i.qty,0),0);
+  return roomCatalog.find(p=>p.id===id).stock+adjusted-used;
 }
-const files = {'/':'checkout.html','/checkout':'checkout.html','/painel':'panel.html','/pdv':'pdv.html','/ticket':'ticket.html','/ticket.js':'ticket.js','/araras-operacao.css':'style.css','/checkout.js':'checkout.js','/panel.js':'panel.js','/araras-pedido.js':'../../araras-pedido.js','/araras-pedido.css':'../../araras-pedido.css'};
+const files = {
+  '/':'checkout.html','/checkout':'checkout.html','/painel':'panel.html','/pdv':'pdv.html','/ticket':'ticket.html','/ticket.js':'ticket.js',
+  '/araras-operacao.css':'style.css','/checkout.js':'checkout.js','/panel.js':'panel.js','/araras-pedido.js':'../../araras-pedido.js','/araras-pedido.css':'../../araras-pedido.css',
+  '/garcom':'salao.html','/caixa':'salao.html','/gestao':'salao.html','/via':'via.html','/salao.js':'salao.js','/via.js':'via.js',
+  '/garcom.webmanifest':'garcom.webmanifest','/garcom-192.png':'garcom-192.png','/garcom-512.png':'garcom-512.png'
+};
 const siteRoot=process.env.ARARAS_LOCAL_SITE==='1'?realpathSync(join(root,'..')):null;
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.gif':'image/gif','.mp4':'video/mp4','.mp3':'audio/mpeg','.ogg':'audio/ogg','.woff2':'font/woff2','.glb':'model/gltf-binary','.json':'application/json','.wasm':'application/wasm'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.gif':'image/gif','.mp4':'video/mp4','.webm':'video/webm','.mp3':'audio/mpeg','.ogg':'audio/ogg','.woff2':'font/woff2','.ttf':'font/ttf','.glb':'model/gltf-binary','.json':'application/json','.wasm':'application/wasm'};
 function serveLocalSite(req,res,path){
  if(!siteRoot||!['GET','HEAD'].includes(req.method))return false;
  if(path!=='/'&&!/^\/(?:[a-zA-Z0-9_-]+\.(?:html|css|js)|assets\/[a-zA-Z0-9_.\/-]+)$/.test(path))return false;
  if(path.split('/').some(x=>x.startsWith('.')))return false;
- const file=resolve(siteRoot,path==='/'?'index.html':path.slice(1));
+ const relative=path==='/'?'index.html':path.slice(1);
  try{
-  const checked=realpathSync(file), info=statSync(checked), type=mime[extname(checked).toLowerCase()];
+  let checked=realpathSync(resolve(siteRoot,relative)), info=statSync(checked);
+  if(!checked.startsWith(siteRoot+sep))return false;
+  if(info.isDirectory()){
+   checked=realpathSync(join(checked,'index.html'));
+   info=statSync(checked);
+  }
+  const type=mime[extname(checked).toLowerCase()];
   if(!checked.startsWith(siteRoot+sep)||!info.isFile()||!type)return false;
   res.removeHeader('Content-Security-Policy'); // only for the existing landing, which uses third-party artwork/maps; not a production policy.
   const base={'Content-Type':type,'Accept-Ranges':'bytes'};
@@ -104,7 +117,7 @@ function getQuote(input, staff=false){
   const seen=new Set();
   const quantities=new Map();
   const items=lines.map(row=>{
-    const item=catalog.find(p=>p.id===row?.id);
+    const item=(staff?roomCatalog:catalog).find(p=>p.id===row?.id);
     if(!item||!Number.isInteger(row.qty)||row.qty<1||row.qty>20)throw fail(400,'Item ou quantidade inválida.');
     const variantId=row.variant??item.variants[0]?.id??null;
     const variant=item.variants.find(option=>option.id===variantId);
@@ -118,7 +131,12 @@ function getQuote(input, staff=false){
     seen.add(combination);
     quantities.set(item.id,(quantities.get(item.id)||0)+row.qty);
     if(quantities.get(item.id)>20)throw fail(400,'Limite de 20 unidades por item.');
-    return {id:item.id,name:item.name,qty:row.qty,cents:item.cents+(variant?.cents??0)+addons.reduce((sum,option)=>sum+option.cents,0),variant:variant??null,addons};
+    const line={id:item.id,name:item.name,qty:row.qty,cents:item.cents+(variant?.cents??0)+addons.reduce((sum,option)=>sum+option.cents,0),variant:variant??null,addons};
+    const note=row.note??'';
+    if(typeof note!=='string'||note.length>140)throw fail(400,'A observação deve ter até 140 caracteres.');
+    if(note.trim())line.note=note.trim();
+    if(mode==='table')line.station=item.station;
+    return line;
   }).sort((a,b)=>a.id.localeCompare(b.id)||(a.variant?.id??'').localeCompare(b.variant?.id??'')||a.addons.map(option=>option.id).join().localeCompare(b.addons.map(option=>option.id).join()));
   let address=null, zone=null;
   if(mode==='delivery'){
@@ -136,7 +154,7 @@ function getQuote(input, staff=false){
 }
 function checkAvailability(mode,quantities,staff){
   if(!staff&&!storeStatus().channels[mode])throw fail(409,'Pedidos online fechados no momento.');
-  for(const [id,qty] of quantities)if(qty>available(id))throw fail(409,'Estoque insuficiente: '+catalog.find(item=>item.id===id).name+'.');
+  for(const [id,qty] of quantities)if(qty>available(id))throw fail(409,'Estoque insuficiente: '+roomCatalog.find(item=>item.id===id).name+'.');
 }
 function safeCheckout(input, staff=false) {
   const key=orderKey(input.key);
@@ -155,6 +173,7 @@ function safeCheckout(input, staff=false) {
   insert(order);return [201,receipt(order)];
 }
 const steps = ['novo','preparo','pronto','concluido'];
+const room=roomRoutes({db,tx,all,save,makeOrder:safeCheckout,available,fail,read,json,orderKey});
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
@@ -164,10 +183,18 @@ const server=http.createServer(async(req,res)=>{
     if(!['127.0.0.1:'+port,'localhost:'+port].includes(req.headers.host))throw fail(421,'Este ambiente só funciona no próprio computador.');
     const path=new URL(req.url,loc).pathname;
     if(req.method==='POST'&&req.headers.origin!==loc)throw fail(403,'Origem inválida.');
-    if(['/painel','/pdv','/ticket','/api/painel','/api/pdv'].includes(path)||path.startsWith('/api/painel/')){
-      if(!permit(req)){res.setHeader('WWW-Authenticate','Basic realm="Araras Demo", charset="UTF-8"');return json(res,401,{error:'Acesso da equipe necessário.'});}
-    }
     orders=all();
+    if(path.startsWith('/api/salao/'))return await room.handle(req,res,path);
+    let actor='araras';
+    if(['/painel','/pdv','/ticket','/api/painel','/api/pdv'].includes(path)||path.startsWith('/api/painel/')){
+      if(!permit(req)){
+        try { actor=room.staff(req,'cashier').id; }
+        catch (error) {
+          if(error.status===401)res.setHeader('WWW-Authenticate','Basic realm="Araras Demo", charset="UTF-8"');
+          throw error;
+        }
+      }
+    }
     if(req.method==='GET'&&path==='/api/catalogo')return json(res,200,{catalog:catalog.map(p=>({...p,available:available(p.id)})),zones,cards,open:storeStatus().open,channels:storeStatus().channels});
     if(req.method==='GET'&&path==='/api/status'){const {open,channels}=storeStatus();return json(res,200,{open,channels});}
     if(req.method==='GET'&&path==='/api/painel/loja')return json(res,200,storeStatus());
@@ -179,7 +206,7 @@ const server=http.createServer(async(req,res)=>{
         else db.prepare('UPDATE channels SET enabled=?').run(Number(input.enabled));
         const changedAt=new Date().toISOString();
         db.prepare('UPDATE store SET changed_at=? WHERE id=1').run(changedAt);
-        db.prepare('INSERT INTO channel_changes(channel,enabled,actor,changed_at) VALUES (?,?,?,?)').run(input.channel??'both',Number(input.enabled),'araras',changedAt);
+        db.prepare('INSERT INTO channel_changes(channel,enabled,actor,changed_at) VALUES (?,?,?,?)').run(input.channel??'both',Number(input.enabled),actor,changedAt);
         return storeStatus();
       }));
     }
@@ -197,23 +224,27 @@ const server=http.createServer(async(req,res)=>{
       return json(res,200,receipt(JSON.parse(row.payload)));
     }
     if(req.method==='POST'&&path==='/api/pedidos'){const data=await read(req);return json(res,...tx(()=>safeCheckout(data)));}
-    if(req.method==='POST'&&path==='/api/pdv'){const data=await read(req);return json(res,...tx(()=>safeCheckout(data,true)));}
+    if(req.method==='POST'&&path==='/api/pdv'){
+      const data=await read(req);
+      if(data.mode!=='counter')throw fail(400,'Abra a comanda pela grade do salão para lançar numa mesa.');
+      return json(res,...tx(()=>safeCheckout(data,true)));
+    }
     if(req.method==='GET'&&path==='/api/painel/estoque')return json(res,200,catalog.map(p=>({name:p.name,available:available(p.id)})));
-    if(req.method==='GET'&&path==='/api/painel')return json(res,200,orders.slice().reverse().map(({key,...o})=>o));
+    if(req.method==='GET'&&path==='/api/painel')return json(res,200,orders.filter(o=>o.details.mode!=='table').reverse().map(({key,...o})=>o));
     const match=path.match(/^\/api\/painel\/(AR-\d{4,})$/);
     if(match&&req.method==='GET'){
       const o=orders.find(o=>o.id===match[1]);
-      if(!o)throw fail(404,'Pedido não encontrado.');
+      if(!o||o.details.mode==='table')throw fail(404,'Pedido não encontrado.');
       const {key,...publicOrder}=o; return json(res,200,publicOrder);
     }
     if(match&&req.method==='POST'){
       const {status}=await read(req);
       const result=tx(()=>{
       const old=orders.find(o=>o.id===match[1]);
-      if(!old)throw fail(404,'Pedido não encontrado.');
+      if(!old||old.details.mode==='table')throw fail(404,'Pedido não encontrado.');
       const index=steps.indexOf(old.status);
       if(!(status==='cancelado'&&['novo','preparo'].includes(old.status))&&(index<0||index===steps.length-1||steps[index+1]!==status))throw fail(409,'O pedido mudou. Atualize o painel.');
-      save({...old,status,history:[...old.history,{status,at:new Date().toISOString()}]});
+      save({...old,status,history:[...old.history,{status,actor,at:new Date().toISOString()}]});
       return {id:old.id,status};
       });
       return json(res,200,result);
@@ -221,10 +252,10 @@ const server=http.createServer(async(req,res)=>{
     if(serveLocalSite(req,res,path))return;
     if(req.method==='GET'&&Object.hasOwn(files,path)){
       const name=basename(files[path]);
-      const type=name.endsWith('.html')?'text/html':name.endsWith('.js')?'text/javascript':'text/css';
-      res.writeHead(200,{'Content-Type':type+'; charset=utf-8'});return res.end(readFileSync(join(root,'public',files[path])));
+      const type=name.endsWith('.webmanifest')?'application/manifest+json':mime[extname(name)];
+      res.writeHead(200,{'Content-Type':type});return res.end(readFileSync(join(root,'public',files[path])));
     }
     return json(res,404,{error:'Página não encontrada.'});
   }catch(e){if(!e.status)console.error('Falha local:',e.code || e.name);if(!res.headersSent)return json(res,e.status||500,{error:e.status?e.message:'Não foi possível concluir. Tente novamente.'});res.end();}
 });
-server.listen(port,'127.0.0.1',()=>console.log('Checkout: http://127.0.0.1:'+port+'\nPDV: http://127.0.0.1:'+port+'/pdv\nPainel: http://127.0.0.1:'+port+'/painel\nUsuário: araras\nSenha local: '+password));
+server.listen(port,'127.0.0.1',()=>console.log('Checkout: http://127.0.0.1:'+port+'\nGarçom: http://127.0.0.1:'+port+'/garcom\nCaixa: http://127.0.0.1:'+port+'/caixa\nPainel online: http://127.0.0.1:'+port+'/painel\nContas individuais de teste:\n'+localAccounts()+'\nConta legada do painel online: araras / '+password));

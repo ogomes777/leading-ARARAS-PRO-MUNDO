@@ -40,7 +40,7 @@ try {
 } catch {}
 
 function saveCart() {
-  try { localStorage.setItem(cartKey, JSON.stringify([...cart.values()])); } catch {}
+  try { localStorage.setItem(cartKey, JSON.stringify([...cart.values()].map(({note,...line})=>line))); } catch {}
 }
 function setPending(key) {
   pending = key;
@@ -111,7 +111,8 @@ function selectOptions(product, oldLine) {
     const line = {
       id:product.id,
       variant:variant.value || null,
-      addons:extras.filter(extra => extra.input.checked).map(extra => extra.id)
+      addons:extras.filter(extra => extra.input.checked).map(extra => extra.id),
+      note:oldLine?.note
     };
     const current = products.get(product.id);
     if (!oldLine && (!current || countProduct(product.id) >= limitFor(current))) {
@@ -192,6 +193,19 @@ function renderCart() {
         edit.disabled = busy;
         description.append(edit);
       }
+      const note = element('input');
+      note.maxLength = 140;
+      note.value = line.note || '';
+      note.placeholder = 'Observação (opcional)';
+      note.setAttribute('aria-label', 'Observação para ' + label);
+      note.disabled = busy;
+      note.oninput = () => {
+        line.note = note.value;
+        clearQuote();
+        send.disabled = true;
+        by('pedido-prazo').textContent = '';
+      };
+      description.append(note);
     }
     const controls = element('div');
     const less = button('−', () => updateLine(line, line.qty - 1), 'Remover uma unidade de ' + label);
@@ -235,6 +249,11 @@ async function getJson(path, body) {
   return result;
 }
 async function refreshCatalog() {
+  if (document.querySelector('meta[name="araras-checkout"][content="closed"]')) {
+    by('pedido-estado').textContent = 'Pedidos online em preparação. Você pode explorar o cardápio.';
+    open.hidden = true;
+    return;
+  }
   if (loadingCatalog) return;
   loadingCatalog = true;
   try {

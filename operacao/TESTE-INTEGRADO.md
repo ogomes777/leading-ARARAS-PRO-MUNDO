@@ -34,13 +34,18 @@ idempotência, estoque concorrente, cancelamento, persistência e restauração
 de uma cópia SQLite isolada.
 Não publique nem versione a pasta local `operacao/dados-teste`.
 
+## Testar salão, caixa e gestão
+
+- Abra [Garçom](http://127.0.0.1:4173/garcom), [Caixa](http://127.0.0.1:4173/caixa) e [Gestão](http://127.0.0.1:4173/gestao). As contas `pedro`, `flavio` e `gestao` e as senhas geradas aparecem no terminal. Use abas em perfis ou navegadores separados para testar os papéis simultaneamente. A grade de 01 a 60 é de teste.
+- Com Pedro, abra a mesa 02. No caixa ela aparece **Ocupada**. Lance uma picanha, um Lion de Maracujá e uma cerveja. Abra as vias de cozinha, balcão e caixa e confira o conteúdo de cada uma. **Registrar impressão de teste** só registra a simulação. Uma nova rodada cria vias só para os itens daquela rodada.
+- Com Flávio, registre um Pix fictício parcial. A mesa continua ocupada e o fechamento fica indisponível. Registre o saldo por cartão ou dinheiro, feche a comanda e confira que a mesa fica **Livre** e a venda vai para o histórico. Uma nova abertura começa uma comanda vazia.
+- Com Gestão, confira a baixa da cerveja de 60 para 59 depois de enviar uma unidade. Teste entrada, perda ou contagem. Antes de registrar pagamento, o caixa pode cancelar uma rodada. Marque a devolução apenas quando os itens voltarem ao estoque.
+- Na conta do caixa, use **Pedidos novos** para abrir a fila online e os controles independentes de delivery e retirada. Os pedidos do salão ficam nas comandas.
+
 ## Para publicar
-- Confirmar o domínio e resolver a suspensão da Render antes de redirecionar
-  tráfego. Em 14/12/2026, o serviço estático respondeu 503 e a Render indicou
-  suspensão por cobrança apesar do último deploy bem-sucedido. Consulte
-  Billing para verificar consumo e limite antes de autorizar qualquer mudança.
-  `araras.com.br` serviu outra página, então o domínio da casa precisa
-  ser confirmado com a equipe.
+- Usar uma prévia provisória na Vercel e preparar a base persistente no
+  Supabase. Ver [guia de publicação](../COMO-PUBLICAR-VERCEL.md) para o
+  caminho até `ararasbar.com.br`.
 - Levantar um runtime/API e um banco persistente, com migrações, sessões por
   funcionário, backup/restore, HTTPS e logs sem dados pessoais.
 - Manter frontend e API na mesma origem, servindo o site a partir do runtime
