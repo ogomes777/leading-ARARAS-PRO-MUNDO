@@ -2,20 +2,24 @@ const $=id=>document.getElementById(id);
 const cash=cents=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(cents/100);
 const words={novo:'Novo',preparo:'Em preparo',pronto:'Pronto',concluido:'Concluído',cancelado:'Cancelado'};
 const next={novo:'preparo',preparo:'pronto',pronto:'concluido'};
-const action={novo:'Iniciar preparo',preparo:'Marcar pronto',pronto:'Concluir pedido'};
-const queue=$('queue'), note=$('message');
+const action={novo:'Aceitar pedido',preparo:'Marcar pronto',pronto:'Concluir pedido'};
+const queue=$('queue'), history=$('history'), note=$('message');
 let orders=[],lastVersion='',busy=false;
 function el(tag,text,cls){const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node;}
 function draw(){
   const mode=$('filter').value;
   const visible=orders.filter(o=>!mode||o.details.mode===mode);
-  queue.replaceChildren(...(visible.length?visible.map(o=>{
+  function drawOrder(o){
     const {id,status,details:d}=o;
     const card=el('article',null,'card');
-    card.append(el('p',({delivery:'DELIVERY',pickup:'RETIRADA',table:'MESA',counter:'BALCÃO'})[d.mode],'kicker'),el('h2',id+' · '+words[status]),el('p',d.destination,'note'));
+    card.append(el('p',({delivery:'DELIVERY',pickup:'RETIRADA',table:'MESA',counter:'BALCÃO'})[d.mode],'kicker'),el('h3',id+' · '+words[status]),el('p',d.destination,'note'));
+    if(d.minutes)card.append(el('p','Prazo informado: '+d.minutes.join(' a ')+' min','note'));
     const list=el('ul');
-    for(const item of d.items)list.append(el('li',item.qty+' × '+item.name));
-    card.append(list,el('p','Total de teste: '+cash(d.total)));
+    for(const item of d.items){
+      const options=[item.variant?.name,...(item.addons||[]).map(addon=>addon.name)].filter(Boolean);
+      list.append(el('li',item.qty+' × '+item.name+(options.length?' · '+options.join(', '):'')));
+    }
+    card.append(list,el('p','Total de teste: '+cash(d.total)+' · Sem pagamento'));
     const ticket=el('a','Via de cozinha ↗');ticket.href='/ticket?id='+encodeURIComponent(id);ticket.target='_blank';ticket.rel='noopener';
     const controls=el('div',null,'tools');card.append(controls);
     if(status!=='cancelado')controls.append(ticket);
@@ -40,7 +44,11 @@ function draw(){
       }
     }
     return card;
-  }):[el('p','Nenhum pedido nesta fila.','note')]));
+  }
+  const active=visible.filter(order=>['novo','preparo'].includes(order.status));
+  const closed=visible.filter(order=>!active.includes(order));
+  queue.replaceChildren(...(active.length?active.map(drawOrder):[el('p','Nenhum pedido aguardando preparo.','note')]));
+  history.replaceChildren(...(closed.length?closed.map(drawOrder):[el('p','Nenhum pedido pronto ou encerrado.','note')]));
 }
 async function load(force=false){
   if(busy&&!force)return;
@@ -48,8 +56,11 @@ async function load(force=false){
     const r=await fetch('/api/painel');
     if(!r.ok)throw Error('Não foi possível carregar a fila da equipe.');
     const version=await r.text();
-    if(version!==lastVersion){
-      orders=JSON.parse(version);lastVersion=version;draw();
+    if(force||version!==lastVersion){
+      const updated=JSON.parse(version);
+      const arrived=lastVersion&&updated.some(order=>order.status==='novo'&&!orders.some(old=>old.id===order.id));
+      orders=updated;lastVersion=version;draw();
+      if(arrived)note.textContent='Novo pedido na fila.';
       const stock=await fetch('/api/painel/estoque');
       if(stock.ok)$('stockItems').textContent=(await stock.json()).map(x=>x.name+': '+x.available).join(' · ');
     }

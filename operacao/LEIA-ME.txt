@@ -23,8 +23,12 @@ e omitir a variável deixa apenas o controle manual. Não inclui horários reais
 Contrato do mesmo domínio:
 GET /api/catalogo -> catalog, zones, open (preços e taxas em centavos)
 GET /api/status -> open, channels {pickup,delivery}
-POST /api/pedidos -> key UUIDv4, mode pickup/delivery, zone, lines[{id,qty}]
-201/200 -> id e total em centavos. Erros -> error (JSON); 409 se fechado.
+POST /api/cotacao -> mode pickup/delivery, address {cep,number} só em delivery,
+  lines[{id,qty,variant,addons}]. Retorna subtotal, taxa, total, prazo e quote.
+POST /api/pedidos -> mesmos dados, key UUIDv4 e quote da revisão.
+201/200 -> id, total em centavos e paymentStatus nao_cobrado.
+POST /api/pedidos/recibo -> key do envio. Retorna o recibo, sem endereço.
+Erros -> error (JSON); 409 se fechado, 422 para CEP fora da área.
 GET/POST /api/painel/loja protegido, POST {channel:pickup/delivery,enabled:boolean}.
 Não exponha esse servidor local diretamente na internet.
 

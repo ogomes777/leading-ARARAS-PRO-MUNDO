@@ -6,7 +6,12 @@ try{
   if(!r.ok)throw Error('Pedido indisponível.');
   const o=await r.json();
   if(o.status==='cancelado')throw Error('Não imprima: pedido cancelado.');
-  for(const text of [o.id+' · '+o.details.destination,new Date(o.createdAt).toLocaleString('pt-BR'),...o.details.items.map(p=>p.qty+' × '+p.name)]){
+  const lines=o.details.items.flatMap(item=>[
+    item.qty+' × '+item.name,
+    ...[item.variant?.name,...(item.addons||[]).map(addon=>addon.name)].filter(Boolean)
+  ]);
+  const channel={delivery:'Delivery',pickup:'Retirada',table:'Mesa',counter:'Balcão'}[o.details.mode];
+  for(const text of [o.id+' · '+channel,new Date(o.createdAt).toLocaleString('pt-BR'),...lines]){
     const p=document.createElement('p');p.textContent=text;area.append(p);
   }
   button.disabled=false;button.onclick=()=>window.print();

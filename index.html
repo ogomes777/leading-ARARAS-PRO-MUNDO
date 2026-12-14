@@ -103,13 +103,23 @@
 <dialog id="araras-sacola" class="ar-pedido-dialog" aria-labelledby="ar-sacola-title">
   <form id="ar-pedido-form">
     <div class="ar-pedido-bar"><h2 id="ar-sacola-title">Sua sacola</h2><button id="fechar-sacola" type="button" aria-label="Fechar sacola">Fechar</button></div>
+    <fieldset id="pedido-opcoes" hidden></fieldset>
     <div id="pedido-itens"></div>
     <label for="pedido-modo">Como quer receber?</label>
     <select id="pedido-modo" name="mode"><option value="pickup">Retirar no Araras</option><option value="delivery">Receber por delivery</option></select>
-    <div id="pedido-area" hidden><label for="pedido-zona">Área de entrega de teste</label><select id="pedido-zona"></select></div>
+    <fieldset id="pedido-area" hidden>
+      <legend>Endereço de teste</legend>
+      <p>Use o CEP 00000-001 ou 00000-002 e um número fictício.</p>
+      <label for="pedido-cep">CEP</label><input id="pedido-cep" name="cep" inputmode="numeric" maxlength="9">
+      <label for="pedido-numero">Número</label><input id="pedido-numero" name="number" inputmode="numeric" maxlength="5">
+    </fieldset>
     <dl><div><dt>Subtotal</dt><dd id="pedido-subtotal"></dd></div><div><dt>Entrega</dt><dd id="pedido-taxa"></dd></div><div><dt>Total</dt><dd id="pedido-total"></dd></div></dl>
+    <p id="pedido-prazo"></p>
     <p id="pedido-aviso" role="status"></p>
+    <button id="pedido-recibo" type="button" hidden>Conferir envio anterior</button>
+    <button id="pedido-revisar" type="button" disabled>Revisar total e prazo</button>
     <button id="pedido-enviar" type="submit" disabled>Enviar pedido de teste</button>
+    <p>Teste com dados fictícios. Sem conta, cobrança ou entrega real.</p>
   </form>
 </dialog>
 <script id="gastronomy-data" type="application/json">

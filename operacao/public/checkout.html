@@ -1,10 +1,38 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Araras Bar · Checkout de teste</title><link rel="stylesheet" href="/araras-operacao.css"></head><body>
-<header><div class="shell head"><a class="brand" href="/">ARARAS<span>BAR • ARAXÁ</span></a><span class="badge">AMBIENTE DE TESTE</span></div></header>
-<main class="shell"><section class="intro"><p class="kicker">Da nossa cozinha à sua mesa</p><h1>Seu pedido</h1><p>Experimente o fluxo do Araras. Valores e zonas são fictícios.<br>Nenhuma cobrança ou entrega será feita.</p></section>
-<div class="grid"><section class="card" aria-labelledby="menu-title"><h2 id="menu-title">Porções da casa</h2><div id="menu"></div></section>
-<form class="card" id="order"><h2>Revisão do pedido</h2><div id="review"></div><fieldset><legend>Como quer receber?</legend>
-<label><input type="radio" name="mode" value="pickup" checked> Retirada no Araras</label><label><input type="radio" name="mode" value="delivery"> Delivery</label></fieldset>
-<div id="zones" hidden><label for="zone">Zona fictícia de entrega</label><select id="zone" name="zone"></select></div>
-<dl><div><dt>Subtotal</dt><dd id="subtotal">R$ 0,00</dd></div><div><dt>Entrega</dt><dd id="fee">R$ 0,00</dd></div><div class="total"><dt>Total de teste</dt><dd id="total">R$ 0,00</dd></div></dl>
-<button class="primary" id="send" disabled>Enviar pedido de teste</button><p role="status" id="message"></p></form></div>
-<footer><a href="/painel">Acesso da equipe →</a></footer></main><script type="module" src="/checkout.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Araras Bar · Checkout de teste</title><link rel="stylesheet" href="/araras-operacao.css"><link rel="stylesheet" href="/araras-pedido.css"></head>
+<body><header><div class="shell head"><a class="brand" href="/">ARARAS<span>BAR • ARAXÁ</span></a><span class="badge">AMBIENTE DE TESTE</span></div></header>
+<main>
+<section id="delivery" class="ar-pedido-section" aria-labelledby="ar-pedido-title">
+  <div class="ar-pedido-head"><span>ARARAS BAR · DELIVERY E RETIRADA</span><h2 id="ar-pedido-title">Do Araras pra sua mesa.</h2>
+    <p id="pedido-estado" role="status">Consultando o delivery…</p>
+    <button id="abrir-sacola" type="button" aria-haspopup="dialog">Sacola (0)</button>
+  </div>
+  <div id="pedido-produtos" class="ar-pedido-produtos"></div>
+  <p id="pedido-mensagem" class="ar-pedido-mensagem" role="status"></p>
+</section>
+<dialog id="araras-sacola" class="ar-pedido-dialog" aria-labelledby="ar-sacola-title">
+  <form id="ar-pedido-form">
+    <div class="ar-pedido-bar"><h2 id="ar-sacola-title">Sua sacola</h2><button id="fechar-sacola" type="button" aria-label="Fechar sacola">Fechar</button></div>
+    <fieldset id="pedido-opcoes" hidden></fieldset>
+    <div id="pedido-itens"></div>
+    <label for="pedido-modo">Como quer receber?</label>
+    <select id="pedido-modo" name="mode"><option value="pickup">Retirar no Araras</option><option value="delivery">Receber por delivery</option></select>
+    <fieldset id="pedido-area" hidden>
+      <legend>Endereço de teste</legend>
+      <p>Use o CEP 00000-001 ou 00000-002 e um número fictício.</p>
+      <label for="pedido-cep">CEP</label><input id="pedido-cep" name="cep" inputmode="numeric" maxlength="9">
+      <label for="pedido-numero">Número</label><input id="pedido-numero" name="number" inputmode="numeric" maxlength="5">
+    </fieldset>
+    <dl><div><dt>Subtotal</dt><dd id="pedido-subtotal"></dd></div><div><dt>Entrega</dt><dd id="pedido-taxa"></dd></div><div><dt>Total</dt><dd id="pedido-total"></dd></div></dl>
+    <p id="pedido-prazo"></p>
+    <p id="pedido-aviso" role="status"></p>
+    <button id="pedido-recibo" type="button" hidden>Conferir envio anterior</button>
+    <button id="pedido-revisar" type="button" disabled>Revisar total e prazo</button>
+    <button id="pedido-enviar" type="submit" disabled>Enviar pedido de teste</button>
+    <p>Teste com dados fictícios. Sem conta, cobrança ou entrega real.</p>
+  </form>
+</dialog>
+</main>
+<footer class="shell"><a href="/painel">Acesso da equipe →</a></footer>
+<script type="module" src="/araras-pedido.js"></script></body></html>

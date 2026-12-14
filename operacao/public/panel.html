@@ -1,7 +1,10 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Araras Bar · Painel de teste</title><link rel="stylesheet" href="/araras-operacao.css"></head><body>
 <header><div class="shell head"><a class="brand" href="/">ARARAS<span>BAR • ARAXÁ</span></a><span class="badge">AMBIENTE DE TESTE</span></div></header>
 <main class="shell"><section class="intro"><p class="kicker">Operação do Araras</p><h1>Painel de pedidos</h1><p>Fila de delivery, retirada, salão e balcão. Só aparecem pedidos simulados.</p></section>
-<div class="toolbar"><label for="filter">Ver <select id="filter"><option value="">Todos</option><option value="delivery">Delivery</option><option value="pickup">Retirada</option><option value="table">Mesa</option><option value="counter">Balcão</option></select></label><button type="button" id="refresh">Atualizar fila</button></div>
 <section class="card"><h2>Pedidos online</h2><p id="storeState" aria-live="polite"></p><button type="button" id="storeToggle" disabled>Delivery</button> <button type="button" id="pickupToggle" disabled>Retirada</button></section>
-<section class="card" id="stock"><h2>Estoque de teste · porções disponíveis</h2><p id="stockItems"></p></section><p id="message" role="status"></p><div id="queue" class="queue" aria-label="Fila de pedidos"></div><footer><a href="/pdv">Abrir comandas →</a> · <a href="/">← Voltar ao checkout</a></footer>
+<div class="toolbar"><label for="filter">Ver <select id="filter"><option value="">Todos</option><option value="delivery">Delivery</option><option value="pickup">Retirada</option><option value="table">Mesa</option><option value="counter">Balcão</option></select></label><button type="button" id="refresh">Atualizar fila</button></div>
+<p id="message" role="status"></p>
+<section aria-labelledby="new-heading"><h2 id="new-heading">Pedidos novos e em preparo</h2><div id="queue" class="queue"></div></section>
+<section aria-labelledby="history-heading"><h2 id="history-heading">Prontos e histórico</h2><div id="history" class="queue"></div></section>
+<section class="card" id="stock"><h2>Estoque de teste · porções disponíveis</h2><p id="stockItems"></p></section><footer><a href="/pdv">Abrir comandas →</a> · <a href="/">← Voltar ao checkout</a></footer>
 </main><script type="module" src="/panel.js"></script></body></html>

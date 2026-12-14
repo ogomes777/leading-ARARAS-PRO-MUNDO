@@ -1,9 +1,12 @@
 import http from 'node:http';
-import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { readFileSync, mkdirSync, createReadStream, statSync, realpathSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { basename, dirname, join, resolve, sep, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { catalog, pickupMinutes, zones } from './catalogo-piloto.mjs';
+
+if(process.env.NODE_ENV==='production')throw Error('O servidor do piloto usa catálogo e endereços fictícios.');
 
 const root = dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || 4173);
@@ -12,18 +15,11 @@ const basic = Buffer.from('Basic ' + Buffer.from('araras:' + password).toString(
 const storeDir = process.env.ARARAS_DEMO_DATA || join(root, 'dados-teste');
 const storeFile = join(storeDir, 'pedidos.sqlite');
 process.umask(0o077);
-const catalog = [
-  {id:'linguica', name:'Linguiça mineira', note:'Uma clássica porção da casa.', cents:3990},
-  {id:'traira', name:'Traíra desossada', note:'Para compartilhar na mesa.', cents:6990},
-  {id:'bolinho', name:'Bolinho quatro queijos', note:'Crocante por fora, cremoso por dentro.', cents:3590}
-];
-const openingStock={linguica:24,traira:15,bolinho:30};
 const cards={'AR-M01':'Mesa 1','AR-M02':'Mesa 2','AR-M03':'Mesa 3'};
 function available(id){
-  return openingStock[id]-orders.filter(o=>o.status!=='cancelado').reduce((sum,o)=>sum+o.details.items.filter(i=>i.id===id).reduce((n,i)=>n+i.qty,0),0);
+  return catalog.find(p=>p.id===id).stock-orders.filter(o=>o.status!=='cancelado').reduce((sum,o)=>sum+o.details.items.filter(i=>i.id===id).reduce((n,i)=>n+i.qty,0),0);
 }
-const zones = {'zona-a': {name:'Zona de Teste A', cents:800}, 'zona-b': {name:'Zona de Teste B', cents:1200}};
-const files = {'/':'checkout.html','/painel':'panel.html','/pdv':'pdv.html','/ticket':'ticket.html','/ticket.js':'ticket.js','/araras-operacao.css':'style.css','/checkout.js':'checkout.js','/panel.js':'panel.js'};
+const files = {'/':'checkout.html','/checkout':'checkout.html','/painel':'panel.html','/pdv':'pdv.html','/ticket':'ticket.html','/ticket.js':'ticket.js','/araras-operacao.css':'style.css','/checkout.js':'checkout.js','/panel.js':'panel.js','/araras-pedido.js':'../../araras-pedido.js','/araras-pedido.css':'../../araras-pedido.css'};
 const siteRoot=process.env.ARARAS_LOCAL_SITE==='1'?realpathSync(join(root,'..')):null;
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.gif':'image/gif','.mp4':'video/mp4','.mp3':'audio/mpeg','.ogg':'audio/ogg','.woff2':'font/woff2','.glb':'model/gltf-binary','.json':'application/json','.wasm':'application/wasm'};
 function serveLocalSite(req,res,path){
@@ -57,7 +53,8 @@ CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, number INTEGER UNIQUE NO
 CREATE TABLE IF NOT EXISTS store (id INTEGER PRIMARY KEY CHECK(id=1), accepting INTEGER NOT NULL CHECK(accepting IN (0,1)), changed_at TEXT);
 INSERT OR IGNORE INTO store VALUES (1,0,NULL);
 CREATE TABLE IF NOT EXISTS channels (mode TEXT PRIMARY KEY CHECK(mode IN ('pickup','delivery')), enabled INTEGER NOT NULL CHECK(enabled IN (0,1)));
-INSERT OR IGNORE INTO channels VALUES ('pickup',0),('delivery',0);`);
+INSERT OR IGNORE INTO channels VALUES ('pickup',0),('delivery',0);
+CREATE TABLE IF NOT EXISTS channel_changes (id INTEGER PRIMARY KEY, channel TEXT NOT NULL, enabled INTEGER NOT NULL, actor TEXT NOT NULL, changed_at TEXT NOT NULL);`);
 function all(){return db.prepare('SELECT payload FROM orders ORDER BY number').all().map(x=>JSON.parse(x.payload));}
 let orders=[];
 function tx(fn){
@@ -91,33 +88,71 @@ function permit(req) {
   const a=Buffer.from(req.headers.authorization||'');
   return a.length===basic.length&&timingSafeEqual(a,basic);
 }
-function safeCheckout(input, staff=false) {
-  const {key,mode,zone,lines}=input;
+function orderKey(key){
   if(typeof key!=='string'||!(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(key)))throw fail(400,'Pedido sem identificador.');
+  return key.toLowerCase();
+}
+const signature=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+function receipt(order){
+  return {id:order.id,total:order.details.total,paymentStatus:'nao_cobrado',status:order.status};
+}
+function getQuote(input, staff=false){
+  const {mode,lines}=input;
   if(!(staff?['table','counter']:['pickup','delivery']).includes(mode))throw fail(400,'Canal de pedido inválido.');
   if(mode==='table'&&!(typeof input.card==='string'&&Object.hasOwn(cards,input.card)))throw fail(400,'Selecione um cartão de comanda de teste.');
-  if(!Array.isArray(lines)||!lines.length||lines.length>catalog.length)throw fail(400,'Escolha pelo menos um item.');
+  if(!Array.isArray(lines)||!lines.length||lines.length>30)throw fail(400,'Escolha de 1 a 30 combinações de itens.');
   const seen=new Set();
+  const quantities=new Map();
   const items=lines.map(row=>{
     const item=catalog.find(p=>p.id===row?.id);
-    if(!item||seen.has(item.id)||!Number.isInteger(row.qty)||row.qty<1||row.qty>20)throw fail(400,'Item ou quantidade inválida.');
-    seen.add(item.id);return {id:item.id,name:item.name,qty:row.qty,cents:item.cents};
-  }).sort((a,b)=>a.id.localeCompare(b.id));
-  if(mode==='delivery' && !(typeof zone==='string' && Object.hasOwn(zones,zone)))throw fail(400,'Escolha uma zona fictícia.');
-  const subtotal=items.reduce((sum,item)=>sum+item.qty*item.cents,0);
-  const fee=mode==='delivery'?zones[zone].cents:0;
-  const details={mode,zone:mode==='delivery'?zone:null,destination:mode==='delivery'?zones[zone].name:mode==='table'?cards[input.card]:mode==='counter'?'Balcão':'Retirada no Araras',card:mode==='table'?input.card:null,items,subtotal,fee,total:subtotal+fee};
-  const old=orders.find(o=>o.key===key);
-  if(old){
-    if(JSON.stringify(old.details)!==JSON.stringify(details))throw fail(409,'O identificador já pertence a outro pedido.');
-    return [200,{id:old.id,total:old.details.total}];
+    if(!item||!Number.isInteger(row.qty)||row.qty<1||row.qty>20)throw fail(400,'Item ou quantidade inválida.');
+    const variantId=row.variant??item.variants[0]?.id??null;
+    const variant=item.variants.find(option=>option.id===variantId);
+    if(variantId!==null&&!variant)throw fail(400,'Variante inválida para '+item.name+'.');
+    const requested=row.addons??[];
+    if(!Array.isArray(requested)||requested.length>item.addons.length||new Set(requested).size!==requested.length)throw fail(400,'Adicionais inválidos.');
+    const addons=item.addons.filter(option=>requested.includes(option.id));
+    if(addons.length!==requested.length)throw fail(400,'Adicional inválido para '+item.name+'.');
+    const combination=JSON.stringify([item.id,variantId,addons.map(option=>option.id)]);
+    if(seen.has(combination))throw fail(400,'Some a quantidade dos itens com as mesmas opções.');
+    seen.add(combination);
+    quantities.set(item.id,(quantities.get(item.id)||0)+row.qty);
+    if(quantities.get(item.id)>20)throw fail(400,'Limite de 20 unidades por item.');
+    return {id:item.id,name:item.name,qty:row.qty,cents:item.cents+(variant?.cents??0)+addons.reduce((sum,option)=>sum+option.cents,0),variant:variant??null,addons};
+  }).sort((a,b)=>a.id.localeCompare(b.id)||(a.variant?.id??'').localeCompare(b.variant?.id??'')||a.addons.map(option=>option.id).join().localeCompare(b.addons.map(option=>option.id).join()));
+  let address=null, zone=null;
+  if(mode==='delivery'){
+    const cep=typeof input.address?.cep==='string'?input.address.cep.trim().replace('-',''):'';
+    const number=typeof input.address?.number==='string'?input.address.number.trim():'';
+    if(!/^\d{8}$/.test(cep)||!/^\d{1,5}$/.test(number))throw fail(400,'Informe um CEP de teste e um número.');
+    zone=Object.values(zones).find(entry=>entry.cep===cep);
+    if(!zone)throw fail(422,'Esse CEP está fora da área de teste.');
+    address={cep,number};
   }
+  const subtotal=items.reduce((sum,item)=>sum+item.qty*item.cents,0);
+  const fee=zone?.cents??0;
+  const details={mode,address,destination:zone?zone.street+', '+address.number:mode==='table'?cards[input.card]:mode==='counter'?'Balcão':'Retirada no Araras',card:mode==='table'?input.card:null,items,subtotal,fee,total:subtotal+fee,minutes:zone?.minutes??(mode==='pickup'?pickupMinutes:null)};
+  return {details,quantities,quote:signature(details)};
+}
+function checkAvailability(mode,quantities,staff){
   if(!staff&&!storeStatus().channels[mode])throw fail(409,'Pedidos online fechados no momento.');
-  for(const item of items)if(item.qty>available(item.id))throw fail(409,'Estoque insuficiente: '+item.name+'.');
+  for(const [id,qty] of quantities)if(qty>available(id))throw fail(409,'Estoque insuficiente: '+catalog.find(item=>item.id===id).name+'.');
+}
+function safeCheckout(input, staff=false) {
+  const key=orderKey(input.key);
+  const {details,quantities,quote}=getQuote(input,staff);
+  const old=orders.find(o=>o.key===key&&(staff?['table','counter']:['pickup','delivery']).includes(o.details.mode));
+  if(old){
+    if(signature(old.details)!==quote)throw fail(409,'O identificador já pertence a outro pedido.');
+    return [200,receipt(old)];
+  }
+  if(orders.some(o=>o.key===key))throw fail(409,'O identificador já pertence a outro pedido.');
+  checkAvailability(details.mode,quantities,staff);
+  if(!staff&&input.quote!==quote)throw fail(409,'Revise o total e o prazo atualizados antes de enviar.');
   const id='AR-'+String((orders.at(-1)?.number??0)+1).padStart(4,'0');
   const now=new Date().toISOString();
   const order={id,number:(orders.at(-1)?.number??0)+1, key,details,status:'novo',history:[{status:'novo',at:now}],createdAt:now};
-  insert(order);return [201,{id,total:details.total}];
+  insert(order);return [201,receipt(order)];
 }
 const steps = ['novo','preparo','pronto','concluido'];
 const server=http.createServer(async(req,res)=>{
@@ -142,8 +177,24 @@ const server=http.createServer(async(req,res)=>{
       return json(res,200,tx(()=>{
         if(input.channel)db.prepare('UPDATE channels SET enabled=? WHERE mode=?').run(Number(input.enabled),input.channel);
         else db.prepare('UPDATE channels SET enabled=?').run(Number(input.enabled));
-        db.prepare('UPDATE store SET changed_at=? WHERE id=1').run(new Date().toISOString());return storeStatus();
+        const changedAt=new Date().toISOString();
+        db.prepare('UPDATE store SET changed_at=? WHERE id=1').run(changedAt);
+        db.prepare('INSERT INTO channel_changes(channel,enabled,actor,changed_at) VALUES (?,?,?,?)').run(input.channel??'both',Number(input.enabled),'araras',changedAt);
+        return storeStatus();
       }));
+    }
+    if(req.method==='POST'&&path==='/api/cotacao'){
+      const {details,quantities,quote}=getQuote(await read(req));
+      orders=all();
+      checkAvailability(details.mode,quantities,false);
+      const {subtotal,fee,total,minutes}=details;
+      return json(res,200,{subtotal,fee,total,minutes,quote});
+    }
+    if(req.method==='POST'&&path==='/api/pedidos/recibo'){
+      const key=orderKey((await read(req)).key);
+      const row=db.prepare("SELECT payload FROM orders WHERE idem=? AND json_extract(payload,'$.details.mode') IN ('pickup','delivery')").get(key);
+      if(!row)throw fail(404,'Pedido ainda não localizado.');
+      return json(res,200,receipt(JSON.parse(row.payload)));
     }
     if(req.method==='POST'&&path==='/api/pedidos'){const data=await read(req);return json(res,...tx(()=>safeCheckout(data)));}
     if(req.method==='POST'&&path==='/api/pdv'){const data=await read(req);return json(res,...tx(()=>safeCheckout(data,true)));}
@@ -171,7 +222,7 @@ const server=http.createServer(async(req,res)=>{
     if(req.method==='GET'&&Object.hasOwn(files,path)){
       const name=basename(files[path]);
       const type=name.endsWith('.html')?'text/html':name.endsWith('.js')?'text/javascript':'text/css';
-      res.writeHead(200,{'Content-Type':type+'; charset=utf-8'});return res.end(readFileSync(join(root,'public',name)));
+      res.writeHead(200,{'Content-Type':type+'; charset=utf-8'});return res.end(readFileSync(join(root,'public',files[path])));
     }
     return json(res,404,{error:'Página não encontrada.'});
   }catch(e){if(!e.status)console.error('Falha local:',e.code || e.name);if(!res.headersSent)return json(res,e.status||500,{error:e.status?e.message:'Não foi possível concluir. Tente novamente.'});res.end();}
