@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102b48">
+<title>Central Araras · Operação</title><link rel="stylesheet" href="/araras-operacao.css"></head>
+<body class="ops">
+<div class="ops-shell">
+  <aside class="ops-sidebar">
+    <a class="ops-brand" href="/painel">Araras<span>Operação</span></a>
+    <nav class="ops-nav" id="ops-nav" aria-label="Navegação da operação">
+      <a href="#pedidos" aria-current="page">Pedidos <span id="ops-nav-count"></span></a>
+      <a href="#mesas">Mesas</a>
+      <a href="#historico">Histórico</a>
+      <a href="#estoque">Estoque</a>
+    </nav>
+    <div class="ops-aside-foot"><span>Ambiente de teste</span><a href="/caixa">Abrir comandas</a></div>
+  </aside>
+  <main class="ops-main">
+    <header class="ops-heading">
+      <div><p class="ops-context">Araras Bar · Araxá</p><h1 id="ops-title">Central de operações</h1></div>
+      <div class="ops-sync"><span id="ops-live">Conectando</span><button id="refresh" type="button">Atualizar</button></div>
+    </header>
+    <div id="ops-channels" class="ops-channels" aria-label="Canais de venda">
+      <article><div><h2>Delivery</h2><p id="delivery-state">Consultando…</p></div><button id="storeToggle" type="button" disabled>Abrir delivery</button></article>
+      <article><div><h2>Retirada</h2><p id="pickup-state">Consultando…</p></div><button id="pickupToggle" type="button" disabled>Abrir retirada</button></article>
+    </div>
+    <p id="message" role="status" class="ops-message"></p>
+    <section id="ops-pedidos" aria-labelledby="queue-heading">
+      <div class="ops-stats" aria-label="Resumo da operação">
+        <article><span>A autorizar</span><strong id="ops-new">–</strong></article>
+        <article><span>Em andamento</span><strong id="ops-active">–</strong></article>
+        <article><span>Mesas ocupadas</span><strong id="ops-tables-stat">–</strong><a href="#mesas">Ver salão</a></article>
+      </div>
+      <div class="ops-toolbar">
+        <div><h2 id="queue-heading">Fila de pedidos</h2><p id="queue-count"></p></div>
+        <div class="ops-filters">
+          <label>Buscar pedido <input id="order-search" type="search" placeholder="Ex. AR-0001"></label>
+          <label>Canal <select id="filter"><option value="">Todos</option><option value="delivery">Delivery</option><option value="pickup">Retirada</option><option value="counter">Balcão</option></select></label>
+        </div>
+      </div>
+      <div id="ops-stages" class="ops-stage-picker" aria-label="Etapa dos pedidos"></div>
+      <div id="queue" class="ops-board"></div>
+    </section>
+    <section id="ops-mesas" aria-labelledby="ops-room-title" hidden>
+      <div class="ops-toolbar"><div><h2 id="ops-room-title">Salão</h2><p id="ops-room-count"></p></div><a class="ops-link" href="/caixa">Abrir comandas</a></div>
+      <div id="ops-room-grid" class="ops-tables"></div>
+    </section>
+    <section id="ops-historico" aria-labelledby="history-heading" hidden>
+      <div class="ops-toolbar"><div><h2 id="history-heading">Pedidos encerrados</h2><p id="history-count"></p></div><a class="ops-link" href="/caixa#room-history">Comandas do salão</a></div>
+      <div id="history" class="ops-history"></div>
+    </section>
+    <section id="ops-estoque" aria-labelledby="ops-stock-title" hidden>
+      <div class="ops-toolbar"><div><h2 id="ops-stock-title">Disponibilidade de teste</h2><p>O saldo muda com vendas, cancelamentos e ajustes do salão.</p></div>
+      <label>Buscar produto <input id="stock-search" type="search" placeholder="Nome do produto"></label></div>
+      <div class="ops-stock" id="stockItems"></div>
+    </section>
+  </main>
+</div>
+<dialog id="ops-detail" class="ops-detail" aria-labelledby="ops-detail-title">
+  <div class="ops-detail-top"><h2 id="ops-detail-title"></h2><button id="ops-detail-close" type="button" aria-label="Fechar detalhe">Fechar</button></div>
+  <div id="ops-detail-body"></div>
+  <p id="ops-detail-message" role="status"></p>
+</dialog>
+<script type="module" src="/panel.js"></script></body></html>

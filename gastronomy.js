@@ -582,6 +582,7 @@ featureButtons.forEach((button,index)=>{
  button.onclick=()=>showFeature(index);
 });
 showFeature(0);
+document.querySelector('[data-event-planner]')?.addEventListener('click',()=>showFeature(2));
 
 updateSelection();
 dialog.querySelector('.close-album').onclick=()=>dialog.close();

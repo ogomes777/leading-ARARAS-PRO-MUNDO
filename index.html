@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" href="assets/portal-ambient-poster.jpg" fetchpriority="high"><meta name="araras-mode" content="public-preview"><meta name="theme-color" content="#124c85"><title>Araras — O bar que voa alto</title><meta name="description" content="Conheça o Araras Bar, explore nosso cardápio e descubra os sabores de Minas em Araxá."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="footer.css"><link rel="stylesheet" href="geo.css"><link rel="stylesheet" href="opening.css?v=cantos-5"><link rel="stylesheet" href="portal-intro.css?v=jogo-3&v=abertura-nitida-4"><link rel="stylesheet" href="menu.css?v=1"><link rel="stylesheet" href="cuisine.css?v=1"><link rel="stylesheet" href="gastronomy.css?v=album-38"><link rel="stylesheet" href="house.css?v=album-38"><link rel="stylesheet" href="wine-cellar.css?v=album-38"><link rel="stylesheet" href="passage-gallery.css?v=iphone-1"><link rel="stylesheet" href="araras-refinos.css?v=5"></head><body>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" href="assets/portal-ambient-poster.jpg" fetchpriority="high"><meta name="araras-mode" content="public-preview"><meta name="theme-color" content="#124c85"><title>Araras — O bar que voa alto</title><meta name="description" content="Conheça o Araras Bar, explore nosso cardápio e descubra os sabores de Minas em Araxá."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="footer.css"><link rel="stylesheet" href="geo.css"><link rel="stylesheet" href="opening.css?v=cantos-5"><link rel="stylesheet" href="portal-intro.css?v=jogo-3&v=abertura-nitida-4"><link rel="stylesheet" href="menu.css?v=1"><link rel="stylesheet" href="cuisine.css?v=1"><link rel="stylesheet" href="gastronomy.css?v=album-38"><link rel="stylesheet" href="araras-pedido.css"><link rel="stylesheet" href="house.css?v=album-38"><link rel="stylesheet" href="wine-cellar.css?v=album-38"><link rel="stylesheet" href="passage-gallery.css?v=iphone-1"><link rel="stylesheet" href="araras-refinos.css?v=5"></head><body>
 <main id="experience" data-scene="0"><header><div class="preferences"><div class="themes" aria-label="Tema"><button class="swatch blue" data-theme="blue" aria-label="Tema azul" aria-pressed="true"></button><button class="swatch yellow" data-theme="yellow" aria-label="Tema amarelo" aria-pressed="false"></button></div><div class="languages" aria-label="Idioma"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button></div></div><a class="logo" href="#inicio" aria-label="Araras início"><img src="assets/logo.svg" alt="Araras"></a><div class="utilities"><a class="nav-reserve" href="#reserva" aria-label="Faça sua reserva"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v6m8-6v6M4 11h16"/></svg><span>Reservar</span></a><button id="photoSearchToggle" class="icon-button" type="button" aria-label="Buscar minha foto" title="Buscar minha foto" aria-haspopup="dialog" aria-controls="passageSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5.5 5.5M8 10h4m-2-2v4"/></svg></button><button id="audioToggle" class="icon-button speaker" aria-label="Abrir Playlist Araras" aria-expanded="false" aria-controls="radio"><span class="speaker-meter" aria-hidden="true"><i></i><i></i><i></i></span></button><button id="menuToggle" class="icon-button" aria-label="Abrir menu" aria-expanded="false"><span class="menu-lines"></span></button></div></header>
 <div class="rsv-quick" id="rsv-quick" role="dialog" aria-modal="false" aria-labelledby="rsv-quick-title" hidden>
   <div class="rsv-quick-top"><h2 id="rsv-quick-title">Reserve sua <em>mesa</em></h2><button type="button" class="rsv-quick-close" aria-label="Fechar reserva">×</button></div>
@@ -17,6 +17,9 @@
       <p class="passage-quote">Os melhores momentos são colecionados aqui.</p>
       <div class="passage-shade" aria-hidden="true"></div>
     </div>
+    <nav class="ar-atalhos" aria-label="Acesso rápido">
+      <a href="#cardapio">Cardápio</a><a href="#delivery">Pedir</a><a href="#experiencias-araras" data-event-planner>Eventos</a>
+    </nav>
     <a class="opening-continue" href="#voo" aria-label="Continuar para o voo"><span aria-hidden="true"></span></a>
     <dialog class="passage-viewer" aria-label="Fotografia da galeria">
       <div class="passage-viewer-dim" aria-hidden="true"></div>
@@ -87,10 +90,65 @@
       <p class="menu-dish-description"></p>
       <span class="canastra" hidden>CANASTRA</span>
       <div class="menu-dish-version" hidden></div>
+      <div id="pedido-cardapio"><a class="ar-pedido-link" href="#delivery">Pedir para entrega ou retirada ↓</a></div>
     </div>
   </article>
   <div class="menu-album" aria-label="Álbum de porções"></div>
-</section><script id="gastronomy-data" type="application/json">
+</section>
+<section id="delivery" class="ar-pedido-section" aria-labelledby="ar-pedido-title">
+  <div class="ar-pedido-hero">
+    <picture class="ar-pedido-hero-media" aria-hidden="true">
+      <source media="(max-width:660px)" srcset="/assets/gastronomy/foto-picanha-640.avif">
+      <img src="/assets/gastronomy/foto-picanha-1120.avif" alt="" width="1120" height="630" loading="lazy" decoding="async">
+    </picture>
+    <div class="ar-pedido-hero-inner">
+      <p class="ar-pedido-eyebrow">Do Araras pra sua mesa</p>
+      <h2 id="ar-pedido-title">Delivery <em>Araras.</em></h2>
+      <p id="pedido-estado" role="status">Consultando o atendimento…</p>
+      <p class="ar-pedido-piloto">Prévia de pedido · valores de referência</p>
+    </div>
+  </div>
+  <div class="ar-pedido-store">
+    <div class="ar-pedido-toolbar" id="pedido-filtros" hidden>
+      <nav id="pedido-categorias" aria-label="Categorias do delivery"></nav>
+      <label class="ar-pedido-busca" for="pedido-busca"><span>Buscar item</span><input id="pedido-busca" type="search" placeholder="Ex. parmegiana, picanha"></label>
+    </div>
+    <div class="ar-pedido-layout">
+      <div id="pedido-produtos" class="ar-pedido-produtos"></div>
+      <aside class="ar-pedido-sidebar" id="pedido-sacola-fixa" aria-label="Resumo da sacola" hidden>
+        <h3>Sua sacola</h3>
+        <p id="pedido-resumo"></p>
+        <button id="abrir-sacola" type="button" aria-haspopup="dialog">Ver sacola</button>
+      </aside>
+    </div>
+    <p id="pedido-mensagem" class="ar-pedido-mensagem" role="status"></p>
+  </div>
+</section>
+<dialog id="araras-sacola" class="ar-pedido-dialog" aria-labelledby="ar-sacola-title">
+  <form id="ar-pedido-form">
+    <div class="ar-pedido-bar"><h2 id="ar-sacola-title">Sua sacola</h2><button id="fechar-sacola" type="button" aria-label="Fechar sacola ou produto">Fechar</button></div>
+    <fieldset id="pedido-opcoes" hidden></fieldset>
+    <div id="pedido-checkout">
+      <div id="pedido-itens"></div>
+      <label for="pedido-modo">Como quer receber?</label>
+      <select id="pedido-modo" name="mode"><option value="pickup">Retirar no Araras</option><option value="delivery">Receber por delivery</option></select>
+      <fieldset id="pedido-area" hidden>
+        <legend>Endereço de teste</legend>
+        <p>Use o CEP 00000-001 ou 00000-002 e um número fictício.</p>
+        <label for="pedido-cep">CEP</label><input id="pedido-cep" name="cep" inputmode="numeric" maxlength="9" autocomplete="off">
+        <label for="pedido-numero">Número</label><input id="pedido-numero" name="number" inputmode="numeric" maxlength="5" autocomplete="off">
+      </fieldset>
+      <dl><div><dt>Subtotal</dt><dd id="pedido-subtotal"></dd></div><div><dt>Entrega</dt><dd id="pedido-taxa"></dd></div><div><dt>Total</dt><dd id="pedido-total"></dd></div></dl>
+      <p id="pedido-prazo"></p>
+      <p id="pedido-aviso" role="status"></p>
+      <button id="pedido-recibo" type="button" hidden>Conferir envio anterior</button>
+      <button id="pedido-revisar" type="button" disabled>Revisar total e prazo</button>
+      <button id="pedido-enviar" type="submit" disabled>Enviar pedido de teste</button>
+      <p class="ar-pedido-nota">Use dados fictícios. Ambiente sem cobrança ou entrega real.</p>
+    </div>
+  </form>
+</dialog>
+<script id="gastronomy-data" type="application/json">
 {
   "foods": [
     "Traíra Desossada",
@@ -1561,4 +1619,4 @@
 <dialog id="flightDialog" class="flight-dialog"><div class="portal-intro" hidden><img class="portal-opening-poster" src="assets/portal-opening-poster.jpg" alt="" decoding="async" aria-hidden="true"><video id="portalIntroVideo" data-high-resolution="assets/portal-opening-4k.mp4" playsinline preload="none" poster="assets/portal-opening-poster.jpg" src="assets/portal-opening-new.mp4" aria-hidden="true"></video><button id="skipPortalIntro" type="button" hidden>Pular abertura</button></div><div class="flight-canvas" id="flightCanvas"><canvas id="vineScene" hidden aria-hidden="true"></canvas></div><div class="flight-top"><button id="closeFlight" aria-label="Sair da experiência"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6M13 8l4 4-4 4M8 12h13"/></svg></button></div><div class="flight-bottom" hidden><h3 id="flightPhase">Entre o céu e as parreiras.</h3><p data-tr="flightControl">Role, arraste a linha ou toque para seguir o voo.</p><input type="range" min="0" max="100" value="0" id="flightProgress" aria-label="Avanço do percurso"><button id="continueFlight" data-tr="continueFlight">Seguir voo</button></div><div class="flight-story" aria-live="polite"></div><div class="flight-facade" hidden><canvas id="facadeScene"></canvas></div><div class="flight-scroll" aria-label="Role para continuar" role="img"><i></i></div></dialog>
 <aside class="radio" id="radio" aria-label="Playlist Araras" hidden><div class="radio-top"><h2>Playlist Araras</h2><button type="button" class="icon close" aria-label="Fechar playlist">×</button></div><div class="wave" aria-hidden="true"></div><p class="number"></p><h3></h3><p class="artist"></p><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Progresso da faixa"><p class="note" aria-live="polite"></p><a class="source" target="_blank" rel="noopener noreferrer"></a><div class="slots" aria-label="Selecionar faixa"></div><div class="radio-controls"><button type="button" class="icon back" aria-label="Faixa anterior">‹</button><button type="button" class="play">Tocar</button><button type="button" class="icon next" aria-label="Próxima faixa">›</button></div><details class="radio-curation"><summary>Mais da curadoria</summary><div class="suggestions"></div></details><audio preload="none" crossorigin="anonymous"></audio></aside></main>
 <dialog id="menu"><div class="menu-top"><div class="languages" aria-label="Idioma"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button></div><img src="assets/logo.svg" alt="Araras"><button id="menuClose" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><nav><a href="#inicio" data-go="inicio" data-tr="navStart">Início</a><a href="#voo" data-go="voo" data-tr="navFlight">O voo</a><a href="#sabores" data-go="sabores" data-tr="navFlavors">Experiência gastronômica</a><a href="#drinks" data-go="drinks">Drinks autorais</a><a href="#cardapio" data-go="cardapio">Cardápio</a><a href="#vinhos" data-go="vinhos">Vinhos</a><a href="#premiacoes" data-go="premiacoes">Premiações</a><a href="#reserva" data-go="reserva">Reservar mesa</a><a href="#historia" data-go="historia" data-tr="navHistory">A nossa história</a><a href="#territorio" data-go="territorio" data-tr="navTerritory">Arte e território</a><a href="#equipe" data-go="equipe">Equipe</a><a href="#marca" data-go="marca" data-tr="navBrand">A marca</a><a href="#localizacao" data-go="localizacao" data-tr="navLocation">Como chegar</a><button id="menuSound" data-i18n="music">O som da casa</button></nav><div class="menu-bottom"><div class="themes" aria-label="Tema"><button data-theme="blue" style="--swatch:#124c85" aria-label="Tema azul" aria-pressed="true"></button><button data-theme="yellow" style="--swatch:#e8b323" aria-label="Tema amarelo" aria-pressed="false"></button></div><p data-i18n="slogan">O bar que voa alto.</p></div></dialog>
-<script src="app.js"></script><script src="landing.js?v=casa-7"></script><script src="footer.js"></script><script src="geo.js?v=origem-local-3"></script><script src="opening.js?v=ordem-2"></script><script src="passage-gallery.js?v=ordem-2"></script><script src="vine-flight.js?v=amanhecer-1"></script><script src="portal-intro.js?v=jogo-3"></script><script src="assets/three.js"></script><script src="flight-atmosphere.js?v=trilha-4"></script><script src="menu.js?v=1"></script><script src="cuisine.js?v=casa-7"></script><script src="gastronomy.js?v=refino-1"></script><script src="house.js?v=refino-1"></script><script src="reserva.js?v=1"></script></body></html>
+<script type="module" src="araras-pedido.js"></script><script src="app.js"></script><script src="landing.js?v=casa-7"></script><script src="footer.js"></script><script src="geo.js?v=origem-local-3"></script><script src="opening.js?v=ordem-2"></script><script src="passage-gallery.js?v=ordem-2"></script><script src="vine-flight.js?v=amanhecer-1"></script><script src="portal-intro.js?v=jogo-3"></script><script src="assets/three.js"></script><script src="flight-atmosphere.js?v=trilha-4"></script><script src="menu.js?v=1"></script><script src="cuisine.js?v=casa-7"></script><script src="gastronomy.js?v=refino-1"></script><script src="house.js?v=refino-1"></script><script src="reserva.js?v=1"></script></body></html>

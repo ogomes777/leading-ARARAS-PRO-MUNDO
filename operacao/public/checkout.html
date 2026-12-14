@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery Araras</title><link rel="stylesheet" href="/araras-operacao.css"><link rel="stylesheet" href="/araras-pedido.css"></head>
+<body><header><div class="shell head"><a class="brand" href="/">ARARAS<span>BAR • ARAXÁ</span></a><span class="badge">AMBIENTE DE TESTE</span></div></header>
+<main>
+<section id="delivery" class="ar-pedido-section" aria-labelledby="ar-pedido-title">
+  <div class="ar-pedido-hero">
+    <picture class="ar-pedido-hero-media" aria-hidden="true">
+      <source media="(max-width:660px)" srcset="/assets/gastronomy/foto-picanha-640.avif">
+      <img src="/assets/gastronomy/foto-picanha-1120.avif" alt="" width="1120" height="630" loading="lazy" decoding="async">
+    </picture>
+    <div class="ar-pedido-hero-inner">
+      <p class="ar-pedido-eyebrow">Do Araras pra sua mesa</p>
+      <h2 id="ar-pedido-title">Delivery <em>Araras.</em></h2>
+      <p id="pedido-estado" role="status">Consultando o atendimento…</p>
+      <p class="ar-pedido-piloto">Prévia de pedido · valores de referência</p>
+    </div>
+  </div>
+  <div class="ar-pedido-store">
+    <div class="ar-pedido-toolbar" id="pedido-filtros" hidden>
+      <nav id="pedido-categorias" aria-label="Categorias do delivery"></nav>
+      <label class="ar-pedido-busca" for="pedido-busca"><span>Buscar item</span><input id="pedido-busca" type="search" placeholder="Ex. parmegiana, picanha"></label>
+    </div>
+    <div class="ar-pedido-layout">
+      <div id="pedido-produtos" class="ar-pedido-produtos"></div>
+      <aside class="ar-pedido-sidebar" id="pedido-sacola-fixa" aria-label="Resumo da sacola" hidden>
+        <h3>Sua sacola</h3>
+        <p id="pedido-resumo"></p>
+        <button id="abrir-sacola" type="button" aria-haspopup="dialog">Ver sacola</button>
+      </aside>
+    </div>
+    <p id="pedido-mensagem" class="ar-pedido-mensagem" role="status"></p>
+  </div>
+</section>
+<dialog id="araras-sacola" class="ar-pedido-dialog" aria-labelledby="ar-sacola-title">
+  <form id="ar-pedido-form">
+    <div class="ar-pedido-bar"><h2 id="ar-sacola-title">Sua sacola</h2><button id="fechar-sacola" type="button" aria-label="Fechar sacola ou produto">Fechar</button></div>
+    <fieldset id="pedido-opcoes" hidden></fieldset>
+    <div id="pedido-checkout">
+      <div id="pedido-itens"></div>
+      <label for="pedido-modo">Como quer receber?</label>
+      <select id="pedido-modo" name="mode"><option value="pickup">Retirar no Araras</option><option value="delivery">Receber por delivery</option></select>
+      <fieldset id="pedido-area" hidden>
+        <legend>Endereço de teste</legend>
+        <p>Use o CEP 00000-001 ou 00000-002 e um número fictício.</p>
+        <label for="pedido-cep">CEP</label><input id="pedido-cep" name="cep" inputmode="numeric" maxlength="9" autocomplete="off">
+        <label for="pedido-numero">Número</label><input id="pedido-numero" name="number" inputmode="numeric" maxlength="5" autocomplete="off">
+      </fieldset>
+      <dl><div><dt>Subtotal</dt><dd id="pedido-subtotal"></dd></div><div><dt>Entrega</dt><dd id="pedido-taxa"></dd></div><div><dt>Total</dt><dd id="pedido-total"></dd></div></dl>
+      <p id="pedido-prazo"></p>
+      <p id="pedido-aviso" role="status"></p>
+      <button id="pedido-recibo" type="button" hidden>Conferir envio anterior</button>
+      <button id="pedido-revisar" type="button" disabled>Revisar total e prazo</button>
+      <button id="pedido-enviar" type="submit" disabled>Enviar pedido de teste</button>
+      <p class="ar-pedido-nota">Use dados fictícios. Ambiente sem cobrança ou entrega real.</p>
+    </div>
+  </form>
+</dialog>
+</main>
+<footer class="shell"><a href="/painel">Acesso da equipe →</a></footer>
+<script type="module" src="/araras-pedido.js"></script></body></html>
