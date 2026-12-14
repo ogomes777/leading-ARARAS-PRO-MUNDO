@@ -333,15 +333,21 @@ async function ready(identity){
   user=identity;
   if(location.pathname!==paths[user.role])history.replaceState(null,'',paths[user.role]);
   $('room-title').textContent=({garcom:'Salão',caixa:'Caixa Araras',gestor:'Gestão Araras'})[user.role];
-  $('identity').textContent=user.name+' · Conta de teste';
+  $('identity').textContent=user.preview?'Prévia local sem login':user.name+' · Conta de teste';
   $('room-login').hidden=true;$('room-app').hidden=false;
   $('room-nav').replaceChildren(action('Atualizar',()=>perform(async()=>{
     if(current){
       await showTab(await api(base+'/comandas/'+current.tab.id));
       status('Comanda atualizada.');
     } else await home();
-  })),action('Sair',()=>perform(async()=>{await api(base+'/sair',{});location.reload();})));
+  })));
+  if(user.role!=='garcom')$('room-nav').prepend(link('Central de operações','/painel'));
+  if(!user.preview)$('room-nav').append(action('Sair',()=>perform(async()=>{await api(base+'/sair',{});location.reload();})));
   await home();
+  const requested=new URLSearchParams(location.search).get('mesa');
+  const table=tables.find(item=>item.id===requested&&item.tab);
+  if(table&&user.role!=='garcom')await openTable(table);
+  if(location.hash==='#room-history'&&user.role!=='garcom')$('room-history').scrollIntoView();
 }
 $('table-search').oninput=drawTables;
 $('back-tables').onclick=()=>perform(home);
@@ -353,7 +359,14 @@ $('room-login').onsubmit=async event=>{
   catch(error){$('login-status').textContent=error.message;}
   finally{form.querySelector('button').disabled=false;}
 };
-try{await ready(await api(base+'/sessao'));}catch(error){if(error.status!==401)$('login-status').textContent=error.message;}
+try{await ready(await api(base+'/sessao'));}
+catch(error){
+  if(!user)$('room-login').hidden=false;
+  if(error.status!==401){
+    if(user)status(error.message);
+    else $('login-status').textContent=error.message;
+  }
+}
 setInterval(()=>{
   if(user&&!current&&!busy&&!document.hidden){
     loadTables().catch(()=>{});

@@ -14,6 +14,18 @@ O usuário é `araras`; a senha está na janela do terminal. As duas opções
 começam fechadas em um banco novo. O piloto também pode ser aberto em
 http://127.0.0.1:4173/delivery, sem carregar a landing completa.
 
+## Central de operações
+
+Abra `/painel` no computador do caixa. O quadro separa novos pedidos,
+cozinha, saída e entregas em rota. Autorizar encaminha o pedido para a
+cozinha no sistema. Depois de marcar pronto, registre a saída com o
+entregador ou confirme a retirada no balcão. Os encerrados aparecem em
+Histórico, com as etapas registradas no detalhe do pedido.
+
+Os atalhos de Mesas e Estoque consultam o mesmo banco do garçom e do
+delivery. A aba Estoque mostra disponibilidade. Os ajustes continuam
+na conta de Gestão. Os botões Delivery e Retirada agem independentemente.
+
 1. Abra apenas retirada. No cardápio, selecione Linguiça Mineira, adicione à
    sacola e revise o prazo. Confirme o pedido e confira a fila no painel.
 2. Abra delivery. Adicione Parmegiana de Filé de Tilápia, escolha o tamanho,
@@ -55,6 +67,10 @@ A tela atualiza os códigos e estados de entrega e retirada e a ocupação das m
 
 ## Testar salão, caixa e gestão
 
+- A prévia do caixa sem login pode rodar num segundo processo com
+  `ARARAS_CAIXA_PREVIEW=1`, outra porta e o mesmo `ARARAS_DEMO_DATA` de teste.
+  Abra `/caixa` nesse segundo endereço local. O modo só escuta em
+  `127.0.0.1` e mantém os lançamentos de teste identificados como `caixa-local`.
 - Abra [Garçom](http://127.0.0.1:4173/garcom), [Caixa](http://127.0.0.1:4173/caixa) e [Gestão](http://127.0.0.1:4173/gestao). As contas `pedro`, `flavio` e `gestao` e as senhas geradas aparecem no terminal. Use abas em perfis ou navegadores separados para testar os papéis simultaneamente. A grade de 01 a 60 é de teste.
 - Com Pedro, abra a mesa 02. No caixa ela aparece **Ocupada**. Lance uma picanha, um Lion de Maracujá e uma cerveja. Abra as vias de cozinha, balcão e caixa e confira o conteúdo de cada uma. **Registrar impressão de teste** só registra a simulação. Uma nova rodada cria vias só para os itens daquela rodada.
 - Com Flávio, registre um Pix fictício parcial. A mesa continua ocupada e o fechamento fica indisponível. Registre o saldo por cartão ou dinheiro, feche a comanda e confira que a mesa fica **Livre** e a venda vai para o histórico. Uma nova abertura começa uma comanda vazia.

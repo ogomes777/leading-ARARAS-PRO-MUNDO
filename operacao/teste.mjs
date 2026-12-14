@@ -20,7 +20,7 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
   async function start(extra={}){
     proc=spawn(process.execPath,['server.mjs'],{cwd:new URL('.',import.meta.url),env:{...process.env,PORT:String(port),ARARAS_DEMO_DATA:dir,ARARAS_DEMO_PASSWORD:password,ARARAS_DEMO_PEDRO_PASSWORD:password,ARARAS_DEMO_FLAVIO_PASSWORD:password,ARARAS_DEMO_GESTAO_PASSWORD:password,...extra},stdio:['ignore','pipe','pipe']});
     const timeout=setTimeout(()=>proc.kill(),6000);
-    try{const [chunk]=await Promise.race([once(proc.stdout,'data'),once(proc,'exit')]);assert.match(String(chunk),/Checkout:/);}
+    try{const [chunk]=await Promise.race([once(proc.stdout,'data'),once(proc,'exit')]);assert.match(String(chunk),/Checkout:|Caixa de teste sem login:/);}
     finally{clearTimeout(timeout);}
   }
   async function stop(){if(!proc||proc.exitCode!==null||proc.signalCode!==null)return;const exit=once(proc,'exit');proc.kill();await exit;}
@@ -72,7 +72,10 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     const patch=(status,asStaff=true)=>req('/api/painel/AR-0001',{asStaff,data:{status}});
     assert.equal((await patch('preparo',false)).status,401);
     assert.equal((await patch('concluido')).status,409);
-    for(const s of ['preparo','pronto','concluido'])assert.equal((await patch(s)).status,200);
+    for(const s of ['preparo','pronto'])assert.equal((await patch(s)).status,200);
+    assert.equal((await patch('concluido')).status,409);
+    assert.equal((await patch('em_entrega')).status,200);
+    assert.equal((await patch('concluido')).status,200);
     assert.equal((await req('/api/painel/loja',{asStaff:true,data:{enabled:false}})).status,200);
     assert.equal((await req('/api/pedidos',{data:form})).status,200);
     assert.equal((await req('/api/pedidos/recibo',{data:{key:form.key}})).status,200);
@@ -81,7 +84,7 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     assert.deepEqual(await (await req('/api/status')).json(),{open:false,channels:{pickup:false,delivery:false}});
     const orders=await (await req('/api/painel',{asStaff:true})).json();
     assert.equal(orders.length,2);assert.equal(orders[1].status,'concluido');
-    assert.equal(orders[1].history.length,4);assert.equal(orders[0].details.fee,0);
+    assert.equal(orders[1].history.length,5);assert.equal(orders[0].details.fee,0);
     assert.equal(orders[0].details.address,null);
     assert.equal(orders[1].details.destination,'Rua de Teste A, 42');
     assert.equal(orders[1].details.items[0].variant.id,'sem-molho');
@@ -199,5 +202,20 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     const mealOrder={...meal,key:randomUUID(),quote:mealQuote.quote};
     assert.equal((await req('/api/loja/pedidos',{data:mealOrder})).status,201);
     assert.equal((await req('/api/loja/pedidos',{data:mealOrder})).status,200);
+    assert.equal((await req('/api/salao/sessao')).status,401);
+    await stop();await start({ARARAS_CAIXA_PREVIEW:'1',ARARAS_LOCAL_SITE:'1'});
+    assert.deepEqual(await result(room('/sessao',undefined,'')),{id:'caixa-local',name:'Prévia local',role:'caixa',preview:true});
+    assert.equal((await req('/caixa')).status,200);
+    assert.equal((await req('/painel')).status,200);
+    const dashboard=await result(req('/api/painel/visao'));
+    assert.equal(dashboard.totalTables,60);
+    assert.equal(dashboard.tables[1].occupied,true);
+    assert(dashboard.orders.some(order=>order.details.mode==='delivery'&&order.status==='novo'));
+    assert(dashboard.orders.every(order=>order.details.mode!=='table'&&!Object.hasOwn(order,'key')));
+    assert.equal((await req('/garcom')).status,404);
+    assert.equal((await req('/gestao')).status,404);
+    assert.equal((await req('/api/loja/catalogo')).status,404);
+    assert.equal((await req('/api/salao/login',{data:{user:'pedro',password}})).status,404);
+    assert.equal((await req('/api/painel/loja',{data:{enabled:false},from:'http://localhost:9'})).status,403);
   }finally{await stop();await rm(dir,{recursive:true,force:true});}
 });

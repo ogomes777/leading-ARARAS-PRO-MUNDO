@@ -2,7 +2,7 @@
   var by=function(id){return document.getElementById(id);};
   var el=function(tag,content){var item=document.createElement(tag);if(content)item.textContent=content;return item;};
   var status=by('tv-status');
-  var labels={novo:'Novos',preparo:'Em preparo',pronto:'Prontos'};
+  var labels={novo:'Novos',preparo:'Em preparo',pronto:'Prontos',em_entrega:'Em rota'};
   var prior='';
   function render(state){
     var serialized=JSON.stringify(state);

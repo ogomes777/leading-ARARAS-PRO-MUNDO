@@ -18,7 +18,7 @@ const ttl = 8 * 60 * 60;
 const sessionCookie = 'araras_operacao';
 const publicUser = (id, user) => ({id, name:user.name, role:user.role});
 
-export function roomRoutes({db, tx, all, save, makeOrder, available, fail, read, json, orderKey}) {
+export function roomRoutes({db, tx, all, save, makeOrder, available, fail, read, json, orderKey, cashierPreview=false}) {
   db.exec('PRAGMA foreign_keys=ON;');
   db.exec(
     'CREATE TABLE IF NOT EXISTS tabs (id TEXT PRIMARY KEY, table_id TEXT NOT NULL, opened_at TEXT NOT NULL, opened_by TEXT NOT NULL, closed_at TEXT, closed_by TEXT);' +
@@ -34,13 +34,18 @@ export function roomRoutes({db, tx, all, save, makeOrder, available, fail, read,
   const sessions = new Map();
   const readCookie = req => (req.headers.cookie || '').split(';').map(part=>part.trim()).find(part=>part.startsWith(sessionCookie+'='))?.slice(sessionCookie.length + 1);
   function staff(req, role) {
-    const token = readCookie(req);
-    const session = sessions.get(token);
-    if (!session || session.until <= Date.now()) {
-      sessions.delete(token);
-      throw fail(401, 'Entre com sua conta de teste.');
+    let user;
+    if(cashierPreview){
+      user={id:'caixa-local',name:'Prévia local',role:'caixa',preview:true};
+    }else{
+      const token=readCookie(req);
+      const session=sessions.get(token);
+      if(!session||session.until<=Date.now()){
+        sessions.delete(token);
+        throw fail(401,'Entre com sua conta de teste.');
+      }
+      user=session.user;
     }
-    const user = session.user;
     if (role === 'cashier' && user.role === 'garcom' || role === 'manager' && user.role !== 'gestor') {
       throw fail(403, 'Sua função não tem acesso a esta ação.');
     }

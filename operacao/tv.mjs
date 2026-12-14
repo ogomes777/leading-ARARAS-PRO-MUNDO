@@ -20,7 +20,7 @@ const tableNumber=/^AR-M(\d{2})$/;
 const activeOrders=db.prepare(
   "SELECT id,json_extract(payload,'$.details.mode') AS mode,json_extract(payload,'$.status') AS status FROM orders "+
   "WHERE json_extract(payload,'$.details.mode') IN ('pickup','delivery') "+
-  "AND json_extract(payload,'$.status') IN ('novo','preparo','pronto') ORDER BY number DESC LIMIT 36"
+  "AND json_extract(payload,'$.status') IN ('novo','preparo','pronto','em_entrega') ORDER BY number DESC LIMIT 36"
 );
 const openTables=db.prepare('SELECT table_id FROM tabs WHERE closed_at IS NULL ORDER BY table_id');
 const files=new Map([
