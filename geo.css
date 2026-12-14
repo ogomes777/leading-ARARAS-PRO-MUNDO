@@ -65,3 +65,10 @@
   color: var(--geo-ink);
   text-shadow: 0 1px 5px var(--geo-deep);
 }
+
+/* Keep practical links accessible without scrolling through the globe. */
+.geo-quick-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .55rem;margin:.75rem auto 0}
+.geo-quick-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .85rem;border:1px solid var(--geo-accent);border-radius:999px;background:var(--geo-deep);color:var(--geo-ink);font-size:.8rem;font-weight:700;text-decoration:none;pointer-events:auto}
+.geo-quick-links a:first-child{background:var(--geo-accent);color:var(--geo-deep)}
+.geo-quick-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.geo-quick-links a:focus-visible{outline:2px solid var(--geo-ink);outline-offset:3px}
