@@ -7,6 +7,7 @@
     <a class="ops-brand" href="/painel">Araras<span>Operação</span></a>
     <nav class="ops-nav" id="ops-nav" aria-label="Navegação da operação">
       <a href="#pedidos" aria-current="page">Pedidos <span id="ops-nav-count"></span></a>
+      <a href="#produtos">Produtos <span id="ops-paused-count"></span></a>
       <a href="#mesas">Mesas</a>
       <a href="#historico">Histórico</a>
       <a href="#estoque">Estoque</a>
@@ -46,6 +47,18 @@
     <section id="ops-historico" aria-labelledby="history-heading" hidden>
       <div class="ops-toolbar"><div><h2 id="history-heading">Pedidos encerrados</h2><p id="history-count"></p></div><a class="ops-link" href="/caixa#room-history">Comandas do salão</a></div>
       <div id="history" class="ops-history"></div>
+    </section>
+    <section id="ops-produtos" aria-labelledby="ops-products-title" hidden>
+      <div class="ops-toolbar">
+        <div><h2 id="ops-products-title">Produtos do delivery</h2>
+          <p>Pause a entrega de um item até reativá-lo. A retirada e o salão seguem disponíveis.</p>
+        </div>
+        <div class="ops-filters">
+          <label>Buscar produto <input id="product-search" type="search" placeholder="Ex. Coca-Cola"></label>
+          <label>Exibir <select id="product-filter"><option value="">Todos</option><option value="paused">Pausados</option></select></label>
+        </div>
+      </div>
+      <div class="ops-stock" id="productItems"></div>
     </section>
     <section id="ops-estoque" aria-labelledby="ops-stock-title" hidden>
       <div class="ops-toolbar"><div><h2 id="ops-stock-title">Disponibilidade de teste</h2><p>O saldo muda com vendas, cancelamentos e ajustes do salão.</p></div>

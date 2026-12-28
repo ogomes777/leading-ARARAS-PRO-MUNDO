@@ -65,7 +65,7 @@ const drinks = [
   pendingDrink('suco-maracuja-com-morango','Suco de Maracujá com Morango','Sucos',webp('delivery-suco-maracuja-com-morango'),'balcao'),
   pendingDrink('suco-frutas-vermelhas','Suco de Frutas Vermelhas','Sucos',webp('delivery-suco-frutas-vermelhas'),'balcao'),
   pendingDrink('agua-de-coco','Água de coco','Águas',null),
-  ...['Águas','Refrigerantes','Sucos em lata','Energéticos','Cervejas 600 ml','Long Necks'].flatMap(group =>
+  ...['Águas','Refrigerantes','Sucos em lata','Energéticos','Long Necks'].flatMap(group =>
     menu[group].filter(item=>item.thumb && item.name!=='Del Valle Pêssego').map(item=>{
       const id = item.name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
       const name = group==='Águas' && item.name.startsWith('Água mineral') ? item.name+' · 500 ml' : item.name;

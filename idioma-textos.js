@@ -77,6 +77,8 @@ Escolher|Choose|Elegir
 Escolher tamanho|Choose size|Elegir tamaño
 Opções em revisão|Options under review|Opciones en revisión
 Esgotado|Sold out|Agotado
+Só retirada|Pickup only|Solo recogida
+Entrega pausada|Delivery paused|Entrega pausada
 Nenhum item encontrado.|No items found.|No se encontraron productos.
 Sacola|Bag|Bolsa
 Sua sacola|Your bag|Tu bolsa

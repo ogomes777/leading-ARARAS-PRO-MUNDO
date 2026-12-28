@@ -19,6 +19,7 @@ const basic = Buffer.from('Basic ' + Buffer.from('araras:' + password).toString(
 const storeDir = process.env.ARARAS_DEMO_DATA || join(root, 'dados-teste');
 const storeFile = join(storeDir, 'pedidos.sqlite');
 const stockCatalog = new Map([...deliveryCatalog,...roomCatalog].map(item=>[item.id,item]));
+const deliveryItems = new Map(deliveryCatalog.map(item=>[item.id,item]));
 process.umask(0o077);
 function available(id){
   const adjusted=db.prepare('SELECT COALESCE(SUM(delta),0) AS units FROM stock_changes WHERE sku=?').get(id).units;
@@ -77,7 +78,16 @@ CREATE TABLE IF NOT EXISTS store (id INTEGER PRIMARY KEY CHECK(id=1), accepting 
 INSERT OR IGNORE INTO store VALUES (1,0,NULL);
 CREATE TABLE IF NOT EXISTS channels (mode TEXT PRIMARY KEY CHECK(mode IN ('pickup','delivery')), enabled INTEGER NOT NULL CHECK(enabled IN (0,1)));
 INSERT OR IGNORE INTO channels VALUES ('pickup',0),('delivery',0);
-CREATE TABLE IF NOT EXISTS channel_changes (id INTEGER PRIMARY KEY, channel TEXT NOT NULL, enabled INTEGER NOT NULL, actor TEXT NOT NULL, changed_at TEXT NOT NULL);`);
+CREATE TABLE IF NOT EXISTS channel_changes (id INTEGER PRIMARY KEY, channel TEXT NOT NULL, enabled INTEGER NOT NULL, actor TEXT NOT NULL, changed_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS delivery_pauses (sku TEXT PRIMARY KEY, actor TEXT NOT NULL, changed_at TEXT NOT NULL);`);
+const pausedDelivery = db.prepare('SELECT sku FROM delivery_pauses');
+const deliveryPaused = db.prepare('SELECT 1 FROM delivery_pauses WHERE sku=?');
+function deliveryAvailability(){
+  const paused=new Set(pausedDelivery.all().map(row=>row.sku));
+  return deliveryCatalog.map(({stock,...item})=>({
+    ...item,available:item.pending?0:available(item.id),deliveryPaused:paused.has(item.id)
+  }));
+}
 function all(){return db.prepare('SELECT payload FROM orders ORDER BY number').all().map(x=>JSON.parse(x.payload));}
 let orders=[];
 function tx(fn){
@@ -167,7 +177,10 @@ function getQuote(input, staff=false, products=staff?roomCatalog:catalog){
 }
 function checkAvailability(mode,quantities,staff){
   if(!staff&&!storeStatus().channels[mode])throw fail(409,'Pedidos online fechados no momento.');
-  for(const [id,qty] of quantities)if(qty>available(id))throw fail(409,'Estoque insuficiente: '+stockCatalog.get(id).name+'.');
+  for(const [id,qty] of quantities){
+    if(mode==='delivery'&&deliveryPaused.get(id))throw fail(409,'Entrega pausada para '+deliveryItems.get(id).name+'.');
+    if(qty>available(id))throw fail(409,'Estoque insuficiente: '+stockCatalog.get(id).name+'.');
+  }
 }
 function safeCheckout(input, staff=false, products) {
   const key=orderKey(input.key);
@@ -188,7 +201,7 @@ function safeCheckout(input, staff=false, products) {
 const steps = ['novo','preparo','pronto','concluido'];
 const room=roomRoutes({db,tx,all,save,makeOrder:safeCheckout,available,fail,read,json,orderKey,cashierPreview});
 const cashierPages=new Set(['/caixa','/painel','/ticket','/via','/ticket.js','/panel.js','/salao.js','/via.js','/araras-operacao.css']);
-const cashierApis=new Set(['/api/salao/sessao','/api/salao/mesas','/api/salao/catalogo','/api/salao/historico','/api/painel','/api/painel/loja','/api/painel/estoque','/api/painel/visao']);
+const cashierApis=new Set(['/api/salao/sessao','/api/salao/mesas','/api/salao/catalogo','/api/salao/historico','/api/painel','/api/painel/loja','/api/painel/estoque','/api/painel/visao','/api/painel/produtos']);
 const cashierResource=/^\/api\/(?:painel\/AR-\d{4,}|salao\/(?:mesas\/AR-M\d{2}\/abrir|comandas\/[a-f0-9-]{36}(?:\/(?:pagamentos|fechar|cancelar))?|vias\/[a-f0-9-]{36}))$/;
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
@@ -237,7 +250,14 @@ const server=http.createServer(async(req,res)=>{
     }
     if(req.method==='GET'&&path==='/api/catalogo')return json(res,200,{catalog:catalog.map(p=>({...p,available:available(p.id)})),zones,cards,open:storeStatus().open,channels:storeStatus().channels});
     if(req.method==='GET'&&path==='/api/loja/catalogo'){
-      return json(res,200,{catalog:deliveryCatalog.map(({stock,...p})=>({...p,available:p.pending?0:available(p.id)})),channels:storeStatus().channels});
+      return json(res,200,{catalog:deliveryAvailability(),channels:storeStatus().channels});
+    }
+    if(req.method==='POST'&&path==='/api/painel/produtos'){
+      const {id,paused}=await read(req);
+      if(!deliveryItems.has(id)||typeof paused!=='boolean')throw fail(400,'Produto ou disponibilidade inválida.');
+      if(paused)db.prepare('INSERT OR IGNORE INTO delivery_pauses(sku,actor,changed_at) VALUES (?,?,?)').run(id,actor,new Date().toISOString());
+      else db.prepare('DELETE FROM delivery_pauses WHERE sku=?').run(id);
+      return json(res,200,{id,paused});
     }
     if(req.method==='GET'&&path==='/api/status'){const {open,channels}=storeStatus();return json(res,200,{open,channels});}
     if(req.method==='GET'&&path==='/api/painel/loja')return json(res,200,storeStatus());
@@ -285,6 +305,10 @@ const server=http.createServer(async(req,res)=>{
       return json(res,200,{
         store:storeStatus(),occupied:openTables.size,totalTables:tables.length,tables,
         orders:[...active,...closed].map(({key,...order})=>order),
+        products:deliveryAvailability().map(item=>({
+          id:item.id,name:item.displayName||item.name,group:item.category||item.group,
+          paused:item.deliveryPaused,available:item.available,pending:!!item.pending,cents:item.cents
+        })),
         stock:[...stockCatalog.values()].filter(item=>!item.pending).map(item=>({id:item.id,name:item.name,available:available(item.id)}))
       });
     }

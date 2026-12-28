@@ -86,6 +86,9 @@
 .ops-history-row>span{font-size:.77rem;color:var(--ops-muted)}
 .ops-stock-row{grid-template-columns:1fr auto}
 .ops-stock-row[data-empty=true] strong{color:#8c312a}
+.ops-product-row small{display:block;color:var(--ops-muted);margin-top:.2rem}
+.ops-product-row[data-paused=true] small{color:#8c312a}
+.ops-product-row button{min-width:88px}
 .ops-detail{width:min(36rem,calc(100% - 1.3rem));max-height:calc(100dvh - 1.3rem);padding:1.05rem;border:1px solid var(--ops-line);border-radius:.62rem;background:var(--ops-paper);color:var(--ops-ink)}
 .ops-detail::backdrop{background:#102944a8}
 .ops-detail h3{margin:.8rem 0 .4rem;font-size:1rem}

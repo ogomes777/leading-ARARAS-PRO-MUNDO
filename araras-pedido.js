@@ -263,11 +263,18 @@ function renderProducts() {
       if(product.group==='Bebidas')row.classList.add('ar-pedido-bebida');
       const copy=element('div');
       const price=product.cents === null ? 'Preço a confirmar' : (product.starting||product.variantRequired?'A partir de ':'')+brl(product.cents);
-      const choose=button(product.variantRequired?'Escolher tamanho':'Escolher',()=>pick(product),'Escolher '+(product.displayName || product.name));
+      const choose=button(product.deliveryPaused?'Só retirada':product.variantRequired?'Escolher tamanho':'Escolher',()=>{
+        if(product.deliveryPaused && mode.value==='delivery'){
+          mode.value='pickup';
+          mode.dispatchEvent(new Event('change'));
+        }
+        pick(product);
+      },'Escolher '+(product.displayName || product.name));
       choose.className='ar-pedido-escolher';
       const state=product.pending?'Opções em revisão':product.available<1?'Esgotado':null;
       copy.append(element('h3',product.displayName || product.name),element('strong',price));
-      if (product.cents !== null) copy.append(state?element('small',state):choose);
+      if(product.deliveryPaused && state)copy.append(element('small','Entrega pausada'));
+      else if (product.cents !== null) copy.append(state?element('small',state):choose);
       const photo=element('div');photo.className='ar-pedido-foto';
       if(product.image){
         const image=element('img');image.alt='';image.src='/'+product.image;image.loading='lazy';image.decoding='async';
@@ -307,14 +314,15 @@ function renderCart() {
   let subtotal = 0;
   const rows = [...cart.values()].map(line => {
     const product = products.get(line.id);
-    const available = product && countProduct(line.id) <= product.available;
+    const paused = mode.value==='delivery' && product?.deliveryPaused;
+    const available = product && !paused && countProduct(line.id) <= product.available;
     valid &&= Boolean(available);
     const label = product?.displayName || product?.name || 'Item indisponível';
     const row = element('div');
     row.className = 'ar-pedido-row';
     const description = element('div');
     description.className = 'ar-pedido-item-text';
-    description.append(element('strong', label + (available ? '' : ' · indisponível')));
+    description.append(element('strong', label + (paused?' · Entrega pausada':available?'':' · indisponível')));
     if (product) {
       subtotal += linePrice(product, line) * line.qty;
       const flavor = product.variants.find(option => option.id === line.variant)?.name;
@@ -343,13 +351,14 @@ function renderCart() {
     const less = button('−', () => updateLine(line, line.qty - 1), 'Remover uma unidade de ' + label);
     less.disabled = busy;
     const more = button('+', () => updateLine(line, line.qty + 1), 'Adicionar uma unidade de ' + label);
-    more.disabled = busy || !product || countProduct(line.id) >= limitFor(product);
+    more.disabled = busy || !available || countProduct(line.id) >= limitFor(product);
     controls.append(less, element('span', line.qty), more);
     row.append(description, controls);
     return row;
   });
   by('pedido-itens').replaceChildren(...(rows.length ? rows : [element('p', 'Sua sacola está vazia.')]));
   by('pedido-resumo').textContent = count || '';
+  if(!valid && quote)clearQuote();
   open.setAttribute('aria-label', count ? 'Abrir sacola, ' + count + (count === 1 ? ' item' : ' itens') : 'Abrir sacola vazia');
   const delivery = mode.value === 'delivery';
   by('pedido-area').hidden = !delivery;
@@ -413,12 +422,13 @@ async function refreshCatalog() {
     by('pedido-estado').textContent = loaded
       ? 'Entrega ' + (channels.delivery ? 'aberta' : 'fechada') + ' · Retirada ' + (channels.pickup ? 'aberta' : 'fechada')
       : 'Pedidos pelo site indisponíveis no momento. Você ainda pode conferir o cardápio.';
-    if(!options.hidden||document.activeElement?.closest('#pedido-itens')){
+    const nextVersion=JSON.stringify([...products]);
+    const changed=catalogVersion!==nextVersion;
+    if(!options.hidden||(!changed&&document.activeElement?.closest('#pedido-itens'))){
       review.disabled ||= !channels[mode.value];
       send.disabled ||= !channels[mode.value];
     }else renderCart();
-    const nextVersion=JSON.stringify([...products]);
-    if(catalogVersion!==nextVersion){catalogVersion=nextVersion;renderProducts();}
+    if(changed){catalogVersion=nextVersion;renderProducts();}
   }
 }
 function showReceipt(result) {
@@ -454,6 +464,7 @@ review.onclick = async () => {
   } finally {
     busy = false;
     renderCart();
+    if(!quote)refreshCatalog();
   }
 };
 recover.onclick = async () => {
