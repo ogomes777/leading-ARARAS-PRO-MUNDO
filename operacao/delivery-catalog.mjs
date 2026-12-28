@@ -48,25 +48,31 @@ const pilotCatalog = [
   menuItem('contra-completo','Contra-filé Completo',15600,'Seleção do bairro','Contra-filé na chapa com os acompanhamentos da versão completa.',webp('contra-file-completo'),{menuName:'Contra Filé Completo',source:'pdv'}),
   menuItem('contra-simples','Contra-filé Simples',10400,'Seleção do bairro','Contra-filé simples na chapa.',webp('contra-file-simples'),{menuName:'Contra Filé Simples',source:'pdv'}),
   ...[
-    ['maracuja','Maracujá'],
-    ['morango','Morango'],
-    ['acerola','Acerola'],
-    ['amora','Amora']
-  ].map(([id,fruit])=>menuItem('suco-'+id,'Suco de '+fruit+' · 500 ml',1600,'Bebidas','Suco natural.',
+    ['maracuja','Maracujá · 500 ml',1600],
+    ['morango','Morango · 500 ml',1600],
+    ['acerola','Acerola · 500 ml',1600],
+    ['amora','Amora · 500 ml',1600],
+    ['frutas-vermelhas','Frutas Vermelhas',1600],
+    ['maracuja-com-morango','Maracujá com Morango',2000]
+  ].map(([id,fruit,cents])=>menuItem('suco-'+id,'Suco de '+fruit,cents,'Bebidas','Suco natural.',
     webp('delivery-suco-'+id),{station:'balcao',category:'Sucos',detailImage:'assets/menu-acervo/delivery-suco-'+id+'-820.webp'})),
-  menuItem('del-valle-pessego','Del Valle Pêssego · 290 ml',700,'Bebidas','Suco de pêssego em lata.',
-    menu['Sucos em lata'].find(item=>item.name==='Del Valle Pêssego').thumb,{station:'caixa',category:'Sucos em lata'})
+  ...menu['Sucos em lata'].map(({name,thumb,src})=>{
+    const flavor=name.replace('Del Valle ','');
+    const key=flavor.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+    const id=key==='pessego'?'del-valle-pessego':'delivery-del-valle-'+key;
+    return menuItem(id,name+' · 290 ml',700,'Bebidas','Suco em lata.',thumb,{
+      station:'caixa',category:'Sucos em lata',detailImage:src
+    });
+  })
 ];
 
 // A carta do salão fornece as fotos. O preço de entrega precisa de aprovação própria.
 const pendingDrink = (id, name, category, image, station='caixa') =>
   menuItem(id,name,null,'Bebidas',category,image,{category,station,pending:true,stock:0,source:'cardapio'});
 const drinks = [
-  pendingDrink('suco-maracuja-com-morango','Suco de Maracujá com Morango','Sucos',webp('delivery-suco-maracuja-com-morango'),'balcao'),
-  pendingDrink('suco-frutas-vermelhas','Suco de Frutas Vermelhas','Sucos',webp('delivery-suco-frutas-vermelhas'),'balcao'),
   pendingDrink('agua-de-coco','Água de coco','Águas',null),
-  ...['Águas','Refrigerantes','Sucos em lata','Energéticos','Long Necks'].flatMap(group =>
-    menu[group].filter(item=>item.thumb && item.name!=='Del Valle Pêssego').map(item=>{
+  ...['Águas','Refrigerantes','Energéticos','Long Necks'].flatMap(group =>
+    menu[group].filter(item=>item.thumb).map(item=>{
       const id = item.name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
       const name = group==='Águas' && item.name.startsWith('Água mineral') ? item.name+' · 500 ml' : item.name;
       return pendingDrink('delivery-'+id,name,group,item.thumb);

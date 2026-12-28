@@ -218,6 +218,15 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     assert.equal((await req('/api/loja/cotacao',{data:{mode:'pickup',lines:[{id:cola.id,qty:1}]}})).status,409);
     const juice=await result(req('/api/loja/cotacao',{data:{mode:'pickup',lines:[{id:'suco-acerola',qty:2}]}}));
     assert.equal(juice.total,3200);
+    const blends=await result(req('/api/loja/cotacao',{data:{mode:'pickup',lines:[
+      {id:'suco-frutas-vermelhas',qty:1},{id:'suco-maracuja-com-morango',qty:1}
+    ]}}));
+    assert.equal(blends.total,3600);
+    const cans=drinks.filter(item=>item.category==='Sucos em lata');
+    assert.equal(cans.length,4);
+    assert(cans.every(item=>item.cents===700&&item.available>0));
+    const cannedQuote=await result(req('/api/loja/cotacao',{data:{mode:'pickup',lines:cans.map(({id})=>({id,qty:1}))}}));
+    assert.equal(cannedQuote.total,2800);
     const pendingPortion=portions.find(item=>item.cents===null);
     assert.equal(pendingPortion.available,0);
     assert.equal((await req('/api/loja/cotacao',{data:{mode:'pickup',lines:[{id:pendingPortion.id,qty:1}]}})).status,409);
