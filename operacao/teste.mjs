@@ -204,9 +204,11 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     const drinks=shop.catalog.filter(item=>item.group==='Bebidas');
     assert.equal(new Set(shop.catalog.map(item=>item.id)).size,shop.catalog.length);
     assert.equal(drinks.filter(item=>item.category==='Sucos'&&item.image?.includes('delivery-suco-')).length,6);
-    assert.equal(drinks.filter(item=>item.category==='Uísques'&&item.image).length,8);
+    const doses = menuData.menu.Doses;
+    assert(doses.find(item=>item.name==='Jack Daniel’s')?.src);
+    assert(!drinks.some(item=>doses.some(dose=>dose.name===item.name)));
     assert.equal((await req('/'+drinks.find(item=>item.id==='suco-acerola').image)).status,200);
-    assert.equal((await req('/'+drinks.find(item=>item.name==='Jack Daniel’s').image)).status,200);
+    assert.equal((await req('/api/loja/cotacao',{data:{mode:'pickup',lines:[{id:'delivery-jack-daniel-s',qty:1}]}})).status,400);
     const cola=drinks.find(item=>item.name==='Coca-Cola');
     assert.equal(cola.cents,null);
     assert.equal(cola.available,0);

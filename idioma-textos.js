@@ -179,7 +179,6 @@ Suco de Frutas Vermelhas|Mixed berry juice|Zumo de frutos rojos
 Suco natural.|Fresh juice.|Zumo natural.
 Suco de pêssego em lata.|Canned peach juice.|Zumo de melocotón en lata.
 Água de coco|Coconut water|Agua de coco
-Uísques|Whiskies|Whiskies
 Del Valle Pêssego|Del Valle Peach|Del Valle Melocotón
 Del Valle Goiaba|Del Valle Guava|Del Valle Guayaba
 Del Valle Uva|Del Valle Grape|Del Valle Uva
