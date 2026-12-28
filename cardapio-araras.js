@@ -1034,6 +1034,7 @@ export default {
     "Long Necks": [
       {
         "name": "Heineken Long Neck",
+        "cents": 1300,
         "thumb": "assets/menu-acervo/cervejas-heineken-330ml-250.webp",
         "src": "assets/menu-acervo/cervejas-heineken-330ml-820.webp",
         "width": 469,
@@ -1041,6 +1042,7 @@ export default {
       },
       {
         "name": "Corona",
+        "cents": 1300,
         "thumb": "assets/menu-acervo/cervejas-corona-long-neck-330ml-250.webp",
         "src": "assets/menu-acervo/cervejas-corona-long-neck-330ml-820.webp",
         "width": 111,
@@ -1048,6 +1050,7 @@ export default {
       },
       {
         "name": "Corona Zero",
+        "cents": 1300,
         "thumb": "assets/menu-acervo/cervejas-corona-long-neck-zero-330ml-250.webp",
         "src": "assets/menu-acervo/cervejas-corona-long-neck-zero-330ml-820.webp",
         "width": 109,
@@ -1055,6 +1058,7 @@ export default {
       },
       {
         "name": "Stella Pure Gold",
+        "cents": 1300,
         "thumb": "assets/menu-acervo/cervejas-stella-pure-gold-330ml-250.webp",
         "src": "assets/menu-acervo/cervejas-stella-pure-gold-330ml-820.webp",
         "width": 391,
@@ -1064,6 +1068,7 @@ export default {
     "Refrigerantes": [
       {
         "name": "Coca-Cola",
+        "cents": 650,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-coca-cola-310ml-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-coca-cola-310ml-820.webp",
         "width": 156,
@@ -1071,6 +1076,7 @@ export default {
       },
       {
         "name": "Coca-Cola Zero",
+        "cents": 650,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-coca-cola-zero-310ml-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-coca-cola-zero-310ml-820.webp",
         "width": 166,
@@ -1078,6 +1084,7 @@ export default {
       },
       {
         "name": "Fanta Laranja",
+        "cents": 650,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-fanta-laranja-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-fanta-laranja-820.webp",
         "width": 315,
@@ -1085,6 +1092,7 @@ export default {
       },
       {
         "name": "Fanta Uva",
+        "cents": 650,
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-fanta-uva-820.webp",
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-fanta-uva-250.webp",
         "width": 587,
@@ -1092,6 +1100,7 @@ export default {
       },
       {
         "name": "Schweppes Citrus",
+        "cents": 650,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-schweppes-citrus-310ml-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-schweppes-citrus-310ml-820.webp",
         "width": 762,
@@ -1099,6 +1108,7 @@ export default {
       },
       {
         "name": "FYS Limão Siciliano",
+        "cents": 650,
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-fys-limao-820.webp",
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-fys-limao-250.webp",
         "width": 751,
@@ -1106,6 +1116,7 @@ export default {
       },
       {
         "name": "Guaraná Antarctica",
+        "cents": 650,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-guarana-antarctica-350ml-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-guarana-antarctica-350ml-820.webp",
         "width": 201,
@@ -1189,6 +1200,7 @@ export default {
     "Energéticos": [
       {
         "name": "Monster Energy",
+        "cents": 1300,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-monster-energy-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-monster-energy-820.webp",
         "width": 876,
@@ -1196,6 +1208,7 @@ export default {
       },
       {
         "name": "Monster Zero Açúcar",
+        "cents": 1300,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-monster-zero-acucar-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-monster-zero-acucar-820.webp",
         "width": 178,
@@ -1203,6 +1216,7 @@ export default {
       },
       {
         "name": "Red Bull",
+        "cents": 1500,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-redbull-310ml-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-redbull-310ml-820.webp",
         "width": 148,
@@ -1212,6 +1226,7 @@ export default {
     "Águas": [
       {
         "name": "Água mineral sem gás",
+        "cents": 550,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-agua-mineral-500ml-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-agua-mineral-500ml-820.webp",
         "width": 138,
@@ -1219,6 +1234,7 @@ export default {
       },
       {
         "name": "Água mineral com gás",
+        "cents": 550,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-agua-com-gas-500ml-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-agua-com-gas-500ml-820.webp",
         "width": 147,
@@ -1226,6 +1242,7 @@ export default {
       },
       {
         "name": "H2OH! Limão",
+        "cents": 700,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-h2o-limao-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-h2o-limao-820.webp",
         "width": 84,
@@ -1233,6 +1250,7 @@ export default {
       },
       {
         "name": "H2OH! Limoneto",
+        "cents": 700,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-h2o-limoneto-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-h2o-limoneto-820.webp",
         "width": 87,

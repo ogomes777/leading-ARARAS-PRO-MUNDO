@@ -181,7 +181,8 @@ function drawProducts(){
     const info=el('div');
     const state=item.cents===null?'Preço a confirmar':item.pending?'Opções em revisão':item.available?'Disponível':'Esgotado';
     const status=item.paused ? 'Pausado'+(item.available?'':' · '+state) : state;
-    info.append(el('strong',item.name),el('small',item.group+' · '+status));
+    const price=item.cents===null?'':money.format(item.cents/100)+' · ';
+    info.append(el('strong',item.name),el('small',item.group+' · '+price+status));
     const control=button(item.paused?'Reativar':'Pausar',()=>operate(async()=>{
       await request('/api/painel/produtos',{id:item.id,paused:!item.paused});
       await load(true);

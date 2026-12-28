@@ -212,10 +212,22 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     assert(menuData.menu['Cervejas 600 ml'].some(item=>item.name==='Stella Artois'));
     assert.equal((await req('/'+drinks.find(item=>item.id==='suco-acerola').image)).status,200);
     assert.equal((await req('/api/loja/cotacao',{data:{mode:'pickup',lines:[{id:'delivery-jack-daniel-s',qty:1}]}})).status,400);
+    assert(!drinks.some(item=>item.id==='agua-de-coco'));
+    const prices = {
+      'Refrigerantes':[650,650,650,650,650,650,650],
+      'Energéticos':[1300,1300,1500],
+      'Long Necks':[1300,1300,1300,1300],
+      'Águas':[550,550,700,700]
+    };
+    for(const [group,expected] of Object.entries(prices)){
+      const items=drinks.filter(item=>item.category===group);
+      assert.deepEqual(items.map(item=>item.cents),expected);
+      assert.deepEqual(menuData.menu[group].map(item=>item.cents),expected);
+      assert(items.every(item=>item.available>0));
+    }
     const cola=drinks.find(item=>item.name==='Coca-Cola');
-    assert.equal(cola.cents,null);
-    assert.equal(cola.available,0);
-    assert.equal((await req('/api/loja/cotacao',{data:{mode:'pickup',lines:[{id:cola.id,qty:1}]}})).status,409);
+    const colaOrder={mode:'delivery',address:{cep:'00000-001',number:'18'},lines:[{id:cola.id,qty:2}]};
+    assert.equal((await result(req('/api/loja/cotacao',{data:colaOrder}))).subtotal,1300);
     const juice=await result(req('/api/loja/cotacao',{data:{mode:'pickup',lines:[{id:'suco-acerola',qty:2}]}}));
     assert.equal(juice.total,3200);
     const blends=await result(req('/api/loja/cotacao',{data:{mode:'pickup',lines:[
@@ -242,6 +254,7 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     assert.equal((await pause(cola.id,true,panelWaiter)).status,403);
     assert.equal((await pause('cerveja',true,panelCashier)).status,400);
     assert.equal((await pause(cola.id,true,panelCashier)).status,200);
+    assert.equal((await req('/api/loja/cotacao',{data:colaOrder})).status,409);
     assert.equal((await pause('parme-tilapia',true,panelManager)).status,200);
     assert.equal((await req('/api/loja/cotacao',{data:meal})).status,409);
     assert.equal((await req('/api/loja/pedidos',{data:mealOrder})).status,409);

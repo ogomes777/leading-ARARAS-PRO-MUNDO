@@ -82,6 +82,7 @@
 .menu-drink-copy {padding:10px 7px 5px;min-width:0}
 .drink-classification {display:block;margin-bottom:4px;color:#7e4b2b;font-size:10px;letter-spacing:.09em;text-transform:uppercase}
 .menu-drink-copy h4 {font:400 clamp(23px,4vw,37px)/1.05 var(--house-serif);overflow-wrap:anywhere;text-wrap:balance;margin:0 0 3px}
+.menu-drink-copy .beverage-price {display:block;color:#805415;font:600 1.05rem/1.4 system-ui,sans-serif;margin-top:5px}
 .menu-drink-item .menu-drink-copy p {color:#4c3b30;font-size:13px;line-height:1.45;margin-inline:auto;max-width:38ch}
 .menu-drink-copy .drink-options {margin-top:7px}
 .menu-drink-copy .drink-option {font-size:12px;min-height:40px;padding:4px 8px}

@@ -66,19 +66,16 @@ const pilotCatalog = [
   })
 ];
 
-// A carta do salão fornece as fotos. O preço de entrega precisa de aprovação própria.
-const pendingDrink = (id, name, category, image, station='caixa') =>
-  menuItem(id,name,null,'Bebidas',category,image,{category,station,pending:true,stock:0,source:'cardapio'});
-const drinks = [
-  pendingDrink('agua-de-coco','Água de coco','Águas',null),
-  ...['Águas','Refrigerantes','Energéticos','Long Necks'].flatMap(group =>
-    menu[group].filter(item=>item.thumb).map(item=>{
-      const id = item.name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
-      const name = group==='Águas' && item.name.startsWith('Água mineral') ? item.name+' · 500 ml' : item.name;
-      return pendingDrink('delivery-'+id,name,group,item.thumb);
-    })
-  )
-];
+// Somente as bebidas com preço aprovado para os dois cardápios.
+const drinks = ['Águas','Refrigerantes','Energéticos','Long Necks'].flatMap(group =>
+  menu[group].filter(item=>item.thumb && Number.isInteger(item.cents)).map(item=>{
+    const id = item.name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    const name = group==='Águas' && item.name.startsWith('Água mineral') ? item.name+' · 500 ml' : item.name;
+    return menuItem('delivery-'+id,name,item.cents,'Bebidas',group,item.thumb,{
+      category:group,station:'caixa',detailImage:item.src,source:'cardapio'
+    });
+  })
+);
 
 const pilotByName = new Map(pilotCatalog.map(item => [item.menuName || item.name, item]));
 pilotByName.set('Mandioca Palito Simples', pilotCatalog.find(item => item.id === 'mandioca-palito'));

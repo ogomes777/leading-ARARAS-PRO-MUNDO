@@ -180,7 +180,6 @@ Suco de Maracujá com Morango|Passion fruit and strawberry juice|Zumo de maracuy
 Suco de Frutas Vermelhas|Mixed berry juice|Zumo de frutos rojos
 Suco natural.|Fresh juice.|Zumo natural.
 Suco em lata.|Canned juice.|Zumo en lata.
-Água de coco|Coconut water|Agua de coco
 Del Valle Pêssego|Del Valle Peach|Del Valle Melocotón
 Del Valle Goiaba|Del Valle Guava|Del Valle Guayaba
 Del Valle Uva|Del Valle Grape|Del Valle Uva

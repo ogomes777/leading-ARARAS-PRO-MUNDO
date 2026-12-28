@@ -854,6 +854,7 @@ function drinkOptions(items,label,select){
  return options;
 }
 
+const beveragePrice=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 function drinkCard(drink){
  const card=document.createElement('article');
  card.className='menu-drink-item';
@@ -862,6 +863,7 @@ function drinkCard(drink){
  copy.className='menu-drink-copy';
  if(drink.label)copy.append(text('span',drink.label,'drink-classification'));
  copy.append(text('h4',drink.name));
+ if(Number.isInteger(drink.cents))copy.append(text('strong',beveragePrice.format(drink.cents/100),'beverage-price'));
  if(drink.story)copy.append(text('p',drink.story));
  if(drink.variants){
   const carousel=document.createElement('div');
