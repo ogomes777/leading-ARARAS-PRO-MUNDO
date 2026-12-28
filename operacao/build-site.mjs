@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('..',import.meta.url));
 const output = join(root,'dist');
 mkdirSync(output,{recursive:true});
 for (const name of readdirSync(root,{withFileTypes:true})) {
-  if(name.isFile() && /\.(css|js)$/.test(name.name)) copyFileSync(join(root,name.name),join(output,name.name));
+  if(name.isFile() && (/\.(css|js)$/.test(name.name) || name.name === 'ingresso.html')) copyFileSync(join(root,name.name),join(output,name.name));
 }
 const landing = readFileSync(join(root,'index.html'),'utf8');
 writeFileSync(join(output,'index.html'),landing.replace('<head>','<head><meta name="araras-checkout" content="closed">'));

@@ -1,3 +1,5 @@
+import { default as menuData } from './cardapio-araras.js';
+
 (() => {
  'use strict';
 
@@ -36,7 +38,7 @@
   return activate;
  }
 
- const houseDishes=new Map(JSON.parse($('#gastronomy-data').textContent).catalog.map(dish=>[dish.name,dish]));
+ const houseDishes=new Map(menuData.catalog.map(dish=>[dish.name,dish]));
  const winePairings=[
   [['Traíra Desossada','Anéis de Cebola'],'As borbulhas refrescam entre uma mordida e outra.'],
   [['Panceta Romeu e Julieta','Bolinho 4 Queijos'],'A doçura acompanha a goiabada e o queijo.'],

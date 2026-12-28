@@ -1,8 +1,10 @@
+import data from './cardapio-araras.js';
+
 (()=>{
 'use strict';
 const root=document.getElementById('ar-hvh'),journey=document.getElementById('sabores');if(!root||!journey)return;
 const experienceSection=document.getElementById('experiencias-araras');
-const data=JSON.parse(document.getElementById('gastronomy-data').textContent),{catalog,menu}=data,$=s=>root.querySelector(s),screen=$('.screen'),track=$('.horizontal'),vertical=$('.vertical'),rail=experienceSection.querySelector('.feature-rail'),sketch=$('.sketch'),drinkLayer=$('.drinks'),video=$('video'),dialog=experienceSection.querySelector('.album-dialog'),menuSection=document.getElementById('cardapio');
+const {catalog,menu}=data,$=s=>root.querySelector(s),screen=$('.screen'),track=$('.horizontal'),vertical=$('.vertical'),rail=experienceSection.querySelector('.feature-rail'),sketch=$('.sketch'),drinkLayer=$('.drinks'),video=$('video'),dialog=experienceSection.querySelector('.album-dialog'),menuSection=document.getElementById('cardapio');
 const dishesByName=new Map(catalog.map(item=>[item.name,item]));
 const foods=data.foods.map(name=>dishesByName.get(name));
 const drinksByName=new Map(Object.values(menu).flat().map(item=>[item.name,item]));
@@ -14,7 +16,16 @@ const eventDrinks=Object.entries(menu).filter(([name])=>name.startsWith('Drinks 
 const openDrinks=eventDrinks.map(drink=>({...drink,name:'Open · '+drink.name,unlimited:true}));
 const eventCatalog=[...catalog,...eventDrinks,...openDrinks];
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)};
-let p=0,target=0,width=1,height=1,hMax=1,vMax=1,origin=0,distance=12000,active=false,frame=0,last=0,videoTick=0,selected=0;const cuts=[],vCuts=[],panels=[];let hChildren=[],vChildren=[],segments=[];
+let p=0,target=0,width=1,height=1,hMax=1,vMax=1,origin=0,distance=12000,active=false,frame=0,last=0,selected=0;const cuts=[],vCuts=[],panels=[];let hChildren=[],vChildren=[],segments=[];
+let drawing=false;
+const drawingStart=.44, drawingReady=.495, drinksStart=.59;
+const drawingFrame=2;
+const facadeAnchor=journey.querySelector('#fachada');
+const bombomAnchor=document.createElement('span');
+bombomAnchor.id='bombom';
+bombomAnchor.className='gastro-anchor';
+bombomAnchor.setAttribute('aria-hidden','true');
+facadeAnchor.before(bombomAnchor);
 const text=(tag,value,cls)=>{const el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;return el};
 function loadPhoto(img,item,sizes='100vw'){
  if(item.srcset){img.sizes=sizes;img.srcset=item.srcset}
@@ -73,11 +84,13 @@ function story(item,category){
  return {copy,letters,start:0,last:0};
 }
 for(const dish of foods){
+ track.append(picture(dish));
+ if(!reduced&&dish===foods.at(-1))break;
  const el=document.createElement('section');
  el.className='cut';
  const copy=story(dish,dish.category);
  el.append(copy.copy);
- track.append(picture(dish),el);
+ track.append(el);
  cuts.push({...copy,el});
 }
 for(const drink of drinks){
@@ -99,8 +112,8 @@ for(const drink of drinks){
  vCuts.push({...copy,el});
 }
 const tableSelection=new Map();
-const actions=['Veja cada ângulo','Bartender Araras','Monte sua experiência'];
-const featureHeadings=['Veja cada <em>ângulo.</em>','Bartender <em>Araras.</em>','Monte sua <em>experiência.</em>'];
+const actions=['Veja cada ângulo','Bartender Araras'];
+const featureHeadings=['Veja cada <em>ângulo.</em>','Bartender <em>Araras.</em>'];
 
 function button(label,handler,cls='ag-action'){
  const el=text('button',label,cls);
@@ -521,7 +534,9 @@ function makeTableBuilder(body){
   card.setAttribute('aria-pressed','false');
   const image=photo(dishesByName.get(dishes[0][0]),true);
   image.alt='';
-  card.append(image,text('span',label));
+  const caption=text('span',label,'event-preset-caption');
+  if(position>2)caption.append(text('small',people+' pessoas'));
+  card.append(image,caption);
   return card;
  });
  starter.append(...presetCards);
@@ -557,7 +572,7 @@ function makeTableBuilder(body){
 for(const [index,label] of actions.entries()){
  const panel=document.createElement('section');
  panel.className='feature';
- panel.id='araras-experiencia-'+index;
+ panel.id=index===2?'monte-sua-experiencia':'araras-experiencia-'+index;
  panel.dataset.mode=index;
  panel.setAttribute('aria-label',label);
  const head=document.createElement('div');
@@ -570,8 +585,10 @@ for(const [index,label] of actions.entries()){
  panel.append(head,body);
  rail.append(panel);
  panels.push(panel);
- [makePreview,makeBartender,makeTableBuilder][index](body);
+ [makePreview,makeBartender][index](body);
 }
+const plannerBody=document.querySelector('#monte-sua-experiencia .planner-body');
+if(plannerBody)makeTableBuilder(plannerBody);
 const featureButtons=[...experienceSection.querySelectorAll('[data-feature]')];
 function showFeature(index){
  panels.forEach((panel,i)=>{panel.hidden=i!==index;panel.inert=i!==index;});
@@ -582,7 +599,6 @@ featureButtons.forEach((button,index)=>{
  button.onclick=()=>showFeature(index);
 });
 showFeature(0);
-document.querySelector('[data-event-planner]')?.addEventListener('click',()=>showFeature(2));
 
 updateSelection();
 dialog.querySelector('.close-album').onclick=()=>dialog.close();
@@ -602,7 +618,7 @@ const menuAlbum = menuSection.querySelector('.menu-album');
 const menuCards = new Map();
 const foodCategories = new Set(catalog.map(dish => dish.category));
 let currentMenuDish = null;
-const menuLink = ['#cardapio','#carta-drinks','#carta-bebidas','#vinhos','#drinks','#patrocinadores','#experiencias-araras'].includes(location.hash) ? location.hash : '';
+const menuLink = ['#cardapio','#carta-drinks','#carta-bebidas','#vinhos','#bombom','#fachada','#drinks','#patrocinadores','#experiencias-araras'].includes(location.hash) ? location.hash : '';
 let openingMenuFromLink = Boolean(menuLink);
 
 if (openingMenuFromLink) {
@@ -1206,34 +1222,41 @@ function draw(){
  if(reduced)return;
  p=scrollProgress(walked-openingDistance);
  drawOpening();
- const storyX=clamp(p/.44)*(hMax+width*.58);
- const x=Math.min(storyX,hMax);
- const y=clamp((p-.59)/.41)*vMax;
+ const entry=ease((p-drawingStart)/(drawingReady-drawingStart));
+ const x=clamp(p/drawingStart)*hMax+entry*width;
+ const y=clamp((p-drinksStart)/(1-drinksStart))*vMax;
+ const exit=ease((p-.525)/(drinksStart-.525));
  transform(track,-x,0);
- transform(sketch,0,(1-ease((p-.46)/.025))*100,'%');
- transform(drinkLayer,0,(1-ease((p-.555)/.03))*100,'%');
+ transform(sketch,(1-entry)*100,-exit*19,'%');
+ sketch.style.opacity=1-exit;
+ transform(drinkLayer,0,(1-exit)*32,'%');
+ drinkLayer.style.opacity=exit;
  transform(vertical,0,-y);
 
- renderTrack(hChildren,x,width,p<=.49&&active);
- renderTrack(vChildren,y,height,p>=.53&&active);
+ renderTrack(hChildren,x,width,p<drawingReady&&active);
+ renderTrack(vChildren,y,height,p>=.49&&active);
  for(const cut of cuts){
-  if(p<=.49&&cut.start<=x+width&&cut.end>=x)ink(cut,(storyX+width*.86-cut.start)/(width*.72));
+  if(p<drawingStart&&cut.start<=x+width&&cut.end>=x)ink(cut,(x+width*.86-cut.start)/(width*.72));
  }
  for(const cut of vCuts){
-  if(p>=.55&&cut.start<=y+height&&cut.start+height>=y)ink(cut,(y+height*.82-cut.start)/(height*.72));
+  if(p>=.49&&cut.start<=y+height&&cut.end>=y)ink(cut,(y+height*.82-cut.start)/(height*.72));
  }
- hide(sketch,p<.485||p>.585);
- hide(drinkLayer,p<.58);
+ hide(sketch,entry===0||exit===1);
+ hide(drinkLayer,exit===0);
 
  if(active&&p>.39&&video.preload==='none'){
   video.preload='auto';
   video.load();
  }
- if(p>=.485&&p<=.555&&Number.isFinite(video.duration)&&!video.seeking&&performance.now()-videoTick>100){
-  const time=clamp((p-.485)/.07)*Math.max(0,video.duration-.06);
-  if(Math.abs(video.currentTime-time)>.08){
-   video.currentTime=time;
-   videoTick=performance.now();
+ const showDrawing=active&&!document.hidden&&entry>0&&exit<1;
+ if(showDrawing!==drawing){
+  drawing=showDrawing;
+  if(drawing){
+   video.playbackRate=.8;
+   video.play().catch(()=>{if(drawing)video.controls=true});
+  }else{
+   video.pause();
+   if(video.readyState)video.currentTime=drawingFrame;
   }
  }
 }
@@ -1263,15 +1286,17 @@ function measure(){
  openingPictureHeight=matchMedia('(max-aspect-ratio:4/5)').matches?Math.min(height,width*9/16):height;
  openingProgress=-1;
  root.style.setProperty('--screen-height',height+'px');
- hMax=Math.max(1,track.scrollWidth-width);
+ hMax=Math.max(1,track.lastElementChild.offsetLeft);
  vMax=Math.max(1,vertical.scrollHeight-height);
  cuts.forEach(cut=>{cut.start=cut.el.offsetLeft;cut.end=cut.start+cut.el.offsetWidth});
- vCuts.forEach(cut=>cut.start=cut.el.offsetTop);
+ vCuts.forEach(cut=>{cut.start=cut.el.offsetTop;cut.end=cut.start+cut.el.offsetHeight});
  hChildren=[...track.children].map(el=>({el,start:el.offsetLeft,end:el.offsetLeft+el.offsetWidth}));
  vChildren=[...vertical.children].map(el=>({el,start:el.offsetTop,end:el.offsetTop+el.offsetHeight}));
  openingDistance=Math.min(1050,Math.round(height*1.3));
  let offset=0,start=0;
- segments=[[.44,(hMax+width*.58)*1.04],[.59,height*1.65],[1,vMax*.88]].map(([end,length])=>{
+ const portrait=width<height;
+ const verticalDistance=vMax*(portrait ? .58 : .70);
+ segments=[[drawingStart,hMax*1.04],[drinksStart,height*1.55],[1,verticalDistance]].map(([end,length])=>{
   const segment={start,end,offset,length};
   offset+=length;
   start=end;
@@ -1280,11 +1305,13 @@ function measure(){
  distance=openingDistance+offset;
  journey.style.height=(height+distance)+'px';
  origin=journey.getBoundingClientRect().top+scrollY-headerHeight;
- journey.querySelector('#drinks').style.top=pageOffset(.59)+'px';
+ bombomAnchor.style.top=pageOffset(drawingStart)+'px';
+ facadeAnchor.style.top=pageOffset(.51)+'px';
+ journey.querySelector('#drinks').style.top=facadeAnchor.style.top;
  const sausage=foods.findIndex(dish=>dish.name==='Linguiça Mineira');
  if(cuts[sausage]){
   const center=cuts[sausage].start+(cuts[sausage].el.offsetWidth-width)/2;
-  journey.querySelector('#canastra').style.top=pageOffset(center/(hMax+width*.58)*.44)+'px';
+  journey.querySelector('#canastra').style.top=pageOffset(center/hMax*drawingStart)+'px';
  }
  if(oldWidth>1&&(width!==oldWidth||height!==oldHeight)&&oldWalked>0&&oldWalked<oldDistance){
   const newWalked=oldWalked<oldOpening?oldWalked/oldOpening*openingDistance:pageOffset(oldProgress);
@@ -1305,7 +1332,10 @@ function tick(now){
  target=Math.max(0,Math.min(distance,scrollY-origin));
  const elapsed=last?Math.min(40,now-last):16;
  last=now;
- walked+=(target-walked)*(1-Math.exp(-elapsed/52));
+ const delta=(target-walked)*(1-Math.exp(-elapsed/(p>=drinksStart?36:52)));
+ // Keep the facade visible during a fast swipe, without slowing down the drinks.
+ const crossing=delta>0&&p<drinksStart&&walked+delta>pageOffset(drawingStart)&&target<distance;
+ walked+=crossing?Math.min(delta,height*elapsed/460):delta;
  if(Math.abs(walked-target)<.4)walked=target;
  draw();
  if(walked!==target)frame=requestAnimationFrame(tick);
@@ -1317,7 +1347,7 @@ function wake(){
 
 function go(progress){
  if(reduced){
-  (progress>=.59?drinkLayer:journey).scrollIntoView({behavior:'instant'});
+  (progress>=drinksStart?drinkLayer:journey).scrollIntoView({behavior:'instant'});
   return;
  }
  scrollTo({top:Math.ceil(origin+pageOffset(clamp(progress))),behavior:'smooth'});
@@ -1327,6 +1357,8 @@ if(reduced){
  root.classList.add('linear');
  journey.classList.add('is-reduced');
  track.querySelector('.gastro-hero').before(title);
+ track.querySelector('.picture:last-of-type')?.prepend(bombomAnchor);
+ sketch.prepend(facadeAnchor);
  drinkLayer.prepend(journey.querySelector('#drinks'));
  cuts.find(cut=>cut.el.querySelector('.seal'))?.el.prepend(journey.querySelector('#canastra'));
  for(const el of [sketch,drinkLayer])hide(el,false);
@@ -1337,7 +1369,7 @@ if(reduced){
  new IntersectionObserver(([entry])=>{
   active=entry.isIntersecting;
   if(active){last=0;wake()}
-  else{cancelAnimationFrame(frame);frame=0;video.pause()}
+  else{cancelAnimationFrame(frame);frame=0;drawing=false;video.pause();if(video.readyState)video.currentTime=drawingFrame}
  },{rootMargin:'240px'}).observe(journey);
  const revealObserver=new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting)return;
@@ -1351,8 +1383,20 @@ if(reduced){
  addEventListener('scroll',wake,{passive:true});
  addEventListener('load',queueMeasure,{once:true});
  document.fonts.ready.then(queueMeasure);
- document.addEventListener('visibilitychange',()=>{last=0;wake()});
- video.addEventListener('loadedmetadata',draw);
+ document.addEventListener('visibilitychange',()=>{
+  last=0;
+  if(document.hidden){drawing=false;video.pause()}
+  else wake();
+ });
+ video.addEventListener('loadedmetadata',()=>{
+  video.currentTime=drawingFrame;
+  draw();
+ });
+ video.addEventListener('ended',()=>{
+  if(!drawing)return;
+  video.currentTime=drawingFrame;
+  video.play().catch(()=>{if(drawing)video.controls=true});
+ });
 }
 
 if(marquee){

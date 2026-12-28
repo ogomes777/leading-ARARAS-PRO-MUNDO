@@ -1,4 +1,7 @@
 
+import { translate } from './idioma.js';
+import { advanceRail, disableRail, enableRail, holdRail, reducedMotion } from './galerias.js';
+
 const by = id => document.getElementById(id);
 const dialog = by('araras-sacola');
 const form = by('ar-pedido-form');
@@ -26,6 +29,54 @@ let pending = null;
 let category = 'Tudo';
 let catalogVersion = '';
 const cart = new Map();
+const displayGroup = product => product.category || product.group;
+const deliveryInterval = 4000;
+const railSizes = new ResizeObserver(entries => {
+  for (const {target} of entries) {
+    target.previousElementSibling.querySelector('.ar-pedido-setas').hidden =
+      target.scrollWidth <= target.clientWidth + 4;
+  }
+});
+function railArrow(rail, direction, label) {
+  const arrow = button('', () => {
+    holdRail(rail, deliveryInterval);
+    advanceRail(rail, direction);
+  }, label);
+  arrow.className = 'ar-pedido-seta';
+  arrow.dataset.direction = direction;
+  return arrow;
+}
+
+const deliveryBanners = [
+  ['foto-picanha-1120.avif', 'Picanha do Araras, com mandioca e acompanhamentos'],
+  ['foto-linguica-1120.avif', 'Linguiça Mineira com queijo Canastra'],
+  ['foto-panceta-1120.avif', 'Panceta Romeu e Julieta com mandioca']
+];
+const banner = document.querySelector('.ar-pedido-banner-track');
+banner.replaceChildren(...deliveryBanners.map(([file, alt]) => {
+  const slide = element('figure');
+  const image = element('img');
+  image.src = '/assets/gastronomy/' + file;
+  image.alt = alt;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  slide.append(image);
+  return slide;
+}));
+const dots = [...banner.children].map((slide, index) => button('', () => {
+  holdRail(banner, deliveryInterval);
+  banner.scrollTo({ left: index * banner.clientWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+}, 'Ver destaque ' + (index + 1) + ' · ' + slide.querySelector('img').alt));
+document.querySelector('.ar-pedido-banner-nav').append(
+  railArrow(banner, -1, 'Destaque anterior'), ...dots, railArrow(banner, 1, 'Próximo destaque')
+);
+function updateBanner() {
+  const active = Math.round(banner.scrollLeft / banner.clientWidth) || 0;
+  dots.forEach((dot, index) => dot.setAttribute('aria-pressed', String(index === active)));
+}
+banner.addEventListener('scroll', updateBanner, { passive: true });
+updateBanner();
+if (dots.length > 1) enableRail(banner, deliveryInterval);
 
 try {
   const saved = JSON.parse(localStorage.getItem(cartKey) || '[]');
@@ -85,11 +136,10 @@ function updateLine(line, qty) {
   saveCart();
   clearQuote();
   renderCart();
-  renderCardapio();
 }
 function selectOptions(product, oldLine) {
   if (!dialog.open) dialog.showModal();
-  by('ar-sacola-title').textContent = product.name;
+  by('ar-sacola-title').textContent = product.displayName || product.name;
   by('pedido-checkout').hidden = true;
   const variant = element('select');
   variant.id = 'pedido-variante';
@@ -162,7 +212,8 @@ function selectOptions(product, oldLine) {
   for(const extra of extras)extra.input.onchange=price;
   options.replaceChildren();
   if(product.image){
-    const picture=element('img');picture.src='/'+product.image;picture.alt='';picture.className='ar-pedido-detalhe-foto';
+    const picture=element('img');picture.src='/'+(product.detailImage||product.image);picture.alt='';picture.className='ar-pedido-detalhe-foto';
+    if(product.group==='Bebidas')picture.classList.add('ar-pedido-bebida');
     options.append(picture);
   }
   options.append(element('p',product.note));
@@ -179,24 +230,9 @@ function pick(product) {
   if (busy || countProduct(product.id) >= limitFor(product)) return;
   selectOptions(product);
 }
-function renderCardapio() {
-  const hook = by('pedido-cardapio');
-  const name = by('menu-dish-name')?.textContent?.trim();
-  if (!hook || !name) return;
-  const link = element('a', 'Pedir para entrega ou retirada ↓');
-  link.className = 'ar-pedido-link';
-  link.href = '#delivery';
-  const product = [...products.values()].find(item => (item.menuName || item.name) === name);
-  if (!product || product.pending) return hook.replaceChildren(link);
-  const add = button('Pedir este prato · ' + brl(product.cents), () => {
-    pick(product);
-    if (!dialog.open) hook.querySelector('button')?.focus();
-  }, 'Adicionar ' + product.name + ' à sacola');
-  add.disabled = countProduct(product.id) >= limitFor(product);
-  hook.replaceChildren(add, button(open.textContent, launch), link);
-}
 function renderProducts() {
-  const groups = ['Tudo',...new Set([...products.values()].map(product=>product.group))];
+  const groups = ['Tudo',...new Set([...products.values()].map(item=>item.group))];
+  if(groups.includes('Bebidas'))groups.push('Sucos');
   by('pedido-filtros').hidden = !products.size;
   by('pedido-sacola-fixa').hidden = !products.size;
   by('pedido-categorias').replaceChildren(...groups.map(group=>{
@@ -210,30 +246,55 @@ function renderProducts() {
   }));
   const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const term=normalize(by('pedido-busca').value.trim());
-  const filtered=[...products.values()].filter(item=>(category==='Tudo'||category===item.group)&&normalize(item.name+' '+item.note).includes(term));
-  const sections=[...new Set(filtered.map(item=>item.group))].map(group=>{
+  const filtered=[...products.values()].filter(item=>{
+    const name=item.displayName || item.name;
+    const group=displayGroup(item);
+    const matches=category==='Tudo'||category===item.group||(category==='Sucos'&&group.startsWith('Sucos'));
+    return matches && normalize([name,item.note,group,translate(name),translate(item.note),translate(group)].join(' ')).includes(term);
+  });
+  const sections=[...new Set(filtered.map(displayGroup))].map(group=>{
     const section=element('section');
     const grid=element('div');grid.className='ar-pedido-grade';
-    for(const product of filtered.filter(item=>item.group===group)){
+    grid.tabIndex=0;
+    grid.setAttribute('aria-label',group);
+    if (!term) enableRail(grid, deliveryInterval);
+    for(const product of filtered.filter(item=>displayGroup(item)===group)){
       const row=element('article');
+      if(product.group==='Bebidas')row.classList.add('ar-pedido-bebida');
       const copy=element('div');
-      const price=(product.starting||product.variantRequired?'A partir de ':'')+brl(product.cents);
-      const choose=button(product.variantRequired?'Escolher tamanho':'Escolher',()=>pick(product),'Escolher '+product.name);
+      const price=product.cents === null ? 'Preço a confirmar' : (product.starting||product.variantRequired?'A partir de ':'')+brl(product.cents);
+      const choose=button(product.variantRequired?'Escolher tamanho':'Escolher',()=>pick(product),'Escolher '+(product.displayName || product.name));
       choose.className='ar-pedido-escolher';
       const state=product.pending?'Opções em revisão':product.available<1?'Esgotado':null;
-      copy.append(element('h3',product.name),element('p',product.note),element('strong',price),state?element('small',state):choose);
-      row.append(copy);
+      copy.append(element('h3',product.displayName || product.name),element('strong',price));
+      if (product.cents !== null) copy.append(state?element('small',state):choose);
+      const photo=element('div');photo.className='ar-pedido-foto';
       if(product.image){
         const image=element('img');image.alt='';image.src='/'+product.image;image.loading='lazy';image.decoding='async';
-        row.append(image);
-      }
+        photo.append(image);
+      }else photo.append(element('span','Foto em breve'));
+      row.append(photo,copy);
       grid.append(row);
     }
-    section.append(element('h3',group),grid);
+    const heading = element('div');
+    heading.className = 'ar-pedido-linha';
+    const arrows = element('div');
+    arrows.className = 'ar-pedido-setas';
+    arrows.hidden = true;
+    arrows.append(
+      railArrow(grid, -1, 'Voltar em ' + group),
+      railArrow(grid, 1, 'Avançar em ' + group)
+    );
+    heading.append(element('h3',group), arrows);
+    section.append(heading,grid);
+    railSizes.observe(grid);
     return section;
   });
+  for (const rail of by('pedido-produtos').querySelectorAll('.ar-pedido-grade')) {
+    railSizes.unobserve(rail);
+    disableRail(rail);
+  }
   by('pedido-produtos').replaceChildren(...(sections.length?sections:products.size?[element('p','Nenhum item encontrado.')]:[]));
-  renderCardapio();
 }
 function linePrice(product, line) {
   const variant = product.variants.find(option => option.id === line.variant);
@@ -242,14 +303,13 @@ function linePrice(product, line) {
 }
 function renderCart() {
   const count=[...cart.values()].reduce((sum,line)=>sum+line.qty,0);
-  open.textContent = count?'Ver sacola ('+count+')':'Ver sacola';
   let valid = cart.size > 0;
   let subtotal = 0;
   const rows = [...cart.values()].map(line => {
     const product = products.get(line.id);
     const available = product && countProduct(line.id) <= product.available;
     valid &&= Boolean(available);
-    const label = product?.name || 'Item indisponível';
+    const label = product?.displayName || product?.name || 'Item indisponível';
     const row = element('div');
     row.className = 'ar-pedido-row';
     const description = element('div');
@@ -289,7 +349,8 @@ function renderCart() {
     return row;
   });
   by('pedido-itens').replaceChildren(...(rows.length ? rows : [element('p', 'Sua sacola está vazia.')]));
-  by('pedido-resumo').textContent=count?count+(count===1?' unidade · ':' unidades · ')+brl(subtotal):'Escolha algo no cardápio.';
+  by('pedido-resumo').textContent = count || '';
+  open.setAttribute('aria-label', count ? 'Abrir sacola, ' + count + (count === 1 ? ' item' : ' itens') : 'Abrir sacola vazia');
   const delivery = mode.value === 'delivery';
   by('pedido-area').hidden = !delivery;
   for (const field of [cep, number]) {
@@ -433,8 +494,6 @@ form.onsubmit = async event => {
     refreshCatalog();
   }
 };
-const dish = by('menu-dish-name');
-if (dish) new MutationObserver(renderCardapio).observe(dish, {childList:true, subtree:true});
 renderCart();
 refreshCatalog();
 setInterval(() => { if (!document.hidden && !busy) refreshCatalog(); }, 12000);

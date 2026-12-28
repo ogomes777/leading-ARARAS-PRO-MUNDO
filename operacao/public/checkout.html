@@ -1,34 +1,34 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Delivery Araras</title><link rel="stylesheet" href="/araras-operacao.css"><link rel="stylesheet" href="/araras-pedido.css"></head>
-<body><header><div class="shell head"><a class="brand" href="/">ARARAS<span>BAR • ARAXÁ</span></a><span class="badge">AMBIENTE DE TESTE</span></div></header>
+<body><header><div class="shell head"><a class="brand" href="/">ARARAS<span>BAR • ARAXÁ</span></a><nav class="ar-pedido-idiomas" aria-label="Idioma"><button data-local-lang="pt" type="button">PT</button><button data-local-lang="en" type="button">EN</button><button data-local-lang="es" type="button">ES</button></nav></div></header>
 <main>
 <section id="delivery" class="ar-pedido-section" aria-labelledby="ar-pedido-title">
-  <div class="ar-pedido-hero">
-    <picture class="ar-pedido-hero-media" aria-hidden="true">
-      <source media="(max-width:660px)" srcset="/assets/gastronomy/foto-picanha-640.avif">
-      <img src="/assets/gastronomy/foto-picanha-1120.avif" alt="" width="1120" height="630" loading="lazy" decoding="async">
-    </picture>
-    <div class="ar-pedido-hero-inner">
-      <p class="ar-pedido-eyebrow">Do Araras pra sua mesa</p>
-      <h2 id="ar-pedido-title">Delivery <em>Araras.</em></h2>
-      <p id="pedido-estado" role="status">Consultando o atendimento…</p>
-      <p class="ar-pedido-piloto">Prévia de pedido · valores de referência</p>
-    </div>
+  <div class="ar-pedido-banners" aria-label="Destaques do delivery">
+    <div class="ar-pedido-banner-track" tabindex="0"></div>
+    <div class="ar-pedido-banner-nav" aria-label="Escolher destaque"></div>
   </div>
   <div class="ar-pedido-store">
-    <div class="ar-pedido-toolbar" id="pedido-filtros" hidden>
-      <nav id="pedido-categorias" aria-label="Categorias do delivery"></nav>
-      <label class="ar-pedido-busca" for="pedido-busca"><span>Buscar item</span><input id="pedido-busca" type="search" placeholder="Ex. parmegiana, picanha"></label>
+    <div class="ar-pedido-top">
+      <div class="ar-pedido-intro">
+        <h2 id="ar-pedido-title">Delivery <em>Araras.</em></h2>
+        <p>Peça para receber em casa ou retire no Araras.</p>
+        <p id="pedido-estado" role="status">Consultando o atendimento…</p>
+      </div>
+      <div class="ar-pedido-tools" id="pedido-sacola-fixa" hidden>
+        <label class="ar-pedido-busca">
+          <span class="ar-pedido-sr">Buscar no delivery</span>
+          <span class="ar-pedido-search-icon" aria-hidden="true"></span>
+          <input id="pedido-busca" type="search" placeholder="Buscar no delivery">
+        </label>
+        <button id="abrir-sacola" type="button" aria-haspopup="dialog" aria-label="Abrir sacola">
+          <span class="ar-pedido-bag-icon" aria-hidden="true"></span><span>Sacola</span>
+          <span id="pedido-resumo" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
-    <div class="ar-pedido-layout">
-      <div id="pedido-produtos" class="ar-pedido-produtos"></div>
-      <aside class="ar-pedido-sidebar" id="pedido-sacola-fixa" aria-label="Resumo da sacola" hidden>
-        <h3>Sua sacola</h3>
-        <p id="pedido-resumo"></p>
-        <button id="abrir-sacola" type="button" aria-haspopup="dialog">Ver sacola</button>
-      </aside>
-    </div>
+    <nav class="ar-pedido-toolbar" id="pedido-filtros" aria-label="Categorias do delivery" hidden><div id="pedido-categorias"></div></nav>
+    <div id="pedido-produtos" class="ar-pedido-produtos"></div>
     <p id="pedido-mensagem" class="ar-pedido-mensagem" role="status"></p>
   </div>
 </section>
@@ -58,4 +58,4 @@
 </dialog>
 </main>
 <footer class="shell"><a href="/painel">Acesso da equipe →</a></footer>
-<script type="module" src="/araras-pedido.js"></script></body></html>
+<script type="module" src="/idioma.js"></script><script type="module" src="/araras-pedido.js"></script></body></html>

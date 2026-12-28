@@ -1,0 +1,11 @@
+Textures adapted from the SET77 Solar Engine landing.
+https://set77-solar-engine.vercel.app/media/earth/
+
+Daytime imagery: NASA GIBS Blue Marble Shaded Relief and Bathymetry.
+Nighttime imagery: NASA VIIRS Black Marble (2016).
+https://github.com/Hotragn/HotEARTH/blob/main/docs/DATA_SOURCES.md
+
+Boundary overlay: Natural Earth public-domain geographic data.
+https://www.naturalearthdata.com/about/terms-of-use/
+
+All three maps are reduced to 2048 × 1024 and encoded as WebP for Araras.

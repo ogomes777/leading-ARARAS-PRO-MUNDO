@@ -1,0 +1,196 @@
+.araras-events {
+  --event-paper: #fbf4e5;
+  --event-blue: #144a78;
+  --event-gold: #f9d765;
+  background: var(--event-paper);
+  color: var(--event-blue);
+  padding: clamp(64px, 9vw, 130px) clamp(18px, 7vw, 112px);
+}
+
+.araras-events .section-heading { text-align: center; margin-inline: auto; }
+.araras-events .section-heading p { margin-inline: auto; }
+.araras-events .section-heading h2 em { color: #86601c; }
+.events-status { max-width: none; text-align: center; margin: 30px auto 15px; font-size: .9rem; }
+.events-agenda { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1050px; margin: auto; }
+.events-agenda:has(> :only-child) { grid-template-columns: minmax(0, 530px); justify-content: center; }
+.events-card { display: grid; position: relative; isolation: isolate; min-height: clamp(345px, 35vw, 465px); overflow: hidden; background: #122b44; color: #fff8e9; }
+.events-card img, .events-card::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.events-card img { z-index: -2; object-fit: cover; }
+.events-card::after { z-index: -1; content: ''; background: linear-gradient(0deg, #081524 3%, #081524d9 32%, transparent 86%); }
+.events-copy { align-self: end; padding: clamp(22px, 4vw, 42px); }
+.events-copy time { color: var(--event-gold); font-size: .85rem; }
+.events-copy h3 { margin: 6px 0; font: 400 clamp(1.9rem, 4vw, 3.1rem)/1.05 var(--house-serif, Georgia, serif); }
+.events-copy p { margin: 8px 0; max-width: 30ch; }
+.events-price { font-weight: 600; }
+.events-copy .house-button { margin-top: 10px; }
+.events-private { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 18px; margin: 35px auto 0; text-align: center; }
+.events-private p { margin: 0; }
+.events-private a, .events-finish { color: inherit; text-decoration: underline; text-underline-offset: .3em; }
+.events-checkout {
+  margin: auto;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(22px, 5vw, 38px);
+  color: #144a78;
+  background: #fbf4e5;
+  border: 1px solid #b08b4e;
+  border-radius: 14px;
+  box-shadow: 0 24px 80px #101f3759;
+}
+.events-checkout::backdrop { background: #061829bc; }
+.events-checkout h3 { margin: 0 36px 14px 0; font: 400 clamp(1.8rem, 6vw, 2.5rem)/1.05 var(--house-serif, Georgia, serif); }
+.events-close { position: absolute; top: 8px; right: 8px; font-size: 1.6rem; }
+.events-close, .events-finish { min-height: 44px; min-width: 44px; background: transparent; color: inherit; border: 0; cursor: pointer; }
+.events-total { font-weight: 600; }
+.events-demo, .events-feedback { font-size: .9rem; }
+.events-feedback { white-space: pre-line; margin: 12px 0; }
+.events-feedback:empty { display: none; }
+.events-form label, .rsv-booking label, .rsv-list { display: grid; gap: 6px; font-size: .9rem; }
+.events-form select, .rsv-booking input, .rsv-list select, .rsv-quick-form select {
+  font: inherit;
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #b08b4e;
+  border-radius: 7px;
+  background: #fbf4e5;
+  color: #144a78;
+}
+.rsv-booking { display: grid; gap: 10px; }
+.rsv-list { margin-top: 12px; }
+.rsv-booking[hidden], .rsv-list[hidden] { display: none; }
+.rsv-table.seats-20 { --tw: clamp(38px, 7.2cqw, 86px); height: calc(var(--tw) * 1.35); }
+.rsv-table.seats-20 .rsv-top, .rsv-table:not(.rsv-round) .rsv-top { border-radius: 19%; }
+.rsv-table.rsv-round .rsv-top { border-radius: 50%; }
+.rsv-pin small { display: none; }
+.rsv-hint { top: auto; bottom: 12px; }
+.rsv-quick-form select option { background-color: #fbf4e5; color: #144a78; }
+
+.araras-events {
+  --event-paper: #fff4dd;
+  background: radial-gradient(ellipse at 40% 0%, #205f90, transparent 65%), #10395e;
+  color: var(--event-paper);
+}
+.araras-events .section-heading h2 em { color: var(--event-gold); }
+.events-controls { max-width: 1160px; margin: 28px auto 12px; display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+.events-categories, .events-arrows { display: flex; gap: 4px 16px; flex-wrap: wrap; }
+.events-categories button, .events-arrows button {
+  min-height: 44px; padding: 4px 0; border-bottom: 1px solid transparent; color: var(--event-paper);
+}
+.events-categories [aria-pressed=true] { color: var(--event-gold); border-color: currentColor; }
+.events-arrows button { font: 400 28px Georgia, serif; min-width: 32px; }
+.events-arrows[hidden] { display: none; }
+.events-agenda, .events-agenda:has(> :only-child) {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(285px, 36%);
+  grid-template-columns: none; justify-content: start; gap: 18px; max-width: 1160px;
+  padding: 9px 4px 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.events-agenda::-webkit-scrollbar { display: none; }
+.events-card {
+  min-height: 360px; scroll-snap-align: start; color: #113e66;
+  border: 8px solid #fff4dd; border-bottom-width: 14px;
+  background: #fff4dd; box-shadow: 0 9px 18px #07162966;
+}
+.events-card:not(.has-photo) {
+  background: linear-gradient(150deg,#f9e3a2,#f7eed8 55%);
+}
+.events-card:not(.has-photo)::after { display: none; }
+.events-card.has-photo { color: #fff6df; }
+.events-date { color: inherit; font-weight: 600; font-size: .78rem; }
+.events-card.has-photo .events-date { color: var(--event-gold); }
+.events-copy { padding: clamp(17px, 2.5vw, 30px); }
+.events-payment input { display: block; width: 100%; margin: 8px 0 16px; padding: 10px; background: #fff; color: #144a78; border: 1px solid #b08b4e; }
+.events-tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.events-tickets[hidden] { display: none; }
+.events-tickets figure { margin: 0; text-align: center; }
+.events-tickets img { display: block; width: 100%; max-width: 176px; margin: 0 auto 6px; }
+.events-tickets a { color: inherit; }
+#eventos .events-checkout { height: fit-content; }
+.admission-page { margin: 0; padding: 28px; background: #10395e; color: #10395e; font-family: system-ui, sans-serif; }
+.admission-page main { max-width: 430px; margin-inline: auto; padding: 28px; background: #fbf4e5; text-align: center; }
+.admission-brand { width: 120px; }
+#ingresso-qr { width: min(100%, 220px); }
+.admission-page a { color: #10395e; }
+
+#monte-sua-experiencia .event-starter {
+  width:min(100%,350px); margin-inline:auto;
+  gap:14px 8px; grid-template-columns:repeat(6,minmax(0,1fr));
+}
+#monte-sua-experiencia .event-preset {
+  grid-column: span 2; align-self: stretch; display: grid; grid-template-rows: auto 1fr;
+  padding: 5px 5px 7px; transform: rotate(-1.5deg);
+  font-size:clamp(11px,1.15vw,14px);
+}
+#monte-sua-experiencia .event-preset:nth-child(4) { grid-column: 2 / span 2; }
+#monte-sua-experiencia .event-preset:nth-child(5) { grid-column: 4 / span 2; }
+#monte-sua-experiencia .event-preset img { height:auto; aspect-ratio:3/2; }
+#monte-sua-experiencia .event-preset-caption { display:grid;place-content:center;min-height:2.6em;text-align:center; }
+.event-preset-caption small { display: block; font: .72rem system-ui, sans-serif; margin-top: 3px; }
+.araras-guide .section-heading, .araras-planner .section-heading { margin-inline:auto;text-align:center; }
+.araras-guide .section-heading p,.araras-planner .section-heading p {margin-inline:auto}
+.araras-guide-album {
+  --guide-gap:16px;
+  --guide-columns:5;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:var(--guide-gap);
+  max-width:1200px;margin:25px auto 0;padding:10px 6px 16px;
+}
+.araras-guide-album a {
+  flex:0 0 calc((100% + var(--guide-gap)) / var(--guide-columns) - var(--guide-gap));
+  min-width:0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);
+  align-content:start;gap:4px;padding:8px 8px 14px;
+  background:#fff4dd;color:#123e69;text-decoration:none;box-shadow:0 4px 12px #05162852;
+  transform:rotate(-.7deg);
+}
+.araras-guide-album a:nth-child(even) {transform:rotate(.7deg)}
+.araras-guide-album img {display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.araras-guide-album strong {font:600 clamp(17px,2vw,23px)/1.12 Georgia,serif;margin:5px 3px 0}
+.araras-guide-album span {margin:0 3px;font-size:.85rem;line-height:1.35}
+.araras-guide-album a:hover strong,.araras-guide-album a:focus-visible strong {text-decoration:underline;text-underline-offset:4px}
+@media (max-width:960px) {
+  .araras-guide-album {--guide-columns:3}
+}
+@media (max-width:660px) {
+  .araras-guide-album {--guide-columns:2;--guide-gap:12px;padding-inline:2px}
+  .araras-guide-album a {padding:6px 6px 10px}
+  .araras-guide-album strong {font-size:clamp(15px,4.4vw,19px)}
+  .araras-guide-album span {font-size:.8rem}
+}
+.araras-planner .planner-body {margin:22px auto 0}
+#eventos .events-copy .house-button,.araras-events .events-checkout .house-button {
+  width:auto;background:none;color:inherit;border:0;border-radius:0;padding:4px 0;
+  box-shadow:none;text-decoration:underline;text-underline-offset:5px;
+}
+.araras-events .events-private a {min-height:44px;display:inline-flex;align-items:center;gap:.35em}
+
+.rsv-camera { background: #143144; }
+.rsv-landmarks {
+  position: absolute; top: 3%; left: 6%; right: 6%;
+  display: grid; grid-template-columns: 37fr 29fr 34fr;
+  text-align: center; font: .7rem system-ui, sans-serif; color: #f4ddb2;
+}
+.rsv-landmarks-front { top: auto; bottom: 7%; }
+.rsv-floor { transform: scale(var(--zoom, 1)) translateX(var(--pan-x,0%)); border: 2px solid #f3e3c299; }
+.rsv-floor { top: 9%; bottom: 15%; }
+.rsv-pin { transform: translate(-50%, -2px); }
+.rsv-zone-label { font-weight: 600; color: #fff6e4; }
+
+@media (max-width: 640px) {
+  .events-agenda, .events-agenda:has(> :only-child) { grid-auto-columns: min(86%, 330px); }
+  .events-controls { align-items: center; }
+  .events-card { min-height: 320px; }
+  .rsv-floor { top: 10%; bottom: 16%; transform: none; }
+  .rsv-pin { transform: translate(-50%, -3px); padding: 1px 4px; font-size: 10px; }
+  .rsv-table { --tw: 27px; }
+  .rsv-table.seats-6, .rsv-table.seats-20 { --tw: 30px; }
+}
+@media (max-width: 720px) {
+  #experience > header { padding-inline: 14px; }
+  #experience > header .nav-reserve { display: none; }
+  #experience > header .logo { width: clamp(74px, 23vw, 104px); top: 50%; transform: translate(-50%,-50%); }
+  #experience > header .utilities { gap: 2px; }
+  #experience > header .utilities .icon-button { width: 34px; min-height: 44px; }
+  .passage-stage .ar-atalhos { gap: clamp(8px, 3vw, 14px); white-space: nowrap; }
+  .passage-stage .passage-quote { width: clamp(114px, 34vw, 175px); font-size: clamp(20px, 6vw, 27px); line-height: 1.14; text-wrap: balance; }
+}

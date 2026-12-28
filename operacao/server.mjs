@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { catalog, roomCatalog, pickupMinutes, zones } from './catalogo-piloto.mjs';
 import { deliveryCatalog } from './delivery-catalog.mjs';
 import { localAccounts, roomRoutes, tables as cards } from './salao.mjs';
+import { visits } from './visitas.mjs';
 
 if(process.env.NODE_ENV==='production')throw Error('O servidor do piloto usa catálogo e endereços fictícios.');
 
@@ -28,25 +29,31 @@ const files = {
   '/':'checkout.html','/checkout':'checkout.html','/delivery':'checkout.html','/painel':'panel.html','/pdv':'pdv.html','/ticket':'ticket.html','/ticket.js':'ticket.js',
   '/araras-operacao.css':'style.css','/checkout.js':'checkout.js','/panel.js':'panel.js','/araras-pedido.js':'../../araras-pedido.js','/araras-pedido.css':'../../araras-pedido.css',
   '/garcom':'salao.html','/caixa':'salao.html','/gestao':'salao.html','/via':'via.html','/salao.js':'salao.js','/via.js':'via.js',
-  '/garcom.webmanifest':'garcom.webmanifest','/garcom-192.png':'garcom-192.png','/garcom-512.png':'garcom-512.png'
+  '/garcom.webmanifest':'garcom.webmanifest','/garcom-192.png':'garcom-192.png','/garcom-512.png':'garcom-512.png',
+  '/idioma.js':'../../idioma.js','/idioma-textos.js':'../../idioma-textos.js','/galerias.js':'../../galerias.js'
 };
 const siteRoot=!cashierPreview&&process.env.ARARAS_LOCAL_SITE==='1'?realpathSync(join(root,'..')):null;
+const deliveryImages=new Set(deliveryCatalog.flatMap(item=>[item.image,item.detailImage]).filter(Boolean));
+for(const name of ['picanha','linguica','panceta'])deliveryImages.add('assets/gastronomy/foto-'+name+'-1120.avif');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.gif':'image/gif','.mp4':'video/mp4','.webm':'video/webm','.mp3':'audio/mpeg','.ogg':'audio/ogg','.woff2':'font/woff2','.ttf':'font/ttf','.glb':'model/gltf-binary','.json':'application/json','.wasm':'application/wasm'};
 function serveLocalSite(req,res,path){
- if(!siteRoot||!['GET','HEAD'].includes(req.method))return false;
+ if(!['GET','HEAD'].includes(req.method))return false;
+ const deliveryImage=deliveryImages.has(path.slice(1));
+ if(!siteRoot&&!deliveryImage)return false;
+ const baseRoot=siteRoot||realpathSync(join(root,'..'));
  if(path!=='/'&&!/^\/(?:[a-zA-Z0-9_-]+\.(?:html|css|js)|assets\/[a-zA-Z0-9_.\/-]+)$/.test(path))return false;
  if(path.split('/').some(x=>x.startsWith('.')))return false;
  const relative=path==='/'?'index.html':path.slice(1);
  try{
-  let checked=realpathSync(resolve(siteRoot,relative)), info=statSync(checked);
-  if(!checked.startsWith(siteRoot+sep))return false;
+  let checked=realpathSync(resolve(baseRoot,relative)), info=statSync(checked);
+  if(!checked.startsWith(baseRoot+sep))return false;
   if(info.isDirectory()){
    checked=realpathSync(join(checked,'index.html'));
    info=statSync(checked);
   }
   const type=mime[extname(checked).toLowerCase()];
-  if(!checked.startsWith(siteRoot+sep)||!info.isFile()||!type)return false;
-  res.removeHeader('Content-Security-Policy'); // only for the existing landing, which uses third-party artwork/maps; not a production policy.
+  if(!checked.startsWith(baseRoot+sep)||!info.isFile()||!type)return false;
+  if(siteRoot)res.removeHeader('Content-Security-Policy'); // Local landing uses external artwork and maps.
   const base={'Content-Type':type,'Accept-Ranges':'bytes'};
   const range=req.headers.range;
   if(range){
@@ -109,6 +116,7 @@ function orderKey(key){
   return key.toLowerCase();
 }
 const signature=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const visit = siteRoot && visits({ db, transaction: tx, fail, keyFrom: orderKey, sign: signature });
 function receipt(order){
   return {id:order.id,total:order.details.total,paymentStatus:'nao_cobrado',status:order.status};
 }
@@ -195,6 +203,25 @@ const server=http.createServer(async(req,res)=>{
       if(req.socket.remoteAddress!=='127.0.0.1')throw fail(403,'Prévia disponível apenas neste computador.');
       if(req.method==='GET'&&path==='/'){res.writeHead(302,{Location:'/painel'});return res.end();}
       if(!cashierPages.has(path)&&!cashierApis.has(path)&&!cashierResource.test(path))throw fail(404,'Página não encontrada.');
+    }
+    if (visit) {
+      if (req.method === 'GET' && path === '/api/eventos') return json(res, 200, visit.agenda());
+      if (req.method === 'POST' && path === '/api/eventos/ingressos') return json(res, ...visit.bookTickets(await read(req)));
+      if (req.method === 'POST' && path === '/api/eventos/pix-teste') return json(res, 200, visit.simulatePix(await read(req)));
+      const admission = /^\/api\/eventos\/entrada\/([a-f0-9]{32})(\.svg)?$/.exec(path);
+      if (req.method === 'GET' && admission) {
+        if (!admission[2]) return json(res, 200, visit.admission(admission[1]));
+        const image = visit.qr(admission[1], loc);
+        res.writeHead(200, { 'Content-Type': 'image/svg+xml; charset=utf-8' });
+        return res.end(image);
+      }
+      if (req.method === 'GET' && path === '/api/reservas/disponibilidade') {
+        const params = new URL(req.url, loc).searchParams;
+        return json(res, 200, visit.availability({
+          date: params.get('date'), time: params.get('time'), guests: Number(params.get('guests'))
+        }));
+      }
+      if (req.method === 'POST' && path === '/api/reservas') return json(res, ...visit.reserve(await read(req)));
     }
     orders=all();
     if(path.startsWith('/api/salao/'))return await room.handle(req,res,path);

@@ -1,13 +1,13 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" href="assets/portal-ambient-poster.jpg" fetchpriority="high"><meta name="araras-mode" content="public-preview"><meta name="theme-color" content="#124c85"><title>Araras — O bar que voa alto</title><meta name="description" content="Conheça o Araras Bar, explore nosso cardápio e descubra os sabores de Minas em Araxá."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="footer.css"><link rel="stylesheet" href="geo.css"><link rel="stylesheet" href="opening.css?v=cantos-5"><link rel="stylesheet" href="portal-intro.css?v=jogo-3&v=abertura-nitida-4"><link rel="stylesheet" href="menu.css?v=1"><link rel="stylesheet" href="cuisine.css?v=1"><link rel="stylesheet" href="gastronomy.css?v=album-38"><link rel="stylesheet" href="araras-pedido.css"><link rel="stylesheet" href="house.css?v=album-38"><link rel="stylesheet" href="wine-cellar.css?v=album-38"><link rel="stylesheet" href="passage-gallery.css?v=iphone-1"><link rel="stylesheet" href="araras-refinos.css?v=5"></head><body>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" as="image" href="assets/portal-ambient-poster.jpg" fetchpriority="high"><meta name="araras-mode" content="public-preview"><meta name="theme-color" content="#124c85"><title>Araras — O bar que voa alto</title><meta name="description" content="Conheça o Araras Bar, explore nosso cardápio e descubra os sabores de Minas em Araxá."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="footer.css"><link rel="stylesheet" href="geo.css"><link rel="stylesheet" href="opening.css?v=cantos-5"><link rel="stylesheet" href="portal-intro.css?v=jogo-3&v=abertura-nitida-4"><link rel="stylesheet" href="menu.css?v=1"><link rel="stylesheet" href="cuisine.css?v=1"><link rel="stylesheet" href="gastronomy.css?v=album-38"><link rel="stylesheet" href="araras-pedido.css"><link rel="stylesheet" href="house.css?v=album-38"><link rel="stylesheet" href="wine-cellar.css?v=album-38"><link rel="stylesheet" href="passage-gallery.css?v=iphone-1"><link rel="stylesheet" href="araras-refinos.css?v=5"><link rel="stylesheet" href="visitas.css"><link rel="stylesheet" href="arara-viewer.css"></head><body>
 <main id="experience" data-scene="0"><header><div class="preferences"><div class="themes" aria-label="Tema"><button class="swatch blue" data-theme="blue" aria-label="Tema azul" aria-pressed="true"></button><button class="swatch yellow" data-theme="yellow" aria-label="Tema amarelo" aria-pressed="false"></button></div><div class="languages" aria-label="Idioma"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button></div></div><a class="logo" href="#inicio" aria-label="Araras início"><img src="assets/logo.svg" alt="Araras"></a><div class="utilities"><a class="nav-reserve" href="#reserva" aria-label="Faça sua reserva"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v6m8-6v6M4 11h16"/></svg><span>Reservar</span></a><button id="photoSearchToggle" class="icon-button" type="button" aria-label="Buscar minha foto" title="Buscar minha foto" aria-haspopup="dialog" aria-controls="passageSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5.5 5.5M8 10h4m-2-2v4"/></svg></button><button id="audioToggle" class="icon-button speaker" aria-label="Abrir Playlist Araras" aria-expanded="false" aria-controls="radio"><span class="speaker-meter" aria-hidden="true"><i></i><i></i><i></i></span></button><button id="menuToggle" class="icon-button" aria-label="Abrir menu" aria-expanded="false"><span class="menu-lines"></span></button></div></header>
 <div class="rsv-quick" id="rsv-quick" role="dialog" aria-modal="false" aria-labelledby="rsv-quick-title" hidden>
   <div class="rsv-quick-top"><h2 id="rsv-quick-title">Reserve sua <em>mesa</em></h2><button type="button" class="rsv-quick-close" aria-label="Fechar reserva">×</button></div>
   <form class="rsv-quick-form" novalidate>
     <label>Data <input name="date" type="date" required></label>
-    <label>Horário <input name="time" type="time" required></label>
+    <label>Horário <select name="time" required><option value="">Escolha o horário</option></select></label>
     <div class="rsv-people"><span id="rsv-people-label">Pessoas</span><div class="rsv-stepper" role="group" aria-labelledby="rsv-people-label"><button type="button" data-step="-1" aria-label="Menos uma pessoa">−</button><output name="guestsOut" aria-live="polite">2</output><button type="button" data-step="1" aria-label="Mais uma pessoa">+</button></div></div>
     <p class="rsv-quick-error" role="alert"></p>
-    <button class="house-button" type="submit">Revisar minha escolha</button>
+    <button class="house-button" type="submit">Ver mesas disponíveis</button>
   </form>
 </div>
 <section class="opening-journey" id="inicio" aria-label="Galeria de encontros do Araras">
@@ -18,12 +18,14 @@
       <div class="passage-shade" aria-hidden="true"></div>
     </div>
     <nav class="ar-atalhos" aria-label="Acesso rápido">
-      <a href="#cardapio">Cardápio</a><a href="#delivery">Pedir</a><a href="#experiencias-araras" data-event-planner>Eventos</a>
+      <a href="#cardapio">Cardápio</a><a href="#delivery">Pedir</a><a href="#eventos">Eventos</a>
+      <a href="#reserva" data-reserve-open>Reservar</a>
     </nav>
     <a class="opening-continue" href="#voo" aria-label="Continuar para o voo"><span aria-hidden="true"></span></a>
     <dialog class="passage-viewer" aria-label="Fotografia da galeria">
       <div class="passage-viewer-dim" aria-hidden="true"></div>
-      <div class="passage-viewer-frame"><img alt=""></div>
+      <div class="passage-viewer-frame"><img alt=""><span class="passage-watermark" aria-hidden="true">Araras · Prévia</span></div>
+      <div class="passage-purchase"><a hidden>Comprar foto no site do Masson</a><span>Compra da foto em breve</span></div>
       <button class="passage-viewer-close" type="button" aria-label="Fechar fotografia" autofocus>×</button>
     </dialog>
     <dialog class="passage-search" id="passageSearch" aria-labelledby="photo-search-title">
@@ -67,18 +69,28 @@
     </div>
   </div>
 </section>
-<section id="sabores" class="gastro-journey" aria-label="Experiência gastronômica"><span id="canastra" class="gastro-anchor" aria-hidden="true"></span><span id="drinks" class="gastro-anchor" aria-hidden="true"></span><div id="ar-hvh"><div class="screen" aria-label="Percurso gastronômico"><div class="horizontal"></div>
+<section id="sabores" class="gastro-journey" aria-label="Experiência gastronômica"><span id="canastra" class="gastro-anchor" aria-hidden="true"></span><span id="fachada" class="gastro-anchor" aria-hidden="true"></span><span id="drinks" class="gastro-anchor" aria-hidden="true"></span><div id="ar-hvh"><div class="screen" aria-label="Percurso gastronômico"><div class="horizontal"></div>
 <div class="gastro-title">
   <h2 aria-label="O Sabor de Minas do jeitinho Araras">
     <span class="gastro-title-line" aria-hidden="true"><span>O Sabor de Minas</span></span>
     <span class="gastro-title-line" aria-hidden="true"><em>do jeitinho Araras</em></span>
   </h2>
 </div>
-<section class="sketch" aria-label="Fachada sendo desenhada" inert aria-hidden="true"><video src="assets/gastronomy/facade-drawing.mp4" muted playsinline preload="none"></video></section><section class="drinks" aria-label="Drinks na vertical" inert aria-hidden="true"><div class="vertical"></div></section></div></div></section>
+<section class="sketch" aria-label="Fachada sendo desenhada" inert aria-hidden="true"><video src="assets/gastronomy/facade-drawing.mp4" poster="assets/gastronomy/facade-drawing.webp" muted playsinline preload="none"></video></section><section class="drinks" aria-label="Drinks na vertical" inert aria-hidden="true"><div class="vertical"></div></section></div></div></section>
 <section id="patrocinadores" class="gastro-menu-section sponsor-album" aria-labelledby="sponsor-title">
   <h2 id="sponsor-title">Patrocinadores</h2>
   <div class="sponsor-strip moving-album full-bleed-album" role="group" aria-label="Patrocinadores, primeira faixa"></div>
   <div class="sponsor-strip moving-album full-bleed-album" role="group" aria-label="Patrocinadores, segunda faixa"></div>
+</section>
+<section id="guia-araras" class="gastro-menu-section araras-guide" aria-labelledby="guide-title">
+  <div class="section-heading"><h2 id="guide-title">O que você quer <em>fazer?</em></h2></div>
+  <nav class="araras-guide-album" aria-label="Escolher uma experiência do Araras">
+    <a href="#cardapio"><img src="/assets/gastronomy/foto-traira-640.avif" alt="" loading="lazy" decoding="async"><strong>Na mesa do Araras</strong><span>Já está no bar? Veja o cardápio do salão.</span></a>
+    <a href="#delivery"><img src="/assets/gastronomy/foto-picanha-640.avif" alt="" loading="lazy" decoding="async"><strong>Delivery Araras</strong><span>Pra receber nossas porções em casa, peça exclusivamente pelo site oficial.</span></a>
+    <a href="#eventos"><img src="/assets/galeria-inicio/foto-01.avif" alt="" loading="lazy" decoding="async"><strong>Eventos no Araras</strong><span>Confira a agenda da casa e os ingressos.</span></a>
+    <a href="#monte-sua-experiencia"><img src="/assets/gastronomy/foto-bolinho-640.avif" alt="" loading="lazy" decoding="async"><strong>Monte seu evento</strong><span>Escolha porções e drinks e monte o orçamento do seu grupo.</span></a>
+    <a href="#reserva"><img src="/assets/galeria-inicio/foto-08.avif" alt="" loading="lazy" decoding="async"><strong>Faça sua reserva</strong><span>Escolha a data, o horário e a mesa.</span></a>
+  </nav>
 </section>
 <section id="cardapio" class="gastro-menu-section" aria-label="Cardápio completo">
   <h2>Explore o <em>cardápio.</em></h2>
@@ -90,1265 +102,11 @@
       <p class="menu-dish-description"></p>
       <span class="canastra" hidden>CANASTRA</span>
       <div class="menu-dish-version" hidden></div>
-      <div id="pedido-cardapio"><a class="ar-pedido-link" href="#delivery">Pedir para entrega ou retirada ↓</a></div>
     </div>
   </article>
   <div class="menu-album" aria-label="Álbum de porções"></div>
 </section>
-<section id="delivery" class="ar-pedido-section" aria-labelledby="ar-pedido-title">
-  <div class="ar-pedido-hero">
-    <picture class="ar-pedido-hero-media" aria-hidden="true">
-      <source media="(max-width:660px)" srcset="/assets/gastronomy/foto-picanha-640.avif">
-      <img src="/assets/gastronomy/foto-picanha-1120.avif" alt="" width="1120" height="630" loading="lazy" decoding="async">
-    </picture>
-    <div class="ar-pedido-hero-inner">
-      <p class="ar-pedido-eyebrow">Do Araras pra sua mesa</p>
-      <h2 id="ar-pedido-title">Delivery <em>Araras.</em></h2>
-      <p id="pedido-estado" role="status">Consultando o atendimento…</p>
-      <p class="ar-pedido-piloto">Prévia de pedido · valores de referência</p>
-    </div>
-  </div>
-  <div class="ar-pedido-store">
-    <div class="ar-pedido-toolbar" id="pedido-filtros" hidden>
-      <nav id="pedido-categorias" aria-label="Categorias do delivery"></nav>
-      <label class="ar-pedido-busca" for="pedido-busca"><span>Buscar item</span><input id="pedido-busca" type="search" placeholder="Ex. parmegiana, picanha"></label>
-    </div>
-    <div class="ar-pedido-layout">
-      <div id="pedido-produtos" class="ar-pedido-produtos"></div>
-      <aside class="ar-pedido-sidebar" id="pedido-sacola-fixa" aria-label="Resumo da sacola" hidden>
-        <h3>Sua sacola</h3>
-        <p id="pedido-resumo"></p>
-        <button id="abrir-sacola" type="button" aria-haspopup="dialog">Ver sacola</button>
-      </aside>
-    </div>
-    <p id="pedido-mensagem" class="ar-pedido-mensagem" role="status"></p>
-  </div>
-</section>
-<dialog id="araras-sacola" class="ar-pedido-dialog" aria-labelledby="ar-sacola-title">
-  <form id="ar-pedido-form">
-    <div class="ar-pedido-bar"><h2 id="ar-sacola-title">Sua sacola</h2><button id="fechar-sacola" type="button" aria-label="Fechar sacola ou produto">Fechar</button></div>
-    <fieldset id="pedido-opcoes" hidden></fieldset>
-    <div id="pedido-checkout">
-      <div id="pedido-itens"></div>
-      <label for="pedido-modo">Como quer receber?</label>
-      <select id="pedido-modo" name="mode"><option value="pickup">Retirar no Araras</option><option value="delivery">Receber por delivery</option></select>
-      <fieldset id="pedido-area" hidden>
-        <legend>Endereço de teste</legend>
-        <p>Use o CEP 00000-001 ou 00000-002 e um número fictício.</p>
-        <label for="pedido-cep">CEP</label><input id="pedido-cep" name="cep" inputmode="numeric" maxlength="9" autocomplete="off">
-        <label for="pedido-numero">Número</label><input id="pedido-numero" name="number" inputmode="numeric" maxlength="5" autocomplete="off">
-      </fieldset>
-      <dl><div><dt>Subtotal</dt><dd id="pedido-subtotal"></dd></div><div><dt>Entrega</dt><dd id="pedido-taxa"></dd></div><div><dt>Total</dt><dd id="pedido-total"></dd></div></dl>
-      <p id="pedido-prazo"></p>
-      <p id="pedido-aviso" role="status"></p>
-      <button id="pedido-recibo" type="button" hidden>Conferir envio anterior</button>
-      <button id="pedido-revisar" type="button" disabled>Revisar total e prazo</button>
-      <button id="pedido-enviar" type="submit" disabled>Enviar pedido de teste</button>
-      <p class="ar-pedido-nota">Use dados fictícios. Ambiente sem cobrança ou entrega real.</p>
-    </div>
-  </form>
-</dialog>
-<script id="gastronomy-data" type="application/json">
-{
-  "foods": [
-    "Traíra Desossada",
-    "Picanha do Araras",
-    "Picanha Completa",
-    "Fraldinha Completa",
-    "Contrafilé Completo",
-    "Linguiça Mineira",
-    "Panceta Romeu e Julieta",
-    "Bolinho 4 Queijos",
-    "Bombom de Camarão"
-  ],
-  "catalog": [
-    {
-      "name": "Traíra Desossada",
-      "story": "A casquinha da traíra é a primeira mordida. Na sequência, batata frita, palmito, tomate e cebola roxa.",
-      "category": "Especiais da Casa",
-      "seal": false,
-      "thumb": "assets/menu-acervo/traira-desossada-360.webp",
-      "src": "assets/menu-acervo/traira-desossada-920.webp",
-      "srcset": "assets/menu-acervo/traira-desossada-360.webp 360w, assets/menu-acervo/traira-desossada-920.webp 920w, assets/menu-acervo/traira-desossada-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Picanha do Araras",
-      "story": "Seis bifes na chapa para dividir. Batata palito, mandioca frita e cozida, anéis de cebola e o molho Canastra à parte.",
-      "category": "Especiais da Casa",
-      "seal": true,
-      "thumb": "assets/menu-acervo/picanha-do-araras-360.webp",
-      "src": "assets/menu-acervo/picanha-do-araras-920.webp",
-      "srcset": "assets/menu-acervo/picanha-do-araras-360.webp 360w, assets/menu-acervo/picanha-do-araras-920.webp 920w, assets/menu-acervo/picanha-do-araras-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Linguiça Mineira",
-      "story": "A linguiça chega coberta de molho Canastra, com tomate-cereja, cebola roxa e pimenta biquinho.",
-      "category": "Especiais da Casa",
-      "seal": true,
-      "thumb": "assets/menu-acervo/linguica-mineira-360.webp",
-      "src": "assets/menu-acervo/linguica-mineira-920.webp",
-      "srcset": "assets/menu-acervo/linguica-mineira-360.webp 360w, assets/menu-acervo/linguica-mineira-920.webp 920w, assets/menu-acervo/linguica-mineira-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Panceta Romeu e Julieta",
-      "story": "Panceta crocante, muçarela maçaricada e goiabada artesanal. A mandioca acompanha. Também dá para pedir sem muçarela.",
-      "category": "Especiais da Casa",
-      "seal": false,
-      "thumb": "assets/menu-acervo/panceta-romeu-e-julieta-com-mandioca-360.webp",
-      "src": "assets/menu-acervo/panceta-romeu-e-julieta-com-mandioca-920.webp",
-      "srcset": "assets/menu-acervo/panceta-romeu-e-julieta-com-mandioca-360.webp 360w, assets/menu-acervo/panceta-romeu-e-julieta-com-mandioca-920.webp 920w, assets/menu-acervo/panceta-romeu-e-julieta-com-mandioca-1672.webp 1672w",
-      "width": 1672,
-      "height": 941,
-      "alternate": {
-        "name": "Goiabada servida à parte",
-        "thumb": "assets/menu-acervo/panceta-romeu-e-julieta-com-mandioca-molho-de-goiabada-separado-360.webp",
-        "src": "assets/menu-acervo/panceta-romeu-e-julieta-com-mandioca-molho-de-goiabada-separado-920.webp",
-        "srcset": "assets/menu-acervo/panceta-romeu-e-julieta-com-mandioca-molho-de-goiabada-separado-360.webp 360w, assets/menu-acervo/panceta-romeu-e-julieta-com-mandioca-molho-de-goiabada-separado-920.webp 920w, assets/menu-acervo/panceta-romeu-e-julieta-com-mandioca-molho-de-goiabada-separado-1672.webp 1672w",
-        "width": 1672,
-        "height": 941
-      }
-    },
-    {
-      "name": "Bolinho 4 Queijos",
-      "story": "Por fora, uma casquinha dourada. Por dentro, o recheio de quatro queijos derretidos que aparece ao abrir o bolinho.",
-      "category": "Especiais da Casa",
-      "seal": false,
-      "thumb": "assets/menu-acervo/bolinho-4-queijos-360.webp",
-      "src": "assets/menu-acervo/bolinho-4-queijos-920.webp",
-      "srcset": "assets/menu-acervo/bolinho-4-queijos-360.webp 360w, assets/menu-acervo/bolinho-4-queijos-920.webp 920w, assets/menu-acervo/bolinho-4-queijos-1672.webp 1672w",
-      "width": 1672,
-      "height": 941,
-      "detail": {
-        "name": "O recheio do Bolinho 4 Queijos",
-        "thumb": "assets/menu-acervo/bolinho-4-queijos-experiencie-360.webp",
-        "src": "assets/menu-acervo/bolinho-4-queijos-experiencie-920.webp",
-        "srcset": "assets/menu-acervo/bolinho-4-queijos-experiencie-360.webp 360w, assets/menu-acervo/bolinho-4-queijos-experiencie-920.webp 920w, assets/menu-acervo/bolinho-4-queijos-experiencie-1672.webp 1672w",
-        "width": 1672,
-        "height": 941
-      }
-    },
-    {
-      "name": "Bombom de Camarão",
-      "story": "Camarão empanado, com casquinha dourada e molho para mergulhar a cada mordida.",
-      "category": "Especiais da Casa",
-      "seal": false,
-      "thumb": "assets/menu-acervo/bombom-de-camarao-360.webp",
-      "src": "assets/menu-acervo/bombom-de-camarao-920.webp",
-      "srcset": "assets/menu-acervo/bombom-de-camarao-360.webp 360w, assets/menu-acervo/bombom-de-camarao-920.webp 920w, assets/menu-acervo/bombom-de-camarao-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Salaminho Araras",
-      "story": "Fatias de salaminho e azeitonas para começar a mesa.",
-      "category": "Entradas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/salaminho-araras-360.webp",
-      "src": "assets/menu-acervo/salaminho-araras-920.webp",
-      "srcset": "assets/menu-acervo/salaminho-araras-360.webp 360w, assets/menu-acervo/salaminho-araras-920.webp 920w, assets/menu-acervo/salaminho-araras-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Saladinha Canastra",
-      "story": "Queijo Canastra, tomate-cereja e palmito numa entrada fresca.",
-      "category": "Entradas",
-      "seal": true,
-      "thumb": "assets/menu-acervo/saladinha-canastra-360.webp",
-      "src": "assets/menu-acervo/saladinha-canastra-920.webp",
-      "srcset": "assets/menu-acervo/saladinha-canastra-360.webp 360w, assets/menu-acervo/saladinha-canastra-920.webp 920w, assets/menu-acervo/saladinha-canastra-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Ceviche de Salmão",
-      "story": "Salmão marinado no limão, com cebola roxa e temperos da casa.",
-      "category": "Entradas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/ceviche-de-salmao-360.webp",
-      "src": "assets/menu-acervo/ceviche-de-salmao-920.webp",
-      "srcset": "assets/menu-acervo/ceviche-de-salmao-360.webp 360w, assets/menu-acervo/ceviche-de-salmao-920.webp 920w, assets/menu-acervo/ceviche-de-salmao-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Ceviche de Tilápia",
-      "story": "Tilápia marinada no limão, cebola roxa e temperos da casa.",
-      "category": "Entradas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/ceviche-de-tilapia-360.webp",
-      "src": "assets/menu-acervo/ceviche-de-tilapia-920.webp",
-      "srcset": "assets/menu-acervo/ceviche-de-tilapia-360.webp 360w, assets/menu-acervo/ceviche-de-tilapia-920.webp 920w, assets/menu-acervo/ceviche-de-tilapia-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Frios Araras",
-      "story": "Uma tábua para dividir, com frios fatiados, queijo e azeitonas.",
-      "category": "Entradas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/frios-araras-360.webp",
-      "src": "assets/menu-acervo/frios-araras-920.webp",
-      "srcset": "assets/menu-acervo/frios-araras-360.webp 360w, assets/menu-acervo/frios-araras-920.webp 920w, assets/menu-acervo/frios-araras-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Quibe Recheado",
-      "story": "Quibe dourado com queijo Canastra no centro.",
-      "category": "Entradas",
-      "seal": true,
-      "thumb": "assets/menu-acervo/quibe-recheado-com-queijo-canastra-360.webp",
-      "src": "assets/menu-acervo/quibe-recheado-com-queijo-canastra-920.webp",
-      "srcset": "assets/menu-acervo/quibe-recheado-com-queijo-canastra-360.webp 360w, assets/menu-acervo/quibe-recheado-com-queijo-canastra-920.webp 920w, assets/menu-acervo/quibe-recheado-com-queijo-canastra-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Bolinho de Arroz",
-      "story": "Bolinho de arroz dourado, recheado de queijo Canastra.",
-      "category": "Entradas",
-      "seal": true,
-      "thumb": "assets/menu-acervo/bolinho-de-arroz-recheado-com-queijo-canastra-360.webp",
-      "src": "assets/menu-acervo/bolinho-de-arroz-recheado-com-queijo-canastra-920.webp",
-      "srcset": "assets/menu-acervo/bolinho-de-arroz-recheado-com-queijo-canastra-360.webp 360w, assets/menu-acervo/bolinho-de-arroz-recheado-com-queijo-canastra-920.webp 920w, assets/menu-acervo/bolinho-de-arroz-recheado-com-queijo-canastra-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Jilózinho do Araras",
-      "story": "Jiló fatiado com cebola roxa, servido para beliscar.",
-      "category": "Entradas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/jilozinho-do-araras-360.webp",
-      "src": "assets/menu-acervo/jilozinho-do-araras-920.webp",
-      "srcset": "assets/menu-acervo/jilozinho-do-araras-360.webp 360w, assets/menu-acervo/jilozinho-do-araras-920.webp 920w, assets/menu-acervo/jilozinho-do-araras-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Picanha Completa",
-      "story": "Seis bifes de picanha e batata palito. A panelinha de molho Canastra vem à parte.",
-      "category": "Carnes",
-      "seal": true,
-      "thumb": "assets/menu-acervo/picanha-completa-360.webp",
-      "src": "assets/menu-acervo/picanha-completa-920.webp",
-      "srcset": "assets/menu-acervo/picanha-completa-360.webp 360w, assets/menu-acervo/picanha-completa-920.webp 920w, assets/menu-acervo/picanha-completa-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Picanha Simples",
-      "story": "Seis bifes de picanha com batata frita palito.",
-      "category": "Carnes",
-      "seal": false,
-      "thumb": "assets/menu-acervo/picanha-simples-360.webp",
-      "src": "assets/menu-acervo/picanha-simples-920.webp",
-      "srcset": "assets/menu-acervo/picanha-simples-360.webp 360w, assets/menu-acervo/picanha-simples-920.webp 920w, assets/menu-acervo/picanha-simples-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Fraldinha Completa",
-      "story": "Fraldinha em picadinho, mandioca cozida ou frita e a panelinha de molho Canastra.",
-      "category": "Carnes",
-      "seal": true,
-      "thumb": "assets/menu-acervo/fraldinha-completa-360.webp",
-      "src": "assets/menu-acervo/fraldinha-completa-920.webp",
-      "srcset": "assets/menu-acervo/fraldinha-completa-360.webp 360w, assets/menu-acervo/fraldinha-completa-920.webp 920w, assets/menu-acervo/fraldinha-completa-1670.webp 1670w",
-      "width": 1670,
-      "height": 941
-    },
-    {
-      "name": "Fraldinha Simples",
-      "story": "Fraldinha em picadinho. Escolha mandioca cozida ou palito frita.",
-      "category": "Carnes",
-      "seal": false,
-      "thumb": "assets/menu-acervo/fraldinha-simples-360.webp",
-      "src": "assets/menu-acervo/fraldinha-simples-920.webp",
-      "srcset": "assets/menu-acervo/fraldinha-simples-360.webp 360w, assets/menu-acervo/fraldinha-simples-920.webp 920w, assets/menu-acervo/fraldinha-simples-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Contrafilé Completo",
-      "story": "Picadinho de contrafilé com mandioca cozida ou frita. O molho Canastra chega na panelinha.",
-      "category": "Carnes",
-      "seal": true,
-      "thumb": "assets/menu-acervo/contra-file-completo-360.webp",
-      "src": "assets/menu-acervo/contra-file-completo-920.webp",
-      "srcset": "assets/menu-acervo/contra-file-completo-360.webp 360w, assets/menu-acervo/contra-file-completo-920.webp 920w, assets/menu-acervo/contra-file-completo-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Contrafilé Simples",
-      "story": "Contrafilé em picadinho, com escolha de mandioca cozida ou palito frita.",
-      "category": "Carnes",
-      "seal": false,
-      "thumb": "assets/menu-acervo/contra-file-simples-360.webp",
-      "src": "assets/menu-acervo/contra-file-simples-920.webp",
-      "srcset": "assets/menu-acervo/contra-file-simples-360.webp 360w, assets/menu-acervo/contra-file-simples-920.webp 920w, assets/menu-acervo/contra-file-simples-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Lombo Suíno Completo",
-      "story": "Lombo suíno com mandioca e molho Canastra na panelinha.",
-      "category": "Carnes",
-      "seal": true,
-      "thumb": "assets/menu-acervo/lombo-suino-completo-360.webp",
-      "src": "assets/menu-acervo/lombo-suino-completo-920.webp",
-      "srcset": "assets/menu-acervo/lombo-suino-completo-360.webp 360w, assets/menu-acervo/lombo-suino-completo-920.webp 920w, assets/menu-acervo/lombo-suino-completo-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Lombo Suíno Simples",
-      "story": "Lombo suíno dourado com mandioca cozida.",
-      "category": "Carnes",
-      "seal": false,
-      "thumb": "assets/menu-acervo/lombo-suino-simples-360.webp",
-      "src": "assets/menu-acervo/lombo-suino-simples-920.webp",
-      "srcset": "assets/menu-acervo/lombo-suino-simples-360.webp 360w, assets/menu-acervo/lombo-suino-simples-920.webp 920w, assets/menu-acervo/lombo-suino-simples-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Croquete de Costela",
-      "story": "Costela desfiada e recheio de queijo Canastra sob a casquinha crocante.",
-      "category": "Croquetes e empanados",
-      "seal": true,
-      "thumb": "assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-360.webp",
-      "src": "assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-920.webp",
-      "srcset": "assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-360.webp 360w, assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-920.webp 920w, assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Croquete de Filé Mignon",
-      "story": "Filé mignon e recheio de queijo Canastra sob a casquinha crocante.",
-      "category": "Croquetes e empanados",
-      "seal": true,
-      "thumb": "assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-360.webp",
-      "src": "assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-920.webp",
-      "srcset": "assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-360.webp 360w, assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-920.webp 920w, assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Croquete de Carne Seca",
-      "story": "Carne seca desfiada e recheio de queijo Canastra sob a casquinha crocante.",
-      "category": "Croquetes e empanados",
-      "seal": true,
-      "thumb": "assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-360.webp",
-      "src": "assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-920.webp",
-      "srcset": "assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-360.webp 360w, assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-920.webp 920w, assets/menu-acervo/croquete-costela-file-mingnon-e-carne-seca-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Filé de Frango",
-      "story": "Filé de frango empanado, com molho rosé e molho de alho.",
-      "category": "Croquetes e empanados",
-      "seal": false,
-      "thumb": "assets/menu-acervo/file-de-tilapia-e-file-de-frango-360.webp",
-      "src": "assets/menu-acervo/file-de-tilapia-e-file-de-frango-920.webp",
-      "srcset": "assets/menu-acervo/file-de-tilapia-e-file-de-frango-360.webp 360w, assets/menu-acervo/file-de-tilapia-e-file-de-frango-920.webp 920w, assets/menu-acervo/file-de-tilapia-e-file-de-frango-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Filé de Tilápia",
-      "story": "Filé de tilápia empanado, com molho rosé e molho de alho.",
-      "category": "Croquetes e empanados",
-      "seal": false,
-      "thumb": "assets/menu-acervo/file-de-tilapia-e-file-de-frango-360.webp",
-      "src": "assets/menu-acervo/file-de-tilapia-e-file-de-frango-920.webp",
-      "srcset": "assets/menu-acervo/file-de-tilapia-e-file-de-frango-360.webp 360w, assets/menu-acervo/file-de-tilapia-e-file-de-frango-920.webp 920w, assets/menu-acervo/file-de-tilapia-e-file-de-frango-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Mandioca Palito Simples",
-      "story": "Palitos de mandioca fritos até ficarem dourados e crocantes.",
-      "category": "Fritas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/mandioca-palito-simples-360.webp",
-      "src": "assets/menu-acervo/mandioca-palito-simples-920.webp",
-      "srcset": "assets/menu-acervo/mandioca-palito-simples-360.webp 360w, assets/menu-acervo/mandioca-palito-simples-920.webp 920w, assets/menu-acervo/mandioca-palito-simples-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Mandioca Palito com Bacon",
-      "story": "Palitos crocantes de mandioca com bacon.",
-      "category": "Fritas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/mandioca-palito-com-bacon-360.webp",
-      "src": "assets/menu-acervo/mandioca-palito-com-bacon-920.webp",
-      "srcset": "assets/menu-acervo/mandioca-palito-com-bacon-360.webp 360w, assets/menu-acervo/mandioca-palito-com-bacon-920.webp 920w, assets/menu-acervo/mandioca-palito-com-bacon-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Mandioca Palito Completa",
-      "story": "Mandioca frita com cream cheese, cheddar e bacon.",
-      "category": "Fritas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/mandioca-palito-completa-360.webp",
-      "src": "assets/menu-acervo/mandioca-palito-completa-920.webp",
-      "srcset": "assets/menu-acervo/mandioca-palito-completa-360.webp 360w, assets/menu-acervo/mandioca-palito-completa-920.webp 920w, assets/menu-acervo/mandioca-palito-completa-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Mandioca Cozida",
-      "story": "Mandioca macia, servida em pedaços.",
-      "category": "Entradas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/mandioca-cozida-360.webp",
-      "src": "assets/menu-acervo/mandioca-cozida-920.webp",
-      "srcset": "assets/menu-acervo/mandioca-cozida-360.webp 360w, assets/menu-acervo/mandioca-cozida-920.webp 920w, assets/menu-acervo/mandioca-cozida-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Batata Frita Simples",
-      "story": "Batata palito dourada e crocante.",
-      "category": "Fritas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/batata-frita-simples-360.webp",
-      "src": "assets/menu-acervo/batata-frita-simples-920.webp",
-      "srcset": "assets/menu-acervo/batata-frita-simples-360.webp 360w, assets/menu-acervo/batata-frita-simples-920.webp 920w, assets/menu-acervo/batata-frita-simples-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Batata Frita com Bacon",
-      "story": "Batata palito com pedacinhos de bacon.",
-      "category": "Fritas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/batata-frita-com-bacon-360.webp",
-      "src": "assets/menu-acervo/batata-frita-com-bacon-920.webp",
-      "srcset": "assets/menu-acervo/batata-frita-com-bacon-360.webp 360w, assets/menu-acervo/batata-frita-com-bacon-920.webp 920w, assets/menu-acervo/batata-frita-com-bacon-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Batata Frita Completa",
-      "story": "Batata palito com cream cheese, cheddar e bacon.",
-      "category": "Fritas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/batata-frita-completa-360.webp",
-      "src": "assets/menu-acervo/batata-frita-completa-920.webp",
-      "srcset": "assets/menu-acervo/batata-frita-completa-360.webp 360w, assets/menu-acervo/batata-frita-completa-920.webp 920w, assets/menu-acervo/batata-frita-completa-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Batata Frita Kids",
-      "story": "Batata palito com muçarela derretida e bacon.",
-      "category": "Fritas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/batata-frita-kids-360.webp",
-      "src": "assets/menu-acervo/batata-frita-kids-920.webp",
-      "srcset": "assets/menu-acervo/batata-frita-kids-360.webp 360w, assets/menu-acervo/batata-frita-kids-920.webp 920w, assets/menu-acervo/batata-frita-kids-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Anéis de Cebola",
-      "story": "Anéis de cebola empanados e dourados.",
-      "category": "Fritas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/anel-de-cebola-360.webp",
-      "src": "assets/menu-acervo/anel-de-cebola-920.webp",
-      "srcset": "assets/menu-acervo/anel-de-cebola-360.webp 360w, assets/menu-acervo/anel-de-cebola-920.webp 920w, assets/menu-acervo/anel-de-cebola-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    },
-    {
-      "name": "Couvinha do Araras",
-      "story": "Couve fininha para acompanhar as porções.",
-      "category": "Entradas",
-      "seal": false,
-      "thumb": "assets/menu-acervo/couvinha-do-araras-360.webp",
-      "src": "assets/menu-acervo/couvinha-do-araras-920.webp",
-      "srcset": "assets/menu-acervo/couvinha-do-araras-360.webp 360w, assets/menu-acervo/couvinha-do-araras-920.webp 920w, assets/menu-acervo/couvinha-do-araras-1672.webp 1672w",
-      "width": 1672,
-      "height": 941
-    }
-  ],
-  "drinks": [
-    "Lion de Maracujá",
-    "Rubi Tropical",
-    "Maracujack Especial Araras",
-    "Drink da Felicidade",
-    "Barbie Rosê",
-    "Barbie Sereia",
-    "Aperona",
-    "Araras Tropical",
-    "Piña Colada",
-    "Patinho Kids"
-  ],
-  "menu": {
-    "Drinks Autorais": [
-      {
-        "name": "Barbie Sereia",
-        "story": "A apresentação de sereia dá o tom de um brinde que vira assunto na mesa.",
-        "thumb": "assets/menu-acervo/drinks-png-site-barbie-sereia-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-barbie-sereia-820.webp",
-        "width": 1036,
-        "height": 1440,
-        "style": "cremoso",
-        "fruit": "Morango",
-        "alcohol": true
-      },
-      {
-        "name": "Barbie Rosê",
-        "story": "Receita e variantes a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-barbie-rose-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-barbie-rose-820.webp",
-        "width": 451,
-        "height": 1381,
-        "style": "cremoso",
-        "fruit": "Morango",
-        "alcohol": true
-      },
-      {
-        "name": "Drink da Felicidade",
-        "story": "Morango, cobertura cremosa e cores que chegam antes do primeiro gole.",
-        "thumb": "assets/menu-acervo/drinks-png-site-drink-da-felicidade-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-drink-da-felicidade-820.webp",
-        "width": 591,
-        "height": 1359,
-        "style": "cremoso",
-        "fruit": "Morango",
-        "alcohol": true
-      },
-      {
-        "name": "Maracujack Especial Araras",
-        "story": "Uma versão da casa que põe o maracujá em primeiro plano.",
-        "thumb": "assets/menu-acervo/drinks-png-site-maracujack-especial-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-maracujack-especial-820.webp",
-        "width": 807,
-        "height": 1136,
-        "style": "intenso",
-        "fruit": "Maracujá",
-        "alcohol": true
-      },
-      {
-        "name": "Amora Araras",
-        "story": "Receita e variantes a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-amora-araras-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-amora-araras-820.webp",
-        "width": 905,
-        "height": 1202,
-        "style": "refrescante",
-        "fruit": "Amora",
-        "alcohol": true
-      },
-      {
-        "name": "Patinho Kids",
-        "story": "Rosa, com morango e um patinho amarelo na apresentação.",
-        "style": "refrescante",
-        "fruit": null,
-        "alcohol": false,
-        "label": "Sem álcool",
-        "thumb": "assets/menu-acervo/drinks-png-site-patinho-kids-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-patinho-kids-820.webp",
-        "width": 918,
-        "height": 1313
-      },
-      {
-        "name": "Lion de Maracujá",
-        "story": "Maracujá com hortelã na apresentação. Criação de Siqueira.",
-        "thumb": "assets/menu-acervo/drinks-png-site-lion-de-maracuja-autoral-siqueira-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-lion-de-maracuja-autoral-siqueira-820.webp",
-        "width": 955,
-        "height": 1349,
-        "style": "refrescante",
-        "fruit": "Maracujá",
-        "alcohol": true
-      },
-      {
-        "name": "Batida Araras de Maracujá",
-        "thumb": "assets/menu-acervo/drinks-png-site-batida-araras-de-maracuja-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-batida-araras-de-maracuja-820.webp",
-        "width": 582,
-        "height": 1298,
-        "story": "Uma batida cremosa que destaca o maracujá.",
-        "style": "cremoso",
-        "fruit": "Maracujá",
-        "alcohol": true
-      },
-      {
-        "name": "Batida Araras de Morango",
-        "thumb": "assets/menu-acervo/drinks-png-site-batida-araras-de-morango-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-batida-araras-de-morango-820.webp",
-        "width": 623,
-        "height": 1345,
-        "story": "Morango no centro de uma batida cremosa.",
-        "style": "cremoso",
-        "fruit": "Morango",
-        "alcohol": true
-      },
-      {
-        "name": "Barbie Sereia Cremoso",
-        "thumb": "assets/menu-acervo/drinks-png-site-barbie-sereia-cremoso-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-barbie-sereia-cremoso-820.webp",
-        "width": 928,
-        "height": 1298,
-        "story": "A sereia da casa em uma apresentação cremosa.",
-        "style": "cremoso",
-        "fruit": "Morango",
-        "alcohol": true
-      },
-      {
-        "name": "Rubi Tropical",
-        "story": "Vermelho rubi, gelo e um acabamento de morango, limão e alecrim.",
-        "fruit": "Morango",
-        "style": "refrescante",
-        "alcohol": true,
-        "thumb": "assets/menu-acervo/drinks-png-site-rubi-tropical-245.webp",
-        "src": "assets/menu-acervo/drinks-png-site-rubi-tropical-820.webp",
-        "width": 609,
-        "height": 1511
-      }
-    ],
-    "Drinks Especiais": [
-      {
-        "name": "Caipi de Limão",
-        "thumb": "assets/menu-acervo/drinks-png-site-caipi-limao-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-caipi-limao-820.webp",
-        "width": 686,
-        "height": 1369,
-        "style": "refrescante",
-        "fruit": "Limão",
-        "alcohol": true,
-        "preparations": [
-          "Caipirinha com cachaça",
-          "Caipivodka"
-        ],
-        "creamyPhoto": {
-          "name": "Caipi de Limão cremosa",
-          "thumb": "assets/menu-acervo/drinks-png-site-caipi-cremosa-limao-250.webp",
-          "src": "assets/menu-acervo/drinks-png-site-caipi-cremosa-limao-820.webp",
-          "width": 723,
-          "height": 1462
-        }
-      },
-      {
-        "name": "Caipi de Morango",
-        "thumb": "assets/menu-acervo/drinks-png-site-caipi-morango-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-caipi-morango-820.webp",
-        "width": 607,
-        "height": 1421,
-        "style": "refrescante",
-        "fruit": "Morango",
-        "alcohol": true,
-        "preparations": [
-          "Caipirinha com cachaça",
-          "Caipivodka"
-        ],
-        "creamyPhoto": {
-          "name": "Caipi de Morango cremosa",
-          "thumb": "assets/menu-acervo/drinks-png-site-caipi-cremosa-morango-250.webp",
-          "src": "assets/menu-acervo/drinks-png-site-caipi-cremosa-morango-820.webp",
-          "width": 615,
-          "height": 1427
-        }
-      },
-      {
-        "name": "Caipi de Maracujá",
-        "thumb": "assets/menu-acervo/drinks-png-site-caipi-de-maracuja-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-caipi-de-maracuja-820.webp",
-        "width": 629,
-        "height": 1548,
-        "style": "refrescante",
-        "fruit": "Maracujá",
-        "alcohol": true,
-        "preparations": [
-          "Caipirinha com cachaça",
-          "Caipivodka"
-        ],
-        "creamyPhoto": {
-          "name": "Caipi de Maracujá cremosa",
-          "thumb": "assets/menu-acervo/drinks-png-site-caipi-cremosa-maracuja-250.webp",
-          "src": "assets/menu-acervo/drinks-png-site-caipi-cremosa-maracuja-820.webp",
-          "width": 614,
-          "height": 1503
-        }
-      },
-      {
-        "name": "Caipi de Frutas Vermelhas",
-        "thumb": "assets/menu-acervo/drinks-png-site-caipi-de-frutas-vermelhas-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-caipi-de-frutas-vermelhas-820.webp",
-        "width": 633,
-        "height": 1345,
-        "style": "refrescante",
-        "fruit": "Frutas vermelhas",
-        "alcohol": true,
-        "preparations": [
-          "Caipirinha com cachaça",
-          "Caipivodka"
-        ],
-        "creamyPhoto": {
-          "name": "Caipi de Frutas Vermelhas cremosa",
-          "thumb": "assets/menu-acervo/drinks-png-site-caipi-cremosa-frutas-vermelhas-250.webp",
-          "src": "assets/menu-acervo/drinks-png-site-caipi-cremosa-frutas-vermelhas-820.webp",
-          "width": 643,
-          "height": 1349
-        }
-      },
-      {
-        "name": "Caipi Vinho",
-        "story": "Receita e variantes a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-caipi-vinho-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-caipi-vinho-820.webp",
-        "width": 703,
-        "height": 1352,
-        "style": "intenso",
-        "fruit": null,
-        "alcohol": true
-      },
-      {
-        "name": "Aperona",
-        "story": "Taça alaranjada, rodela de laranja e Corona. Um drink que já chega chamando atenção.",
-        "thumb": "assets/menu-acervo/drinks-png-site-aperona-245.webp",
-        "src": "assets/menu-acervo/drinks-png-site-aperona-820.webp",
-        "width": 641,
-        "height": 1503,
-        "style": "refrescante",
-        "fruit": "Laranja",
-        "alcohol": true
-      },
-      {
-        "name": "Araras Tropical",
-        "story": "Receita e variantes a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-araras-tropical-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-araras-tropical-820.webp",
-        "width": 837,
-        "height": 1439,
-        "style": "refrescante",
-        "fruit": null,
-        "alcohol": true
-      },
-      {
-        "name": "Tropical Red",
-        "story": "Receita e variantes a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-tropical-red-gin-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-tropical-red-gin-820.webp",
-        "width": 763,
-        "height": 1373,
-        "style": "refrescante",
-        "fruit": null,
-        "alcohol": true
-      },
-      {
-        "name": "Araras Mule",
-        "story": "Receita e variantes a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-araras-mule-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-araras-mule-820.webp",
-        "width": 947,
-        "height": 1166,
-        "style": "refrescante",
-        "fruit": "Limão",
-        "alcohol": true,
-        "label": "Clássico autoral"
-      },
-      {
-        "name": "Lagoa Araras",
-        "story": "Receita e variantes a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-lagoa-azul-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-lagoa-azul-820.webp",
-        "width": 636,
-        "height": 1378,
-        "style": "refrescante",
-        "fruit": null,
-        "alcohol": true
-      },
-      {
-        "name": "Araras Spritz",
-        "story": "Laranja, gelo e um brinde no fim da tarde.",
-        "thumb": "assets/menu-acervo/drinks-png-site-araras-spritz-aperol-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-araras-spritz-aperol-820.webp",
-        "width": 781,
-        "height": 1554,
-        "style": "refrescante",
-        "fruit": "Laranja",
-        "alcohol": true,
-        "label": "Clássico autoral"
-      },
-      {
-        "name": "Maracujack",
-        "story": "Receita e variantes a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-maracujack-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-maracujack-820.webp",
-        "width": 797,
-        "height": 1109,
-        "style": "intenso",
-        "fruit": "Maracujá",
-        "alcohol": true
-      },
-      {
-        "name": "Limoncello Spritz",
-        "thumb": "assets/menu-acervo/drinks-png-site-lemonchello-spritz-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-lemonchello-spritz-820.webp",
-        "width": 721,
-        "height": 1495,
-        "style": "refrescante",
-        "fruit": "Limão",
-        "alcohol": true
-      },
-      {
-        "name": "Bagaceira Serenata do Amor",
-        "thumb": "assets/menu-acervo/drinks-png-site-bagaceira-serenata-do-amor-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-bagaceira-serenata-do-amor-820.webp",
-        "width": 629,
-        "height": 1356,
-        "style": "cremoso",
-        "fruit": null,
-        "alcohol": true
-      }
-    ],
-    "Drinks Clássicos": [
-      {
-        "name": "Negroni",
-        "story": "Receita a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-negroni-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-negroni-820.webp",
-        "width": 897,
-        "height": 1433,
-        "style": "intenso",
-        "fruit": "Laranja",
-        "alcohol": true
-      },
-      {
-        "name": "Sex on the Beach",
-        "story": "Receita a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-sex-on-the-beach-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-sex-on-the-beach-820.webp",
-        "width": 556,
-        "height": 1201,
-        "style": "refrescante",
-        "fruit": null,
-        "alcohol": true
-      },
-      {
-        "name": "Penicillin",
-        "story": "Receita a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-penicillin-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-penicillin-820.webp",
-        "width": 694,
-        "height": 1045,
-        "style": "intenso",
-        "fruit": "Limão",
-        "alcohol": true
-      },
-      {
-        "name": "Piña Colada",
-        "story": "Abacaxi e coco em um clássico cremoso.",
-        "thumb": "assets/menu-acervo/drinks-png-site-pina-colada-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-pina-colada-820.webp",
-        "width": 917,
-        "height": 1313,
-        "style": "cremoso",
-        "fruit": "Abacaxi",
-        "alcohol": true,
-        "label": "Clássico autoral"
-      },
-      {
-        "name": "Cuba Libre",
-        "story": "Receita a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-cuba-libre-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-cuba-libre-820.webp",
-        "width": 585,
-        "height": 1437,
-        "style": "refrescante",
-        "fruit": "Limão",
-        "alcohol": true
-      },
-      {
-        "name": "Mojito",
-        "story": "Limão e hortelã dão frescor ao clássico.",
-        "thumb": "assets/menu-acervo/drinks-png-site-mojito-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-mojito-820.webp",
-        "width": 444,
-        "height": 1316,
-        "style": "refrescante",
-        "fruit": "Limão",
-        "alcohol": true
-      },
-      {
-        "name": "Lion",
-        "story": "Receita a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-lion-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-lion-820.webp",
-        "width": 743,
-        "height": 1302,
-        "style": "intenso",
-        "fruit": null,
-        "alcohol": true
-      },
-      {
-        "name": "Black Lion",
-        "story": "Receita a confirmar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-blacklion-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-blacklion-820.webp",
-        "width": 902,
-        "height": 1173,
-        "style": "intenso",
-        "fruit": null,
-        "alcohol": true
-      },
-      {
-        "name": "Cozumel",
-        "story": "Escolha a cerveja do seu Cozumel.",
-        "variants": [
-          {
-            "name": "Corona",
-            "thumb": "assets/menu-acervo/drinks-png-site-cozumel-corona-250.webp",
-            "src": "assets/menu-acervo/drinks-png-site-cozumel-corona-820.webp",
-            "width": 758,
-            "height": 1515,
-            "style": "refrescante",
-            "fruit": null,
-            "alcohol": true
-          },
-          {
-            "name": "Heineken",
-            "thumb": "assets/menu-acervo/drinks-png-site-cozumel-heineken-250.webp",
-            "src": "assets/menu-acervo/drinks-png-site-cozumel-heineken-820.webp",
-            "width": 753,
-            "height": 1510,
-            "style": "refrescante",
-            "fruit": null,
-            "alcohol": true
-          }
-        ]
-      },
-      {
-        "name": "Preparo de Cozumel",
-        "story": "Receita a confirmar.",
-        "thumb": "assets/menu-acervo/cervejas-preparo-de-cozumel-250.webp",
-        "src": "assets/menu-acervo/cervejas-preparo-de-cozumel-820.webp",
-        "width": 794,
-        "height": 1420
-      }
-    ],
-    "Doses": [
-      {
-        "name": "Royal Salute 21",
-        "story": "Disponibilidade a validar."
-      },
-      {
-        "name": "Jack Daniel’s",
-        "story": "Disponibilidade a validar."
-      },
-      {
-        "name": "Jack Daniel’s Honey",
-        "story": "Disponibilidade a validar."
-      },
-      {
-        "name": "Jack Daniel’s Apple",
-        "story": "Disponibilidade a validar."
-      },
-      {
-        "name": "Buchanan’s",
-        "story": "Disponibilidade a validar."
-      },
-      {
-        "name": "Ballantine’s",
-        "story": "Disponibilidade a validar."
-      },
-      {
-        "name": "Black Label",
-        "story": "Disponibilidade a validar."
-      },
-      {
-        "name": "Gold Label",
-        "story": "Disponibilidade a validar."
-      },
-      {
-        "name": "Cîroc",
-        "story": "Disponibilidade a validar."
-      },
-      {
-        "name": "Tequila José Cuervo",
-        "story": "Disponibilidade a validar."
-      },
-      {
-        "name": "Campari Lindolandia",
-        "story": "Disponibilidade a validar.",
-        "thumb": "assets/menu-acervo/drinks-png-site-campari-lindolandia-com-copo-de-gelo-de-laranja-250.webp",
-        "src": "assets/menu-acervo/drinks-png-site-campari-lindolandia-com-copo-de-gelo-de-laranja-820.webp",
-        "width": 933,
-        "height": 1462
-      },
-      {
-        "name": "Cachaça Casarão",
-        "story": "Disponibilidade a validar."
-      }
-    ],
-    "Cervejas 600 ml": [
-      {
-        "name": "Spaten",
-        "thumb": "assets/menu-acervo/cervejas-spaten-600ml-250.webp",
-        "src": "assets/menu-acervo/cervejas-spaten-600ml-820.webp",
-        "width": 470,
-        "height": 1831
-      },
-      {
-        "name": "Stella Artois"
-      },
-      {
-        "name": "Heineken",
-        "thumb": "assets/menu-acervo/cervejas-heineken-600ml-250.webp",
-        "src": "assets/menu-acervo/cervejas-heineken-600ml-820.webp",
-        "width": 474,
-        "height": 1905
-      },
-      {
-        "name": "Antarctica Original",
-        "thumb": "assets/menu-acervo/cervejas-antarctica-original-600ml-250.webp",
-        "src": "assets/menu-acervo/cervejas-antarctica-original-600ml-820.webp",
-        "width": 433,
-        "height": 1596
-      },
-      {
-        "name": "Antarctica BOA",
-        "thumb": "assets/menu-acervo/cervejas-antarctica-boa-600ml-250.webp",
-        "src": "assets/menu-acervo/cervejas-antarctica-boa-600ml-820.webp",
-        "width": 498,
-        "height": 1928
-      },
-      {
-        "name": "Amstel",
-        "thumb": "assets/menu-acervo/cervejas-amstel-600ml-250.webp",
-        "src": "assets/menu-acervo/cervejas-amstel-600ml-820.webp",
-        "width": 499,
-        "height": 1909
-      }
-    ],
-    "Long Necks": [
-      {
-        "name": "Heineken Long Neck",
-        "thumb": "assets/menu-acervo/cervejas-heineken-330ml-250.webp",
-        "src": "assets/menu-acervo/cervejas-heineken-330ml-820.webp",
-        "width": 469,
-        "height": 1834
-      },
-      {
-        "name": "Corona",
-        "thumb": "assets/menu-acervo/cervejas-corona-long-neck-330ml-250.webp",
-        "src": "assets/menu-acervo/cervejas-corona-long-neck-330ml-820.webp",
-        "width": 111,
-        "height": 438
-      },
-      {
-        "name": "Corona Zero",
-        "thumb": "assets/menu-acervo/cervejas-corona-long-neck-zero-330ml-250.webp",
-        "src": "assets/menu-acervo/cervejas-corona-long-neck-zero-330ml-820.webp",
-        "width": 109,
-        "height": 447
-      },
-      {
-        "name": "Stella Pure Gold",
-        "thumb": "assets/menu-acervo/cervejas-stella-pure-gold-330ml-250.webp",
-        "src": "assets/menu-acervo/cervejas-stella-pure-gold-330ml-820.webp",
-        "width": 391,
-        "height": 1475
-      }
-    ],
-    "Refrigerantes": [
-      {
-        "name": "Coca-Cola",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-coca-cola-310ml-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-coca-cola-310ml-820.webp",
-        "width": 156,
-        "height": 389
-      },
-      {
-        "name": "Coca-Cola Zero",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-coca-cola-zero-310ml-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-coca-cola-zero-310ml-820.webp",
-        "width": 166,
-        "height": 400
-      },
-      {
-        "name": "Fanta Laranja",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-fanta-laranja-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-fanta-laranja-820.webp",
-        "width": 315,
-        "height": 775
-      },
-      {
-        "name": "Fanta Uva",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-fanta-uva-820.webp",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-fanta-uva-250.webp",
-        "width": 587,
-        "height": 1421
-      },
-      {
-        "name": "Schweppes Citrus",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-schweppes-citrus-310ml-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-schweppes-citrus-310ml-820.webp",
-        "width": 762,
-        "height": 1887
-      },
-      {
-        "name": "FYS Limão Siciliano",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-fys-limao-820.webp",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-fys-limao-250.webp",
-        "width": 751,
-        "height": 1377
-      },
-      {
-        "name": "Guaraná Antarctica",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-guarana-antarctica-350ml-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-guarana-antarctica-350ml-820.webp",
-        "width": 201,
-        "height": 389
-      }
-    ],
-    "Sucos naturais": [
-      {
-        "name": "Morango",
-        "thumb": "assets/menu-acervo/sucos-png-site-suco-de-morango-250.webp",
-        "src": "assets/menu-acervo/sucos-png-site-suco-de-morango-820.webp",
-        "width": 867,
-        "height": 1499
-      },
-      {
-        "name": "Maracujá",
-        "thumb": "assets/menu-acervo/sucos-png-site-suco-de-maracuja-250.webp",
-        "src": "assets/menu-acervo/sucos-png-site-suco-de-maracuja-820.webp",
-        "width": 874,
-        "height": 1498
-      },
-      {
-        "name": "Maracujá com Morango",
-        "thumb": "assets/menu-acervo/sucos-png-site-suco-de-maracuja-com-morango-250.webp",
-        "src": "assets/menu-acervo/sucos-png-site-suco-de-maracuja-com-morango-820.webp",
-        "width": 876,
-        "height": 1501
-      },
-      {
-        "name": "Frutas vermelhas",
-        "thumb": "assets/menu-acervo/sucos-png-site-suco-frutas-vermelhas-1l-250.webp",
-        "src": "assets/menu-acervo/sucos-png-site-suco-frutas-vermelhas-1l-820.webp",
-        "width": 866,
-        "height": 1501
-      },
-      {
-        "name": "Amora",
-        "thumb": "assets/menu-acervo/sucos-png-site-suco-de-amora-1l-250.webp",
-        "src": "assets/menu-acervo/sucos-png-site-suco-de-amora-1l-820.webp",
-        "width": 870,
-        "height": 1504
-      },
-      {
-        "name": "Acerola",
-        "thumb": "assets/menu-acervo/sucos-png-site-suco-de-acerola-1l-250.webp",
-        "src": "assets/menu-acervo/sucos-png-site-suco-de-acerola-1l-820.webp",
-        "width": 868,
-        "height": 1502
-      }
-    ],
-    "Sucos em lata": [
-      {
-        "name": "Del Valle Uva",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-del-valle-uva-310ml-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-del-valle-uva-310ml-820.webp",
-        "width": 161,
-        "height": 387
-      },
-      {
-        "name": "Del Valle Pêssego",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-del-valle-pessego-310ml-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-del-valle-pessego-310ml-820.webp",
-        "width": 104,
-        "height": 250
-      },
-      {
-        "name": "Del Valle Goiaba",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-del-valle-goiaba-310ml-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-del-valle-goiaba-310ml-820.webp",
-        "width": 161,
-        "height": 385
-      },
-      {
-        "name": "Del Valle Maracujá",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-del-valle-maracuja-310ml-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-del-valle-maracuja-310ml-820.webp",
-        "width": 161,
-        "height": 388
-      }
-    ],
-    "Energéticos": [
-      {
-        "name": "Monster Energy",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-monster-energy-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-monster-energy-820.webp",
-        "width": 876,
-        "height": 2047
-      },
-      {
-        "name": "Monster Zero Açúcar",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-monster-zero-acucar-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-monster-zero-acucar-820.webp",
-        "width": 178,
-        "height": 460
-      },
-      {
-        "name": "Red Bull",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-redbull-310ml-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-redbull-310ml-820.webp",
-        "width": 148,
-        "height": 387
-      }
-    ],
-    "Águas": [
-      {
-        "name": "Água mineral sem gás",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-agua-mineral-500ml-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-agua-mineral-500ml-820.webp",
-        "width": 138,
-        "height": 477
-      },
-      {
-        "name": "Água mineral com gás",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-agua-com-gas-500ml-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-agua-com-gas-500ml-820.webp",
-        "width": 147,
-        "height": 473
-      },
-      {
-        "name": "H2OH! Limão",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-h2o-limao-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-h2o-limao-820.webp",
-        "width": 84,
-        "height": 307
-      },
-      {
-        "name": "H2OH! Limoneto",
-        "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-h2o-limoneto-250.webp",
-        "src": "assets/menu-acervo/bebidas-sem-alcool-site-h2o-limoneto-820.webp",
-        "width": 87,
-        "height": 307
-      }
-    ]
-  }
-}
-</script>
+
 <section id="carta-drinks" class="section gastro-menu-section drink-chapter" aria-label="Carta de drinks">
   <div class="menu-beverages"></div>
 </section>
@@ -1400,17 +158,47 @@
   <div class="menu-beverages"></div>
 </section>
 <section id="experiencias-araras" class="gastro-menu-section" aria-label="Experiências do Araras">
-  <div class="features"><nav class="feature-tabs" aria-label="Experiências do Araras"><button data-feature="0" type="button">Veja cada ângulo</button><button data-feature="1" type="button">Bartender Araras</button><button data-feature="2" type="button">Monte sua experiência</button></nav><div class="feature-rail"></div></div>
+  <div class="features"><nav class="feature-tabs" aria-label="Experiências do Araras"><button data-feature="0" type="button">Veja cada ângulo</button><button data-feature="1" type="button">Bartender Araras</button></nav><div class="feature-rail"></div></div>
   <dialog class="album-dialog" aria-label="Escolha seu prato"><header><h3>Escolha seu prato</h3><button type="button" class="close-album" aria-label="Fechar seleção">Fechar ×</button></header><div class="dialog-album"></div></dialog>
 </section>
-<section id="premiacoes" class="section house-awards" aria-labelledby="awards-title">
-  <div class="section-heading"><span class="section-kicker">PAPO DE BOTECO</span><h2 id="awards-title">A nossa <em>estante.</em></h2></div>
-  <ul class="trophy-shelf" aria-label="Premiações do Araras">
-    <li><span class="trophy trophy-cup" aria-hidden="true"><i></i></span><strong>Melhor Bar</strong></li>
-    <li><span class="trophy trophy-portion" aria-hidden="true"><i></i></span><strong>Melhor Porção</strong></li>
-    <li><span class="trophy trophy-crowd" aria-hidden="true"><i></i></span><strong>Bar da Galera</strong></li>
-  </ul>
+<section id="eventos" class="section araras-events" aria-labelledby="events-title">
+  <div class="section-heading">
+    <h2 id="events-title">Eventos <em>no Araras.</em></h2>
+    <p>De encontros de empreendedores ao Carnaval. Escolha o próximo dia de vir ao Araras.</p>
+  </div>
+  <div class="events-controls">
+    <nav class="events-categories" aria-label="Categorias dos eventos"></nav>
+    <div class="events-arrows">
+      <button type="button" data-direction="-1" aria-label="Eventos anteriores">‹</button>
+      <button type="button" data-direction="1" aria-label="Próximos eventos">›</button>
+    </div>
+  </div>
+  <p class="events-status" role="status"></p>
+  <div class="events-agenda" tabindex="0" aria-label="Galeria de eventos"></div>
+  <div class="events-private">
+    <p>Aniversário, confraternização ou encontro de turma?</p>
+    <a href="#monte-sua-experiencia">Monte seu encontro <span aria-hidden="true">↗</span></a>
+  </div>
+  <dialog class="events-checkout" aria-labelledby="events-checkout-title">
+    <button class="events-close" type="button" aria-label="Fechar ingressos">×</button>
+    <h3 id="events-checkout-title">Ingressos</h3>
+    <form class="events-form">
+      <p class="events-session"></p>
+      <label>Quantidade <select name="quantity"></select></label>
+      <p class="events-total"></p>
+      <button class="house-button" type="submit">Gerar Pix de teste</button>
+    </form>
+    <div class="events-payment" hidden>
+      <p>Use a simulação abaixo para liberar o QR de entrada.</p>
+      <label>Código Pix ilustrativo <input class="events-pix-code" readonly></label>
+      <button class="house-button events-simulate" type="button">Simular pagamento aprovado</button>
+    </div>
+    <p class="events-feedback" role="status"></p>
+    <div class="events-tickets" hidden></div>
+    <button class="events-finish" type="button" hidden>Voltar à agenda</button>
+  </dialog>
 </section>
+<section id="monte-sua-experiencia" class="gastro-menu-section araras-planner" aria-labelledby="planner-title"><div class="section-heading"><h2 id="planner-title">Monte seu <em>evento.</em></h2><p>Escolha uma predefinição ou monte a seleção de porções e drinks para o seu grupo.</p></div><div class="planner-body"></div></section>
 <section id="reserva" class="section house-reservation" aria-labelledby="reserve-title">
   <div class="section-heading"><span class="section-kicker">UM LUGAR À MESA</span><h2 id="reserve-title" tabindex="-1">Faça sua <em>reserva.</em></h2><p>Entre pelo mapa, percorra os ambientes e escolha onde você gostaria de sentar.</p></div>
   <div class="rsv-summary">
@@ -1420,19 +208,118 @@
   <div class="rsv-room">
     <div class="rsv-stage">
       <div class="rsv-zone-tabs" role="group" aria-label="Ambientes da casa"></div>
-      <div class="rsv-camera" aria-label="Mapa ilustrativo do Araras" role="group"><div class="rsv-floor" id="rsv-floor"></div></div>
+      <div class="rsv-camera" aria-label="Planta das mesas do Araras" role="group">
+        <div class="rsv-landmarks" aria-hidden="true"><span>Cozinha</span><span>Balcão</span><span>Mural da arara</span></div>
+        <div class="rsv-floor" id="rsv-floor"></div>
+        <div class="rsv-landmarks rsv-landmarks-front" aria-hidden="true"><span>Janela</span><span>Caixa</span><span>Entrada</span></div>
+      </div>
       <p class="rsv-hint" aria-hidden="true">Toque numa mesa dourada</p>
+      <label class="rsv-list" hidden>Mesas disponíveis <select id="rsv-table-list"></select></label>
     </div>
     <aside class="rsv-panel">
       <figure class="rsv-window"><img alt="" decoding="async"><figcaption></figcaption></figure>
       <ul class="rsv-legend" aria-label="Legenda"><li><i class="is-free"></i>Disponível</li><li><i class="is-taken"></i>Reservada</li><li><i class="is-mine"></i>Sua escolha</li></ul>
       <h3 id="rsv-table">Escolha uma mesa no mapa</h3>
       <p class="rsv-table-info"></p>
-      <button type="button" class="house-button rsv-confirm" disabled>Confirmar mesa</button>
-      <p class="rsv-status" role="status"></p>
-      <p class="house-quiet">Mapa de demonstração. As posições das mesas e a disponibilidade serão confirmadas com a planta da casa.</p>
+      <form class="rsv-booking" hidden>
+        <label>Nome de teste <input name="name" minlength="2" maxlength="70" placeholder="Ex.: Cliente Teste" required></label>
+        <label>Telefone de teste com DDD <input name="phone" type="tel" minlength="10" maxlength="18" placeholder="Ex.: (00) 00000-0000" required></label>
+        <button type="submit" class="house-button rsv-confirm">Confirmar reserva de teste</button>
+      </form>
+      <p class="rsv-status" role="status" tabindex="-1"></p>
+      <p class="house-quiet rsv-demo">Planta em revisão. As reservas feitas aqui valem só para o teste local.</p>
     </aside>
   </div>
+</section>
+<section id="delivery" class="ar-pedido-section" aria-labelledby="ar-pedido-title">
+  <div class="ar-pedido-banners" aria-label="Destaques do delivery">
+    <div class="ar-pedido-banner-track" tabindex="0"></div>
+    <div class="ar-pedido-banner-nav" aria-label="Escolher destaque"></div>
+  </div>
+  <div class="ar-pedido-store">
+    <div class="ar-pedido-top">
+      <div class="ar-pedido-intro">
+        <h2 id="ar-pedido-title">Delivery <em>Araras.</em></h2>
+        <p>Peça para receber em casa ou retire no Araras.</p>
+        <p id="pedido-estado" role="status">Consultando o atendimento…</p>
+      </div>
+      <div class="ar-pedido-tools" id="pedido-sacola-fixa" hidden>
+        <label class="ar-pedido-busca">
+          <span class="ar-pedido-sr">Buscar no delivery</span>
+          <span class="ar-pedido-search-icon" aria-hidden="true"></span>
+          <input id="pedido-busca" type="search" placeholder="Buscar no delivery">
+        </label>
+        <button id="abrir-sacola" type="button" aria-haspopup="dialog" aria-label="Abrir sacola">
+          <span class="ar-pedido-bag-icon" aria-hidden="true"></span><span>Sacola</span>
+          <span id="pedido-resumo" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <nav class="ar-pedido-toolbar" id="pedido-filtros" aria-label="Categorias do delivery" hidden><div id="pedido-categorias"></div></nav>
+    <div id="pedido-produtos" class="ar-pedido-produtos"></div>
+    <p id="pedido-mensagem" class="ar-pedido-mensagem" role="status"></p>
+  </div>
+</section>
+<dialog id="araras-sacola" class="ar-pedido-dialog" aria-labelledby="ar-sacola-title">
+  <form id="ar-pedido-form">
+    <div class="ar-pedido-bar"><h2 id="ar-sacola-title">Sua sacola</h2><button id="fechar-sacola" type="button" aria-label="Fechar sacola ou produto">Fechar</button></div>
+    <fieldset id="pedido-opcoes" hidden></fieldset>
+    <div id="pedido-checkout">
+      <div id="pedido-itens"></div>
+      <label for="pedido-modo">Como quer receber?</label>
+      <select id="pedido-modo" name="mode"><option value="pickup">Retirar no Araras</option><option value="delivery">Receber por delivery</option></select>
+      <fieldset id="pedido-area" hidden>
+        <legend>Endereço de teste</legend>
+        <p>Use o CEP 00000-001 ou 00000-002 e um número fictício.</p>
+        <label for="pedido-cep">CEP</label><input id="pedido-cep" name="cep" inputmode="numeric" maxlength="9" autocomplete="off">
+        <label for="pedido-numero">Número</label><input id="pedido-numero" name="number" inputmode="numeric" maxlength="5" autocomplete="off">
+      </fieldset>
+      <dl><div><dt>Subtotal</dt><dd id="pedido-subtotal"></dd></div><div><dt>Entrega</dt><dd id="pedido-taxa"></dd></div><div><dt>Total</dt><dd id="pedido-total"></dd></div></dl>
+      <p id="pedido-prazo"></p>
+      <p id="pedido-aviso" role="status"></p>
+      <button id="pedido-recibo" type="button" hidden>Conferir envio anterior</button>
+      <button id="pedido-revisar" type="button" disabled>Revisar total e prazo</button>
+      <button id="pedido-enviar" type="submit" disabled>Enviar pedido de teste</button>
+      <p class="ar-pedido-nota">Use dados fictícios. Ambiente sem cobrança ou entrega real.</p>
+    </div>
+  </form>
+</dialog>
+<section id="arara-360" class="arara-studio" aria-label="Arara em 3D">
+  <div class="arara-studio-sky" aria-hidden="true"><canvas class="arara-aurora-canvas"></canvas><div class="arara-studio-stars"><i></i><i></i><i></i><i></i></div></div>
+  <div class="arara-studio-stage" tabindex="0" role="group" aria-label="Vista da arara. Arraste ou use as setas para girar. Use mais e menos para o zoom.">
+    <img class="arara-studio-poster" src="assets/arara-360/arara.png" alt="Arara-canindé azul e dourada em voo" width="602" height="419" loading="lazy" decoding="async">
+    <canvas class="arara-studio-canvas" aria-hidden="true" hidden></canvas>
+    <p class="arara-studio-status" role="status"></p>
+  </div>
+  <div class="arara-studio-hud" hidden>
+    <button class="arara-studio-toggle" type="button" aria-controls="arara-studio-tools" aria-expanded="false" aria-label="Girar 360° e abrir os controles da arara">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10c2 0 3 1.5 3.6 3.4l1.1 4.2c.6 2.2-1.3 3.8-3 2.4l-3-2.5H8.3l-3 2.5c-1.7 1.4-3.6-.2-3-2.4l1.1-4.2C4 8.5 5 7 7 7Z"/><path d="M8 9.5v4m-2-2h4m5-.8h.01m2.5 1.8h.01"/></svg>
+      <span>360°</span>
+    </button>
+    <div class="arara-studio-tools" id="arara-studio-tools" hidden>
+      <div class="arara-studio-motions" role="group" aria-label="Movimentos da arara">
+        <button type="button" data-motion="still" aria-pressed="true" aria-label="Pose inicial" title="Pose inicial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg></button>
+        <button type="button" data-motion="aero" aria-pressed="false" aria-label="Voo" title="Voo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 9 10 9-10m-9 10v4"/></svg></button>
+        <button type="button" data-motion="flap" aria-pressed="false" aria-label="Bater asas" title="Bater asas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c4-1 7 0 10 7 3-7 6-8 10-7M5 4c3 0 5 2 7 5 2-3 4-5 7-5"/></svg></button>
+        <button type="button" data-motion="glide" aria-pressed="false" aria-label="Planar" title="Planar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10c4 0 7 0 10 4 3-4 6-4 10-4m-10 4v5"/></svg></button>
+        <button type="button" data-motion="bank" aria-pressed="false" aria-label="Curva" title="Curva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V13a7 7 0 0 1 7-7h8m-4-4 4 4-4 4"/></svg></button>
+        <button type="button" data-motion="landing" aria-pressed="false" aria-label="Pousar" title="Pousar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 12 10m-6 0h6V9M3 20h18"/></svg></button>
+      </div>
+      <div class="arara-studio-view" role="group" aria-label="Ajustar vista">
+        <button type="button" data-view="out" aria-label="Afastar" title="Afastar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button type="button" data-view="in" aria-label="Aproximar" title="Aproximar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></button>
+        <button type="button" data-view="reset" aria-label="Voltar à vista inicial" title="Voltar à vista inicial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v5h5m-4.6 1a8.5 8.5 0 1 1 .4 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="premiacoes" class="section house-awards" aria-labelledby="awards-title">
+  <div class="section-heading"><span class="section-kicker">PAPO DE BOTECO</span><h2 id="awards-title">A nossa <em>estante.</em></h2></div>
+  <ul class="trophy-shelf" aria-label="Premiações do Araras">
+    <li><span class="trophy trophy-cup" aria-hidden="true"><i></i></span><strong>Melhor Bar</strong></li>
+    <li><span class="trophy trophy-portion" aria-hidden="true"><i></i></span><strong>Melhor Porção</strong></li>
+    <li><span class="trophy trophy-crowd" aria-hidden="true"><i></i></span><strong>Bar da Galera</strong></li>
+  </ul>
 </section>
 <section id="historia" class="section story cream house-story" aria-labelledby="history-title">
   <div class="story-intro reveal">
@@ -1441,15 +328,15 @@
   </div>
   <div class="house-chapters">
     <article class="house-chapter reveal">
-      <div class="archive-placeholder">Foto do acervo em preparação</div>
+      <div class="archive-placeholder">Acervo · A garagem e as primeiras mesas</div>
       <div><span class="section-kicker">A GARAGEM</span><h3>Quatro mesas e a porta aberta.</h3><p>Flávio fez as primeiras mesas com madeira e paletes. A garagem passou a receber gente, e a casa ganhou um novo jeito de reunir os amigos.</p></div>
     </article>
     <article class="house-chapter reveal">
-      <div class="archive-placeholder">Foto do acervo em preparação</div>
+      <div class="archive-placeholder">Acervo · As origens da cozinha</div>
       <div><span class="section-kicker">A COZINHA</span><h3>De São Roque de Minas à mesa.</h3><p>Marcela trouxe as lembranças da cozinha de Tereza, sua mãe. É ali que começa a história das porções e do queijo Canastra que a casa leva à mesa.</p></div>
     </article>
     <article class="house-chapter reveal">
-      <div class="archive-placeholder">Foto do acervo em preparação</div>
+      <div class="archive-placeholder">Acervo · A arara que deu nome à casa</div>
       <div><span class="section-kicker">O NOME</span><h3>A visita que deu nome à casa.</h3><p>Uma arara passou a frequentar a casa. A lembrança da ave virou nome, símbolo e o começo de muitas outras histórias por aqui.</p></div>
     </article>
   </div>
@@ -1618,5 +505,5 @@
 <dialog id="photoViewer" class="photo-viewer"><button id="closePhoto" aria-label="Fechar fotografia">×</button><img id="viewerImage" src="assets/porcao.webp" alt="Fotografia ampliada"><p id="viewerCaption"></p></dialog>
 <dialog id="flightDialog" class="flight-dialog"><div class="portal-intro" hidden><img class="portal-opening-poster" src="assets/portal-opening-poster.jpg" alt="" decoding="async" aria-hidden="true"><video id="portalIntroVideo" data-high-resolution="assets/portal-opening-4k.mp4" playsinline preload="none" poster="assets/portal-opening-poster.jpg" src="assets/portal-opening-new.mp4" aria-hidden="true"></video><button id="skipPortalIntro" type="button" hidden>Pular abertura</button></div><div class="flight-canvas" id="flightCanvas"><canvas id="vineScene" hidden aria-hidden="true"></canvas></div><div class="flight-top"><button id="closeFlight" aria-label="Sair da experiência"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6M13 8l4 4-4 4M8 12h13"/></svg></button></div><div class="flight-bottom" hidden><h3 id="flightPhase">Entre o céu e as parreiras.</h3><p data-tr="flightControl">Role, arraste a linha ou toque para seguir o voo.</p><input type="range" min="0" max="100" value="0" id="flightProgress" aria-label="Avanço do percurso"><button id="continueFlight" data-tr="continueFlight">Seguir voo</button></div><div class="flight-story" aria-live="polite"></div><div class="flight-facade" hidden><canvas id="facadeScene"></canvas></div><div class="flight-scroll" aria-label="Role para continuar" role="img"><i></i></div></dialog>
 <aside class="radio" id="radio" aria-label="Playlist Araras" hidden><div class="radio-top"><h2>Playlist Araras</h2><button type="button" class="icon close" aria-label="Fechar playlist">×</button></div><div class="wave" aria-hidden="true"></div><p class="number"></p><h3></h3><p class="artist"></p><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Progresso da faixa"><p class="note" aria-live="polite"></p><a class="source" target="_blank" rel="noopener noreferrer"></a><div class="slots" aria-label="Selecionar faixa"></div><div class="radio-controls"><button type="button" class="icon back" aria-label="Faixa anterior">‹</button><button type="button" class="play">Tocar</button><button type="button" class="icon next" aria-label="Próxima faixa">›</button></div><details class="radio-curation"><summary>Mais da curadoria</summary><div class="suggestions"></div></details><audio preload="none" crossorigin="anonymous"></audio></aside></main>
-<dialog id="menu"><div class="menu-top"><div class="languages" aria-label="Idioma"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button></div><img src="assets/logo.svg" alt="Araras"><button id="menuClose" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><nav><a href="#inicio" data-go="inicio" data-tr="navStart">Início</a><a href="#voo" data-go="voo" data-tr="navFlight">O voo</a><a href="#sabores" data-go="sabores" data-tr="navFlavors">Experiência gastronômica</a><a href="#drinks" data-go="drinks">Drinks autorais</a><a href="#cardapio" data-go="cardapio">Cardápio</a><a href="#vinhos" data-go="vinhos">Vinhos</a><a href="#premiacoes" data-go="premiacoes">Premiações</a><a href="#reserva" data-go="reserva">Reservar mesa</a><a href="#historia" data-go="historia" data-tr="navHistory">A nossa história</a><a href="#territorio" data-go="territorio" data-tr="navTerritory">Arte e território</a><a href="#equipe" data-go="equipe">Equipe</a><a href="#marca" data-go="marca" data-tr="navBrand">A marca</a><a href="#localizacao" data-go="localizacao" data-tr="navLocation">Como chegar</a><button id="menuSound" data-i18n="music">O som da casa</button></nav><div class="menu-bottom"><div class="themes" aria-label="Tema"><button data-theme="blue" style="--swatch:#124c85" aria-label="Tema azul" aria-pressed="true"></button><button data-theme="yellow" style="--swatch:#e8b323" aria-label="Tema amarelo" aria-pressed="false"></button></div><p data-i18n="slogan">O bar que voa alto.</p></div></dialog>
-<script type="module" src="araras-pedido.js"></script><script src="app.js"></script><script src="landing.js?v=casa-7"></script><script src="footer.js"></script><script src="geo.js?v=origem-local-3"></script><script src="opening.js?v=ordem-2"></script><script src="passage-gallery.js?v=ordem-2"></script><script src="vine-flight.js?v=amanhecer-1"></script><script src="portal-intro.js?v=jogo-3"></script><script src="assets/three.js"></script><script src="flight-atmosphere.js?v=trilha-4"></script><script src="menu.js?v=1"></script><script src="cuisine.js?v=casa-7"></script><script src="gastronomy.js?v=refino-1"></script><script src="house.js?v=refino-1"></script><script src="reserva.js?v=1"></script></body></html>
+<dialog id="menu"><div class="menu-top"><div class="languages" aria-label="Idioma"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button></div><img src="assets/logo.svg" alt="Araras"><button id="menuClose" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><nav><a href="#inicio" data-go="inicio" data-tr="navStart">Início</a><a href="#voo" data-go="voo" data-tr="navFlight">O voo</a><a href="#sabores" data-go="sabores" data-tr="navFlavors">Experiência gastronômica</a><a href="#drinks" data-go="drinks">Drinks autorais</a><a href="#guia-araras" data-go="guia-araras">Guia do Araras</a><a href="#cardapio" data-go="cardapio">Cardápio</a><a href="#delivery" data-go="delivery">Delivery</a><a href="#vinhos" data-go="vinhos">Vinhos</a><a href="#eventos" data-go="eventos">Eventos</a><a href="#premiacoes" data-go="premiacoes">Premiações</a><a href="#reserva" data-go="reserva">Reservar mesa</a><a href="#historia" data-go="historia" data-tr="navHistory">A nossa história</a><a href="#territorio" data-go="territorio" data-tr="navTerritory">Arte e território</a><a href="#equipe" data-go="equipe">Equipe</a><a href="#marca" data-go="marca" data-tr="navBrand">A marca</a><a href="#localizacao" data-go="localizacao" data-tr="navLocation">Como chegar</a><button id="menuSound" data-i18n="music">O som da casa</button></nav><div class="menu-bottom"><div class="themes" aria-label="Tema"><button data-theme="blue" style="--swatch:#124c85" aria-label="Tema azul" aria-pressed="true"></button><button data-theme="yellow" style="--swatch:#e8b323" aria-label="Tema amarelo" aria-pressed="false"></button></div><p data-i18n="slogan">O bar que voa alto.</p></div></dialog>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three170/build/three.module.js"}}</script><script type="module" src="idioma.js"></script><script type="module" src="arara-viewer.js"></script><script type="module" src="araras-pedido.js"></script><script src="app.js"></script><script src="landing.js?v=casa-7"></script><script src="footer.js"></script><script src="geo.js?v=origem-local-3"></script><script src="opening.js?v=ordem-2"></script><script src="passage-gallery.js?v=ordem-2"></script><script src="vine-flight.js?v=amanhecer-1"></script><script src="portal-intro.js?v=jogo-3"></script><script src="assets/three.js"></script><script src="flight-atmosphere.js?v=trilha-4"></script><script src="menu.js?v=1"></script><script src="cuisine.js?v=casa-7"></script><script type="module" src="gastronomy.js"></script><script type="module" src="house.js"></script><script type="module" src="reserva.js?v=2"></script><script type="module" src="eventos.js"></script></body></html>

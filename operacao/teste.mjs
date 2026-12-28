@@ -8,6 +8,8 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import net from 'node:net';
 import { backup, DatabaseSync } from 'node:sqlite';
+import { localDate } from '../mapa-reservas.js';
+import menuData from '../cardapio-araras.js';
 
 test('checkout e salão compartilham a operação sem duplicar pedido, pagamento ou impressão',async()=>{
   const socket=net.createServer();socket.listen(0,'127.0.0.1');await once(socket,'listening');
@@ -193,7 +195,27 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     assert.equal((await result(room('/estoque',undefined,manager)))[0].actor,'gestao');
     await stop();await start();
     const shop = await (await req('/api/loja/catalogo')).json();
-    assert.equal(shop.catalog.length,40);
+    const portions = shop.catalog.filter(item=>item.group==='Porções');
+    const menuNames = [...new Set([...menuData.foods,...menuData.catalog.map(dish=>dish.name)])]
+      .map(name=>name==='Bolinho 4 Queijos'?'Bolinho Quatro Queijos':name);
+    assert.deepEqual(portions.map(item=>item.displayName),menuNames);
+    assert(!shop.catalog.some(item=>item.id==='bolinha-canastra'));
+    assert.equal(portions.find(item=>item.id==='bolinho').cents,5200);
+    const drinks=shop.catalog.filter(item=>item.group==='Bebidas');
+    assert.equal(new Set(shop.catalog.map(item=>item.id)).size,shop.catalog.length);
+    assert.equal(drinks.filter(item=>item.category==='Sucos'&&item.image?.includes('delivery-suco-')).length,6);
+    assert.equal(drinks.filter(item=>item.category==='Uísques'&&item.image).length,8);
+    assert.equal((await req('/'+drinks.find(item=>item.id==='suco-acerola').image)).status,200);
+    assert.equal((await req('/'+drinks.find(item=>item.name==='Jack Daniel’s').image)).status,200);
+    const cola=drinks.find(item=>item.name==='Coca-Cola');
+    assert.equal(cola.cents,null);
+    assert.equal(cola.available,0);
+    assert.equal((await req('/api/loja/cotacao',{data:{mode:'pickup',lines:[{id:cola.id,qty:1}]}})).status,409);
+    const juice=await result(req('/api/loja/cotacao',{data:{mode:'pickup',lines:[{id:'suco-acerola',qty:2}]}}));
+    assert.equal(juice.total,3200);
+    const pendingPortion=portions.find(item=>item.cents===null);
+    assert.equal(pendingPortion.available,0);
+    assert.equal((await req('/api/loja/cotacao',{data:{mode:'pickup',lines:[{id:pendingPortion.id,qty:1}]}})).status,409);
     const meal={mode:'delivery',address:{cep:'00000-001',number:'18'},lines:[{id:'parme-tilapia',qty:2,variant:'m',note:'Sem cebola'}]};
     assert.equal((await req('/api/loja/cotacao',{data:{...meal,lines:[{id:'parme-tilapia',qty:1}]}})).status,400);
     assert.equal((await req('/api/loja/cotacao',{data:{...meal,lines:[{id:'parme-frango',qty:1}]}})).status,409);
@@ -203,6 +225,62 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     assert.equal((await req('/api/loja/pedidos',{data:mealOrder})).status,201);
     assert.equal((await req('/api/loja/pedidos',{data:mealOrder})).status,200);
     assert.equal((await req('/api/salao/sessao')).status,401);
+    assert.equal((await req('/api/eventos')).status,404);
+    await stop();await start({ARARAS_LOCAL_SITE:'1'});
+    const date = localDate(new Date(Date.now() + 86400000));
+    const reservation = { date, time:'19:00', guests:4, tableId:'S1', name:'Cliente Teste', phone:'00000000000' };
+    const availability = (time, guests = 4) => result(req('/api/reservas/disponibilidade?' +
+      new URLSearchParams({ date, time, guests })));
+    assert.deepEqual((await availability('19:00', 20)).available, ['T4']);
+    assert((await availability('19:00')).available.includes('S1'));
+    assert.equal((await req('/api/reservas/disponibilidade?date=2027-02-30&time=19:00&guests=4')).status,400);
+    const reserve = key => req('/api/reservas', { data:{ ...reservation,key } });
+    const keys = [randomUUID(),randomUUID()];
+    const attempts = await Promise.all(keys.map(reserve));
+    assert.deepEqual(attempts.map(response => response.status).sort(),[201,409]);
+    const winner = attempts.findIndex(response => response.status === 201);
+    const receipt = await attempts[winner].json();
+    assert(!Object.hasOwn(receipt,'phone'));
+    assert.deepEqual(await result(reserve(keys[winner])),receipt);
+    assert(!(await availability('20:30')).available.includes('S1'));
+    assert((await availability('21:00')).available.includes('S1'));
+
+    const agenda = await result(req('/api/eventos'));
+    assert.equal(agenda.events[0].title,'Ninho');
+    assert.equal(agenda.events[0].available,null);
+    const event = agenda.events.find(item => item.available > 0);
+    assert(agenda.demo);
+    const tickets = { key:randomUUID(), eventId:event.id, quantity:2, expectedCents:event.cents };
+    const buy = data => req('/api/eventos/ingressos',{data});
+    assert.equal((await buy({...tickets,expectedCents:1})).status,409);
+    const purchase = await buy(tickets);
+    assert.equal(purchase.status,201);
+    const admission = await purchase.json();
+    assert.equal(admission.total,event.cents*2);
+    assert.equal(admission.paymentStatus,'aguardando_pix');
+    assert.equal(admission.admissions,undefined);
+    assert.deepEqual(await result(buy(tickets)),admission);
+    assert.equal((await result(req('/api/eventos'))).events.find(item=>item.id===event.id).available,event.available-2);
+    const simulate = key => req('/api/eventos/pix-teste',{data:{key}});
+    assert.equal((await simulate(randomUUID())).status,404);
+    const paid = await result(simulate(tickets.key));
+    assert.equal(paid.paymentStatus,'pix_simulado');
+    assert.equal(new Set(paid.admissions).size,2);
+    assert.deepEqual(await result(simulate(tickets.key)),paid);
+    for(const [index,token] of paid.admissions.entries()){
+      const path='/api/eventos/entrada/'+token;
+      assert.equal((await result(req(path))).position,index+1);
+      const qr = await req(path+'.svg');
+      assert.equal(qr.headers.get('content-type'),'image/svg+xml; charset=utf-8');
+      assert.match(await qr.text(),/<svg/);
+    }
+    for (let remaining = event.available - 2; remaining > 0; remaining -= 6) {
+      assert.equal((await buy({...tickets,key:randomUUID(),quantity:Math.min(remaining,6)})).status,201);
+    }
+    assert.equal((await buy({...tickets,key:randomUUID(),quantity:1})).status,409);
+    await stop();await start({ARARAS_LOCAL_SITE:'1'});
+    assert(!(await availability('19:00')).available.includes('S1'));
+    assert.deepEqual(await result(buy(tickets)),paid);
     await stop();await start({ARARAS_CAIXA_PREVIEW:'1',ARARAS_LOCAL_SITE:'1'});
     assert.deepEqual(await result(room('/sessao',undefined,'')),{id:'caixa-local',name:'Prévia local',role:'caixa',preview:true});
     assert.equal((await req('/caixa')).status,200);
@@ -215,6 +293,7 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     assert.equal((await req('/garcom')).status,404);
     assert.equal((await req('/gestao')).status,404);
     assert.equal((await req('/api/loja/catalogo')).status,404);
+    assert.equal((await req('/api/eventos')).status,404);
     assert.equal((await req('/api/salao/login',{data:{user:'pedro',password}})).status,404);
     assert.equal((await req('/api/painel/loja',{data:{enabled:false},from:'http://localhost:9'})).status,403);
   }finally{await stop();await rm(dir,{recursive:true,force:true});}

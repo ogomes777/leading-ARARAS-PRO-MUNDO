@@ -1,12 +1,14 @@
+import cardapio from '../cardapio-araras.js';
+
 // Referências do iFood e do PDV para o piloto, sem vigência comercial.
 const webp = name => 'assets/menu-acervo/'+name+'-360.webp';
-const drink = name => 'assets/menu-acervo/'+name+'-250.webp';
+const { menu } = cardapio;
 
 function menuItem(id,name,cents,group,note,image,extra={}) {
   return {id,name,cents,group,note,image,station:'cozinha',stock:20,variants:[],addons:[],source:'ifood',...extra};
 }
 
-export const deliveryCatalog = [
+const pilotCatalog = [
   menuItem('parme-tilapia','Parmegiana de Filé de Tilápia',2600,'Parmegianas','Filé empanado com molho, queijo gratinado, arroz e batata frita.',null,{
     source:'pdv',variantRequired:true,variantLabel:'Tamanho',
     variants:[{id:'p',name:'Pequena',cents:0},{id:'m',name:'Média',cents:400},{id:'g',name:'Grande',cents:1000}]
@@ -46,10 +48,55 @@ export const deliveryCatalog = [
   menuItem('contra-completo','Contra-filé Completo',15600,'Seleção do bairro','Contra-filé na chapa com os acompanhamentos da versão completa.',webp('contra-file-completo'),{menuName:'Contra Filé Completo',source:'pdv'}),
   menuItem('contra-simples','Contra-filé Simples',10400,'Seleção do bairro','Contra-filé simples na chapa.',webp('contra-file-simples'),{menuName:'Contra Filé Simples',source:'pdv'}),
   ...[
-    ['maracuja','Maracujá',drink('sucos-png-site-suco-de-maracuja')],
-    ['morango','Morango',drink('sucos-png-site-suco-de-morango')],
-    ['acerola','Acerola',null],
-    ['amora','Amora',null]
-  ].map(([id,fruit,image])=>menuItem('suco-'+id,'Suco de '+fruit+' · 500 ml',1600,'Bebidas','Suco natural.',image,{station:'balcao'})),
-  menuItem('del-valle-pessego','Del Valle Pêssego · 290 ml',700,'Bebidas','Suco de pêssego em lata.',null,{station:'caixa'})
+    ['maracuja','Maracujá'],
+    ['morango','Morango'],
+    ['acerola','Acerola'],
+    ['amora','Amora']
+  ].map(([id,fruit])=>menuItem('suco-'+id,'Suco de '+fruit+' · 500 ml',1600,'Bebidas','Suco natural.',
+    webp('delivery-suco-'+id),{station:'balcao',category:'Sucos',detailImage:'assets/menu-acervo/delivery-suco-'+id+'-820.webp'})),
+  menuItem('del-valle-pessego','Del Valle Pêssego · 290 ml',700,'Bebidas','Suco de pêssego em lata.',
+    menu['Sucos em lata'].find(item=>item.name==='Del Valle Pêssego').thumb,{station:'caixa',category:'Sucos em lata'})
+];
+
+// A carta do salão fornece as fotos. O preço de entrega precisa de aprovação própria.
+const pendingDrink = (id, name, category, image, station='caixa') =>
+  menuItem(id,name,null,'Bebidas',category,image,{category,station,pending:true,stock:0,source:'cardapio'});
+const drinks = [
+  pendingDrink('suco-maracuja-com-morango','Suco de Maracujá com Morango','Sucos',webp('delivery-suco-maracuja-com-morango'),'balcao'),
+  pendingDrink('suco-frutas-vermelhas','Suco de Frutas Vermelhas','Sucos',webp('delivery-suco-frutas-vermelhas'),'balcao'),
+  pendingDrink('agua-de-coco','Água de coco','Águas',null),
+  ...['Águas','Refrigerantes','Sucos em lata','Energéticos','Cervejas 600 ml','Long Necks','Doses'].flatMap(group =>
+    menu[group].filter(item=>item.thumb && item.name!=='Del Valle Pêssego').map(item=>{
+      const id = item.name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+      const category = group==='Doses' && !['Cîroc','Tequila José Cuervo','Campari Lindolandia'].includes(item.name) ? 'Uísques' : group;
+      const name = group==='Águas' && item.name.startsWith('Água mineral') ? item.name+' · 500 ml' : item.name;
+      return pendingDrink('delivery-'+id,name,category,item.thumb,group==='Doses'?'balcao':'caixa');
+    })
+  )
+];
+
+const pilotByName = new Map(pilotCatalog.map(item => [item.menuName || item.name, item]));
+pilotByName.set('Mandioca Palito Simples', pilotCatalog.find(item => item.id === 'mandioca-palito'));
+pilotByName.set('Batata Frita Simples', pilotCatalog.find(item => item.id === 'batata-frita'));
+const dishes = new Map(cardapio.catalog.map(dish => [dish.name, dish]));
+const orderedNames = new Set([...cardapio.foods, ...dishes.keys()]);
+const included = new Set();
+const portions = Array.from(orderedNames, name => {
+  const dish = dishes.get(name);
+  const priced = pilotByName.get(name);
+  if (priced) included.add(priced.id);
+  const id = 'porcao-' + name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return {
+    ...(priced || menuItem(id, name, null, 'Porções', dish.story, dish.thumb, {pending:true,stock:0,source:'cardapio'})),
+    displayName: name === 'Bolinho 4 Queijos' ? 'Bolinho Quatro Queijos' : name,
+    group: 'Porções',
+    image: dish.thumb
+  };
+});
+
+export const deliveryCatalog = [
+  ...portions,
+  ...pilotCatalog.filter(item => !included.has(item.id) && !['Porções','Seleção do bairro'].includes(item.group)),
+  ...drinks
 ];

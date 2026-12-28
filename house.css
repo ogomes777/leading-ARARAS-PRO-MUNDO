@@ -241,11 +241,11 @@
  #experiencias-araras .feature[data-mode="0"] .ag-stage {grid-template-columns:minmax(0,1fr)}
 }
 
-:is(#ar-hvh,#experiencias-araras) .table-actions {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px}
-:is(#ar-hvh,#experiencias-araras) .table-pairings {padding:9px 12px;margin-top:8px;border:1px solid var(--line);border-radius:9px}
-:is(#ar-hvh,#experiencias-araras) .table-pairings label {display:grid;gap:4px;max-width:340px}
-:is(#ar-hvh,#experiencias-araras) .table-pairings select {font:inherit;color:inherit;background:var(--gastro-tile);border:1px solid var(--line);min-height:40px;padding:3px 6px}
-:is(#ar-hvh,#experiencias-araras) .table-pairings p {margin:6px 0 0}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .table-actions {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .table-pairings {padding:9px 12px;margin-top:8px;border:1px solid var(--line);border-radius:9px}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .table-pairings label {display:grid;gap:4px;max-width:340px}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .table-pairings select {font:inherit;color:inherit;background:var(--gastro-tile);border:1px solid var(--line);min-height:40px;padding:3px 6px}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .table-pairings p {margin:6px 0 0}
 
 .house-quiet {font-size:12px;line-height:1.5;opacity:.82}
 
@@ -382,58 +382,58 @@
 :is(#ar-hvh,#experiencias-araras) .featured-plates .ag-selector-head {font:400 clamp(18px,2.4vw,29px)/1.08 'Bodoni Moda',Georgia,serif;color:var(--gold);justify-content:center}
 :is(#ar-hvh,#experiencias-araras) .feature[data-mode="2"] .ag-heading {justify-content:center;text-align:center}
 :is(#ar-hvh,#experiencias-araras) .feature[data-mode="2"] {background:radial-gradient(ellipse at 50% 48%,var(--gastro-tile),var(--paper) 76%)}
-:is(#ar-hvh,#experiencias-araras) .table-builder {overflow-x:hidden;scrollbar-width:none}
-:is(#ar-hvh,#experiencias-araras) .table-builder::-webkit-scrollbar {display:none}
-:is(#ar-hvh,#experiencias-araras) .event-layout {
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .table-builder {overflow-x:hidden;scrollbar-width:none}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .table-builder::-webkit-scrollbar {display:none}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-layout {
  display:grid;grid-template-columns:minmax(230px,.76fr) minmax(0,1.24fr);
  width:min(100%,1150px);margin:5px auto 0;gap:clamp(14px,3.6vw,54px);align-items:start;
 }
-:is(#ar-hvh,#experiencias-araras) .event-layout>section>h4 {margin:0 0 12px;font:400 clamp(20px,3.4vw,36px)/1.08 'Bodoni Moda',Georgia,serif;color:var(--gold)}
-:is(#ar-hvh,#experiencias-araras) .event-starter {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 9px}
-:is(#ar-hvh,#experiencias-araras) .event-preset {
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-layout>section>h4 {margin:0 0 12px;font:400 clamp(20px,3.4vw,36px)/1.08 'Bodoni Moda',Georgia,serif;color:var(--gold)}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-starter {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 9px}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-preset {
  position:relative;width:100%;min-width:0;align-self:start;padding:5px 5px 8px;
  background:#fff3d9;color:#123e69;cursor:pointer;border:0;box-shadow:0 5px 13px #14283c35;
  transform:rotate(-2deg);font:400 clamp(12px,1.4vw,19px)/1.1 'Bodoni Moda',Georgia,serif;
 }
-:is(#ar-hvh,#experiencias-araras) .event-preset:nth-child(even) {transform:rotate(2deg)}
-:is(#ar-hvh,#experiencias-araras) .event-preset::after {content:"";position:absolute;left:50%;top:-5px;width:25px;height:10px;background:#eac58cbf;transform:translateX(-50%) rotate(-7deg);pointer-events:none}
-:is(#ar-hvh,#experiencias-araras) .event-preset img {display:block;width:100%;aspect-ratio:1.42;object-fit:cover;margin-bottom:4px}
-:is(#ar-hvh,#experiencias-araras) .event-preset:is(:hover,[aria-pressed=true]) {transform:translateY(-3px);outline:1px solid #efc675;background:#fff9ec}
-:is(#ar-hvh,#experiencias-araras) .event-picks {display:flex;flex-wrap:wrap;gap:0 15px;margin:0 0 3px}
-:is(#ar-hvh,#experiencias-araras) .event-link,:is(#ar-hvh,#experiencias-araras) .event-generate {
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-preset:nth-child(even) {transform:rotate(2deg)}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-preset::after {content:"";position:absolute;left:50%;top:-5px;width:25px;height:10px;background:#eac58cbf;transform:translateX(-50%) rotate(-7deg);pointer-events:none}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-preset img {display:block;width:100%;aspect-ratio:1.42;object-fit:cover;margin-bottom:4px}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-preset:is(:hover,[aria-pressed=true]) {transform:translateY(-3px);outline:1px solid #efc675;background:#fff9ec}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-picks {display:flex;flex-wrap:wrap;gap:0 15px;margin:0 0 3px}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-link,:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-generate {
  min-height:39px;padding:3px 0;border:0;background:none;color:var(--gold);font:inherit;cursor:pointer;
  text-decoration:underline;text-underline-offset:4px;
 }
-:is(#ar-hvh,#experiencias-araras) .event-link:hover,:is(#ar-hvh,#experiencias-araras) .event-generate:not(:disabled):hover {color:var(--ink)}
-:is(#ar-hvh,#experiencias-araras) .table-builder .table-count {text-align:left;margin:3px 0 9px}
-:is(#ar-hvh,#experiencias-araras) .event-mural {
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-link:hover,:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-generate:not(:disabled):hover {color:var(--ink)}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .table-builder .table-count {text-align:left;margin:3px 0 9px}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-mural {
   display:flex;flex-wrap:wrap;justify-content:flex-start;gap:9px;
   background:transparent;padding:3px 0;
 }
-:is(#ar-hvh,#experiencias-araras) .event-mural:empty {display:none}
-:is(#ar-hvh,#experiencias-araras) .event-polaroid {
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-mural:empty {display:none}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-polaroid {
   flex:0 1 clamp(130px,13vw,185px);min-width:0;text-align:center;background:#fff4df;color:#204867;
   padding:5px 5px 4px;border:0;border-radius:1px;
   box-shadow:0 4px 10px #18202b38;
 }
-:is(#ar-hvh,#experiencias-araras) .event-polaroid img {width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;display:block}
-:is(#ar-hvh,#experiencias-araras) .event-polaroid.event-drink img {background:#1a3c5c;border-radius:3px;padding:4px}
-:is(#ar-hvh,#experiencias-araras) .event-polaroid h4 {font:400 15px/1.12 'Bodoni Moda',Georgia,serif;margin:5px 0 1px}
-:is(#ar-hvh,#experiencias-araras) .event-arrival {animation:event-photo-arrives .35s ease-out both}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-polaroid img {width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;display:block}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-polaroid.event-drink img {background:#1a3c5c;border-radius:3px;padding:4px}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-polaroid h4 {font:400 15px/1.12 'Bodoni Moda',Georgia,serif;margin:5px 0 1px}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-arrival {animation:event-photo-arrives .35s ease-out both}
 @keyframes event-photo-arrives {from{opacity:0;transform:translateY(8px) rotate(-1.5deg)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce) {:is(#ar-hvh,#experiencias-araras) .event-arrival {animation:none}}
-:is(#ar-hvh,#experiencias-araras) .event-quantity {display:flex;align-items:center;justify-content:space-between;gap:4px}
-:is(#ar-hvh,#experiencias-araras) .event-quantity button {background:none;color:inherit;border:0;padding:2px 5px;min-width:36px;min-height:36px;cursor:pointer}
-:is(#ar-hvh,#experiencias-araras) .table-builder .table-actions {justify-content:flex-start;gap:12px;margin-top:6px}
-:is(#ar-hvh,#experiencias-araras) .event-generate:disabled {opacity:.5;cursor:default}
+@media(prefers-reduced-motion:reduce) {:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-arrival {animation:none}}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-quantity {display:flex;align-items:center;justify-content:space-between;gap:4px}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-quantity button {background:none;color:inherit;border:0;padding:2px 5px;min-width:36px;min-height:36px;cursor:pointer}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .table-builder .table-actions {justify-content:flex-start;gap:12px;margin-top:6px}
+:is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-generate:disabled {opacity:.5;cursor:default}
 :is(#ar-hvh,#experiencias-araras) details.table-pairings {margin:0;border:0;padding:0}
 :is(#ar-hvh,#experiencias-araras) details.table-pairings summary {cursor:pointer}
 @media(max-width:700px){
  :is(#ar-hvh,#experiencias-araras) .bartender-immersive {grid-template-columns:1fr;gap:5px}
  :is(#ar-hvh,#experiencias-araras) .bartender-stage img {height:clamp(142px,29svh,225px);max-height:none}
  :is(#ar-hvh,#experiencias-araras) .featured-plates .ag-tile {flex-basis:120px}
- :is(#ar-hvh,#experiencias-araras) .event-layout {grid-template-columns:minmax(0,1fr);gap:19px}
- :is(#ar-hvh,#experiencias-araras) .event-polaroid {flex-basis:calc((100% - 9px) / 2)}
+ :is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-layout {grid-template-columns:minmax(0,1fr);gap:19px}
+ :is(#ar-hvh,#experiencias-araras,#monte-sua-experiencia) .event-polaroid {flex-basis:calc((100% - 9px) / 2)}
 }
 
 .event-quote {
