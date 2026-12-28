@@ -1125,6 +1125,13 @@ export default {
     ],
     "Sucos naturais": [
       {
+        "name": "Maracujá com Morango",
+        "thumb": "assets/menu-acervo/sucos-png-site-suco-de-maracuja-com-morango-250.webp",
+        "src": "assets/menu-acervo/sucos-png-site-suco-de-maracuja-com-morango-820.webp",
+        "width": 876,
+        "height": 1501
+      },
+      {
         "name": "Morango",
         "thumb": "assets/menu-acervo/sucos-png-site-suco-de-morango-250.webp",
         "src": "assets/menu-acervo/sucos-png-site-suco-de-morango-820.webp",
@@ -1137,13 +1144,6 @@ export default {
         "src": "assets/menu-acervo/sucos-png-site-suco-de-maracuja-820.webp",
         "width": 874,
         "height": 1498
-      },
-      {
-        "name": "Maracujá com Morango",
-        "thumb": "assets/menu-acervo/sucos-png-site-suco-de-maracuja-com-morango-250.webp",
-        "src": "assets/menu-acervo/sucos-png-site-suco-de-maracuja-com-morango-820.webp",
-        "width": 876,
-        "height": 1501
       },
       {
         "name": "Frutas vermelhas",

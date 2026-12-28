@@ -48,12 +48,12 @@ const pilotCatalog = [
   menuItem('contra-completo','Contra-filé Completo',15600,'Seleção do bairro','Contra-filé na chapa com os acompanhamentos da versão completa.',webp('contra-file-completo'),{menuName:'Contra Filé Completo',source:'pdv'}),
   menuItem('contra-simples','Contra-filé Simples',10400,'Seleção do bairro','Contra-filé simples na chapa.',webp('contra-file-simples'),{menuName:'Contra Filé Simples',source:'pdv'}),
   ...[
+    ['maracuja-com-morango','Maracujá com Morango',2000],
     ['maracuja','Maracujá · 500 ml',1600],
     ['morango','Morango · 500 ml',1600],
     ['acerola','Acerola · 500 ml',1600],
     ['amora','Amora · 500 ml',1600],
-    ['frutas-vermelhas','Frutas Vermelhas',1600],
-    ['maracuja-com-morango','Maracujá com Morango',2000]
+    ['frutas-vermelhas','Frutas Vermelhas',1600]
   ].map(([id,fruit,cents])=>menuItem('suco-'+id,'Suco de '+fruit,cents,'Bebidas','Suco natural.',
     webp('delivery-suco-'+id),{station:'balcao',category:'Sucos',detailImage:'assets/menu-acervo/delivery-suco-'+id+'-820.webp'})),
   ...menu['Sucos em lata'].map(({name,thumb,src})=>{
