@@ -18,7 +18,14 @@ function setup(){
     for(const [button,delta] of [[sub,-1],[add,1]])button.addEventListener('click',()=>{counts.set(p.id,Math.max(0,Math.min(20,(counts.get(p.id)||0)+delta)));change();});
     refs.set(p.id,{add,sub,qty});controls.append(sub,qty,add);
     const info=el('div');info.append(el('h3',p.name),el('p',p.note,'note'),el('strong',cash(p.cents)),el('p',p.available+' disponíveis no início do pedido','note'));
-    const row=el('article',null,'item');row.append(info,controls);menu.append(row);
+    const row=el('article',null,'item');
+    if(p.image){
+      const photo=el('img',null,'room-photo');
+      photo.src='/'+p.image;
+      photo.alt='';
+      info.prepend(photo);
+    }
+    row.append(info,controls);menu.append(row);
   }
   const select=$('zone');
   const prompt=new Option(pdv?'Selecione a comanda':'Selecione uma zona', '',true,true);prompt.disabled=true;select.add(prompt);

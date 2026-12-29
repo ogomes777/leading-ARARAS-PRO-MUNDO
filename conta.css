@@ -1,0 +1,105 @@
+#house-welcome.ar-conta {
+  --paper:#103863;--navy:#ffcb27;--gold:#082f58;
+  width:min(900px,94vw);max-width:none;max-height:91dvh;
+  position:fixed;inset:0;margin:auto;height:fit-content;
+  padding:0;border:0;border-radius:16px;
+  background:var(--navy);color:var(--paper);
+  font:400 1rem/1.4 ArarasArchivo,system-ui,sans-serif;
+  text-align:left;overflow:auto;overscroll-behavior:contain;
+}
+#house-welcome[open] {display:grid;grid-template-columns:42% 1fr}
+#house-welcome::backdrop {background:#062951bd;backdrop-filter:blur(9px)}
+body:has(#house-welcome[open]) {overflow:hidden}
+.conta-capa {
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:2.5rem 1rem 1rem;min-height:100%;text-align:center;
+  background:radial-gradient(ellipse at 45% 55%,#ffe88b 0%,#ffcf32 56%,#ffbd13 100%);
+  isolation:isolate;position:relative;overflow:hidden;
+}
+.conta-capa::before,.conta-capa::after {
+  content:'';position:absolute;pointer-events:none;z-index:-1;
+  width:125%;aspect-ratio:1;border:1px solid #ffefb6;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.conta-capa::after {width:85%;border-color:#ffefb690}
+.conta-capa img {height:auto}
+.conta-capa .conta-arara {width:clamp(120px,17vw,240px);transform:rotate(-7deg);filter:drop-shadow(0 14px 8px #62410626)}
+.conta-capa p {color:var(--gold);font:italic 1.6rem Georgia,serif}
+.conta-corpo {position:relative;padding:clamp(1.4rem,4vw,3rem);min-width:0;background:#ffce2e}
+#house-welcome .welcome-close {position:absolute;right:.65rem;top:.5rem;font:300 1.75rem system-ui}
+#house-welcome h2 {font:400 clamp(2.5rem,4.5vw,4.15rem)/.98 "Bebas Neue",sans-serif;letter-spacing:.015em;margin:1.3rem 0 .65rem}
+.delivery-page #house-welcome h2 {font-family:"Bebas Neue",sans-serif;letter-spacing:.025em}
+#house-welcome p {margin:.6rem 0}
+#house-welcome small {font-size:.83rem;line-height:1.4;color:#244462}
+#house-welcome button,#conta-google {
+  padding:.55rem 0;border:0;min-height:42px;background:none;color:var(--paper);
+  text-decoration:underline;text-underline-offset:.3rem;cursor:pointer;font:inherit;
+}
+#house-welcome button:hover,#conta-google:hover {color:var(--gold)}
+#house-welcome .welcome-close {text-decoration:none}
+#conta-google {display:flex;justify-content:center;gap:.65rem;align-items:center;border-block:1px solid #0c315343;margin:1.4rem 0 .5rem;text-decoration:none}
+#conta-google span {font-weight:700;font-family:Arial;font-size:1.25rem;color:var(--gold)}
+#conta-google[aria-disabled=true] {opacity:.7;cursor:default}
+#house-welcome form {display:grid;gap:1rem;margin-top:1.2rem}
+#house-welcome label {display:grid;gap:.25rem;font-size:.88rem;min-width:0}
+#house-welcome input,#house-welcome select {
+  padding:.5rem 0;background:none;border:0;border-bottom:1px solid #17385e75;
+  border-radius:0;color:inherit;font-size:1rem;width:100%;min-height:40px;
+}
+#house-welcome option {background:var(--navy)}
+#house-welcome input::placeholder {color:#41546a}
+#house-welcome :focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+#house-welcome .conta-acoes {display:flex;gap:1.2rem;align-items:center;justify-content:space-between}
+#house-welcome .conta-acoes label {flex:1}
+#house-welcome .conta-principal {color:var(--gold);font-size:1.12rem;font-weight:650}
+#conta-visitante {width:100%;margin-top:.65rem}
+#conta-email,#conta-locais span {overflow-wrap:anywhere}
+#conta-locais>div {display:flex;gap:.6rem;align-items:center;border-bottom:1px solid #17385e45;font-size:.85rem}
+#conta-locais span {flex:1}
+#conta-status,#conta-posicao {font-size:.9rem;color:var(--gold)}
+#house-welcome p:empty {display:none}
+#delivery-address {text-align:center;margin:.75rem auto}
+#delivery-address button,#saved-addresses button,#login-address {background:transparent;border:0;color:inherit;text-decoration:underline;text-underline-offset:.25rem;padding:.45rem 0;cursor:pointer}
+#saved-addresses {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.25rem 1.3rem}
+#saved-addresses[hidden] {display:none}
+#saved-addresses button[aria-pressed=true] {font-weight:700;color:#815517}
+#login-address {grid-column:1/-1;text-align:left}
+#delivery-address button {font-size:.9rem}
+[data-house-account][data-logged=true] svg {stroke:var(--delivery-accent)}
+@media(max-width:720px){
+  #house-welcome[open] {grid-template-columns:1fr}
+  .conta-capa {padding:1rem 1.3rem .1rem;min-height:84px;max-height:95px;flex-direction:row;justify-content:center;gap:.6rem;background:transparent}
+  .conta-capa .conta-arara {width:47px;order:-1}
+  .conta-capa::before,.conta-capa::after {display:none}
+  .conta-capa img {width:125px}
+  .conta-capa p {display:none}
+  .conta-corpo {padding:.2rem 1.35rem 1.35rem;background:transparent}
+  #house-welcome h2 {margin-top:.4rem;font-size:clamp(2.15rem,9.5vw,3.2rem)}
+  #house-welcome .conta-acoes {gap:.7rem}
+  #conta-locais>div {flex-wrap:wrap}
+  #conta-locais span {flex-basis:60%}
+  #conta-gps {font-size:.9rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  #house-welcome[open] {animation:conta-entrada .43s cubic-bezier(.2,.7,.25,1)}
+  @keyframes conta-entrada {from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+
+#conta-posicao a {color:inherit;text-underline-offset:.3em}
+
+#house-welcome .conta-principal {background:var(--gold);color:#fff8e9;text-decoration:none;text-align:center;padding:.72rem 1.7rem;border-radius:4px}
+#house-welcome .conta-principal:hover {color:white;background:#155286}
+#house-welcome button:not(.conta-principal):hover,#conta-google:hover {color:#092849}
+#house-welcome #conta-google {margin-top:1rem;justify-content:flex-start;gap:.7rem;font-weight:600}
+#conta-google span {display:grid;place-items:center;width:28px;height:28px;background:#fff7e3;border-radius:50%;font-size:1.15rem}
+#house-welcome #conta-visitante {text-decoration:none;font-size:.92rem;margin-top:.8rem}
+#house-welcome .conta-whatsapp {display:block;color:inherit;text-align:center;font-size:.82rem;text-underline-offset:4px;padding:.4rem 0 .1rem}
+#house-welcome :is(input,select) {background:transparent;color:var(--paper)}
+#house-welcome .conta-corpo>h2 {padding-right:1rem}
+#house-welcome #conta-perfil .conta-acoes {margin-top:.7rem}
+#house-welcome .welcome-close {color:var(--paper)}
+@media(max-width:720px){
+  #house-welcome .welcome-close {position:absolute;top:.45rem;right:.6rem;z-index:2}
+  #house-welcome .conta-corpo {position:static}
+  #house-welcome .conta-corpo>h2 {padding-right:0}
+  #house-welcome form {gap:.85rem}
+}

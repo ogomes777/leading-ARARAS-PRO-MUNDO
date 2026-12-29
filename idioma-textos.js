@@ -1,5 +1,34 @@
 export const phrases = `
 Idioma|Language|Idioma
+Como foi sua|How was your|¿Cómo fue tu
+experiência?|experience?|experiencia?
+Toque nas estrelas para avaliar o Araras no Google.|Tap the stars to review Araras on Google.|Toca las estrellas para valorar Araras en Google.
+A avaliação é concluída no Google.|Complete your review on Google.|Completa tu reseña en Google.
+Avaliar o Araras|Review Araras|Valorar Araras
+Avaliar o Araras no Google ↗|Review Araras on Google ↗|Valorar Araras en Google ↗
+Siga a arara, descubra os sabores de Minas e passe pelo balcão. No fim da visita, conte como foi sua experiência.|Follow the macaw, discover the flavors of Minas and visit the bar. Tell us about your experience at the end of your visit.|Sigue a la guacamaya, descubre los sabores de Minas y pasa por la barra. Al final de tu visita, cuéntanos cómo fue tu experiencia.
+1 estrela no Google|1 star on Google|1 estrella en Google
+2 estrelas no Google|2 stars on Google|2 estrellas en Google
+3 estrelas no Google|3 stars on Google|3 estrellas en Google
+4 estrelas no Google|4 stars on Google|4 estrellas en Google
+5 estrelas no Google|5 stars on Google|5 estrellas en Google
+Abrir delivery →|Order online →|Pedir a domicilio →
+Voltar ao site|Back to the site|Volver al sitio
+Acompanhar pedido|Track order|Seguir pedido
+Site do Araras|Araras website|Sitio de Araras
+Cardápio do salão|Dine-in menu|Carta del salón
+Delivery|Delivery|Delivery
+Peça para receber em casa ou retire no local.|Order for home delivery or pick up in person.|Pide a domicilio o recoge en el local.
+← Voltar ao site|← Back to the site|← Volver al sitio
+Pedido recebido|Order received|Pedido recibido
+Em preparo|Preparing|En preparación
+Pronto para retirada|Ready for pickup|Listo para recoger
+Aguardando entregador|Waiting for courier|Esperando al repartidor
+Saiu para entrega|Out for delivery|En camino
+Pedido concluído|Order complete|Pedido completado
+Pedido cancelado|Order canceled|Pedido cancelado
+Previsão inicial|Original estimate|Previsión inicial
+Aguardando atualização|Waiting for an update|Esperando actualización
 Guia do Araras|Araras guide|Guía de Araras
 Cardápio|Menu|Carta
 Cardápio completo|Full menu|Carta completa
@@ -57,7 +86,19 @@ Buscar no delivery|Search delivery|Buscar en delivery
 Categorias do delivery|Delivery categories|Categorías de delivery
 Tudo|All|Todo
 Porções|Sharing plates|Raciones
+Todas as porções|All sharing plates|Todas las raciones
+Seções de porções|Sharing plate sections|Secciones de raciones
 Parmegianas|Parmesan-style dishes|Platos a la parmesana
+Parmegiana na marmitinha|Parmigiana in a takeaway box|Parmesana para llevar
+Escolha a parmegiana|Choose your parmigiana|Elige tu parmesana
+Ver opções|See options|Ver opciones
+Picanha do Araras à la carte|Araras picanha à la carte|Picaña de Araras a la carta
+Picanha com molho Canastra, mandioca, fritas com cheddar e bacon, anéis de cebola, arroz, tropeiro e salada.|Picanha with Canastra cheese sauce, cassava, cheddar and bacon fries, onion rings, rice, tropeiro beans and salad.|Picaña con salsa Canastra, yuca, patatas fritas con cheddar y beicon, aros de cebolla, arroz, frijoles tropeiros y ensalada.
+Contra-filé com arroz, tropeiro, mandioca e salada.|Strip steak with rice, tropeiro beans, cassava and salad.|Entrecot con arroz, frijoles tropeiros, yuca y ensalada.
+Contra-filé com arroz, tropeiro, mandioca, salada e molho Canastra.|Strip steak with rice, tropeiro beans, cassava, salad and Canastra cheese sauce.|Entrecot con arroz, frijoles tropeiros, yuca, ensalada y salsa Canastra.
+Lombo suíno com arroz, tropeiro, mandioca e salada.|Pork loin with rice, tropeiro beans, cassava and salad.|Lomo de cerdo con arroz, frijoles tropeiros, yuca y ensalada.
+Lombo suíno com arroz, tropeiro, mandioca, salada e molho Canastra.|Pork loin with rice, tropeiro beans, cassava, salad and Canastra cheese sauce.|Lomo de cerdo con arroz, frijoles tropeiros, yuca, ensalada y salsa Canastra.
+Filé empanado com molho, queijo gratinado, arroz e batata frita.|Breaded fillet with sauce, melted cheese, rice and fries.|Filete empanado con salsa, queso gratinado, arroz y patatas fritas.
 Pratos|Plated dishes|Platos
 Sucos|Juices|Zumos
 Bebidas|Drinks|Bebidas
@@ -74,6 +115,14 @@ Voltar em Sucos|Previous juices|Jugos anteriores
 Avançar em Sucos|Next juices|Siguientes jugos
 Preço a confirmar|Price to be confirmed|Precio por confirmar
 Escolher|Choose|Elegir
+Para quantas pessoas?|How many people?|¿Para cuántas personas?
+Escolha a quantidade de pessoas|Choose the number of people|Elige la cantidad de personas
+Escolher para 2 ou 4|Choose for 2 or 4|Elegir para 2 o 4
+Serve até 6 pessoas|Serves up to 6|Para hasta 6 personas
+2 pessoas|2 people|2 personas
+4 pessoas|4 people|4 personas
+Contra-filé à la carte simples|Strip steak à la carte, classic|Entrecot a la carta simple
+Lombo suíno à la carte simples|Pork loin à la carte, classic|Lomo de cerdo a la carta simple
 Escolher tamanho|Choose size|Elegir tamaño
 Opções em revisão|Options under review|Opciones en revisión
 Esgotado|Sold out|Agotado
@@ -82,6 +131,20 @@ Entrega pausada|Delivery paused|Entrega pausada
 Nenhum item encontrado.|No items found.|No se encontraron productos.
 Sacola|Bag|Bolsa
 Sua sacola|Your bag|Tu bolsa
+Revise seu pedido|Review your order|Revisa tu pedido
+Prazo estimado|Estimated time|Tiempo estimado
+Ver detalhes|View details|Ver detalles
+Voltar ao cardápio|Back to the menu|Volver a la carta
+Voltar à sacola|Back to the bag|Volver a la bolsa
+Salvar opções|Save options|Guardar opciones
+Canal fechado no momento.|Currently closed.|Cerrado por el momento.
+O cardápio mudou. Revise seu pedido novamente.|The menu has changed. Review your order again.|La carta ha cambiado. Revisa tu pedido otra vez.
+Nenhum pagamento foi feito.|No payment was made.|No se ha realizado ningún pago.
+Selecione o tamanho|Choose a size|Elige el tamaño
+Enviando…|Sending…|Enviando…
+Não há unidades suficientes para esta quantidade.|Not enough units available.|No hay suficientes unidades disponibles.
+Não foi possível calcular agora. Tente novamente.|Unable to calculate right now. Try again.|No se pudo calcular ahora. Inténtalo de nuevo.
+Não consegui confirmar o envio. Confira o recibo antes de tentar novamente.|Order not confirmed. Check your receipt before trying again.|No se pudo confirmar el pedido. Revisa el recibo antes de intentarlo de nuevo.
 Abrir sacola|Open bag|Abrir bolsa
 Abrir sacola vazia|Open empty bag|Abrir bolsa vacía
 Sua sacola está vazia.|Your bag is empty.|Tu bolsa está vacía.
@@ -125,6 +188,85 @@ Fritas|Fries and sides|Frituras y acompañamientos
 Traíra Desossada|Boneless traíra|Traíra sin espinas
 Picanha do Araras|Araras picanha|Picaña Araras
 Linguiça Mineira|Minas sausage|Longaniza de Minas
+Personalize seu pedido|Customize your order|Personaliza tu pedido
+Preparo|Preparation|Preparación
+Com muçarela maçaricada|With torched mozzarella|Con mozzarella gratinada
+Crocante sem muçarela|Crispy without mozzarella|Crujiente sin mozzarella
+Foto ilustrativa da versão com muçarela.|Photo shows the mozzarella version.|La foto muestra la versión con mozzarella.
+Goiabada à parte|Guava sauce on the side|Salsa de guayaba aparte
+Sem goiabada|No guava sauce|Sin salsa de guayaba
+Molho Canastra à parte|Canastra sauce on the side|Salsa Canastra aparte
+Sem molho Canastra|No Canastra sauce|Sin salsa Canastra
+Molhos à parte|Sauces on the side|Salsas aparte
+Molho rosé|Pink sauce|Salsa rosa
+Molho verde|Green sauce|Salsa verde
+Geleia de pimenta|Pepper jelly|Mermelada de ají
+Molho de queijo Canastra pequeno|Small Canastra cheese sauce|Salsa de queso Canastra pequeña
+Molho de queijo Canastra grande|Large Canastra cheese sauce|Salsa de queso Canastra grande
+Tamanho único|One size|Tamaño único
+Meus endereços|My addresses|Mis direcciones
+Meus locais|My places|Mis lugares
+Minha conta|My account|Mi cuenta
+Entrar com Google|Sign in with Google|Entrar con Google
+Uma conta para o site e o delivery.|One account for the website and delivery.|Una cuenta para el sitio y la entrega.
+Google em configuração. Use seu e-mail de teste.|Google sign-in is being set up. Use a test email.|Google está en configuración. Usa un correo de prueba.
+Criar conta|Create account|Crear cuenta
+Mínimo de 10 caracteres|At least 10 characters|Mínimo de 10 caracteres
+Casa|Home|Casa
+Trabalho|Work|Trabajo
+Outro|Other|Otro
+Salvar como|Save as|Guardar como
+Usar minha localização|Use my location|Usar mi ubicación
+Rua e bairro|Street and neighborhood|Calle y barrio
+Complemento (opcional)|Additional details (optional)|Complemento (opcional)
+Salvar endereço|Save address|Guardar dirección
+Voltar ao delivery|Back to delivery|Volver a la entrega
+Gerenciar endereços|Manage addresses|Gestionar direcciones
+Entrar para usar meus endereços|Sign in to use saved addresses|Entra para usar tus direcciones
+Endereço de entrega|Delivery address|Dirección de entrega
+Teste local. Use o CEP 00000-001 ou 00000-002 para simular a entrega.|Local test. Use postal code 00000-001 or 00000-002 for delivery.|Prueba local. Usa el código postal 00000-001 o 00000-002 para el envío.
+Localização encontrada. Confirme a rua, o CEP e o número.|Location found. Confirm the street, postal code and number.|Ubicación encontrada. Confirma la calle, el código postal y el número.
+Ganhe uma Coca-Cola de 2 litros e uma porção de dadinhos de bacon.|Get a 2 L Coca-Cola and a serving of bacon bites.|Recibe una Coca-Cola de 2 litros y una ración de dados de bacon.
+Dadinho de bacon · Porção de cortesia|Bacon bites · Free serving|Dados de bacon · Ración de cortesía
+Coca 2 L + dadinhos de bacon grátis|Free 2 L Coke and bacon bites|Coca de 2 L y dados de bacon gratis
+Entrega grátis|Free delivery|Envío gratis
+Mobilete do Araras|Araras delivery scooter|Moto de reparto del Araras
+Falar com o Araras pelo WhatsApp ↗|Chat with Araras on WhatsApp ↗|Hablar con Araras por WhatsApp ↗
+O Araras leva até você. Frete grátis nas áreas atendidas.|Araras delivers to you. Free delivery in covered areas.|Araras va hasta ti. Envío gratis en las zonas cubiertas.
+Ver parmegianas|View parmigianas|Ver parmesanas
+Parmegiana Araras + Coca-Cola|Araras parmigiana + Coca-Cola|Parmesana Araras + Coca-Cola
++ Coca-Cola 200 ml grátis|+ Free 200 ml Coca-Cola|+ Coca-Cola de 200 ml gratis
+Coca-Cola 200 ml · Brinde|Coca-Cola 200 ml · Free gift|Coca-Cola de 200 ml · Regalo
+Ganhe 1 Coca-Cola de 200 ml por parmegiana, na entrega ou na retirada.|Get one free 200 ml Coca-Cola per parmigiana, for delivery or pickup.|Recibe una Coca-Cola de 200 ml por cada parmesana, a domicilio o para recoger.
+Na compra da Linguiça Mineira, ganhe 1 Coca-Cola de 200 ml.|Get one free 200 ml Coca-Cola with Linguiça Mineira.|Recibe una Coca-Cola de 200 ml con la Linguiça Mineira.
+Na compra de 1 porção de bolinho e 1 de croquete, ganhe 3 garrafinhas de Coca-Cola de 200 ml.|Get three 200 ml Coca-Cola bottles with one serving of cheese balls and one of croquettes.|Recibe tres botellas de Coca-Cola de 200 ml con una ración de bolitas de queso y una de croquetas.
+Alcatra empanada com molho, queijo gratinado, arroz e batata frita.|Breaded rump steak with sauce, melted cheese, rice and fries.|Alcatra empanada con salsa, queso gratinado, arroz y patatas fritas.
+Sem cebola|No onion|Sin cebolla
+Sem anéis de cebola|No onion rings|Sin aros de cebolla
+Sem tomate-cereja|No cherry tomatoes|Sin tomates cherry
+Sem pimenta biquinho|No biquinho peppers|Sin pimientos biquinho
+Sem bacon|No bacon|Sin beicon
+Sem cheddar|No cheddar|Sin cheddar
+Mandioca|Cassava|Yuca
+Mandioca cozida|Boiled cassava|Yuca cocida
+Mandioca frita|Fried cassava|Yuca frita
+Que tal uma Coca-Cola?|How about a Coca-Cola?|¿Qué tal una Coca-Cola?
+Original|Original|Original
+Zero|Zero|Zero
+Sem estoque|Out of stock|Sin existencias
+Escolha outra versão ou reduza a quantidade.|Choose another option or reduce the quantity.|Elige otra opción o reduce la cantidad.
+Coca-Cola Zero 200 ml · Brinde|Coca-Cola Zero 200 ml · Free gift|Coca-Cola Zero de 200 ml · Regalo
+Coca-Cola Zero 2 L · Brinde|Coca-Cola Zero 2 L · Free gift|Coca-Cola Zero de 2 L · Regalo
+Adicionar Coca-Cola|Add Coca-Cola|Añadir Coca-Cola
+Grátis|Free|Gratis
+Brinde|Complimentary|De regalo
+Entrega por conta da casa|Free delivery|Envío gratis
+Taxa de entrega grátis em qualquer pedido.|Free delivery on every order.|Envío gratis en cualquier pedido.
+Na compra da Linguiça Mineira, ganhe 1 Coca-Cola em lata.|Order Minas sausage and get a free can of Coca-Cola.|Pide longaniza de Minas y recibe una lata de Coca-Cola gratis.
+Na compra de 1 porção de bolinho e 1 de croquete, ganhe 3 latas de Coca-Cola.|Order a serving of cheese balls and one of croquettes and get 3 free cans of Coca-Cola.|Pide una ración de bolitas de queso y una de croquetas y recibe 3 latas de Coca-Cola gratis.
+Na compra da Picanha do Araras, ganhe 1 Coca-Cola de 2 litros.|Order the Araras picanha and get a free 2-liter Coca-Cola.|Pide la picaña de Araras y recibe una Coca-Cola de 2 litros gratis.
+Panceta crocante com molho de goiabada e mandioca.|Crispy pork belly with guava sauce and cassava.|Panceta crujiente con salsa de guayaba y yuca.
+Fraldinha em picadinho com mandioca e molho Canastra.|Diced flank steak with cassava and Canastra sauce.|Vacío en dados con yuca y salsa Canastra.
 Panceta Romeu e Julieta|Romeo and Juliet pork belly|Panceta Romeo y Julieta
 Bolinho 4 Queijos|Four-cheese bites|Bolitas de cuatro quesos
 Bolinho Quatro Queijos|Four-cheese bites|Bolitas de cuatro quesos
@@ -160,10 +302,10 @@ Batata Frita Completa|Loaded fries|Patatas fritas con queso y beicon
 Batata Frita Kids|Kids’ fries|Patatas fritas infantiles
 Anéis de Cebola|Onion rings|Aros de cebolla
 Couvinha do Araras|Araras collard greens|Berza Araras
-Parmegiana de Filé de Tilápia|Tilapia parmigiana|Tilapia a la parmesana
-Parmegiana de Filé de Frango|Chicken parmigiana|Pollo a la parmesana
-Parmegiana de Filé Mignon|Tenderloin parmigiana|Solomillo a la parmesana
-Parmegiana de Alcatra|Rump steak parmigiana|Cadera de res a la parmesana
+Parmegiana Araras de Tilápia|Tilapia parmigiana|Tilapia a la parmesana
+Parmegiana Araras de Frango|Chicken parmigiana|Pollo a la parmesana
+Parmegiana Araras de Filé Mignon|Tenderloin parmigiana|Solomillo a la parmesana
+Parmegiana Araras de Alcatra|Rump steak parmigiana|Cadera de res a la parmesana
 Picanha Família Premium|Premium family-size picanha|Picaña familiar prémium
 Tilápia espalmada à la carte|Butterflied tilapia à la carte|Tilapia abierta a la carta
 Contra-filé à la carte|Strip steak à la carte|Entrecot a la carta
@@ -210,8 +352,8 @@ Lombo suíno dourado com mandioca cozida.|Golden pork loin with boiled cassava.|
 Costela desfiada e recheio de queijo Canastra sob a casquinha crocante.|Shredded beef rib and Canastra cheese in a crispy croquette.|Costilla deshebrada y queso Canastra en una croqueta crujiente.
 Filé mignon e recheio de queijo Canastra sob a casquinha crocante.|Beef tenderloin and Canastra cheese in a crispy croquette.|Solomillo y queso Canastra en una croqueta crujiente.
 Carne seca desfiada e recheio de queijo Canastra sob a casquinha crocante.|Shredded dried beef and Canastra cheese in a crispy croquette.|Carne seca deshebrada y queso Canastra en una croqueta crujiente.
-Filé de frango empanado, com molho rosé e molho de alho.|Breaded chicken fillet with pink sauce and garlic sauce.|Filete de pollo empanado con salsa rosa y salsa de ajo.
-Filé de tilápia empanado, com molho rosé e molho de alho.|Breaded tilapia fillet with pink sauce and garlic sauce.|Filete de tilapia empanado con salsa rosa y salsa de ajo.
+Filé de frango empanado, com molho rosé e molho verde.|Breaded chicken fillet with pink sauce and green sauce.|Filete de pollo empanado con salsa rosa y salsa verde.
+Filé de tilápia empanado, com molho rosé e molho verde.|Breaded tilapia fillet with pink sauce and green sauce.|Filete de tilapia empanado con salsa rosa y salsa verde.
 Palitos de mandioca fritos até ficarem dourados e crocantes.|Cassava sticks fried until golden and crisp.|Bastones de yuca fritos hasta quedar dorados y crujientes.
 Palitos crocantes de mandioca com bacon.|Crispy cassava fries with bacon.|Bastones crujientes de yuca con beicon.
 Mandioca frita com cream cheese, cheddar e bacon.|Cassava fries with cream cheese, cheddar and bacon.|Yuca frita con queso crema, cheddar y beicon.
@@ -418,7 +560,7 @@ Menos uma pessoa|One fewer guest|Una persona menos
 Mais uma pessoa|One more guest|Una persona más
 Ver mesas disponíveis|See available tables|Ver mesas disponibles
 UM LUGAR À MESA|A PLACE AT THE TABLE|UN LUGAR EN LA MESA
-Entre pelo mapa, percorra os ambientes e escolha onde você gostaria de sentar.|Browse the floor plan and choose where you’d like to sit.|Explora el plano y elige dónde te gustaría sentarte.
+Gire a maquete ou passeie pelo Araras para escolher sua mesa.|Rotate the model or walk through Araras to choose your table.|Gira la maqueta o recorre Araras para elegir tu mesa.
 Escolha data, horário e pessoas para ver as mesas livres.|Select the date, time and party size to see open tables.|Elige fecha, hora y número de personas para ver las mesas libres.
 Escolher data e horário|Choose date and time|Elegir fecha y hora
 Alterar|Change|Cambiar
@@ -441,7 +583,7 @@ Disponível|Available|Disponible
 Reservada|Reserved|Reservada
 Sua escolha|Your choice|Tu elección
 Escolha uma mesa|Choose a table|Elige una mesa
-Escolha uma mesa no mapa|Choose a table on the map|Elige una mesa en el plano
+Escolha uma mesa|Choose a table|Elige una mesa
 Nenhuma mesa livre nesse horário|No tables free at this time|No hay mesas libres a esta hora
 Tente outro horário.|Try another time.|Prueba otra hora.
 Nome de teste|Test name|Nombre de prueba
@@ -450,7 +592,7 @@ Telefone de teste com DDD|Test phone number with area code|Teléfono de prueba c
 Confirmar reserva de teste|Confirm test reservation|Confirmar reserva de prueba
 Confirmando a mesa…|Confirming the table…|Confirmando la mesa…
 Reserva registrada|Reservation recorded|Reserva registrada
-Planta em revisão. As reservas feitas aqui valem só para o teste local.|Floor plan under review. These bookings are for local testing only.|Plano en revisión. Estas reservas solo son válidas para pruebas locales.
+Reserva de teste local.|Local test reservation.|Reserva de prueba local.
 Reservas online em breve.|Online reservations coming soon.|Reservas en línea próximamente.
 Escolha um horário futuro dentro dos próximos 60 dias.|Choose a future time within the next 60 days.|Elige un horario futuro dentro de los próximos 60 días.
 Madeira e mural no interior do Araras|Wood and a mural inside Araras|Madera y mural en el interior de Araras
@@ -466,7 +608,7 @@ Lion de Maracujá|Passion Fruit Lion|Lion de Maracuyá
 Patinho Kids|Little Duck Kids’ Drink|Patito Kids
 Batida Araras de Maracujá|Araras Passion Fruit Batida|Batida Araras de Maracuyá
 Batida Araras de Morango|Araras Strawberry Batida|Batida Araras de Fresa
-Rubi Tropical|Tropical Ruby|Rubí Tropical
+Lindolândia|Lindolândia|Lindolândia
 Caipi de Limão|Lime Caipi|Caipi de Lima
 Caipi de Morango|Strawberry Caipi|Caipi de Fresa
 Caipi de Maracujá|Passion Fruit Caipi|Caipi de Maracuyá

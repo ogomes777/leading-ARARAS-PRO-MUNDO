@@ -4,14 +4,8 @@ import { default as menuData } from './cardapio-araras.js';
  'use strict';
 
  const $ = selector => document.querySelector(selector);
- const dialog = $('#house-welcome');
- const accountForm = $('#house-account-form');
- const quiz = $('#araras-quiz');
- const quizStatus = quiz.querySelector('[role=status]');
  const publicPreview=document.querySelector('meta[name="araras-mode"]')?.content==='public-preview';
- const guestQuizLink = quiz.querySelector('[data-house-account]');
- let email = null;
- let returnToQuiz = false;
+
 
  function element(tag,content,cls){
   const node=document.createElement(tag);
@@ -272,117 +266,4 @@ import { default as menuData } from './cardapio-araras.js';
   $('.wine-load-status').textContent='Não foi possível carregar a carta de vinhos. Recarregue a página para tentar novamente.';
  });
 
- // A reserva agora vive em reserva.js (card rápido + mapa de mesas).
-
- async function api(action,data){
-  const response=await fetch('/__araras_casa__/'+action,data===undefined?{cache:'no-store'}:{
-   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)
-  });
-  if(!response.headers.get('Content-Type')?.includes('application/json'))throw new Error('Conta disponível na prévia local do Araras.');
-  const body=await response.json();
-  if(!response.ok)throw new Error(body.message||'Não foi possível concluir agora.');
-  return body;
- }
-
- function changeWelcome(step){
-  const active=dialog.querySelector('[data-welcome='+step+']');
-  dialog.querySelectorAll('[data-welcome]').forEach(el=>{el.hidden=el!==active});
-  dialog.setAttribute('aria-labelledby',active.querySelector('h2').id);
-  if(dialog.open)active.querySelector('button,input')?.focus({preventScroll:true});
- }
-
- function rememberIntro(){
-  try{sessionStorage.setItem('araras-intro-seen','1')}catch{}
- }
- function seenIntro(){
-  try{return sessionStorage.getItem('araras-intro-seen')==='1'}catch{return false}
- }
-
- function showWelcome(step){
-  if(dialog.open||document.querySelector('dialog[open]'))return;
-  changeWelcome(step);
-  dialog.showModal();
- }
-
- function applyAccount(account){
-  email=account.email;
-  dialog.querySelector('[data-house-logout]').hidden=!email;
- }
-
- dialog.querySelector('.welcome-close').onclick=()=>dialog.close();
- dialog.querySelector('[data-welcome-close]').onclick=()=>dialog.close();
- dialog.querySelectorAll('[data-welcome-go]').forEach(el=>{el.onclick=()=>changeWelcome(el.dataset.welcomeGo)});
- dialog.addEventListener('close',()=>{
-  rememberIntro();
-  accountForm.reset();
-  if(returnToQuiz){
-   returnToQuiz=false;
-   quiz.querySelector('button[type=submit]').focus({preventScroll:true});
-  }
- });
- document.querySelectorAll('[data-house-account]').forEach(button=>{
-  button.onclick=()=>{
-   returnToQuiz=button===guestQuizLink;
-   showWelcome(email?'news':'account');
-  };
- });
-
- accountForm.onsubmit=async event=>{
-  event.preventDefault();
-  const status=accountForm.querySelector('[role=status]');
-  const data=Object.fromEntries(new FormData(accountForm));
-  const submit=event.submitter;
-  if(!submit||submit.disabled)return;
-  const buttons=[...accountForm.querySelectorAll('button')];
-  buttons.forEach(button=>{button.disabled=true});
-  try{
-   applyAccount(await api(submit.value,data));
-   status.textContent='';
-   if(returnToQuiz){
-    dialog.close();
-    quiz.requestSubmit();
-   }else changeWelcome('tour');
-  }catch(error){status.textContent=error.message}
-  finally{buttons.forEach(button=>{button.disabled=false})}
- };
-
- dialog.querySelector('[data-house-logout]').onclick=async event=>{
-  const signout=event.currentTarget;
-  signout.disabled=true;
-  try{applyAccount(await api('logout',{}));changeWelcome('account')}
-  catch(error){signout.textContent=error.message}
-  finally{signout.disabled=false}
- };
-
- quiz.onsubmit=async event=>{
-  event.preventDefault();
-  if(publicPreview){
-   const answers=new FormData(quiz);
-   const correct=Object.entries({origem:'garagem',queijo:'canastra',drink:'maracuja'})
-    .filter(([question,answer])=>answers.get(question)===answer).length;
-   quizStatus.textContent=correct===3?'Você acertou todas!':'Você acertou '+correct+' de 3. Dá para tentar de novo.';
-   return;
-  }
-  const submit=quiz.querySelector('button[type=submit]');
-  if(submit.disabled)return;
-  submit.disabled=true;
-  guestQuizLink.hidden=true;
-  try{
-   const result=await api('quiz',Object.fromEntries(new FormData(quiz)));
-   if(result.correct<3)quizStatus.textContent='Você acertou '+result.correct+' de 3. Dá para tentar de novo.';
-   else if(result.code)quizStatus.textContent='Você acertou todas! Código de demonstração: '+result.code+'. O resgate físico será ativado no lançamento.';
-   else{
-    quizStatus.textContent='Você acertou todas! Entre na conta local para gerar um código de teste.';
-    guestQuizLink.hidden=false;
-   }
-  }catch(error){quizStatus.textContent=error.message}
-  finally{submit.disabled=false}
- };
-
- function startWelcome(){
-  const fromTable=new URLSearchParams(location.search).get('entrada')==='mesa';
-  if((fromTable||!location.hash||location.hash==='#inicio')&&!seenIntro())showWelcome(email||publicPreview?'tour':'account');
- }
- if(publicPreview)startWelcome();
- else api('session').then(applyAccount).catch(()=>{}).finally(startWelcome);
 })();

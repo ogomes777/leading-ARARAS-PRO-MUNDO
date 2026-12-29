@@ -1,5 +1,5 @@
 import {createHash, randomBytes, randomUUID, timingSafeEqual} from 'node:crypto';
-import {roomCatalog} from './catalogo-piloto.mjs';
+import {roomCatalog as defaultRoom} from './catalogo-piloto.mjs';
 
 export const tables = Object.fromEntries(Array.from({length:60}, (_, index) => {
   const number = String(index + 1).padStart(2, '0');
@@ -18,7 +18,7 @@ const ttl = 8 * 60 * 60;
 const sessionCookie = 'araras_operacao';
 const publicUser = (id, user) => ({id, name:user.name, role:user.role});
 
-export function roomRoutes({db, tx, all, save, makeOrder, available, fail, read, json, orderKey, cashierPreview=false}) {
+export function roomRoutes({db, tx, all, save, makeOrder, available, fail, read, json, orderKey, cashierPreview=false, roomCatalog=defaultRoom}) {
   db.exec('PRAGMA foreign_keys=ON;');
   db.exec(
     'CREATE TABLE IF NOT EXISTS tabs (id TEXT PRIMARY KEY, table_id TEXT NOT NULL, opened_at TEXT NOT NULL, opened_by TEXT NOT NULL, closed_at TEXT, closed_by TEXT);' +
@@ -92,10 +92,10 @@ export function roomRoutes({db, tx, all, save, makeOrder, available, fail, read,
   function checkRole(user, allowed) {
     if (!allowed.includes(user.role)) throw fail(403, 'Sua função não tem acesso a esta ação.');
   }
-  function movement(input, user) {
+  function movement(input, user, stock) {
     const key = orderKey(input.key);
-    const product = roomCatalog.find(item=>item.id===input.sku);
-    if (!product || !['entrada','perda','contagem'].includes(input.kind) || !Number.isInteger(input.quantity) || input.quantity < (input.kind==='contagem'?0:1) || input.quantity>10000) {
+    const product = stock ? stock.get(input.sku) : roomCatalog.find(item=>item.id===input.sku);
+    if (!product || product.pending || !(stock?['entrada','perda','contagem','consumo']:['entrada','perda','contagem']).includes(input.kind) || !Number.isInteger(input.quantity) || input.quantity < (input.kind==='contagem'?0:1) || input.quantity>10000) {
       throw fail(400, 'Selecione um item e uma quantidade válida.');
     }
     const old = db.prepare('SELECT * FROM stock_changes WHERE key=?').get(key);
@@ -104,7 +104,7 @@ export function roomRoutes({db, tx, all, save, makeOrder, available, fail, read,
       if(old.sku!==product.id || old.kind!==input.kind || old.quantity!==input.quantity || old.actor!==user.id) throw fail(409, 'Esta tentativa já pertence a outro ajuste.');
       return {sku:product.id, available:current};
     }
-    const delta = input.kind==='contagem' ? input.quantity-current : input.kind==='perda' ? -input.quantity : input.quantity;
+    const delta = input.kind==='contagem' ? input.quantity-current : ['perda','consumo'].includes(input.kind) ? -input.quantity : input.quantity;
     if (current+delta<0) throw fail(409, 'O ajuste deixaria o estoque negativo.');
     db.prepare('INSERT INTO stock_changes VALUES (?,?,?,?,?,?,?)').run(key,product.id,input.kind,input.quantity,delta,user.id,new Date().toISOString());
     return {sku:product.id, available:current+delta};
@@ -242,6 +242,6 @@ export function roomRoutes({db, tx, all, save, makeOrder, available, fail, read,
     }
     throw fail(404,'Página de operação não encontrada.');
   }
-  return {handle,staff};
+  return {handle,staff,movement};
 }
 export const localAccounts = () => Object.entries(users).map(([id,user])=>id+' / '+user.password).join('\n');

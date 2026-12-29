@@ -17,6 +17,11 @@ export function visits({ db, transaction, fail, keyFrom, sign }) {
     );
     CREATE INDEX IF NOT EXISTS pilot_reservations_by_table
       ON pilot_reservations (table_id, starts_at, ends_at);
+    CREATE TABLE IF NOT EXISTS reservation_events (
+      id INTEGER PRIMARY KEY, reservation TEXT REFERENCES pilot_reservations(id),
+      status TEXT NOT NULL, actor TEXT NOT NULL, changed_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS reservation_events_by_id ON reservation_events(reservation,id);
     CREATE TABLE IF NOT EXISTS pilot_tickets (
       id TEXT PRIMARY KEY, idem TEXT UNIQUE NOT NULL, signature TEXT NOT NULL,
       event_id TEXT NOT NULL, quantity INTEGER NOT NULL CHECK (quantity > 0),
@@ -28,7 +33,12 @@ export function visits({ db, transaction, fail, keyFrom, sign }) {
     );
   `);
 
-  const overlaps = db.prepare('SELECT table_id FROM pilot_reservations WHERE starts_at < ? AND ends_at > ?');
+  const overlaps = db.prepare(`SELECT table_id FROM pilot_reservations WHERE starts_at < ? AND ends_at > ?
+    AND NOT EXISTS (SELECT 1 FROM reservation_events WHERE reservation=pilot_reservations.id AND status='cancelada')`);
+  const reservations=db.prepare(`SELECT receipt,contact,
+    COALESCE((SELECT status FROM reservation_events WHERE reservation=pilot_reservations.id ORDER BY id DESC LIMIT 1),'reservada') AS status
+    FROM pilot_reservations WHERE starts_at>=? ORDER BY starts_at,table_id`);
+  const lastStatus=db.prepare('SELECT status FROM reservation_events WHERE reservation=? ORDER BY id DESC LIMIT 1');
   const existingReservation = db.prepare('SELECT signature, receipt FROM pilot_reservations WHERE idem = ?');
   const existingTicket = db.prepare('SELECT signature, receipt FROM pilot_tickets WHERE idem = ?');
   const saveReservation = db.prepare('INSERT INTO pilot_reservations VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
@@ -67,6 +77,20 @@ export function visits({ db, transaction, fail, keyFrom, sign }) {
   }
 
   return {
+    list(){
+      return reservations.all(Date.now()-90*86400000).map(row=>({
+        ...JSON.parse(row.receipt),...JSON.parse(row.contact),status:row.status
+      }));
+    },
+    change({id,status},actor){
+      if(typeof id!=='string'||!db.prepare('SELECT 1 FROM pilot_reservations WHERE id=?').get(id))throw fail(404,'Reserva não encontrada.');
+      const previous=lastStatus.get(id)?.status||'reservada';
+      if(previous===status)return {id,status};
+      const permitted={reservada:['confirmada','chegou','cancelada','faltou'],confirmada:['chegou','cancelada','faltou'],chegou:['encerrada']};
+      if(!permitted[previous]?.includes(status))throw fail(409,'Confira o estado atual da reserva.');
+      db.prepare('INSERT INTO reservation_events(reservation,status,actor,changed_at) VALUES (?,?,?,?)').run(id,status,actor,new Date().toISOString());
+      return {id,status};
+    },
     availability(input) {
       const taken = occupied(...slot(input, Date.now()));
       return { available: Array.from(tables.values())

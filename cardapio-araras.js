@@ -304,7 +304,7 @@ export default {
     },
     {
       "name": "Filé de Frango",
-      "story": "Filé de frango empanado, com molho rosé e molho de alho.",
+      "story": "Filé de frango empanado, com molho rosé e molho verde.",
       "category": "Croquetes e empanados",
       "seal": false,
       "thumb": "assets/menu-acervo/file-de-tilapia-e-file-de-frango-360.webp",
@@ -315,7 +315,7 @@ export default {
     },
     {
       "name": "Filé de Tilápia",
-      "story": "Filé de tilápia empanado, com molho rosé e molho de alho.",
+      "story": "Filé de tilápia empanado, com molho rosé e molho verde.",
       "category": "Croquetes e empanados",
       "seal": false,
       "thumb": "assets/menu-acervo/file-de-tilapia-e-file-de-frango-360.webp",
@@ -437,7 +437,7 @@ export default {
   ],
   "drinks": [
     "Lion de Maracujá",
-    "Rubi Tropical",
+    "Lindolândia",
     "Maracujack Especial Araras",
     "Drink da Felicidade",
     "Barbie Rosê",
@@ -561,7 +561,7 @@ export default {
         "alcohol": true
       },
       {
-        "name": "Rubi Tropical",
+        "name": "Lindolândia",
         "story": "Vermelho rubi, gelo e um acabamento de morango, limão e alecrim.",
         "fruit": "Morango",
         "style": "refrescante",
@@ -989,6 +989,20 @@ export default {
     ],
     "Cervejas 600 ml": [
       {
+        "name": "Corona",
+        "thumb": "assets/menu-acervo/cervejas-corona-600ml-250.webp",
+        "src": "assets/menu-acervo/cervejas-corona-600ml-820.webp",
+        "width": 403,
+        "height": 1511
+      },
+      {
+        "name": "Stella Pure Gold",
+        "thumb": "assets/menu-acervo/cervejas-stella-pure-gold-600ml-250.webp",
+        "src": "assets/menu-acervo/cervejas-stella-pure-gold-600ml-820.webp",
+        "width": 405,
+        "height": 1519
+      },
+      {
         "name": "Spaten",
         "thumb": "assets/menu-acervo/cervejas-spaten-600ml-250.webp",
         "src": "assets/menu-acervo/cervejas-spaten-600ml-820.webp",
@@ -1170,6 +1184,7 @@ export default {
     "Sucos em lata": [
       {
         "name": "Del Valle Uva",
+        "cents": 650,
         "thumb": "assets/menu-acervo/bebidas-sem-alcool-site-del-valle-uva-310ml-250.webp",
         "src": "assets/menu-acervo/bebidas-sem-alcool-site-del-valle-uva-310ml-820.webp",
         "width": 161,

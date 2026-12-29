@@ -6,6 +6,13 @@ const methodNames={pix:'Pix',cartao:'Cartão',dinheiro:'Dinheiro'};
 const base='/api/salao';
 const paths={garcom:'/garcom',caixa:'/caixa',gestor:'/gestao'};
 let user, tables=[], catalog=[], current=null, busy=false;
+function productPhoto(item){
+  const image=element('img',null,'room-photo');
+  image.alt='';
+  image.loading='lazy';
+  image.src='/'+item.image;
+  return image;
+}
 const drafts=new Map();
 
 function element(tag,text,className){
@@ -188,6 +195,7 @@ function drawPicker(detail){
       plus.setAttribute('aria-label','Adicionar '+product.name);
       plus.disabled=Boolean(stored.key)||quantity>=Math.min(20,product.available);
       controls.append(minus,element('span',quantity),plus);
+      if(product.image)top.append(productPhoto(product));
       top.append(element('strong',product.name),controls);
       row.append(top,element('small',money(product.cents)+' · '+stationNames[product.station]+' · '+(product.available?product.available+' disponíveis':'Esgotado'),'note'));
       if(line){
@@ -332,7 +340,7 @@ async function home(){
 async function ready(identity){
   user=identity;
   if(location.pathname!==paths[user.role])history.replaceState(null,'',paths[user.role]);
-  $('room-title').textContent=({garcom:'Salão',caixa:'Caixa Araras',gestor:'Gestão Araras'})[user.role];
+  $('room-title').textContent=({garcom:'Salão',caixa:'Caixa',gestor:'Gestão'})[user.role];
   $('identity').textContent=user.preview?'Prévia local sem login':user.name+' · Conta de teste';
   $('room-login').hidden=true;$('room-app').hidden=false;
   $('room-nav').replaceChildren(action('Atualizar',()=>perform(async()=>{
@@ -341,7 +349,7 @@ async function ready(identity){
       status('Comanda atualizada.');
     } else await home();
   })));
-  if(user.role!=='garcom')$('room-nav').prepend(link('Central de operações','/painel'));
+  if(user.role!=='garcom')$('room-nav').prepend(link('Painel de pedidos','/painel'));
   if(!user.preview)$('room-nav').append(action('Sair',()=>perform(async()=>{await api(base+'/sair',{});location.reload();})));
   await home();
   const requested=new URLSearchParams(location.search).get('mesa');

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/fenix.png">
+  <title>Fênix Matriz · 77 Labs</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/matriz.css">
+</head>
+<body class="fenix matrix">
+  <header>
+    <div class="shell head">
+      <div class="ops-brand"><img src="/fenix.png" width="42" height="42" alt=""><b>Fênix<small>77 Labs</small></b></div>
+      <span class="environment">Prévia local</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="toolbar">
+      <div><h1>Matriz</h1><p>Conexões dos estabelecimentos</p></div>
+      <button id="refresh">Atualizar</button>
+    </div>
+    <p role="status" id="status"></p>
+    <div id="summary"></div>
+    <section>
+      <div class="toolbar">
+        <h2>Estabelecimentos</h2>
+        <label>Exibir
+          <select id="filter">
+            <option value="">Todos</option>
+            <option>Conectada</option>
+            <option>Sem sinal</option>
+            <option>Aguardando</option>
+            <option>Pausada</option>
+          </select>
+        </label>
+      </div>
+      <div id="units"></div>
+    </section>
+    <footer>O sinal indica a comunicação com cada Fênix. A matriz recebe apenas os indicadores autorizados pela casa.</footer>
+  </main>
+  <script type="module" src="/matriz.js"></script>
+</body>
+</html>

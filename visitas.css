@@ -45,8 +45,8 @@
 .events-demo, .events-feedback { font-size: .9rem; }
 .events-feedback { white-space: pre-line; margin: 12px 0; }
 .events-feedback:empty { display: none; }
-.events-form label, .rsv-booking label, .rsv-list { display: grid; gap: 6px; font-size: .9rem; }
-.events-form select, .rsv-booking input, .rsv-list select, .rsv-quick-form select {
+.events-form label, .rsv-booking label { display: grid; gap: 6px; font-size: .9rem; }
+.events-form select, .rsv-booking input, .rsv-quick-form select {
   font: inherit;
   min-height: 44px;
   min-width: 0;
@@ -58,13 +58,7 @@
   color: #144a78;
 }
 .rsv-booking { display: grid; gap: 10px; }
-.rsv-list { margin-top: 12px; }
-.rsv-booking[hidden], .rsv-list[hidden] { display: none; }
-.rsv-table.seats-20 { --tw: clamp(38px, 7.2cqw, 86px); height: calc(var(--tw) * 1.35); }
-.rsv-table.seats-20 .rsv-top, .rsv-table:not(.rsv-round) .rsv-top { border-radius: 19%; }
-.rsv-table.rsv-round .rsv-top { border-radius: 50%; }
-.rsv-pin small { display: none; }
-.rsv-hint { top: auto; bottom: 12px; }
+.rsv-booking[hidden] { display: none; }
 .rsv-quick-form select option { background-color: #fbf4e5; color: #144a78; }
 
 .araras-events {
@@ -164,26 +158,10 @@
 }
 .araras-events .events-private a {min-height:44px;display:inline-flex;align-items:center;gap:.35em}
 
-.rsv-camera { background: #143144; }
-.rsv-landmarks {
-  position: absolute; top: 3%; left: 6%; right: 6%;
-  display: grid; grid-template-columns: 37fr 29fr 34fr;
-  text-align: center; font: .7rem system-ui, sans-serif; color: #f4ddb2;
-}
-.rsv-landmarks-front { top: auto; bottom: 7%; }
-.rsv-floor { transform: scale(var(--zoom, 1)) translateX(var(--pan-x,0%)); border: 2px solid #f3e3c299; }
-.rsv-floor { top: 9%; bottom: 15%; }
-.rsv-pin { transform: translate(-50%, -2px); }
-.rsv-zone-label { font-weight: 600; color: #fff6e4; }
-
 @media (max-width: 640px) {
   .events-agenda, .events-agenda:has(> :only-child) { grid-auto-columns: min(86%, 330px); }
   .events-controls { align-items: center; }
   .events-card { min-height: 320px; }
-  .rsv-floor { top: 10%; bottom: 16%; transform: none; }
-  .rsv-pin { transform: translate(-50%, -3px); padding: 1px 4px; font-size: 10px; }
-  .rsv-table { --tw: 27px; }
-  .rsv-table.seats-6, .rsv-table.seats-20 { --tw: 30px; }
 }
 @media (max-width: 720px) {
   #experience > header { padding-inline: 14px; }

@@ -1,12 +1,12 @@
 {
   "id": "/garcom",
-  "name": "Araras Bar · Garçom",
-  "short_name": "Garçom Araras",
+  "name": "Fênix · Salão",
+  "short_name": "Fênix",
   "start_url": "/garcom",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#081d2a",
-  "theme_color": "#081d2a",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/garcom-192.png",

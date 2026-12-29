@@ -22,7 +22,6 @@ let renderer, scene, camera, target, mixer, rest, action;
 let frame = 0;
 let last = 0;
 let visible = false;
-let animateSky;
 
 function requestRender() {
   if (visible && renderer && !document.hidden && !frame) frame = requestAnimationFrame(paint);
@@ -111,7 +110,7 @@ async function loadViewer() {
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(35, 1, .005, 100);
     scene.add(model.scene, new THREE.HemisphereLight(0xf6faff, 0xc8bda5, 2.15));
-    for (const [x, y, z, strength, color] of [[3, 5, 4, 2.65,0xfff8ed], [-4, 1, 2, .9,0xc6ecff], [-2, 3, -4, 1.9,0x81eece]]) {
+    for (const [x, y, z, strength, color] of [[3, 5, 4, 2.65,0xfff8ed], [-4, 1, 2, .9,0xc6ecff], [-2, 3, -4, 1.9,0xfff8ed]]) {
       const light = new THREE.DirectionalLight(color, strength);
       light.position.set(x, y, z);
       scene.add(light);
@@ -240,9 +239,7 @@ tools.querySelector('.arara-studio-view').addEventListener('click', event => {
 let began = false;
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
-  studio.toggleAttribute('data-visible', visible);
   if (!visible) {
-    animateSky?.(false);
     if (frame) cancelAnimationFrame(frame);
     frame = last = 0;
     if (!tools.hidden) showControls(false);
@@ -250,13 +247,8 @@ new IntersectionObserver(([entry]) => {
   }
   if (!began) {
     began = true;
-    import('./arara-aurora.js').then(({mountAurora}) => {
-      animateSky = mountAurora(studio.querySelector('.arara-aurora-canvas'));
-      animateSky(visible);
-    }).catch(() => {});
     loadViewer();
   }
-  animateSky?.(true);
   requestRender();
 }, { rootMargin: '100px' }).observe(stage);
 document.addEventListener('visibilitychange', () => {

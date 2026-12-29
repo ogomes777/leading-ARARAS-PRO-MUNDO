@@ -10,5 +10,21 @@ for (const name of readdirSync(root,{withFileTypes:true})) {
   if(name.isFile() && (/\.(css|js)$/.test(name.name) || name.name === 'ingresso.html')) copyFileSync(join(root,name.name),join(output,name.name));
 }
 const landing = readFileSync(join(root,'index.html'),'utf8');
-writeFileSync(join(output,'index.html'),landing.replace('<head>','<head><meta name="araras-checkout" content="closed">'));
+const preview=process.env.VERCEL_ENV==="preview";
+const closed = html => preview ? html : html.replace('<head>','<head><meta name="araras-checkout" content="closed">');
+writeFileSync(join(output,'index.html'),closed(landing.replaceAll('href="/delivery"','href="/delivery.html"')));
+const checkout=readFileSync(join(root,'operacao/public/checkout.html'),'utf8');
+writeFileSync(join(output,'delivery.html'),closed(checkout));
+copyFileSync(join(root,'operacao/public/style.css'),join(output,'araras-operacao.css'));
 cpSync(join(root,'assets'),join(output,'assets'),{recursive:true});
+
+if(preview){
+  const folder=join(root,'operacao','public');
+  for(const filename of readdirSync(folder)){
+    if(filename!=="style.css"&&/\.(js|css|webmanifest|png)$/.test(filename))copyFileSync(join(folder,filename),join(output,filename));
+  }
+  for(const [page,source] of Object.entries({painel:'panel',caixa:'salao',garcom:'salao',gestao:'salao',via:'via',pdv:'pdv',ticket:'ticket',matriz:'matriz'})){
+    const html=readFileSync(join(folder,source+'.html'),'utf8').replaceAll('href="/style.css"','href="/araras-operacao.css"').replaceAll('{{house}}','Araras · Teste').replaceAll('Prévia local','Demonstração · Dados temporários');
+    writeFileSync(join(output,page+'.html'),html);
+  }
+}

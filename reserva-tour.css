@@ -1,18 +1,29 @@
-/* Apenas a seção de reserva: o restante da landing não é alterado. */
-#reserva .rsv-tour-controls{display:flex;justify-content:flex-end;gap:.5rem;margin:0 0 1rem}
-#reserva .rsv-tour-controls button{font:inherit;padding:.7rem 1rem;border:1px solid #b39b69;background:#253a29;color:#fff3d6;border-radius:.5rem;cursor:pointer}
-#reserva .rsv-tour-controls button:focus-visible{outline:2px solid #c5a66e;outline-offset:3px}
-#reserva .rsv-tour iframe{border:0;width:100%;height:clamp(720px,92vh,850px);display:block;background:#111b15;border-radius:12px}
-#reserva .rsv-tour[hidden],#reserva .rsv-flat[hidden],#reserva .rsv-tour-controls button[hidden]{display:none!important}
-#reserva .rsv-zone-calcada,#reserva .rsv-zone-externa{background:#30433155;border:1px dashed #b4ba8c55}
-#reserva .rsv-floor .rsv-zone-label{pointer-events:none}
-@media(max-width:700px){#reserva .rsv-tour iframe{height:clamp(690px,94vh,850px)}}
-#reserva .rsv-flat{position:relative}
-#reserva .rsv-flat .rsv-camera{aspect-ratio:20/29;max-height:760px}
-#reserva .rsv-flat .rsv-floor{top:7%;bottom:10%;left:6%;right:6%;transform:none}
-#reserva .rsv-flat .rsv-pin{transform:translateX(-50%) translateY(-4px);padding:2px 5px;font-size:10px}
-#reserva .rsv-flat .rsv-pin small{display:none}
-#reserva .rsv-flat .rsv-table{--tw:clamp(26px,5.7cqw,44px)}
-#reserva .rsv-flat .rsv-table.seats-20{height:calc(var(--tw)*2.7)}
-#reserva .rsv-flat .rsv-table.seats-20 .rsv-top{border-radius:4px}
-#reserva .rsv-flat .rsv-hint{bottom:5px}
+#reserva .rsv-tour iframe {
+  display:block;
+  width:100%;
+  height:clamp(520px,62vw,800px);
+  border:0;
+}
+#reserva .rsv-summary {
+  border:0;
+  padding:0;
+  background:none;
+  margin-bottom:1rem;
+}
+#reserva .rsv-edit {
+  border:none;
+  background:none;
+  color:#ffdb61;
+  text-decoration:underline;
+  text-underline-offset:5px;
+  padding:0;
+}
+#reserva .rsv-panel[hidden] {display:none}
+#reserva .rsv-panel {scroll-margin-top:6rem}
+#reserva .rsv-panel .rsv-booking {grid-template-columns:1fr 1fr auto;align-items:end}
+#reserva .rsv-panel .rsv-confirm {min-height:44px}
+@media(max-width:760px) {
+  #reserva .rsv-panel .rsv-booking {grid-template-columns:1fr}
+  #reserva .rsv-summary {gap:0 1rem}
+  #reserva .rsv-summary p {font-size:.89rem}
+}

@@ -14,61 +14,50 @@ import { sendVisit, visitRequest } from './visitas.js';
  const time = form.elements.time;
  const quickSubmit = form.querySelector('[type=submit]');
  const quickError = $('.rsv-quick-error', quick);
- const floor = $('#rsv-floor');
- const tabs = $('.rsv-zone-tabs', section);
  const summary = $('.rsv-summary-text', section);
  const editButton = $('.rsv-edit', section);
- const windowImage = $('.rsv-window img', section);
- const windowCaption = $('.rsv-window figcaption', section);
  const tableTitle = $('#rsv-table');
  const tableInfo = $('.rsv-table-info', section);
  const booking = $('.rsv-booking', section);
  const confirm = $('.rsv-confirm', booking);
- const tableList = $('#rsv-table-list', section);
+ const panel = $('.rsv-panel', section);
  const status = $('.rsv-status', section);
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- const photo = src => (window.ararasPhotoSrc ? window.ararasPhotoSrc(src) : src);
  const MAX_GUESTS = 20;
- const views = { all: { s: 1, x: 0 }, entrada: { s: 1.5, x: -32 }, salao: { s: 1.25, x: 18 }, parreiras: { s: 1.25, x: -12 }, calcada: { s: 1, x: 0 }, externa: { s: 1, x: 0 } };
  const send = sendVisit('/api/reservas');
 
  let choice = load() || null;
  let selected = null;
- let view = 'all';
  let availability = null;
  let bookingPending = false;
  let searchPending = false;
  let quickRevision = 0;
  let bookedId = null;
  const tables = new Map();
+ for (const zone of zones) {
+  for (const [id,seats] of zone.tables) tables.set(id,{id,seats,zone,state:'idle'});
+ }
  const tour = $('#rsv-tour', section), tourFrame = $('iframe', tour);
- const tourOpen = $('.rsv-tour-open', section), tourClose = $('.rsv-tour-close', section);
- const flat = $('.rsv-flat', section);
  let pendingTourTable = null;
  function syncTour() {
-   if (tour.hidden || !tourFrame.contentWindow) return;
+   if (!tourFrame.contentWindow) return;
    tourFrame.contentWindow.postMessage({type:'araras-tour:state',states:Object.fromEntries(
      [...tables.values()].map(t=>[t.id,t.state])),selected,busy:bookingPending},location.origin);
  }
- tourOpen.onclick = () => {
-   tour.hidden=false;flat.hidden=true;tourOpen.hidden=true;tourClose.hidden=false;
-   tourOpen.setAttribute('aria-expanded','true');
-   if (!tourFrame.getAttribute('src')) tourFrame.src=tourFrame.dataset.src;
-   tourClose.focus({preventScroll:true});
- };
- tourClose.onclick = () => {
-   tour.hidden=true;flat.hidden=false;tourOpen.hidden=false;tourClose.hidden=true;
-   tourOpen.setAttribute('aria-expanded','false');tourFrame.removeAttribute('src');tourOpen.focus();
- };
  tourFrame.addEventListener('load',syncTour);
  window.addEventListener('message',event=>{
-   if(tour.hidden||event.origin!==location.origin||event.source!==tourFrame.contentWindow)return;
+   if(event.origin!==location.origin||event.source!==tourFrame.contentWindow)return;
+   if(event.data?.type==='araras-tour:height'){
+     const height=event.data.height;
+     if(Number.isInteger(height)&&height>=300&&height<=1400)tourFrame.style.height=height+'px';
+     return;
+   }
    if(event.data?.type==='araras-tour:ready'){syncTour();return;}
    if(event.data?.type!=='araras-tour:select'||typeof event.data.id!=='string'||!tables.has(event.data.id)||bookingPending)return;
    const id=event.data.id;
-   if(!availability){pendingTourTable=id;openQuick(tourClose);return;}
+   if(!availability){pendingTourTable=id;openQuick(tourFrame);return;}
    pick(id);
-   if(selected===id) $('.rsv-panel',section).scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+   if(selected===id) panel.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
  });
 
  function load() {
@@ -144,15 +133,18 @@ import { sendVisit, visitRequest } from './visitas.js';
    status.textContent = '';
    save();
    closeQuick(false);
-   fly('all');
    render();
    const wanted=pendingTourTable;pendingTourTable=null;
    if(wanted){
      pick(wanted);
-     if(selected!==wanted)status.textContent='A mesa escolhida no 3D não está disponível para este grupo e horário.';
+     if(selected!==wanted){
+      panel.hidden=false;
+      status.textContent='A mesa escolhida no 3D não está disponível para este grupo e horário.';
+     }
    }
-   section.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' });
-   $('#reserve-title').focus({ preventScroll: true });
+   const target=panel.hidden ? section : panel;
+   target.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' });
+   (selected ? booking.elements.name : panel.hidden ? $('#reserve-title') : status).focus({ preventScroll: true });
   } catch (error) {
    if (revision === quickRevision) quickError.textContent = error.message;
   } finally {
@@ -169,7 +161,7 @@ import { sendVisit, visitRequest } from './visitas.js';
   openQuick(trigger);
  });
 
- // ---------- planta ----------
+ // ---------- disponibilidade ----------
  async function findTables(criteria) {
   try {
    const result = await visitRequest('/api/reservas/disponibilidade?' + new URLSearchParams(criteria));
@@ -178,77 +170,6 @@ import { sendVisit, visitRequest } from './visitas.js';
    if (error.status === 404 || error.status === 200) throw new Error('Reservas online em breve.');
    throw error;
   }
- }
- function build() {
-  for (const zone of zones) {
-   const [x, y, w, h] = zone.box;
-   const area = document.createElement('div');
-   area.className = 'rsv-zone rsv-zone-' + zone.id;
-   area.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
-   const label = document.createElement('span');
-   label.className = 'rsv-zone-label';
-   label.textContent = zone.name;
-   area.append(label);
-   for (const [id, seats, tx, ty, shape] of zone.tables) {
-    const table = document.createElement('button');
-    table.type = 'button';
-    table.className = 'rsv-table seats-' + seats;
-    if (shape) table.classList.add('rsv-' + shape);
-    table.style.left = tx + '%';
-    table.style.top = ty + '%';
-    const top = document.createElement('span');
-    top.className = 'rsv-top';
-    const chairs = document.createElement('span');
-    chairs.className = 'rsv-chairs';
-    const markers = Math.min(seats, 10);
-    for (let i = 0; i < markers; i++) {
-     const chair = document.createElement('i');
-     chair.style.setProperty('--a', (360 / markers * i) + 'deg');
-     chairs.append(chair);
-    }
-    const pin = document.createElement('span');
-    pin.className = 'rsv-pin';
-    pin.innerHTML = `<b>${id}</b><small>${seats} lugares</small>`;
-    table.append(chairs, top, pin);
-    table.onclick = () => pick(id);
-    area.append(table);
-    tables.set(id, { id, seats, zone, el: table, state: 'idle' });
-   }
-   floor.append(area);
-  }
-  const all = document.createElement('button');
-  all.type = 'button';
-  all.textContent = 'Casa inteira';
-  all.dataset.view = 'all';
-  tabs.append(all, ...zones.map(zone => {
-   const button = document.createElement('button');
-   button.type = 'button';
-   button.textContent = zone.name;
-   button.dataset.view = zone.id;
-   return button;
-  }));
-  tabs.addEventListener('click', event => {
-   const button = event.target.closest('[data-view]');
-   if (button) fly(button.dataset.view);
-  });
- }
- function fly(target) {
-  view = target;
-  const v = views[target];
-  floor.style.setProperty('--zoom', v.s);
-  floor.style.setProperty('--pan-x', v.x + '%');
-  tabs.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === target)));
-  const zone = zones.find(z => z.id === target) || (selected && tables.get(selected).zone) || zones[1];
-  showWindow(zone);
-  floor.querySelectorAll('.rsv-zone').forEach(z => z.classList.toggle('is-focus', target !== 'all' && z.classList.contains('rsv-zone-' + target)));
- }
- function showWindow(zone) {
-  const src = photo('assets/galeria-inicio/foto-' + zone.view + '-detalhe.avif');
-  if (windowImage.getAttribute('src') !== src) {
-   windowImage.src = src;
-   windowImage.alt = zone.alt;
-  }
-  windowCaption.textContent = zone.name + ' · ' + zone.caption;
  }
  function render() {
   const ready = Boolean(availability);
@@ -263,31 +184,21 @@ import { sendVisit, visitRequest } from './visitas.js';
   const free = [];
   for (const table of tables.values()) {
    let state = 'idle';
-   let note = 'escolha data e horário';
    if (ready) {
-    if (table.seats < choice.guests) { state = 'small'; note = 'pequena para ' + people(choice.guests); }
-    else if (!availability.has(table.id)) { state = 'taken'; note = 'reservada'; }
-    else { state = 'free'; note = 'disponível'; free.push(table); }
+    if (table.seats < choice.guests) state = 'small';
+    else if (!availability.has(table.id)) state = 'taken';
+    else { state = 'free'; free.push(table); }
    }
    if (selected === table.id && state === 'free') state = 'mine';
    table.state = state;
-   table.el.dataset.state = state;
-   table.el.disabled = bookingPending || state === 'taken' || state === 'small';
-   table.el.setAttribute('aria-pressed', String(state === 'mine'));
-   table.el.setAttribute('aria-label', `Mesa ${table.id}, ${table.zone.name}, ${table.seats} lugares, ${state === 'mine' ? 'sua escolha' : note}`);
   }
   if (selected && tables.get(selected).state !== 'mine') selected = null;
-  tableList.replaceChildren(new Option('Escolha uma mesa', ''), ...free.map(table =>
-   new Option(`Mesa ${table.id} · ${table.zone.name} · ${table.seats} lugares`, table.id)
-  ));
-  tableList.value = selected || '';
-  tableList.parentElement.hidden = !free.length;
-  tableList.disabled = bookingPending;
+  panel.hidden = !selected && !bookedId && !(ready && !free.length);
   booking.hidden = !selected;
   confirm.disabled = bookingPending || !selected;
   if (!selected) {
    tableTitle.textContent = bookedId ? 'Reserva registrada' :
-    (ready && !free.length ? 'Nenhuma mesa livre nesse horário' : 'Escolha uma mesa no mapa');
+    (ready && !free.length ? 'Nenhuma mesa livre nesse horário' : 'Escolha uma mesa');
    tableInfo.textContent = ready && !bookedId ? (free.length
     ? free.length + (free.length === 1 ? ' mesa livre' : ' mesas livres') + ' para ' + people(choice.guests) + '.'
     : 'Tente outro horário.') : '';
@@ -308,12 +219,7 @@ import { sendVisit, visitRequest } from './visitas.js';
   bookedId = null;
   status.textContent = '';
   render();
-  if (view !== table.zone.id) fly(table.zone.id);
  }
- tableList.onchange = () => {
-  if (tableList.value) pick(tableList.value);
-  else { selected = null; render(); }
- };
  booking.onsubmit = async event => {
   event.preventDefault();
   if (!selected || bookingPending) return;
@@ -340,8 +246,6 @@ import { sendVisit, visitRequest } from './visitas.js';
   }
  };
 
- build();
- fly('all');
  render();
  if (choice) {
   const stored = choice;

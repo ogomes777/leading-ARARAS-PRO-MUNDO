@@ -331,7 +331,7 @@ function makeBartender(body){
  }
 
  function start(){
-  revealDrink(drinksByName.get('Rubi Tropical')||drinks[0],null,[]);
+  revealDrink(drinksByName.get('Lindolândia')||drinks[0],null,[]);
  }
  showQuestion();
  start();
@@ -926,7 +926,7 @@ const drinkHighlights=new Map([
  ['Drink da Felicidade','Morango e cobertura cremosa'],
  ['Patinho Kids','Morango'],
  ['Lion de Maracujá','Maracujá e hortelã na apresentação'],
- ['Rubi Tropical','Morango, limão e alecrim na finalização'],
+ ['Lindolândia','Morango, limão e alecrim na finalização'],
  ['Aperona','Laranja e cerveja Corona'],
  ['Araras Spritz','Laranja e gelo'],
  ['Piña Colada','Abacaxi e coco'],

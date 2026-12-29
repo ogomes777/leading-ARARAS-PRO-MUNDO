@@ -1,6 +1,6 @@
 /* The later chapters and the menu share the Araras typography. */
 #experience {--house-blue:#124c85;--house-gold:#ffdb61;--house-paper:#fff7e9;--house-serif:'Bodoni Moda',Georgia,serif}
-#experience .section:is(.wine-room,.house-story,.house-awards,.house-team,.house-reservation,.house-quiz) {
+#experience .section:is(.wine-room,.house-story,.house-awards,.house-team,.house-reservation,.house-rating) {
  padding:clamp(48px,8vw,112px) clamp(18px,7vw,112px);
  scroll-margin-top:var(--header-offset,82px);
 }
@@ -284,7 +284,7 @@
 }
 .house-reservation {background:#0d3e6b;color:#fff6e7}
 .house-reservation :is(em,.section-kicker){color:#ffdb61}
-.reservation-layout,.house-quiz #araras-quiz {max-width:1100px;margin:auto}
+.reservation-layout {max-width:1100px;margin:auto}
 .reservation-layout {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,4vw,60px)}
 .reservation-tour>.house-tabs {justify-content:flex-start;margin-bottom:10px;color:#ffdb61}
 .reservation-tour>.house-tabs button[aria-pressed=true] {color:#133b63;background:#ffdb61;border-color:#ffdb61}
@@ -319,13 +319,21 @@
 .house-button {color:#123a63;background:#ffdb61;border:1px solid #ffdb61;border-radius:99px}
 .house-button:disabled {opacity:.55;cursor:default}
 .house-link {color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:.25em}
-.house-quiz {background:#fff7e9;color:#143e68}
-.house-quiz #araras-quiz {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-#araras-quiz fieldset {display:grid;align-content:start;padding:10px;border:1px solid #124c855b;min-width:0}
-#araras-quiz label {min-height:42px;display:flex;align-items:center;gap:8px;cursor:pointer}
-#araras-quiz .quiz-actions,#araras-quiz p[role=status] {grid-column:1/-1}
-.quiz-actions,.welcome-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#experience [data-house-account][hidden],#experience [data-house-logout][hidden],#experience [data-welcome][hidden] {display:none!important}
+.house-rating {background:#fff7e9;color:#143e68;text-align:center}
+.house-rating .section-heading {margin-bottom:0}
+.house-rating .section-heading em {color:#986112}
+.rating-stars {display:flex;justify-content:center;gap:clamp(2px,1.4vw,14px);margin:1.2rem auto .65rem}
+.rating-stars a {
+ display:grid;place-items:center;width:clamp(44px,9vw,70px);min-height:48px;
+ color:#bf8118;font-size:clamp(34px,6vw,58px);line-height:1;text-decoration:none;
+ transition:color .16s,transform .16s;
+}
+.rating-stars:has(a:is(:hover,:focus-visible)) a {color:#cabda8}
+.rating-stars a:is(:hover,:focus-visible),.rating-stars a:has(~ a:is(:hover,:focus-visible)) {color:#a76b08}
+.rating-stars a:is(:hover,:focus-visible) {transform:translateY(-3px)}
+.rating-stars a:focus-visible {outline:2px solid #143e68;outline-offset:2px}
+.rating-note {margin:0;font-size:.94rem;line-height:1.5}
+.welcome-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .house-welcome {width:min(94vw,550px);max-height:88svh;overflow:auto;border:1px solid #e7c17980;background:#103d69;color:#fff7e9;padding:clamp(16px,4vw,34px);border-radius:10px}
 .house-welcome::backdrop {background:#061b31ce}
 .welcome-top {display:flex;align-items:center;justify-content:space-between}
@@ -341,7 +349,7 @@
 .sponsor-short {display:none}
 @media(max-width:700px){
  .beverage-controls>.drink-options .drink-option {min-width:0}
- .house-chapter,.reservation-layout,.house-quiz #araras-quiz {grid-template-columns:minmax(0,1fr)}
+ .house-chapter,.reservation-layout {grid-template-columns:minmax(0,1fr)}
  .house-chapter:nth-child(2) .archive-placeholder {order:0}
  .menu-album-layout {grid-template-columns:minmax(0,1fr)}
  .menu-sponsors {min-width:0;gap:5px}

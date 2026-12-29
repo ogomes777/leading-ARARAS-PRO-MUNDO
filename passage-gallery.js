@@ -627,6 +627,7 @@
     event.preventDefault();
     portal.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth' });
     document.getElementById('portalTrigger')?.focus({ preventScroll: true });
+    document.dispatchEvent(new Event('araras:abertura'));
   });
 
   function sceneVisibility([entry]) {

@@ -1,5 +1,73 @@
 # Site + checkout + painel do Araras
 
+## Fênix · 77 Labs
+
+### Matriz local
+
+A matriz tem banco próprio e lê apenas os sinais enviados pelas casas. Para
+testar, use o piloto em `operacao/dados-teste/demonstracao-delivery` e execute
+`node operacao/preparar-matriz.mjs` uma vez. O preparo cria uma Casa Modelo
+fictícia e duas chaves individuais. Mantenha o diretório de teste privado.
+
+- Abra a matriz com `node operacao/matriz.mjs` em http://127.0.0.1:4179.
+- Reinicie o servidor do site do Araras usando a pasta de dados existente.
+  O processo de prévia do caixa não envia sinais.
+- Para a Casa Modelo, em outro terminal PowerShell, defina
+  `$env:ARARAS_DEMO_DATA = (Resolve-Path 'operacao/dados-teste/matriz-casa-modelo').Path`,
+  `$env:PORT = '4181'` e `$env:ARARAS_LOCAL_SITE = '0'`. Rode `node operacao/server.mjs`.
+
+Cada casa envia um sinal a cada 15 segundos. Após 45 segundos sem atualização,
+a matriz indica **Sem sinal**. O campo `enabled` em `matriz-77/casas.json` revoga
+o vínculo. O campo `operations` na matriz e `shareOperations` em cada
+`vinculo-matriz.json` controlam o compartilhamento de contagens. Reinicie a
+casa após mudar seu arquivo. O piloto aceita somente conexões locais.
+
+A matriz reúne o status de delivery e retirada, pedidos ativos, mesas ocupadas
+e reservas previstas para hoje. A comunicação não inclui dados de clientes,
+valores financeiros ou credenciais de funcionários.
+
+O Fênix é o sistema local de gestão da 77 Labs. O painel e o caixa usam a
+identidade da casa configurada, como **Fênix × Araras**. O delivery mantém
+a marca do estabelecimento.
+
+O piloto usa o catálogo do Araras por padrão. Para experimentar outra casa, use uma pasta
+**nova** em `ARARAS_DEMO_DATA` e salve nela o arquivo `central.json` em UTF-8. Use a mesma
+pasta para o site de teste e o caixa da mesma casa. O catálogo abaixo é ilustrativo.
+
+```json
+{
+  "name": "Casa Modelo",
+  "city": "Araxá",
+  "products": [
+    {"id":"porcao-01","name":"Batata com bacon","cents":3200,"stock":20,"group":"Porções","image":"assets/menu-acervo/batata-frita-com-bacon-360.webp"}
+  ],
+  "recipes": {"porcao-01":["Batata","Bacon"]},
+  "ingredientPhotos": {}
+}
+```
+
+Os produtos substituem o catálogo do piloto, preservando águas e refrigerantes.
+O campo `ingredientPhotos` associa o nome exato do ingrediente a um caminho em `assets/`.
+As fichas são editáveis e separam os pesos por porção do saldo de unidades vendidas.
+Em Estoque, clique no saldo para consultar as últimas 100 movimentações do produto.
+A gestão pode registrar entradas, perdas e contagens físicas de molhos, bebidas e brindes.
+Em Faturamento, o painel soma os pedidos concluídos por data de conclusão em Araxá.
+O filtro separa entrega e retirada. O total inclui a taxa e o gráfico mostra dias ou os últimos 12 meses.
+Os valores representam vendas de teste. A confirmação de pagamento é independente.
+Na saída da galeria inicial ou em Minha conta, cadastre um e-mail de teste e uma senha de 10 caracteres ou mais.
+A mesma sessão vale no delivery, no mesmo endereço e porta. Os perfis ficam em clientes.sqlite.
+Use apenas endereços de teste. A localização do navegador é opcional e exige confirmação da rua, CEP e número.
+Para Google, configure ARARAS_GOOGLE_CLIENT_ID e ARARAS_GOOGLE_CLIENT_SECRET no servidor.
+Cadastre o retorno http://127.0.0.1:4177/api/cliente/google/retorno no cliente OAuth de aplicativo Web.
+A parmegiana tem tamanho único. Quando o combo está ativo, inclui uma Coca-Cola de 200 ml por unidade.
+A sacola permite escolher Original ou Zero por combo. A picanha inclui uma garrafa de 2 L e dadinhos de bacon.
+As três campanhas iniciais podem ser desligadas no Fênix. A escolha é preservada ao reiniciar.
+Os demais combos dependem de ativação e valem uma vez por entrega.
+A operação controla os estoques das duas versões de cada tamanho separadamente.
+O Assessor consulta o saldo, as mesas, as etapas e as 100 anotações mais recentes por palavra-chave. Exemplos de busca: `Quanto temos de picanha?`, `mesas`, `AR-0001` e `mercadoria`.
+Na página `/delivery`, o acompanhamento do último pedido usa a chave da aba e a previsão original.
+As mesas e as zonas continuam as do piloto. A página institucional segue com a marca do Araras.
+
 A versão desta branch é somente de testes. Os preços, áreas e quantidades
 iniciais são fictícios. Não implante este servidor local em produção e não
 preencha dados de clientes reais. Ele não recebe dinheiro.
@@ -14,7 +82,7 @@ O usuário é `araras`; a senha está na janela do terminal. As duas opções
 começam fechadas em um banco novo. O piloto também pode ser aberto em
 http://127.0.0.1:4173/delivery, sem carregar a landing completa.
 
-## Central de operações
+## Painel de pedidos
 
 Abra `/painel` no computador do caixa. O quadro separa novos pedidos,
 cozinha, saída e entregas em rota. Autorizar encaminha o pedido para a
@@ -101,7 +169,7 @@ A tela atualiza os códigos e estados de entrega e retirada e a ocupação das m
 
 
 ## Tour 3D de mesas (V3)
-- Na seção Reservar, clique **Explorar em 3D**. O mapa 2D permanece como alternativa.
+- Na seção Reservar, a maquete abre direto em 3D. Gire a vista ou use Passear e Ambientes para navegar.
 - Navegue, sente em uma mesa e use **Escolher para reserva**. A escolha passa ao formulário original; o servidor decide disponibilidade, capacidade e conflito de horários.
 - A fonte compartilhada `mapa-reservas.js` define os 29 lugares de mesa da maquete, incluindo calçada e parreiras. Os códigos, capacidades e medidas continuam provisórios. As mesas antigas T1/E1–E5 da planta ilustrativa não existem nesta revisão; registros de teste antigos não são apagados nem remapeados automaticamente. Para validar a nova planta, use uma base de teste nova; não use dados reais.
 - Sem consulta ao servidor, não há garantia de disponibilidade. Não implantar reservas reais sem confirmar os números e dimensões no bar.
