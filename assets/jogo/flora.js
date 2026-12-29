@@ -144,7 +144,7 @@ export function buildFlora(scene, { shared, terrain, height, WORLD, MOB }) {
   const GR = MOB ? 46 : 74, CELL = MOB ? 1.9 : 1.55;   // raio e espaçamento da grama
   const capG = Math.ceil(Math.PI * (GR / CELL) ** 2 * .92), capF = Math.ceil(capG * .06), capN = Math.ceil(capG * .05);
   const grass = new THREE.InstancedMesh(blades, grassM, capG), ferns = new THREE.InstancedMesh(fern, fernM, capN), flowers = new THREE.InstancedMesh(flower, flowerM, capF);
-  for (const im of [grass, ferns, flowers]) { im.count = 0; im.frustumCulled = false; im.setColorAt(0, new THREE.Color(1, 1, 1)); scene.add(im); }
+  for (const im of [grass, ferns, flowers]) { im.userData.noRefl = true; im.count = 0; im.frustumCulled = false; im.setColorAt(0, new THREE.Color(1, 1, 1)); scene.add(im); }
   const PETALS = [[1, .45, .7], [1, .86, .3], [1, 1, 1], [1, .42, .25], [.78, .55, 1]];
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3(), c = new THREE.Color(), tint = new THREE.Color();
   let lastX = 1e9, lastZ = 1e9, hidden = true;

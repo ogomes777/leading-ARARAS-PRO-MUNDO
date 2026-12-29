@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.6-beta — 29/12/2026 (ARARAS WORLD™ · Trilha Cinema C5)
+- Reflexo de verdade na água: margens, árvores, palmeiras e o bar espelhados no rio e nos lagos (segunda câmera espelhada em meia resolução; só no modo Cinema). A água parada fica mais espelhada onde há margem refletida.
+- Cáusticas: luz dançando no fundo raso do rio e dos lagos.
+- Chuva desenha anéis de gotas na superfície.
+- Rasante: gotas espirram atrás da arara; as marolas agora são anéis finos sobre a superfície (antes viravam um halo largo embaixo d'água).
+- Teste interno `?pular` mantém a qualidade cheia (o navegador sem GPU derrubava os efeitos sozinho).
+
 ## 0.9.5-beta — 29/12/2026 (ARARAS WORLD™ · Trilha Cinema C4, parte 2)
 - Chão vivo em volta da arara: grama 3D em tufos, samambaias e flores (rosa, amarela, branca, laranja e lilás) que balançam com o vento e somem suavemente na distância. Lá do alto ficam desligadas.
 - Bananeiras nas beiras do rio e dos lagos, com folhas rasgadas desenhadas no próprio jogo.

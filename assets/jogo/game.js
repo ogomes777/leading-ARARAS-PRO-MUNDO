@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0951';
+import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0962';
 import * as LB from './leaderboard.js?v=0910';
 import {buildBar} from './bar.js?v=0910';
 import {createPost} from './post.js?v=3';
@@ -19,6 +19,41 @@ const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(58,1,.3,24000);
 const world=buildWorld(R,scene);
 const post=createPost(R);
+// C5 · reflexo planar: câmera espelhada no nível da água (só desenha terreno, árvores e bar; o céu vem do shader da água)
+const REFL=(()=>{const rt=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,depthBuffer:true});const vc=new THREE.PerspectiveCamera();
+  const n=new THREE.Vector3(0,1,0),mp=new THREE.Vector3(),cp=new THREE.Vector3(),rot=new THREE.Matrix4(),look=new THREE.Vector3(),tgt=new THREE.Vector3(),view=new THREE.Vector3();
+  const plane=new THREE.Plane(),cv=new THREE.Vector4(),q=new THREE.Vector4(),hide=[];let lastC=-1e9,lastN=-1,sz=new THREE.Vector2();
+  function collect(){hide.length=0;scene.traverse(o=>{if(o===scene)return;const m=o.material;const std=m&&(m.isMeshStandardMaterial||m.isMeshPhysicalMaterial||m.isMeshLambertMaterial);
+    if((o.isMesh||o.isSprite||o.isLine||o.isPoints)&&(!std||m.transparent||o.userData.noRefl||o.layers.mask===2))hide.push(o);});lastN=scene.children.length;}
+  return {render(cam,scale){
+    mp.set(0,WORLD.water,0);cp.setFromMatrixPosition(cam.matrixWorld);if(cp.y<WORLD.water+.3){world.reflU.uROn.value=0;return;}
+    R.getDrawingBufferSize(sz);const w=Math.max(2,Math.round(sz.x*scale)),h=Math.max(2,Math.round(sz.y*scale));if(rt.width!==w||rt.height!==h)rt.setSize(w,h);
+    rot.extractRotation(cam.matrixWorld);view.copy(cp);view.y=2*WORLD.water-cp.y;   // posição espelhada
+    look.set(0,0,-1).applyMatrix4(rot).add(cp);tgt.copy(look);tgt.y=2*WORLD.water-look.y;
+    vc.position.copy(view);vc.up.set(0,1,0).applyMatrix4(rot);vc.up.y=-vc.up.y;vc.lookAt(tgt);vc.far=cam.far;vc.near=cam.near;vc.updateMatrixWorld();vc.projectionMatrix.copy(cam.projectionMatrix);
+    const tm=world.reflU.uRMat.value;tm.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);tm.multiply(vc.projectionMatrix);tm.multiply(vc.matrixWorldInverse);
+    plane.setFromNormalAndCoplanarPoint(n,mp);plane.applyMatrix4(vc.matrixWorldInverse);cv.set(plane.normal.x,plane.normal.y,plane.normal.z,plane.constant);   // corta o que está embaixo d'água
+    const pm=vc.projectionMatrix,e=pm.elements;q.x=(Math.sign(cv.x)+e[8])/e[0];q.y=(Math.sign(cv.y)+e[9])/e[5];q.z=-1;q.w=(1+e[10])/e[14];cv.multiplyScalar(2/cv.dot(q));
+    e[2]=cv.x;e[6]=cv.y;e[10]=cv.z+1;e[14]=cv.w;
+    if(scene.children.length!==lastN&&performance.now()-lastC>1000){collect();lastC=performance.now();}for(const o of hide)o.userData._v=o.visible,o.visible=false;
+    const ca=R.getClearAlpha();R.setClearAlpha(0);R.setRenderTarget(rt);R.clear();vc.layers.set(0);R.render(scene,vc);R.setRenderTarget(null);R.setClearAlpha(ca);
+    for(const o of hide)o.visible=o.userData._v;
+    world.reflU.uRefl.value=rt.texture;world.reflU.uROn.value=1;},
+    off(){world.reflU.uROn.value=0;}};})();
+// C5 · respingos: gotas que saem da água atrás da arara no rasante
+const SPLASH=(()=>{const N=matchMedia('(pointer: coarse)').matches?160:420;const pos=new Float32Array(N*3),vel=new Float32Array(N*3),life=new Float32Array(N);let head=0;
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');const gr=x.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.4,'rgba(230,245,255,.7)');gr.addColorStop(1,'rgba(230,245,255,0)');x.fillStyle=gr;x.fillRect(0,0,32,32);
+  const pts=new THREE.Points(g,new THREE.PointsMaterial({map:new THREE.CanvasTexture(cv),size:.55,transparent:true,depthWrite:false,opacity:.85,color:0xe8f4ff}));pts.frustumCulled=false;pts.layers.set(1);scene.add(pts);
+  for(let i=0;i<N;i++)pos[i*3+1]=-1e5;let acc=0;
+  return {update(dt){const over=height(G.pos.x,G.pos.z)<WORLD.water-.3,alt=G.pos.y-WORLD.water;
+    if(G.phase==='free'&&over&&alt<6&&G.speed>20){acc+=dt*(1-alt/6)*Math.min(1,G.speed/60)*(N<200?90:220);
+      forward(G.yaw,0);while(acc>1){acc--;const i=head;head=(head+1)%N;const s=(Math.random()-.5)*2.6;
+        pos[i*3]=G.pos.x-fwd.x*1.2+Math.cos(G.yaw)*s;pos[i*3+1]=WORLD.water+.05;pos[i*3+2]=G.pos.z-fwd.z*1.2-Math.sin(G.yaw)*s;
+        vel[i*3]=-fwd.x*G.speed*.08+(Math.random()-.5)*2;vel[i*3+1]=2.5+Math.random()*4.5;vel[i*3+2]=-fwd.z*G.speed*.08+(Math.random()-.5)*2;life[i]=1;}}
+    for(let i=0;i<N;i++){if(life[i]<=0)continue;life[i]-=dt*.9;vel[i*3+1]-=12*dt;pos[i*3]+=vel[i*3]*dt;pos[i*3+1]+=vel[i*3+1]*dt;pos[i*3+2]+=vel[i*3+2]*dt;
+      if(pos[i*3+1]<WORLD.water||life[i]<=0){life[i]=0;pos[i*3+1]=-1e5;}}
+    g.attributes.position.needsUpdate=true;}};})();
 const bar=buildBar(R);bar.group.position.copy(WORLD.bar);bar.group.rotation.y=Math.PI;scene.add(bar.group); // fachada voltada para quem chega do sul
 const doorWorld=bar.door.clone().applyMatrix4(bar.group.matrixWorld.compose(bar.group.position,bar.group.quaternion,bar.group.scale));
 
@@ -362,17 +397,19 @@ function collect(it){const k=it.kind;const sc=dif().score;if(k==='esp'){const t=
   if(combo>=5&&combo%5===0)toast('Sequência ×'+combo);}
 // respingos e ondas quando a arara passa rente à água
 const rippleMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5,depthWrite:false});const ripples=[];
+// marolas do rasante: anéis finos sobre a superfície (camada da água), reaproveitados de um conjunto fixo
+const ripplePool=[];{const rg=new THREE.RingGeometry(1,1.035,48);for(let i=0;i<14;i++){const m=new THREE.Mesh(rg,rippleMat.clone());m.rotation.x=-Math.PI/2;m.layers.set(1);m.renderOrder=6;m.visible=false;scene.add(m);ripplePool.push(m);}}
 const dropG=new THREE.BufferGeometry();const ND=400,dp=new Float32Array(ND*3),dv=new Float32Array(ND*3),dl=new Float32Array(ND);dropG.setAttribute('position',new THREE.BufferAttribute(dp,3));
 const drops=new THREE.Points(dropG,new THREE.PointsMaterial({color:0xeaf6ff,size:.45,map:haloT,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));drops.frustumCulled=false;scene.add(drops);let dI=0;
 function waterFx(dt){const hw=G.pos.y-WORLD.water;const over=height(G.pos.x,G.pos.z)<WORLD.water+1;
   if(over&&hw<9&&G.phase==='free'){const k=1-hw/9;
     for(let n=0;n<Math.ceil(k*10);n++){const side=n%2?1:-1;const r=new THREE.Vector3(Math.cos(G.yaw),0,-Math.sin(G.yaw)).multiplyScalar(side*(1.2+Math.random()));
       const i=dI++%ND;dp.set([G.pos.x+r.x,WORLD.water+.1,G.pos.z+r.z],i*3);dv.set([r.x*1.5+(Math.random()-.5)*2,3+Math.random()*5*k,r.z*1.5+(Math.random()-.5)*2],i*3);dl[i]=1;}
-    if(Math.random()<k*.5){const m=new THREE.Mesh(new THREE.RingGeometry(.8,1.1,32),rippleMat.clone());m.rotation.x=-Math.PI/2;m.position.set(G.pos.x,WORLD.water+.05,G.pos.z);m.layers.set(0);scene.add(m);ripples.push({m,t:0});}
+    if(Math.random()<k*.5){const m=ripplePool.find(o=>!o.visible);if(m){m.visible=true;m.position.set(G.pos.x,WORLD.water+.06,G.pos.z);ripples.push({m,t:0});}}
     if(!G.splashHint&&k>.5){G.splashHint=1;}}
   for(let i=0;i<ND;i++){if(dl[i]<=0)continue;dv[i*3+1]-=14*dt;dp[i*3]+=dv[i*3]*dt;dp[i*3+1]+=dv[i*3+1]*dt;dp[i*3+2]+=dv[i*3+2]*dt;dl[i]-=dt*1.2;if(dp[i*3+1]<WORLD.water){dl[i]=0;dp[i*3+1]=-999;}}
   dropG.attributes.position.needsUpdate=true;
-  for(let k=ripples.length-1;k>=0;k--){const r=ripples[k];r.t+=dt;const s=1+r.t*9;r.m.scale.set(s,s,s);r.m.material.opacity=.45*(1-r.t/1.4);if(r.t>1.4){scene.remove(r.m);r.m.geometry.dispose();r.m.material.dispose();ripples.splice(k,1);}}}
+  for(let k=ripples.length-1;k>=0;k--){const r=ripples[k];r.t+=dt;const s=.8+r.t*9;r.m.scale.set(s,s,s);r.m.material.opacity=.32*(1-r.t/1.4);if(r.t>1.4){r.m.visible=false;ripples.splice(k,1);}}}
 // ---------- laço principal ----------
 const clock=new THREE.Clock();const camPos=new THREE.Vector3().copy(G.pos).add(new THREE.Vector3(0,3,-10)),camLook=new THREE.Vector3(),camVel=new THREE.Vector3();
 function step(dt){
@@ -481,12 +518,13 @@ function step(dt){
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').classList.remove('on');}
 }
 let acc=0,fpsAcc=0,fpsN=0,autoQ=1;function frame(){requestAnimationFrame(frame);const raw=clock.getDelta();const dt=Math.min(raw,.05);
-  fpsAcc+=raw;fpsN++;if(fpsAcc>3){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;if(window.GAME_READY){if(fps<28&&autoQ>.55){autoQ-=.15;}else if(fps>55&&autoQ<1){autoQ=Math.min(1,autoQ+.05);}}window.FPS=fps;}
+  fpsAcc+=raw;fpsN++;if(fpsAcc>3){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;if(window.GAME_READY&&!window.__G){if(fps<28&&autoQ>.55){autoQ-=.15;}else if(fps>55&&autoQ<1){autoQ=Math.min(1,autoQ+.05);}}window.FPS=fps;}
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,window.QUALITY||1.5)*autoQ;
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
   if(window.GAME_READY&&!window.PAUSED)step(dt);
   world.update(G.t,cam,dt);
-  updateShadow();
+  updateShadow();SPLASH.update(dt);
+  {const want=CFG.fx||'cinema',near=cam.position.y-WORLD.water<900;if(window.GAME_READY&&want==='cinema'&&autoQ>.7&&near)REFL.render(cam,MOBILE?.33:.5);else REFL.off();}
   R.clear();cam.layers.set(0);R.render(scene,cam);
   if(window.GAME_READY&&(!MOBILE||autoQ>.8)&&G.pos.y-WORLD.water<90&&height(G.pos.x,G.pos.z)<WORLD.water+4){mirror.matrix.makeTranslation(0,2*WORLD.water,0).multiply(flipY);birdRoot.matrix.copy(mirror.matrix);birdRoot.matrixWorldNeedsUpdate=true;R.render(birdScene,cam);birdRoot.matrix.identity();birdRoot.matrixWorldNeedsUpdate=true;} // reflexo
   cam.layers.set(1);R.render(scene,cam);cam.layers.set(0);   // água por cima do reflexo

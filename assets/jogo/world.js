@@ -2,7 +2,7 @@
 // coqueiros e buritis, nuvens, chuva e túnel de videiras em curva.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {buildFlora} from './flora.js?v=2';
+import {buildFlora} from './flora.js?v=3';
 
 // ---------- ruído determinístico ----------
 const H=(x,y)=>{let h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h);};
@@ -109,7 +109,12 @@ export function buildWorld(R,scene){
   const tx=(f,rep)=>{const t=TL.load(f);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=an;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);}return t;};
   const grassT=tx('grass.jpg',300);
   const tMat=new THREE.MeshStandardMaterial({vertexColors:true,map:grassT,roughness:.95});
-  tMat.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
+  tMat.onBeforeCompile=sh=>{sh.uniforms.uTime=shared.uTime;sh.uniforms.uNight=shared.uNight;
+    sh.vertexShader='varying vec3 vCW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCW=(modelMatrix*vec4(transformed,1.)).xyz;');
+    // C5 · cáusticas: luz dançando no fundo raso do rio e dos lagos
+    sh.fragmentShader='varying vec3 vCW;uniform float uTime,uNight;\nfloat cauL(vec2 p,float t){vec2 q=p+vec2(sin(p.y*.9+t),cos(p.x*.8-t*.9))*.8;float v=sin(q.x*1.7)+sin(q.y*1.9)+sin((q.x+q.y)*1.3+t);return exp(-v*v*7.);}float cau(vec2 p){return cauL(p,uTime*.6)*.6+cauL(p*1.37+3.,uTime*.75)*.5;}\n'+sh.fragmentShader;
+    sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(vCW.y<-.1){float dp=-vCW.y;totalEmissiveRadiance+=vec3(.75,.95,.9)*cau(vCW.xz*.3)*.28*smoothstep(.1,.8,dp)*smoothstep(7.,1.5,dp)*(1.-uNight*.85);}');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
     vec4 tA=texture2D(map,vMapUv);vec4 tB=texture2D(map,vMapUv*.137+vec2(.31,.17));vec4 tC=texture2D(map,vMapUv*.023+vec2(.7,.4));
     vec4 sampledDiffuseColor=mix(mix(tA,tB,.5),tC,.35);diffuseColor*=sampledDiffuseColor;
     #endif`);};
@@ -120,19 +125,32 @@ export function buildWorld(R,scene){
   const HN=256,hd=new Uint8Array(HN*HN*4);
   for(let y=0;y<HN;y++)for(let x=0;x<HN;x++){const wx=(x/(HN-1)-.5)*S,wz=(y/(HN-1)-.5)*S+600;const h=Math.min(255,Math.max(0,(height(wx,wz)+40)*2));hd[(y*HN+x)*4]=h;hd[(y*HN+x)*4+3]=255;}
   const hTex=new THREE.DataTexture(hd,HN,HN);hTex.magFilter=hTex.minFilter=THREE.LinearFilter;hTex.needsUpdate=true;
-  const waterMat=level=>new THREE.ShaderMaterial({toneMapped:false,transparent:true,depthWrite:true,uniforms:{...shared,uH:{value:hTex},uLevel:{value:level},uSize:{value:S}},
+  // C5 · reflexo planar (renderizado em game.js) só no nível principal da água
+  const reflU={uRefl:{value:null},uRMat:{value:new THREE.Matrix4()},uROn:{value:0}};
+  const waterMat=level=>new THREE.ShaderMaterial({toneMapped:false,transparent:true,depthWrite:true,uniforms:{...shared,uH:{value:hTex},uLevel:{value:level},uSize:{value:S},
+      uRefl:reflU.uRefl,uRMat:reflU.uRMat,uROn:level===WORLD.water?reflU.uROn:{value:0}},
     vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-    fragmentShader:PANO+`uniform vec3 uCam,uFog;uniform sampler2D uH;uniform float uLevel,uSize;varying vec3 vW;
+    fragmentShader:PANO+`uniform vec3 uCam,uFog;uniform sampler2D uH,uRefl;uniform mat4 uRMat;uniform float uLevel,uSize,uROn;varying vec3 vW;
+      vec3 aces(vec3 x){x*=1.05;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
       float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
       float wav(vec2 q){return n(q+uTime*.3)+n(q*2.3-uTime*.22)*.5+n(q*6.1+uTime*.5)*.18;}
       void main(){vec2 q=vW.xz*.06;float e=.03;float a=wav(q);
         vec3 N=normalize(vec3((a-wav(q+vec2(e,0)))*1.4,1.,(a-wav(q+vec2(0,e)))*1.4));N=normalize(N+vec3(sin(uTime*2.+vW.x*.4)*.02*uRain,0.,cos(uTime*2.3+vW.z*.4)*.02*uRain));
+        if(uRain>.02){vec2 rc=vW.xz*.5;vec2 ci=floor(rc);vec2 rp=vec2(0.);float ring=0.;   // anéis das gotas de chuva
+          for(int k=0;k<4;k++){vec2 o=vec2(mod(float(k),2.),floor(float(k)/2.));vec2 cc=ci+o;float ph=fract(uTime*.9+h(cc)*7.);vec2 ctr=cc+vec2(h(cc+3.1),h(cc+7.7));
+            vec2 d=rc-ctr;float r=length(d);float w=exp(-pow((r-ph*.9)*14.,2.))*(1.-ph);ring+=w;rp+=d/(r+1e-3)*w;}
+          N=normalize(N+vec3(rp.x,0.,rp.y)*.35*uRain);}
         vec3 V=normalize(vW-uCam);vec3 Rf=reflect(V,N);Rf.y=abs(Rf.y);
         float fr=.03+.97*pow(1.-max(dot(-V,N),0.),5.);
         float th=texture2D(uH,vec2(vW.x/uSize+.5,(vW.z-600.)/uSize+.5)).r*255./2.-40.;float depth=uLevel-th;if(uLevel<1.&&depth<.25)discard;
         vec3 shallow=vec3(.16,.50,.46),deep=vec3(.03,.13,.18);vec3 body=mix(shallow,deep,smoothstep(.5,9.,depth))*mix(1.,.35,uNight);
-        vec3 c=mix(body,grade(skyColor(normalize(Rf))),clamp(fr*1.25,.18,1.));
+        vec3 rcol=grade(skyColor(normalize(Rf)));float ra=0.;
+        if(uROn>.5){vec4 pc=uRMat*vec4(vW,1.);vec2 ruv=pc.xy/pc.w+N.xz*.035;vec4 rr=texture2D(uRefl,ruv);
+          float edge=smoothstep(0.,.04,ruv.x)*smoothstep(1.,.96,ruv.x)*smoothstep(0.,.04,ruv.y)*smoothstep(1.,.96,ruv.y);
+          ra=rr.a*edge;rcol=mix(rcol,pow(aces(rr.rgb*1.25),vec3(1./2.2)),ra*.92);}   // árvores e margens refletidas; céu continua o do próprio shader
+        float kr=clamp(fr*1.25,.18,1.);kr=mix(kr,max(kr,.66),ra);   // água parada vira espelho onde há margem refletida
+        vec3 c=mix(body,rcol,kr);
         c+=mix(vec3(1.,.85,.65),vec3(.8,.85,1.),uNight)*pow(max(dot(Rf,uSun),0.),300.)*2.4*(1.-uNight*.6);
         float foam=smoothstep(1.6,.2,depth)*smoothstep(.45,.75,n(vW.xz*.35+uTime*.4)+.3*n(vW.xz*1.3-uTime*.6));c=mix(c,vec3(.95,.97,1.)*(1.-uNight*.6),foam*.75);
         float fd=1.-exp(-length(vW-uCam)*.00019);c=mix(c,uFog,fd*.9);
@@ -376,7 +394,7 @@ export function buildWorld(R,scene){
   function setRain(on){rainTarget=on?1:0;}
   let landDone=false;
   async function buildLand(onStep){if(landDone)return;const n=LAND.length;for(let i=0;i<n;i++){LAND[i]();onStep&&onStep((i+1)/n);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));}landDone=true;}
-  return {treeSets,shared,cloudDensityAt,terrain,makeRing,setTheme,setRain,buildLand,
+  return {reflU,treeSets,shared,cloudDensityAt,terrain,makeRing,setTheme,setRain,buildLand,
     get raining(){return rainAmt>.05;},
     update(t,cam,dt=.016){shared.uTime.value=t;lodT-=dt;if(lodT<=0&&treeSets.length){lodT=.35;treeLod(cam);}flora.update(cam);shared.uCam.value.copy(cam.position);
       rainAmt+=(rainTarget-rainAmt)*Math.min(1,dt*.4);shared.uRain.value=rainAmt;shared.uWind.value=1+rainAmt*1.6;rain.material.opacity=rainAmt*.55;

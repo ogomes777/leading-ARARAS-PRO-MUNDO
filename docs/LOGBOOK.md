@@ -49,3 +49,10 @@
 **Atenção**: a mangueira entrou no sorteio das espécies, então algumas árvores trocaram de espécie no mapa (posições continuam as mesmas).
 **Testes**: navegador sem GPU, tema Dia, rasante a 4 m e beira do rio. Sem erros. Captura em `docs/cinema-c4-chao-vivo.jpg`.
 **Não medido**: custo em GPU real e celular (a grama é a parte mais pesada: até ~7 mil tufos no desktop).
+
+## 29/12/2026 — Trilha Cinema C5
+**Feito**: `REFL` em `game.js` (câmera espelhada no nível da água, plano de corte oblíquo, só materiais opacos; o céu continua vindo do shader da água, misturado pelo alfa do reflexo). `SPLASH` (gotas) e marolas reaproveitadas. Em `world.js`: cáusticas no terreno submerso, anéis de chuva e mistura do reflexo no shader da água.
+**Correções no caminho**: função de cáusticas trocada (a primeira perdia precisão nas coordenadas do mundo e clareava tudo); erro `MOBILE` antes da inicialização; marola antiga virava halo; lista de objetos do reflexo recalculada no máximo 1×/s.
+**Descoberta**: os testes anteriores em navegador sem GPU rodavam com qualidade reduzida automaticamente (FPS baixo), então reflexo e Cinema pleno só apareceram a partir deste teste. `?pular` agora fixa a qualidade.
+**Testes**: pôr do sol, voo baixo sobre o rio, com Cinema e com Leve. Sem erros. Captura em `docs/cinema-c5-agua.png`.
+**Custo**: o reflexo redesenha o mundo (sem grama/flores) em meia resolução; no celular, que abre em Leve, fica desligado. Não medido em GPU real.
