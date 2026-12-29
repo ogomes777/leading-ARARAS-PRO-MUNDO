@@ -74,7 +74,7 @@ export function buildWorld(R,scene){
   const big=R.capabilities.maxTextureSize>=8192&&!MOB;
   const pano=new THREE.TextureLoader().load(big?(window.IN_SITE?'../sky-8k.jpg':'sky-8k.jpg'):'sky-pano.jpg');pano.colorSpace=THREE.NoColorSpace;
   const V3=a=>new THREE.Vector3(...a);
-  const shared={uPano:{value:pano},uSun:{value:SUN},uTime:{value:0},uCam:{value:new THREE.Vector3()},uNight:{value:0},uRain:{value:0},
+  const shared={uPano:{value:pano},uSun:{value:SUN},uTime:{value:0},uWind:{value:1},uCam:{value:new THREE.Vector3()},uNight:{value:0},uRain:{value:0},
     uG0:{value:new THREE.Vector3()},uG1:{value:new THREE.Vector3()},uG2:{value:new THREE.Vector3()},uG3:{value:new THREE.Vector3()},uG4:{value:new THREE.Vector3()},
     uGlow:{value:new THREE.Vector3()},uCl:{value:new THREE.Vector3()},uCl2:{value:new THREE.Vector3()},uCd:{value:new THREE.Vector3()},uUnder:{value:new THREE.Vector3()},uFog:{value:new THREE.Vector3(.86,.62,.62)}};
   const sky=new THREE.Mesh(new THREE.SphereGeometry(11000,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,toneMapped:false,fog:false,uniforms:shared,
@@ -142,8 +142,21 @@ export function buildWorld(R,scene){
   const V=new THREE.Vector3(),C0=new THREE.Vector3();
   const m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),e=new THREE.Euler();
   const barkT=tx('jac_trunk.jpg');barkT.wrapS=barkT.wrapT=THREE.RepeatWrapping;
-  const barkM=new THREE.MeshStandardMaterial({map:barkT,color:0xb59a82,roughness:1});
-  const leafM=f=>new THREE.MeshStandardMaterial({map:tx(f),alphaTest:.42,side:THREE.DoubleSide,roughness:.85,emissive:0x1d2a08,emissiveIntensity:.35});
+  // vento: tronco e copa balançam juntos (curva y², base presa), folhas tremulam por cima
+  const windify=(m,flutter=0)=>{m.onBeforeCompile=sh=>{sh.uniforms.uTime=shared.uTime;sh.uniforms.uWind=shared.uWind;
+    sh.vertexShader='uniform float uTime,uWind;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      #ifdef USE_INSTANCING
+      vec2 wIp=instanceMatrix[3].xz;
+      #else
+      vec2 wIp=vec2(0.);
+      #endif
+      float wPh=dot(wIp,vec2(.031,.047));float wY=max(transformed.y,0.);float wB=wY*wY*uWind;
+      transformed.x+=(sin(uTime*1.15+wPh)*.6+sin(uTime*2.3+wPh*1.7)*.25)*.022*wB;
+      transformed.z+=(cos(uTime*.95+wPh*1.3)*.5)*.016*wB;
+      ${flutter?`transformed+=normal*sin(uTime*7.+dot(position,vec3(41.,23.,37.))+wPh)*${flutter.toFixed(4)}*uWind*wY;`:''}`);};
+    m.customProgramCacheKey=()=>'wind'+flutter;return m;};
+  const barkM=windify(new THREE.MeshStandardMaterial({map:barkT,color:0xb59a82,roughness:1}));
+  const leafM=f=>windify(new THREE.MeshStandardMaterial({map:tx(f),alphaTest:.42,side:THREE.DoubleSide,roughness:.85,emissive:0x1d2a08,emissiveIntensity:.35}),.012);
   // ---------- montagem do continente (cachoeira, floresta, palmeiras): feita na tela de carregamento, com progresso real ----------
   const LAND=[];
   LAND.push(()=>{
@@ -202,11 +215,11 @@ export function buildWorld(R,scene){
   LAND.push(()=>{
   // ---------- coqueiros (margens e clareiras) e buritis (veredas, palmeira onde a arara-canindé faz ninho) ----------
   const trunkT=tx('palm_trunk.jpg');trunkT.wrapS=trunkT.wrapT=THREE.RepeatWrapping;
-  const trunkM=new THREE.MeshStandardMaterial({map:trunkT,roughness:1});
-  const frondM=new THREE.MeshStandardMaterial({map:tx('coco_frond.png'),alphaTest:.45,side:THREE.DoubleSide,roughness:.75,color:0xd6e8b8,emissive:0x142208,emissiveIntensity:.3});
-  const dryM=new THREE.MeshStandardMaterial({map:tx('dry_frond.png'),alphaTest:.45,side:THREE.DoubleSide,roughness:.9});
-  const fanM=new THREE.MeshStandardMaterial({map:tx('buriti_fan.png'),alphaTest:.45,side:THREE.DoubleSide,roughness:.8,color:0xd8ecc0,emissive:0x142208,emissiveIntensity:.3});
-  const nutM=new THREE.MeshStandardMaterial({color:0x6a7a2a,roughness:.6});
+  const trunkM=windify(new THREE.MeshStandardMaterial({map:trunkT,roughness:1}));
+  const frondM=windify(new THREE.MeshStandardMaterial({map:tx('coco_frond.png'),alphaTest:.45,side:THREE.DoubleSide,roughness:.75,color:0xd6e8b8,emissive:0x142208,emissiveIntensity:.3}),.01);
+  const dryM=windify(new THREE.MeshStandardMaterial({map:tx('dry_frond.png'),alphaTest:.45,side:THREE.DoubleSide,roughness:.9}),.01);
+  const fanM=windify(new THREE.MeshStandardMaterial({map:tx('buriti_fan.png'),alphaTest:.45,side:THREE.DoubleSide,roughness:.8,color:0xd8ecc0,emissive:0x142208,emissiveIntensity:.3}),.01);
+  const nutM=windify(new THREE.MeshStandardMaterial({color:0x6a7a2a,roughness:.6}));
   const bentTrunk=(bend,rad=.035)=>{const g=new THREE.CylinderGeometry(rad*.75,rad,1,9,10);g.translate(0,.5,0);const P=g.attributes.position;for(let i=0;i<P.count;i++){const y=P.getY(i);P.setX(i,P.getX(i)+y*y*bend);}
     const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i),uv.getY(i)*6);g.computeVertexNormals();return g;};
   const frondGeo=(len,droop)=>{const g=new THREE.PlaneGeometry(len,len*.32,10,1);g.translate(len/2,0,0);const P=g.attributes.position;
@@ -313,7 +326,7 @@ export function buildWorld(R,scene){
   return {shared,cloudDensityAt,terrain,makeRing,setTheme,setRain,buildLand,
     get raining(){return rainAmt>.05;},
     update(t,cam,dt=.016){shared.uTime.value=t;shared.uCam.value.copy(cam.position);
-      rainAmt+=(rainTarget-rainAmt)*Math.min(1,dt*.4);shared.uRain.value=rainAmt;rain.material.opacity=rainAmt*.55;
+      rainAmt+=(rainTarget-rainAmt)*Math.min(1,dt*.4);shared.uRain.value=rainAmt;shared.uWind.value=1+rainAmt*1.6;rain.material.opacity=rainAmt*.55;
       if(rainAmt>.01){for(let i=0;i<ND;i++){const ph=(rv[i]+t*.9*(.8+rv[i]*.4))%1;const x=cam.position.x+((rv[i]*97.3)%1-.5)*140,z=cam.position.z+((rv[i]*61.7)%1-.5)*140,y=cam.position.y+60-ph*120;
         rp.set([x,y,z,x+.4,y-3.2,z+.2],i*6);}rg.attributes.position.needsUpdate=true;}
       for(const ms of mists){ms.material.opacity=.25+.12*Math.sin(t*1.3+ms.position.x);}}};

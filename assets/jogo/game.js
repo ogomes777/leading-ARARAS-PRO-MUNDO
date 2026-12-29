@@ -4,9 +4,10 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {buildWorld,WORLD,height,SUN} from './world.js?v=0910';
+import {buildWorld,WORLD,height,SUN} from './world.js?v=0920';
 import * as LB from './leaderboard.js?v=0910';
 import {buildBar} from './bar.js?v=0910';
+import {createPost} from './post.js?v=2';
 
 const $=id=>document.getElementById(id);
 const IN_SITE=/\/assets\/jogo\//.test(location.pathname);window.IN_SITE=IN_SITE;
@@ -17,6 +18,7 @@ R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.AgXToneMapping;R.ton
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(58,1,.3,24000);
 const world=buildWorld(R,scene);
+const post=createPost(R);
 const bar=buildBar(R);bar.group.position.copy(WORLD.bar);bar.group.rotation.y=Math.PI;scene.add(bar.group); // fachada voltada para quem chega do sul
 const doorWorld=bar.door.clone().applyMatrix4(bar.group.matrixWorld.compose(bar.group.position,bar.group.quaternion,bar.group.scale));
 
@@ -46,12 +48,12 @@ const b64=t=>{const s=atob(t.trim()),u=new Uint8Array(s.length);for(let i=0;i<s.
  .catch(e=>{$('loading').textContent='Não consegui carregar a arara';console.error(e);});
 
 // ---------- configurações (salvas neste navegador) ----------
-const CFG_DEF={theme:'amanhecer',rainAuto:true,sfx:.8,friends:true,difficulty:'normal',music:'calma',volume:.6,camSens:1,camReturn:2.5,camTilt:1,btnScale:1,btnAlpha:.75,layout:{},sound:true,camDist:1,camHeight:.2,fov:58,sens:1,invert:false,hudMap:true,hudQuest:true,hudKeys:true,hudArrow:true,quality:1.5};
-const MOBILE=matchMedia('(pointer: coarse)').matches;CFG_DEF.quality=Math.min(devicePixelRatio||1,2);if(MOBILE){CFG_DEF.quality=1;CFG_DEF.camDist=.46;CFG_DEF.camHeight=.1;CFG_DEF.fov=50;}
+const CFG_DEF={theme:'amanhecer',rainAuto:true,sfx:.8,friends:true,difficulty:'normal',music:'calma',volume:.6,camSens:1,camReturn:2.5,camTilt:1,btnScale:1,btnAlpha:.75,layout:{},sound:true,camDist:1,camHeight:.2,fov:58,sens:1,invert:false,hudMap:true,hudQuest:true,hudKeys:true,hudArrow:true,quality:1.5,fx:'cinema'};
+const MOBILE=matchMedia('(pointer: coarse)').matches;CFG_DEF.quality=Math.min(devicePixelRatio||1,2);if(MOBILE){CFG_DEF.fx='leve';CFG_DEF.quality=1;CFG_DEF.camDist=.46;CFG_DEF.camHeight=.1;CFG_DEF.fov=50;}
 const CFG=Object.assign({},CFG_DEF);try{Object.assign(CFG,JSON.parse(localStorage.getItem('araras-game3')||'{}'));}catch(e){}
 CFG.camDist=Math.min(1.8,Math.max(.4,+CFG.camDist||1));CFG.quality=Math.min(MOBILE?1.25:2,+CFG.quality||1);
 const saveCfg=()=>{try{localStorage.setItem('araras-game3',JSON.stringify(CFG));}catch(e){}applyCfg();};
-function applyCfg(){window.QUALITY=CFG.quality;if(typeof world!=='undefined'&&world.setTheme)world.setTheme(CFG.theme);applyLayout();setMusic&&setMusic(CFG.music);if(window.MUSICVOL)MUSICVOL.gain.value=CFG.volume*.5;document.body.classList.toggle('noMap',!CFG.hudMap);document.body.classList.toggle('noQuest',!CFG.hudQuest);document.body.classList.toggle('noKeys',!CFG.hudKeys);}
+function applyCfg(){window.QUALITY=CFG.quality;if(typeof world!=='undefined'&&world.setTheme)world.setTheme(CFG.theme);if(typeof post!=='undefined'){post.setTheme(CFG.theme);post.state.mode=CFG.fx||'cinema';}applyLayout();setMusic&&setMusic(CFG.music);if(window.MUSICVOL)MUSICVOL.gain.value=CFG.volume*.5;document.body.classList.toggle('noMap',!CFG.hudMap);document.body.classList.toggle('noQuest',!CFG.hudQuest);document.body.classList.toggle('noKeys',!CFG.hudKeys);}
 window.CFG=CFG;
 // ---------- estado ----------
 const G={phase:'tunnel',t:0,rail:0,railV:4,lat:new THREE.Vector2(),
@@ -465,9 +467,12 @@ let acc=0,fpsAcc=0,fpsN=0,autoQ=1;function frame(){requestAnimationFrame(frame);
   if(window.GAME_READY&&(!MOBILE||autoQ>.8)&&G.pos.y-WORLD.water<90&&height(G.pos.x,G.pos.z)<WORLD.water+4){mirror.matrix.makeTranslation(0,2*WORLD.water,0).multiply(flipY);birdRoot.matrix.copy(mirror.matrix);birdRoot.matrixWorldNeedsUpdate=true;R.render(birdScene,cam);birdRoot.matrix.identity();birdRoot.matrixWorldNeedsUpdate=true;} // reflexo
   cam.layers.set(1);R.render(scene,cam);cam.layers.set(0);   // água por cima do reflexo
   R.render(birdScene,cam);   // arara testada contra a profundidade do mundo
+  {const v=(G.speed-72)/70,b=G.boostT>0?.55:0;post.state.speed=G.phase==='free'?Math.min(1,Math.max(0,v)+b):0;post.state.rain=world.raining?1:0;
+   const want=CFG.fx||'cinema';post.state.mode=(want==='cinema'&&autoQ<.7)?'leve':want;post.render(cam,SUN,G.t,dt);}   // camada de cinema
   trailT+=dt;if(trailT>.6&&G.phase!=='tunnel'){trailT=0;trail.push(toMM(G.pos));if(trail.length>600)trail.shift();}
   acc+=dt;if(acc>.1){acc=0;explore();hud();if(CFG.hudMap)drawMinimap();if(!$('bigmap').hidden)drawBig();}drawArrow();}
 frame();
+if(new URLSearchParams(location.search).has('pular'))G.rail=WORLD.tunnelLen-2;   // teste: pula o túnel (?pular)
 
 // ---------- tela de carregamento oficial (após o túnel) ----------
 let loadingStarted=false;
@@ -576,13 +581,13 @@ const T=(k,l)=>`<label class="tg"><input type="checkbox" data-t="${k}">${l}</lab
 const SEG=(title,attr,opts)=>`<div class="seg"><span>${title}</span>${opts.map(([k,l])=>`<button data-${attr}="${k}">${l}</button>`).join('')}</div>`;
 $('setBody').innerHTML=`<div class="tabs">${[['jogo','Jogo'],['visual','Visual'],['hud','HUD'],['som','Som']].map(([k,l],i)=>`<button data-tab="${k}" class="${i?'':'on'}">${l}</button>`).join('')}</div>
 <div class="pane on" data-pane="jogo"><button id="endRunBtn">Encerrar partida e salvar recorde (P)</button>${SEG('Dificuldade','diff',[['facil','Fácil'],['normal','Normal'],['dificil','Difícil']])}${F('sens','Sensibilidade da curva',.4,1.8,.05)}${T('invert','Inverter subir/descer')}${T('friends','Araras companheiras (lembranças)')}<button id="restartGame" class="glass">Recomeçar o voo</button><button id="setReset" class="glass">Restaurar padrão</button></div>
-<div class="pane" data-pane="visual">${SEG('Tema do céu','theme',[['amanhecer','Amanhecer'],['dia','Dia'],['por','Pôr do sol'],['noite','Noite']])}${T('rainAuto','Chuva de vez em quando')}${F('camDist','Distância da câmera',.4,1.8,.01)}${F('camHeight','Altura da câmera',-.2,.9,.01)}${F('camSens','Velocidade de girar a câmera',.4,2,.05)}${F('camReturn','Câmera volta para trás após (s)',1,8,.5)}${F('camTilt','Inclinação da câmera nas curvas',0,1.5,.05)}${F('fov','Lente (FOV)',40,80,1)}${F('quality','Qualidade (resolução)',.6,2,.1)}</div>
+<div class="pane" data-pane="visual">${SEG('Tema do céu','theme',[['amanhecer','Amanhecer'],['dia','Dia'],['por','Pôr do sol'],['noite','Noite']])}${T('rainAuto','Chuva de vez em quando')}${F('camDist','Distância da câmera',.4,1.8,.01)}${F('camHeight','Altura da câmera',-.2,.9,.01)}${F('camSens','Velocidade de girar a câmera',.4,2,.05)}${F('camReturn','Câmera volta para trás após (s)',1,8,.5)}${F('camTilt','Inclinação da câmera nas curvas',0,1.5,.05)}${F('fov','Lente (FOV)',40,80,1)}${F('quality','Qualidade (resolução)',.6,2,.1)}${SEG('Efeitos de cinema','fx',[['cinema','Cinema'],['leve','Leve'],['off','Desligado']])}</div>
 <div class="pane" data-pane="hud">${T('hudMap','Minimapa')}${T('hudQuest','Missão e itens')}${T('hudArrow','Seta de direção')}${F('btnScale','Tamanho dos botões (toque)',.7,1.5,.05)}${F('btnAlpha','Transparência dos botões',.3,1,.05)}<button id="editLayout" class="glass">Editar posição dos botões (toque)</button></div>
 <div class="pane" data-pane="som">${SEG('Música','music',[['calma','Calma'],['aventura','Aventura'],['playlist','Minha playlist'],['off','Sem música']])}<label class="file">Escolher músicas do aparelho<input type="file" id="musicFiles" accept="audio/*" multiple></label>${F('volume','Volume da música',0,1,.05)}${T('sound','Efeitos sonoros')}${F('sfx','Volume dos efeitos',0,1,.05)}</div>`;
-function syncCfg(){document.querySelectorAll('[data-theme]').forEach(b=>b.ariaPressed=String(b.dataset.theme===CFG.theme));document.querySelectorAll('[data-diff]').forEach(b=>b.ariaPressed=String(b.dataset.diff===CFG.difficulty));document.querySelectorAll('[data-music]').forEach(b=>b.ariaPressed=String(b.dataset.music===CFG.music));document.querySelectorAll('#setBody [data-k]').forEach(i=>{i.value=CFG[i.dataset.k];document.querySelector(`[data-o="${i.dataset.k}"]`).textContent=(+CFG[i.dataset.k]).toFixed(i.step<1?2:0);});document.querySelectorAll('#setBody [data-t]').forEach(i=>i.checked=!!CFG[i.dataset.t]);}
+function syncCfg(){document.querySelectorAll('[data-theme]').forEach(b=>b.ariaPressed=String(b.dataset.theme===CFG.theme));document.querySelectorAll('[data-diff]').forEach(b=>b.ariaPressed=String(b.dataset.diff===CFG.difficulty));document.querySelectorAll('[data-music]').forEach(b=>b.ariaPressed=String(b.dataset.music===CFG.music));document.querySelectorAll('[data-fx]').forEach(b=>b.ariaPressed=String(b.dataset.fx===(CFG.fx||'cinema')));document.querySelectorAll('#setBody [data-k]').forEach(i=>{i.value=CFG[i.dataset.k];document.querySelector(`[data-o="${i.dataset.k}"]`).textContent=(+CFG[i.dataset.k]).toFixed(i.step<1?2:0);});document.querySelectorAll('#setBody [data-t]').forEach(i=>i.checked=!!CFG[i.dataset.t]);}
 window.syncCfg=syncCfg;
 $('setBody').addEventListener('input',e=>{const t=e.target;if(t.dataset.k)CFG[t.dataset.k]=+t.value;if(t.dataset.t)CFG[t.dataset.t]=t.checked;saveCfg();syncCfg();});
-$('setBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.tab));return;}if(b.dataset.theme){CFG.theme=b.dataset.theme;saveCfg();syncCfg();return;}if(b.dataset.diff){CFG.difficulty=b.dataset.diff;saveCfg();syncCfg();}
+$('setBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.tab));return;}if(b.dataset.theme){CFG.theme=b.dataset.theme;saveCfg();syncCfg();return;}if(b.dataset.fx){CFG.fx=b.dataset.fx;saveCfg();syncCfg();return;}if(b.dataset.diff){CFG.difficulty=b.dataset.diff;saveCfg();syncCfg();}
   if(b.dataset.music){audio();curMusic=null;CFG.music=b.dataset.music;saveCfg();syncCfg();if(CFG.music==='playlist'&&!userTracks.length)$('musicFiles').click();}
   if(b.id==='editLayout'){$('settings').hidden=true;startLayoutEdit();}});
 $('musicFiles').onchange=e=>{userTracks=[...e.target.files];userIdx=0;CFG.music='playlist';curMusic=null;saveCfg();syncCfg();audio();setMusic('playlist');};

@@ -20,3 +20,14 @@
 
 **Próximo**
 - Autorizar e criar o projeto Supabase, aplicar o SQL, preencher `aw-config.js`, validar os 10 critérios do briefing no board `dev`.
+
+## 29/12/2026 — Trilha Cinema C1
+**Referências**: dois reels (jogo de motoboy em 10 técnicas; herói voando em 8 técnicas). Lista completa em `ROADMAP.md › TRILHA CINEMA`.
+
+**Feito**
+- `assets/jogo/post.js`: a imagem pronta é copiada da tela e passa por bloom (dual kawase), raios de sol em direção ao sol, desfoque radial pela velocidade, grading por tema, vinheta e grão. Desligado = jogo idêntico ao anterior.
+- `world.js`: vento em troncos e copas (curva y², base presa) e tremor nas folhas.
+
+**Testes**
+- Navegador sem GPU: túnel (`?pular`) → carregamento → menu → jogo, em Cinema e Desligado. Sem erros de console. FPS do software não representa GPU real.
+- Não testado: celular real.

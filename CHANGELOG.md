@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.2-beta — 29/12/2026 (ARARAS WORLD™ · Trilha Cinema C1)
+- Camada de cinema no jogo: bloom, raios de sol, desfoque de velocidade com aberração nas bordas, color grading por tema, vinheta e grão.
+- Árvores, coqueiros e buritis balançam com o vento; a chuva aumenta o vento.
+- Configurações › Visual: Efeitos de cinema (Cinema, Leve, Desligado). Celular abre em Leve; se o FPS cair, Cinema vira Leve sozinho.
+- Teste interno: `?pular` leva direto ao fim do túnel.
+
 ## Estudo de refinos — 12/12/2026 (landing)
 - Túnel de fotos: cópias WebP para celulares sem AVIF e painéis que somem antes de cruzar a câmera (Safari/iPhone).
 - Cardápio: porções um pouco mais juntas; faixa de drinks infinita de ponta a ponta e cards maiores.
