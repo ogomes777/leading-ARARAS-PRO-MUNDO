@@ -18,7 +18,7 @@ const ttl = 8 * 60 * 60;
 const sessionCookie = 'araras_operacao';
 const publicUser = (id, user) => ({id, name:user.name, role:user.role});
 
-export function roomRoutes({db, tx, all, save, makeOrder, available, fail, read, json, orderKey, cashierPreview=false, roomCatalog=defaultRoom}) {
+export function roomRoutes({db, tx, all, save, makeOrder, available, fail, read, json, orderKey, cashierPreview=false, hostedDemo=false, roomCatalog=defaultRoom}) {
   db.exec('PRAGMA foreign_keys=ON;');
   db.exec(
     'CREATE TABLE IF NOT EXISTS tabs (id TEXT PRIMARY KEY, table_id TEXT NOT NULL, opened_at TEXT NOT NULL, opened_by TEXT NOT NULL, closed_at TEXT, closed_by TEXT);' +
@@ -36,7 +36,9 @@ export function roomRoutes({db, tx, all, save, makeOrder, available, fail, read,
   function staff(req, role) {
     let user;
     if(cashierPreview){
-      user={id:'caixa-local',name:'Prévia local',role:'caixa',preview:true};
+      const view=req.headers['x-fenix-view'];
+      const profile=hostedDemo&&['garcom','gestor'].includes(view)?view:'caixa';
+      user={id:profile+'-local',name:hostedDemo?'Demonstração':'Prévia local',role:profile,preview:true};
     }else{
       const token=readCookie(req);
       const session=sessions.get(token);

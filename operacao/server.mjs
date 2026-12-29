@@ -245,7 +245,7 @@ function safeCheckout(input, staff=false, products) {
   insert(order);return [201,receipt(order)];
 }
 const steps = ['novo','preparo','pronto','concluido'];
-const room=roomRoutes({db,tx,all,save,makeOrder:safeCheckout,available,fail,read,json,orderKey,cashierPreview:preview||cashierPreview,roomCatalog});
+const room=roomRoutes({db,tx,all,save,makeOrder:safeCheckout,available,fail,read,json,orderKey,cashierPreview:preview||cashierPreview,hostedDemo:preview,roomCatalog});
 const managementData=management({db,fail,orderKey,sign:signature,room,stock:stockCatalog,custom:config.house.custom});
 const workspace=central(db,config,deliveryItems,fail);
 const cashierPages=new Set(['/gestao.js','/caixa','/painel','/ticket','/via','/ticket.js','/panel.js','/salao.js','/via.js','/araras-operacao.css']);

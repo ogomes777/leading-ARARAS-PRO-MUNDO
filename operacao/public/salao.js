@@ -53,6 +53,8 @@ function cents(value){
 async function api(path,body){
   const config={cache:'no-store',signal:AbortSignal.timeout(6500)};
   if(body!==undefined)Object.assign(config,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const view=Object.keys(paths).find(role=>paths[role]===location.pathname);
+  if(view)config.headers={...config.headers,'X-Fenix-View':view};
   const response=await fetch(path,config);
   const result=await response.json();
   if(!response.ok)throw Object.assign(Error(result.error),{status:response.status});
@@ -341,7 +343,7 @@ async function ready(identity){
   user=identity;
   if(location.pathname!==paths[user.role])history.replaceState(null,'',paths[user.role]);
   $('room-title').textContent=({garcom:'Salão',caixa:'Caixa',gestor:'Gestão'})[user.role];
-  $('identity').textContent=user.preview?'Prévia local sem login':user.name+' · Conta de teste';
+  $('identity').textContent=user.preview?user.name+' · Sem login':user.name+' · Conta de teste';
   $('room-login').hidden=true;$('room-app').hidden=false;
   $('room-nav').replaceChildren(action('Atualizar',()=>perform(async()=>{
     if(current){
