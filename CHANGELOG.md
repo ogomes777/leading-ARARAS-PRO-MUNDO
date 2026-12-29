@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.3-beta — 29/12/2026 (ARARAS WORLD™ · Trilha Cinema C2, parte 1)
+- Sombra da arara no chão e na água: silhueta de asas abertas, segue o relevo e o sol, some conforme ela sobe; mais fraca à noite, na chuva e na água.
+- A arara recebe a luz do tema: luz principal tingida pelo sol, contraluz dourado vindo do sol e ambiente mais fraco à noite.
+
 ## 0.9.2-beta — 29/12/2026 (ARARAS WORLD™ · Trilha Cinema C1)
 - Camada de cinema no jogo: bloom, raios de sol, desfoque de velocidade com aberração nas bordas, color grading por tema, vinheta e grão.
 - Árvores, coqueiros e buritis balançam com o vento; a chuva aumenta o vento.

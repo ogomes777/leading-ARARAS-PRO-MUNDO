@@ -31,3 +31,8 @@
 **Testes**
 - Navegador sem GPU: túnel (`?pular`) → carregamento → menu → jogo, em Cinema e Desligado. Sem erros de console. FPS do software não representa GPU real.
 - Não testado: celular real.
+
+## 29/12/2026 — Trilha Cinema C2 (parte 1)
+**Feito**: sombra da arara (`updateShadow` em `game.js`, camada 1 sobre a água) e luz da arara por tema (`birdLight`).
+**Testes**: navegador sem GPU, tema Dia, voo rasante a 9 m: sombra aparece sob a arara, orientada pelas asas, sem erros. Captura em `docs/cinema-c2-sombra.png`.
+**Falta em C2**: sombras das árvores e céu como luz de ambiente no mundo.

@@ -4,10 +4,10 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {buildWorld,WORLD,height,SUN} from './world.js?v=0920';
+import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0930';
 import * as LB from './leaderboard.js?v=0910';
 import {buildBar} from './bar.js?v=0910';
-import {createPost} from './post.js?v=2';
+import {createPost} from './post.js?v=3';
 
 const $=id=>document.getElementById(id);
 const IN_SITE=/\/assets\/jogo\//.test(location.pathname);window.IN_SITE=IN_SITE;
@@ -25,7 +25,30 @@ const doorWorld=bar.door.clone().applyMatrix4(bar.group.matrixWorld.compose(bar.
 // ---------- arara: cena própria (luz do laboratório) compartilhando a profundidade do mundo ----------
 const birdScene=new THREE.Scene();
 birdScene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
-{const k=new THREE.DirectionalLight(0xffffff,1.6);k.position.set(2,3,2);birdScene.add(k);const r=new THREE.DirectionalLight(0xffffff,.9);r.position.set(-2,1.5,-3);birdScene.add(r);}
+const birdKey=new THREE.DirectionalLight(0xffffff,1.6);birdKey.position.set(2,3,2);birdScene.add(birdKey);const birdBack=new THREE.DirectionalLight(0xffffff,.9);birdBack.position.set(-2,1.5,-3);birdScene.add(birdBack);
+const birdRim=new THREE.DirectionalLight(0xffc89a,0);birdScene.add(birdRim);   // contraluz do sol do tema (borda dourada nas penas)
+// C2 · a arara recebe a luz do céu do tema: chave tingida pelo sol, contraluz vindo do sol e ambiente mais fraco à noite
+function birdLight(name){const T=THEMES[name]||THEMES.amanhecer;const sc=new THREE.Color(T.sunL[0]);
+  birdKey.color.setRGB(1,1,1).lerp(sc,.45);birdKey.intensity=T.night?.9:1.6;birdBack.color.setRGB(...T.hemi?new THREE.Color(T.hemi[0]).toArray():[1,1,1]);birdBack.intensity=T.night?.55:.9;
+  birdRim.color.copy(sc);birdRim.intensity=T.night?.8:2.4;birdRim.position.copy(SUN).multiplyScalar(10);birdScene.environmentIntensity=T.night?.45:1;}
+// C2 · sombra da arara no chão e na água (silhueta suave, segue o relevo, some com a altura)
+const birdShadow=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');g.filter='blur(5px)';g.fillStyle='#000';
+  g.beginPath();g.ellipse(64,66,9,30,0,0,6.283);g.fill();
+  for(const sx of [-1,1]){g.beginPath();g.moveTo(64,52);g.quadraticCurveTo(64+sx*34,40,64+sx*58,58);g.quadraticCurveTo(64+sx*30,64,64,72);g.closePath();g.fill();}
+  const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:tx,color:0x000000,transparent:true,depthWrite:false,opacity:0,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,fog:false,toneMapped:false}));
+  m.renderOrder=5;m.frustumCulled=false;m.visible=false;scene.add(m);return m;})();
+const _sn=new THREE.Vector3(),_up=new THREE.Vector3(0,1,0),_sq=new THREE.Quaternion(),_yq=new THREE.Quaternion();
+function updateShadow(){const m=birdShadow;if(G.phase==='tunnel'||!window.GAME_READY){m.visible=false;return;}
+  const g0=Math.max(height(G.pos.x,G.pos.z),WORLD.water);const alt=Math.max(0,G.pos.y-g0);
+  const hx=-SUN.x,hz=-SUN.z,hl=Math.hypot(hx,hz)||1,off=Math.min(alt,60)*.3;const x=G.pos.x+hx/hl*off,z=G.pos.z+hz/hl*off;
+  const th=height(x,z),wet=th<WORLD.water,gy=Math.max(th,WORLD.water);
+  const T=THEMES[CFG.theme]||THEMES.amanhecer;const base=T.night?.22:CFG.theme==='dia'?.62:.48;
+  const a=base*(1-Math.min(1,Math.max(0,(alt-3)/75)))*(world.raining?.55:1)*(wet?.6:1);
+  m.visible=a>.01;if(!m.visible)return;m.material.opacity=a;
+  if(wet)_sn.set(0,1,0);else{const e=1.5;_sn.set(height(x-e,z)-height(x+e,z),2*e,height(x,z-e)-height(x,z+e)).normalize();}
+  _sq.setFromUnitVectors(_up,_sn);_yq.setFromAxisAngle(_up,G.yaw);m.quaternion.copy(_sq).multiply(_yq);
+  const sc=1+alt*.012;m.scale.set(4.8*sc,1,4.8*sc);m.position.set(x,gy+.08,z);m.layers.set(wet?1:0);}
 const birdRoot=new THREE.Group();birdRoot.matrixAutoUpdate=false;birdScene.add(birdRoot);const mirror=new THREE.Object3D(),flipY=new THREE.Matrix4().makeScale(1,-1,1);
 const flyer=new THREE.Group();birdRoot.add(flyer);           // trajetória + orientação aerodinâmica
 const roller=new THREE.Group();flyer.add(roller);             // pirueta
@@ -53,7 +76,7 @@ const MOBILE=matchMedia('(pointer: coarse)').matches;CFG_DEF.quality=Math.min(de
 const CFG=Object.assign({},CFG_DEF);try{Object.assign(CFG,JSON.parse(localStorage.getItem('araras-game3')||'{}'));}catch(e){}
 CFG.camDist=Math.min(1.8,Math.max(.4,+CFG.camDist||1));CFG.quality=Math.min(MOBILE?1.25:2,+CFG.quality||1);
 const saveCfg=()=>{try{localStorage.setItem('araras-game3',JSON.stringify(CFG));}catch(e){}applyCfg();};
-function applyCfg(){window.QUALITY=CFG.quality;if(typeof world!=='undefined'&&world.setTheme)world.setTheme(CFG.theme);if(typeof post!=='undefined'){post.setTheme(CFG.theme);post.state.mode=CFG.fx||'cinema';}applyLayout();setMusic&&setMusic(CFG.music);if(window.MUSICVOL)MUSICVOL.gain.value=CFG.volume*.5;document.body.classList.toggle('noMap',!CFG.hudMap);document.body.classList.toggle('noQuest',!CFG.hudQuest);document.body.classList.toggle('noKeys',!CFG.hudKeys);}
+function applyCfg(){window.QUALITY=CFG.quality;if(typeof world!=='undefined'&&world.setTheme)world.setTheme(CFG.theme);if(typeof post!=='undefined'){post.setTheme(CFG.theme);birdLight(CFG.theme);post.state.mode=CFG.fx||'cinema';}applyLayout();setMusic&&setMusic(CFG.music);if(window.MUSICVOL)MUSICVOL.gain.value=CFG.volume*.5;document.body.classList.toggle('noMap',!CFG.hudMap);document.body.classList.toggle('noQuest',!CFG.hudQuest);document.body.classList.toggle('noKeys',!CFG.hudKeys);}
 window.CFG=CFG;
 // ---------- estado ----------
 const G={phase:'tunnel',t:0,rail:0,railV:4,lat:new THREE.Vector2(),
@@ -463,6 +486,7 @@ let acc=0,fpsAcc=0,fpsN=0,autoQ=1;function frame(){requestAnimationFrame(frame);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
   if(window.GAME_READY&&!window.PAUSED)step(dt);
   world.update(G.t,cam,dt);
+  updateShadow();
   R.clear();cam.layers.set(0);R.render(scene,cam);
   if(window.GAME_READY&&(!MOBILE||autoQ>.8)&&G.pos.y-WORLD.water<90&&height(G.pos.x,G.pos.z)<WORLD.water+4){mirror.matrix.makeTranslation(0,2*WORLD.water,0).multiply(flipY);birdRoot.matrix.copy(mirror.matrix);birdRoot.matrixWorldNeedsUpdate=true;R.render(birdScene,cam);birdRoot.matrix.identity();birdRoot.matrixWorldNeedsUpdate=true;} // reflexo
   cam.layers.set(1);R.render(scene,cam);cam.layers.set(0);   // água por cima do reflexo
@@ -472,7 +496,7 @@ let acc=0,fpsAcc=0,fpsN=0,autoQ=1;function frame(){requestAnimationFrame(frame);
   trailT+=dt;if(trailT>.6&&G.phase!=='tunnel'){trailT=0;trail.push(toMM(G.pos));if(trail.length>600)trail.shift();}
   acc+=dt;if(acc>.1){acc=0;explore();hud();if(CFG.hudMap)drawMinimap();if(!$('bigmap').hidden)drawBig();}drawArrow();}
 frame();
-if(new URLSearchParams(location.search).has('pular'))G.rail=WORLD.tunnelLen-2;   // teste: pula o túnel (?pular)
+if(new URLSearchParams(location.search).has('pular')){G.rail=WORLD.tunnelLen-2;window.__G=G;window.__H=height;}   // teste: pula o túnel (?pular)
 
 // ---------- tela de carregamento oficial (após o túnel) ----------
 let loadingStarted=false;

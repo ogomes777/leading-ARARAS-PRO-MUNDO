@@ -32,7 +32,7 @@ Tradução para a arara: uma etapa por vez, cada uma com opção de desligar e t
 | # | Etapa | O que entra | Status |
 |---|---|---|---|
 | C1 | Camada de cinema | Bloom, raios de sol (luz volumétrica em tela), desfoque de velocidade com aberração, color grading por tema, vinheta, grão; vento nas árvores e palmeiras; opção Cinema/Leve/Desligado | IMPLEMENTED (0.9.2) |
-| C2 | Luz e sombra | Sombra da arara no chão e na água; sombras suaves perto da câmera; céu como luz de ambiente (HDRI → PMREM) iluminando e refletindo nas folhas e na água | PLANNED |
+| C2 | Luz e sombra | Sombra da arara no chão e na água (feito); arara iluminada pelo sol e pelo céu do tema, com contraluz dourado (feito); sombras das árvores perto da câmera e céu como luz de ambiente no mundo (falta) | IN DEVELOPMENT (0.9.3) |
 | C3 | Chão de verdade | Ruído procedural + normal map + roughness no terreno: terra, pedra, areia na beira do rio e trilhas, misturadas por altura e inclinação | PLANNED |
 | C4 | Árvores 3D | Árvores com galhos e LOD (perto: modelo leve até ~5 mil polígonos; longe: impostor), mais espécies (jatobá, mangueira, bananeira, samambaia), cipós, grama 3D e flores perto do chão | PLANNED |
 | C5 | Água viva | Reflexo planar de árvores e céu, cáusticas, espuma e névoa na cachoeira, respingo no rasante | PLANNED |
