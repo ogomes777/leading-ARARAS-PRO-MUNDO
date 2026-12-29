@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.5-beta — 29/12/2026 (ARARAS WORLD™ · Trilha Cinema C4, parte 2)
+- Chão vivo em volta da arara: grama 3D em tufos, samambaias e flores (rosa, amarela, branca, laranja e lilás) que balançam com o vento e somem suavemente na distância. Lá do alto ficam desligadas.
+- Bananeiras nas beiras do rio e dos lagos, com folhas rasgadas desenhadas no próprio jogo.
+- Nova espécie: mangueira (copa redonda e escura).
+- Cipós pendurados nos galhos das árvores 3D.
+- Texturas novas são todas desenhadas por código, sem imagens novas.
+
 ## 0.9.4-beta — 29/12/2026 (ARARAS WORLD™ · Trilha Cinema C4, parte 1)
 - Árvores 3D de perto: tronco curvo, galhos que se abrem em ramos e copa feita de tufos de folhas, com buracos e sombra interna.
 - Troca automática por distância (LOD): as mais próximas da arara viram 3D; as de longe continuam leves. O mapa da floresta não muda.

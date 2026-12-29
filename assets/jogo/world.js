@@ -2,6 +2,7 @@
 // coqueiros e buritis, nuvens, chuva e túnel de videiras em curva.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {buildFlora} from './flora.js?v=2';
 
 // ---------- ruído determinístico ----------
 const H=(x,y)=>{let h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h);};
@@ -113,6 +114,7 @@ export function buildWorld(R,scene){
     vec4 sampledDiffuseColor=mix(mix(tA,tB,.5),tC,.35);diffuseColor*=sampledDiffuseColor;
     #endif`);};
   const terrain=new THREE.Mesh(tg,tMat);scene.add(terrain);
+  const flora=buildFlora(scene,{shared,terrain,height,WORLD,MOB});   // C4 · grama 3D, samambaias, flores e bananeiras
 
   // ---------- água: profundidade real (mapa de alturas), margens com espuma, reflexo do céu ----------
   const HN=256,hd=new Uint8Array(HN*HN*4);
@@ -226,13 +228,17 @@ export function buildWorld(R,scene){
       const mid=new THREE.Vector3().lerpVectors(b2,tip,.45);mid.y+=.05+hr()*.05;
       W.push(tube(b2,mid,.022,.015,7),tube(mid,tip,.015,.007,5));
       clump(o,tip,o.ry*(.5+hr()*.25),o.leaves,o.size,L);
+      if(hr()<.55){let a1=tip.clone();a1.y-=.02;const drop=.18+hr()*.28,sw=(hr()-.5)*.06;   // cipó pendurado
+        for(let k=1;k<=4;k++){const a2=V3(tip.x+sw*Math.sin(k*.8),tip.y-drop*k/4,tip.z+sw*Math.cos(k*.8));W.push(tube(a1,a2,.0035,.003,3));a1=a2;}
+        clump(o,a1,.03,3,o.size*.3,L);}
       for(let j=0;j<2;j++){const a2=a+(hr()-.5)*1.6,t2=V3(mid.x+Math.cos(a2)*o.rx*.3,mid.y+.06+hr()*o.ry*.5,mid.z+Math.sin(a2)*o.rx*.3);
         W.push(tube(mid,t2,.009,.004,4));clump(o,t2,o.ry*.38,Math.round(o.leaves*.55),o.size*.85,L);}}
     clump(o,V3(0,o.cy+o.ry*.45*(1-o.flat),0),o.ry*.6,Math.round(o.leaves*1.2),o.size,L);   // miolo do topo
     return {wood:mergeGeometries(W),leaf:mergeGeometries(L)};}
   const leafHiM=f=>windify(new THREE.MeshStandardMaterial({map:tx(f),alphaTest:.42,side:THREE.DoubleSide,roughness:.85,vertexColors:true,emissive:0x1d2a08,emissiveIntensity:.3}),.012);
   const SPECIES=[
-    {w:.36,leaf:'spray_broad.png',cards:()=>cards(62,.74,.5,.36,.62),wood:()=>wood(.8,6),tint:[[.62,.95,.45],[.55,.85,.40],[.70,1.,.50]],H:[18,30],R:1,hi:{cy:.74,rx:.5,ry:.34,flat:0,split:.46,limbs:5,leaves:13,size:.26}},
+    {w:.12,leaf:'spray_broad.png',cards:()=>cards(70,.6,.56,.42,.6),wood:()=>wood(.55,6),tint:[[.40,.64,.30],[.34,.56,.26],[.44,.70,.32]],H:[12,20],R:1.25,hi:{cy:.6,rx:.55,ry:.4,flat:0,split:.3,limbs:6,leaves:15,size:.25}},   // mangueira: copa redonda e escura
+    {w:.24,leaf:'spray_broad.png',cards:()=>cards(62,.74,.5,.36,.62),wood:()=>wood(.8,6),tint:[[.62,.95,.45],[.55,.85,.40],[.70,1.,.50]],H:[18,30],R:1,hi:{cy:.74,rx:.5,ry:.34,flat:0,split:.46,limbs:5,leaves:13,size:.26}},
     {w:.24,leaf:'spray_fern.png',cards:()=>cards(54,.72,.56,.30,.64,.5),wood:()=>wood(.75,7),tint:[[.85,1.,.75],[.75,.95,.7]],H:[16,26],R:1.1,hi:{cy:.72,rx:.56,ry:.28,flat:.5,split:.42,limbs:6,leaves:12,size:.26}},
     {w:.10,leaf:'spray_pink.png',cards:()=>cards(50,.72,.52,.32,.6,.4),wood:()=>wood(.75,7),tint:[[1,1,1]],H:[14,24],R:1,hi:{cy:.72,rx:.52,ry:.3,flat:.4,split:.44,limbs:5,leaves:12,size:.25}},   // ipê-rosa
     {w:.10,leaf:'spray_yellow.png',cards:()=>cards(50,.72,.52,.32,.6,.4),wood:()=>wood(.75,7),tint:[[1,1,1]],H:[14,24],R:1,hi:{cy:.72,rx:.52,ry:.3,flat:.4,split:.44,limbs:5,leaves:12,size:.25}}, // ipê-amarelo
@@ -372,7 +378,7 @@ export function buildWorld(R,scene){
   async function buildLand(onStep){if(landDone)return;const n=LAND.length;for(let i=0;i<n;i++){LAND[i]();onStep&&onStep((i+1)/n);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));}landDone=true;}
   return {treeSets,shared,cloudDensityAt,terrain,makeRing,setTheme,setRain,buildLand,
     get raining(){return rainAmt>.05;},
-    update(t,cam,dt=.016){shared.uTime.value=t;lodT-=dt;if(lodT<=0&&treeSets.length){lodT=.35;treeLod(cam);}shared.uCam.value.copy(cam.position);
+    update(t,cam,dt=.016){shared.uTime.value=t;lodT-=dt;if(lodT<=0&&treeSets.length){lodT=.35;treeLod(cam);}flora.update(cam);shared.uCam.value.copy(cam.position);
       rainAmt+=(rainTarget-rainAmt)*Math.min(1,dt*.4);shared.uRain.value=rainAmt;shared.uWind.value=1+rainAmt*1.6;rain.material.opacity=rainAmt*.55;
       if(rainAmt>.01){for(let i=0;i<ND;i++){const ph=(rv[i]+t*.9*(.8+rv[i]*.4))%1;const x=cam.position.x+((rv[i]*97.3)%1-.5)*140,z=cam.position.z+((rv[i]*61.7)%1-.5)*140,y=cam.position.y+60-ph*120;
         rp.set([x,y,z,x+.4,y-3.2,z+.2],i*6);}rg.attributes.position.needsUpdate=true;}

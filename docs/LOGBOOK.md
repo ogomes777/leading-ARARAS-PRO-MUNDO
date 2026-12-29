@@ -42,3 +42,10 @@
 **Correção**: emenda dos segmentos do tronco sem fresta (sobreposição).
 **Testes**: navegador sem GPU, tema Dia, close-ups de três espécies e voo rasante. Sem erros. Captura em `docs/cinema-c4-arvores.jpg`. Teste interno: `?pular` também expõe `__W` para os close-ups.
 **Não medido**: custo em GPU real e celular.
+
+## 29/12/2026 — Trilha Cinema C4 (parte 2)
+**Feito**: `flora.js` (campo de grama, samambaias e flores com raio de 74 m no desktop e 46 m no celular, recalculado a cada 20% do raio, posição fixa no mundo por hash; altura e cor tiradas da própria malha do terreno; só nasce onde o chão é verde). Bananeiras fixas (900 desktop / 320 celular). Mangueira em `SPECIES`; cipós em `treeHi()`.
+**Correções no caminho**: verso preto das folhas finas (frente e verso com a mesma luz), grama clara demais e flores pequenas.
+**Atenção**: a mangueira entrou no sorteio das espécies, então algumas árvores trocaram de espécie no mapa (posições continuam as mesmas).
+**Testes**: navegador sem GPU, tema Dia, rasante a 4 m e beira do rio. Sem erros. Captura em `docs/cinema-c4-chao-vivo.jpg`.
+**Não medido**: custo em GPU real e celular (a grama é a parte mais pesada: até ~7 mil tufos no desktop).
