@@ -98,3 +98,10 @@ A tela atualiza os códigos e estados de entrega e retirada e a ocupação das m
 - Manter anúncios e rastreadores opcionais desligados até consentimento e
   compra verificados. Validar um pedido controlado de cada canal com Flávio
   no celular e manter Zig e Saipos até a equipe concluir a homologação.
+
+
+## Tour 3D de mesas (V3)
+- Na seção Reservar, clique **Explorar em 3D**. O mapa 2D permanece como alternativa.
+- Navegue, sente em uma mesa e use **Escolher para reserva**. A escolha passa ao formulário original; o servidor decide disponibilidade, capacidade e conflito de horários.
+- A fonte compartilhada `mapa-reservas.js` define os 29 lugares de mesa da maquete, incluindo calçada e parreiras. Os códigos, capacidades e medidas continuam provisórios. As mesas antigas T1/E1–E5 da planta ilustrativa não existem nesta revisão; registros de teste antigos não são apagados nem remapeados automaticamente. Para validar a nova planta, use uma base de teste nova; não use dados reais.
+- Sem consulta ao servidor, não há garantia de disponibilidade. Não implantar reservas reais sem confirmar os números e dimensões no bar.

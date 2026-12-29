@@ -29,7 +29,7 @@ import { sendVisit, visitRequest } from './visitas.js';
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const photo = src => (window.ararasPhotoSrc ? window.ararasPhotoSrc(src) : src);
  const MAX_GUESTS = 20;
- const views = { all: { s: 1, x: 0 }, entrada: { s: 1.5, x: -32 }, salao: { s: 1.5, x: 31 }, parreiras: { s: 1.5, x: -1 } };
+ const views = { all: { s: 1, x: 0 }, entrada: { s: 1.5, x: -32 }, salao: { s: 1.25, x: 18 }, parreiras: { s: 1.25, x: -12 }, calcada: { s: 1, x: 0 }, externa: { s: 1, x: 0 } };
  const send = sendVisit('/api/reservas');
 
  let choice = load() || null;
@@ -41,6 +41,35 @@ import { sendVisit, visitRequest } from './visitas.js';
  let quickRevision = 0;
  let bookedId = null;
  const tables = new Map();
+ const tour = $('#rsv-tour', section), tourFrame = $('iframe', tour);
+ const tourOpen = $('.rsv-tour-open', section), tourClose = $('.rsv-tour-close', section);
+ const flat = $('.rsv-flat', section);
+ let pendingTourTable = null;
+ function syncTour() {
+   if (tour.hidden || !tourFrame.contentWindow) return;
+   tourFrame.contentWindow.postMessage({type:'araras-tour:state',states:Object.fromEntries(
+     [...tables.values()].map(t=>[t.id,t.state])),selected,busy:bookingPending},location.origin);
+ }
+ tourOpen.onclick = () => {
+   tour.hidden=false;flat.hidden=true;tourOpen.hidden=true;tourClose.hidden=false;
+   tourOpen.setAttribute('aria-expanded','true');
+   if (!tourFrame.getAttribute('src')) tourFrame.src=tourFrame.dataset.src;
+   tourClose.focus({preventScroll:true});
+ };
+ tourClose.onclick = () => {
+   tour.hidden=true;flat.hidden=false;tourOpen.hidden=false;tourClose.hidden=true;
+   tourOpen.setAttribute('aria-expanded','false');tourFrame.removeAttribute('src');tourOpen.focus();
+ };
+ tourFrame.addEventListener('load',syncTour);
+ window.addEventListener('message',event=>{
+   if(tour.hidden||event.origin!==location.origin||event.source!==tourFrame.contentWindow)return;
+   if(event.data?.type==='araras-tour:ready'){syncTour();return;}
+   if(event.data?.type!=='araras-tour:select'||typeof event.data.id!=='string'||!tables.has(event.data.id)||bookingPending)return;
+   const id=event.data.id;
+   if(!availability){pendingTourTable=id;openQuick(tourClose);return;}
+   pick(id);
+   if(selected===id) $('.rsv-panel',section).scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+ });
 
  function load() {
   try { return JSON.parse(sessionStorage.getItem('araras-reserva')); } catch { return null; }
@@ -83,7 +112,7 @@ import { sendVisit, visitRequest } from './visitas.js';
   quick.classList.remove('is-open');
   document.documentElement.classList.remove('rsv-quick-open');
   setTimeout(() => { if (!quick.classList.contains('is-open')) quick.hidden = true; }, reduced.matches ? 0 : 240);
-  if (restoreFocus) lastTrigger?.focus({ preventScroll: true });
+  if (restoreFocus) { pendingTourTable=null; lastTrigger?.focus({ preventScroll: true }); }
  }
  time.append(...reservationTimes.map(value => new Option(value, value)));
  quick.querySelectorAll('[data-step]').forEach(button => {
@@ -93,6 +122,7 @@ import { sendVisit, visitRequest } from './visitas.js';
  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !quick.hidden) closeQuick(); });
  document.addEventListener('pointerdown', event => {
   if (quick.hidden || quick.contains(event.target) || event.target.closest('[data-reserve-open],.nav-reserve')) return;
+  pendingTourTable=null;
   closeQuick(false);
  });
  form.onsubmit = async event => {
@@ -116,6 +146,11 @@ import { sendVisit, visitRequest } from './visitas.js';
    closeQuick(false);
    fly('all');
    render();
+   const wanted=pendingTourTable;pendingTourTable=null;
+   if(wanted){
+     pick(wanted);
+     if(selected!==wanted)status.textContent='A mesa escolhida no 3D não está disponível para este grupo e horário.';
+   }
    section.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' });
    $('#reserve-title').focus({ preventScroll: true });
   } catch (error) {
@@ -261,6 +296,7 @@ import { sendVisit, visitRequest } from './visitas.js';
    tableTitle.textContent = 'Mesa ' + table.id + ' · ' + table.zone.name;
    tableInfo.textContent = table.seats + ' lugares · ' + niceDate(choice.date) + ' às ' + choice.time + ' · ' + people(choice.guests);
   }
+  syncTour();
  }
  function pick(id) {
   if (bookingPending) return;
