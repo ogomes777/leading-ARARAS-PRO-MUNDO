@@ -158,6 +158,20 @@ export function buildWorld(R,scene){
   const barkM=windify(new THREE.MeshStandardMaterial({map:barkT,color:0xb59a82,roughness:1}));
   const leafM=f=>windify(new THREE.MeshStandardMaterial({map:tx(f),alphaTest:.42,side:THREE.DoubleSide,roughness:.85,emissive:0x1d2a08,emissiveIntensity:.35}),.012);
   // ---------- montagem do continente (cachoeira, floresta, palmeiras): feita na tela de carregamento, com progresso real ----------
+  // C4 · LOD: as árvores mais próximas da câmera trocam pela versão 3D; as demais seguem leves
+  const NEAR_CAP=MOB?36:90,NEAR_R=MOB?170:290,treeSets=[];let lodT=0;
+  function treeLod(cam){const cx=cam.position.x,cz=cam.position.z,R2=NEAR_R*NEAR_R;
+    for(const T2 of treeSets){const A=T2.all,n=T2.total;let near=[];
+      for(let i=0;i<n;i++){const dx=A[i*16+12]-cx,dz=A[i*16+14]-cz,d=dx*dx+dz*dz;if(d<R2)near.push([d,i]);}
+      if(near.length>NEAR_CAP){near.sort((a,b)=>a[0]-b[0]);near.length=NEAR_CAP;}
+      near=near.map(v=>v[1]).sort((a,b)=>a-b);const key=near.join(',');if(key===T2.key)continue;T2.key=key;
+      const isN=new Uint8Array(n);for(const i of near)isN[i]=1;
+      const FM=T2.ci.instanceMatrix.array,WM=T2.wi.instanceMatrix.array,FC=T2.ci.instanceColor&&T2.ci.instanceColor.array;let f=0;
+      for(let i=0;i<n;i++){if(isN[i])continue;const src=A.subarray(i*16,i*16+16);FM.set(src,f*16);WM.set(src,f*16);if(FC&&T2.allC)FC.set(T2.allC.subarray(i*3,i*3+3),f*3);f++;}
+      T2.ci.count=T2.wi.count=f;T2.ci.instanceMatrix.needsUpdate=T2.wi.instanceMatrix.needsUpdate=true;if(FC)T2.ci.instanceColor.needsUpdate=true;
+      const HM=T2.hci.instanceMatrix.array,HW=T2.hwi.instanceMatrix.array,HC=T2.hci.instanceColor.array;let h=0;
+      for(const i of near){const src=A.subarray(i*16,i*16+16);HM.set(src,h*16);HW.set(src,h*16);if(T2.allC)HC.set(T2.allC.subarray(i*3,i*3+3),h*3);h++;}
+      T2.hci.count=T2.hwi.count=h;T2.hci.instanceMatrix.needsUpdate=T2.hwi.instanceMatrix.needsUpdate=true;T2.hci.instanceColor.needsUpdate=true;}}
   const LAND=[];
   LAND.push(()=>{
   // ---------- cachoeira: queda na borda da mesa até o lago, com névoa ----------
@@ -188,15 +202,47 @@ export function buildWorld(R,scene){
   function wood(h,branches){const gs=[];const t=new THREE.CylinderGeometry(.018,.035,h,7,1);t.translate(0,h/2,0);gs.push(t);
     for(let i=0;i<branches;i++){const a=r()*6.28,len=.18+r()*.2,b=new THREE.CylinderGeometry(.006,.014,len,5,1);b.translate(0,len/2,0);b.rotateZ(.6+r()*.5);b.rotateY(a);b.translate(0,h*(.55+r()*.35),0);gs.push(b);}
     const g=mergeGeometries(gs);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*2,uv.getY(i)*4);return g;}
+  // ---------- C4 · árvore 3D de perto: tronco curvo, galhos que se abrem e copa em tufos (com buracos e sombra interna) ----------
+  let hs=7771;const hr=()=>{hs=(hs*16807)%2147483647;return (hs-1)/2147483646;};   // sorteio próprio: não mexe no mapa
+  const _up3=new THREE.Vector3(0,1,0),_q3=new THREE.Quaternion();
+  function tube(a0,b,r0,r1,seg){const dd=new THREE.Vector3().subVectors(b,a0).normalize();const a=a0.clone().addScaledVector(dd,-r0*1.6);   // recua para dentro do segmento anterior: emenda sem fresta
+    const d=new THREE.Vector3().subVectors(b,a),len=d.length();const g=new THREE.CylinderGeometry(r1,r0,len,seg,2,true);g.translate(0,len/2,0);
+    _q3.setFromUnitVectors(_up3,d.normalize());g.applyQuaternion(_q3);g.translate(a.x,a.y,a.z);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*2,uv.getY(i)*len*5);
+    g.deleteAttribute('normal');g.computeVertexNormals();return g;}
+  function clump(o,c,rad,n,size,out){for(let i=0;i<n;i++){
+      const u=hr()*6.28,v=Math.acos(1-hr()*1.8),k=Math.cbrt(hr());const p=new THREE.Vector3(Math.sin(v)*Math.cos(u)*rad*k,Math.cos(v)*rad*k*.75,Math.sin(v)*Math.sin(u)*rad*k).add(c);
+      const sz=size*(.75+hr()*.55);const g=new THREE.PlaneGeometry(sz,sz);
+      g.rotateX(-Math.PI/2+(hr()-.5)*1.5);g.rotateY(hr()*6.28);g.rotateZ((hr()-.5)*.9);g.translate(p.x,p.y,p.z);
+      const nv=new THREE.Vector3().subVectors(p,c).multiplyScalar(.6/rad).add(new THREE.Vector3(p.x,(p.y-o.cy)*1.3+o.ry*.35,p.z).normalize()).normalize();
+      const N=g.attributes.normal;for(let j=0;j<N.count;j++)N.setXYZ(j,nv.x,nv.y,nv.z);
+      // sombra interna: folhas de baixo e de dentro da copa mais escuras
+      const hgt=Math.min(1,Math.max(0,(p.y-(o.cy-o.ry))/(2*o.ry))),edge=Math.min(1,Math.hypot(p.x,p.z)/o.rx),ao=.5+.32*hgt+.18*edge;
+      const col=new Float32Array(N.count*3).fill(ao);g.setAttribute('color',new THREE.BufferAttribute(col,3));out.push(g);}}
+  function treeHi(o){const W=[],L=[];const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+    const top=o.split,b1=V3((hr()-.5)*.05,top*.5,(hr()-.5)*.05),b2=V3((hr()-.5)*.07,top,(hr()-.5)*.07);
+    W.push(tube(V3(0,-.05,0),b1,.045,.032,10),tube(b1,b2,.032,.025,9));
+    for(let i=0;i<o.limbs;i++){const a=i/o.limbs*6.28+(hr()-.5)*.7,rr=o.rx*(.5+hr()*.42);
+      const tip=V3(Math.cos(a)*rr,o.cy+o.ry*((hr()-.35)*.9)*(1-o.flat*.6),Math.sin(a)*rr);
+      const mid=new THREE.Vector3().lerpVectors(b2,tip,.45);mid.y+=.05+hr()*.05;
+      W.push(tube(b2,mid,.022,.015,7),tube(mid,tip,.015,.007,5));
+      clump(o,tip,o.ry*(.5+hr()*.25),o.leaves,o.size,L);
+      for(let j=0;j<2;j++){const a2=a+(hr()-.5)*1.6,t2=V3(mid.x+Math.cos(a2)*o.rx*.3,mid.y+.06+hr()*o.ry*.5,mid.z+Math.sin(a2)*o.rx*.3);
+        W.push(tube(mid,t2,.009,.004,4));clump(o,t2,o.ry*.38,Math.round(o.leaves*.55),o.size*.85,L);}}
+    clump(o,V3(0,o.cy+o.ry*.45*(1-o.flat),0),o.ry*.6,Math.round(o.leaves*1.2),o.size,L);   // miolo do topo
+    return {wood:mergeGeometries(W),leaf:mergeGeometries(L)};}
+  const leafHiM=f=>windify(new THREE.MeshStandardMaterial({map:tx(f),alphaTest:.42,side:THREE.DoubleSide,roughness:.85,vertexColors:true,emissive:0x1d2a08,emissiveIntensity:.3}),.012);
   const SPECIES=[
-    {w:.36,leaf:'spray_broad.png',cards:()=>cards(62,.74,.5,.36,.62),wood:()=>wood(.8,6),tint:[[.62,.95,.45],[.55,.85,.40],[.70,1.,.50]],H:[18,30],R:1},
-    {w:.24,leaf:'spray_fern.png',cards:()=>cards(54,.72,.56,.30,.64,.5),wood:()=>wood(.75,7),tint:[[.85,1.,.75],[.75,.95,.7]],H:[16,26],R:1.1},
-    {w:.10,leaf:'spray_pink.png',cards:()=>cards(50,.72,.52,.32,.6,.4),wood:()=>wood(.75,7),tint:[[1,1,1]],H:[14,24],R:1},   // ipê-rosa
-    {w:.10,leaf:'spray_yellow.png',cards:()=>cards(50,.72,.52,.32,.6,.4),wood:()=>wood(.75,7),tint:[[1,1,1]],H:[14,24],R:1}, // ipê-amarelo
-    {w:.10,leaf:'spray_broad.png',cards:()=>cards(56,.88,.7,.2,.62,1),wood:()=>wood(.92,8),tint:[[.6,.9,.45]],H:[34,48],R:1.3}];  // emergentes
+    {w:.36,leaf:'spray_broad.png',cards:()=>cards(62,.74,.5,.36,.62),wood:()=>wood(.8,6),tint:[[.62,.95,.45],[.55,.85,.40],[.70,1.,.50]],H:[18,30],R:1,hi:{cy:.74,rx:.5,ry:.34,flat:0,split:.46,limbs:5,leaves:13,size:.26}},
+    {w:.24,leaf:'spray_fern.png',cards:()=>cards(54,.72,.56,.30,.64,.5),wood:()=>wood(.75,7),tint:[[.85,1.,.75],[.75,.95,.7]],H:[16,26],R:1.1,hi:{cy:.72,rx:.56,ry:.28,flat:.5,split:.42,limbs:6,leaves:12,size:.26}},
+    {w:.10,leaf:'spray_pink.png',cards:()=>cards(50,.72,.52,.32,.6,.4),wood:()=>wood(.75,7),tint:[[1,1,1]],H:[14,24],R:1,hi:{cy:.72,rx:.52,ry:.3,flat:.4,split:.44,limbs:5,leaves:12,size:.25}},   // ipê-rosa
+    {w:.10,leaf:'spray_yellow.png',cards:()=>cards(50,.72,.52,.32,.6,.4),wood:()=>wood(.75,7),tint:[[1,1,1]],H:[14,24],R:1,hi:{cy:.72,rx:.52,ry:.3,flat:.4,split:.44,limbs:5,leaves:12,size:.25}}, // ipê-amarelo
+    {w:.10,leaf:'spray_broad.png',cards:()=>cards(56,.88,.7,.2,.62,1),wood:()=>wood(.92,8),tint:[[.6,.9,.45]],H:[34,48],R:1.3,hi:{cy:.88,rx:.7,ry:.18,flat:1,split:.62,limbs:7,leaves:11,size:.24}}];  // emergentes
   const NT=MOB?2200:8000;
   const sp=SPECIES.map(S2=>{const cg=S2.cards(),wg=S2.wood();const n=Math.ceil(NT*S2.w*1.25);
-    const ci=new THREE.InstancedMesh(cg,leafM(S2.leaf),n),wi=new THREE.InstancedMesh(wg,barkM,n);ci.count=wi.count=0;scene.add(wi,ci);return {S2,ci,wi,n};});
+    const ci=new THREE.InstancedMesh(cg,leafM(S2.leaf),n),wi=new THREE.InstancedMesh(wg,barkM,n);ci.count=wi.count=0;scene.add(wi,ci);
+    const H3=treeHi(S2.hi),hci=new THREE.InstancedMesh(H3.leaf,leafHiM(S2.leaf),NEAR_CAP),hwi=new THREE.InstancedMesh(H3.wood,barkM,NEAR_CAP);
+    hci.setColorAt(0,c.setRGB(1,1,1));hci.count=hwi.count=0;hci.frustumCulled=hwi.frustumCulled=false;scene.add(hwi,hci);
+    return {S2,ci,wi,n,hci,hwi};});
   const nearLake=(x,z,f=1)=>WORLD.lakes.some(L=>Math.hypot(x-L.x,z-L.z)<L.r*f);
   for(let i=0,placed=0;i<NT*7&&placed<NT;i++){
     const z=(r()-.5)*S*.9+600,x=WORLD.riverX(z)+(r()-.5)*(r()<.85?1900:S*.9);const h=height(x,z);
@@ -209,7 +255,8 @@ export function buildWorld(R,scene){
     T2.ci.setMatrixAt(T2.ci.count,m);T2.wi.setMatrixAt(T2.wi.count,m);
     const t=T2.S2.tint[Math.floor(r()*T2.S2.tint.length)],v=.82+r()*.3;T2.ci.setColorAt(T2.ci.count,c.setRGB(t[0]*v,t[1]*v,t[2]*v));
     T2.ci.count++;T2.wi.count++;placed++;}
-  for(const T2 of sp){if(T2.ci.instanceColor)T2.ci.instanceColor.needsUpdate=true;}
+  for(const T2 of sp){if(T2.ci.instanceColor)T2.ci.instanceColor.needsUpdate=true;
+    T2.total=T2.ci.count;T2.all=T2.ci.instanceMatrix.array.slice(0,T2.total*16);T2.allC=T2.ci.instanceColor?T2.ci.instanceColor.array.slice(0,T2.total*3):null;T2.key='';treeSets.push(T2);}
 
   });
   LAND.push(()=>{
@@ -323,9 +370,9 @@ export function buildWorld(R,scene){
   function setRain(on){rainTarget=on?1:0;}
   let landDone=false;
   async function buildLand(onStep){if(landDone)return;const n=LAND.length;for(let i=0;i<n;i++){LAND[i]();onStep&&onStep((i+1)/n);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));}landDone=true;}
-  return {shared,cloudDensityAt,terrain,makeRing,setTheme,setRain,buildLand,
+  return {treeSets,shared,cloudDensityAt,terrain,makeRing,setTheme,setRain,buildLand,
     get raining(){return rainAmt>.05;},
-    update(t,cam,dt=.016){shared.uTime.value=t;shared.uCam.value.copy(cam.position);
+    update(t,cam,dt=.016){shared.uTime.value=t;lodT-=dt;if(lodT<=0&&treeSets.length){lodT=.35;treeLod(cam);}shared.uCam.value.copy(cam.position);
       rainAmt+=(rainTarget-rainAmt)*Math.min(1,dt*.4);shared.uRain.value=rainAmt;shared.uWind.value=1+rainAmt*1.6;rain.material.opacity=rainAmt*.55;
       if(rainAmt>.01){for(let i=0;i<ND;i++){const ph=(rv[i]+t*.9*(.8+rv[i]*.4))%1;const x=cam.position.x+((rv[i]*97.3)%1-.5)*140,z=cam.position.z+((rv[i]*61.7)%1-.5)*140,y=cam.position.y+60-ph*120;
         rp.set([x,y,z,x+.4,y-3.2,z+.2],i*6);}rg.attributes.position.needsUpdate=true;}

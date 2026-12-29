@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.4-beta — 29/12/2026 (ARARAS WORLD™ · Trilha Cinema C4, parte 1)
+- Árvores 3D de perto: tronco curvo, galhos que se abrem em ramos e copa feita de tufos de folhas, com buracos e sombra interna.
+- Troca automática por distância (LOD): as mais próximas da arara viram 3D; as de longe continuam leves. O mapa da floresta não muda.
+- Elas balançam com o mesmo vento das demais.
+
 ## 0.9.3-beta — 29/12/2026 (ARARAS WORLD™ · Trilha Cinema C2, parte 1)
 - Sombra da arara no chão e na água: silhueta de asas abertas, segue o relevo e o sol, some conforme ela sobe; mais fraca à noite, na chuva e na água.
 - A arara recebe a luz do tema: luz principal tingida pelo sol, contraluz dourado vindo do sol e ambiente mais fraco à noite.

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0930';
+import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0941';
 import * as LB from './leaderboard.js?v=0910';
 import {buildBar} from './bar.js?v=0910';
 import {createPost} from './post.js?v=3';
@@ -496,7 +496,7 @@ let acc=0,fpsAcc=0,fpsN=0,autoQ=1;function frame(){requestAnimationFrame(frame);
   trailT+=dt;if(trailT>.6&&G.phase!=='tunnel'){trailT=0;trail.push(toMM(G.pos));if(trail.length>600)trail.shift();}
   acc+=dt;if(acc>.1){acc=0;explore();hud();if(CFG.hudMap)drawMinimap();if(!$('bigmap').hidden)drawBig();}drawArrow();}
 frame();
-if(new URLSearchParams(location.search).has('pular')){G.rail=WORLD.tunnelLen-2;window.__G=G;window.__H=height;}   // teste: pula o túnel (?pular)
+if(new URLSearchParams(location.search).has('pular')){G.rail=WORLD.tunnelLen-2;window.__G=G;window.__H=height;window.__W=world;}   // teste: pula o túnel (?pular)
 
 // ---------- tela de carregamento oficial (após o túnel) ----------
 let loadingStarted=false;

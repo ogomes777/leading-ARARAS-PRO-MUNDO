@@ -36,3 +36,9 @@
 **Feito**: sombra da arara (`updateShadow` em `game.js`, camada 1 sobre a água) e luz da arara por tema (`birdLight`).
 **Testes**: navegador sem GPU, tema Dia, voo rasante a 9 m: sombra aparece sob a arara, orientada pelas asas, sem erros. Captura em `docs/cinema-c2-sombra.png`.
 **Falta em C2**: sombras das árvores e céu como luz de ambiente no mundo.
+
+## 29/12/2026 — Trilha Cinema C4 (parte 1)
+**Feito**: `treeHi()` em `world.js` gera uma versão 3D por espécie (sorteio próprio, não altera a posição das árvores); `treeLod()` troca a cada 0,35 s as mais próximas (raio 290 m desktop / 170 m celular; limite 90 / 36 por espécie).
+**Correção**: emenda dos segmentos do tronco sem fresta (sobreposição).
+**Testes**: navegador sem GPU, tema Dia, close-ups de três espécies e voo rasante. Sem erros. Captura em `docs/cinema-c4-arvores.jpg`. Teste interno: `?pular` também expõe `__W` para os close-ups.
+**Não medido**: custo em GPU real e celular.
