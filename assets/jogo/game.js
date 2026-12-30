@@ -9,6 +9,7 @@ import * as LB from './leaderboard.js?v=0910';
 import {buildBar} from './bar.js?v=0910';
 import {createPost} from './post.js?v=3';
 import {createPlay} from './play.js?v=6';
+import {createAtlas} from './atlas.js?v=3';
 
 const $=id=>document.getElementById(id);
 // celular: nada de zoom com dois toques ou pinça (no site e no jogo), nem menu de copiar ao segurar
@@ -275,7 +276,7 @@ const UNLOCKS=[
  {k:'boost',when:()=>G.rings>=5,msg:'Poder liberado · Arrancada (F)'},
  {k:'turbo',when:()=>G.items.canastra>=1,msg:'Poder liberado · Mergulho turbo (Shift)'},
  {k:'wind',when:()=>G.mem>=5,msg:'A corrente de vento dourada apareceu · ela leva você para casa'}];
-function missionText(){if(G.phase==='landed')return 'Em casa';if(G.mem<MEMS.length)return `Encontre as lembranças · siga a luz dourada`;return 'Leve todas as lembranças para casa';}
+function missionText(){if(G.phase==='landed')return 'Em casa';if(G.mem<MEMS.length){const n=ATLAS.near(missionTarget());return n?`Próxima lembrança ${n}`:`Encontre as lembranças · siga a luz dourada`;}return 'Leve todas as lembranças para casa';}
 function missionTarget(){if(G.mem>=MEMS.length||G.phase==='landing')return doorWorld;let best=null,bd=1e9;
   for(const it of ITEMS){if(it.got||it.kind!=='memoria')continue;const d=it.p.distanceToSquared(G.pos);if(d<bd){bd=d;best=it;}}return best?best.p:doorWorld;}
 // ---------- corrente de vento dourada até o Araras ----------
@@ -349,6 +350,7 @@ function drawMinimap(){mg.clearRect(0,0,MMS,MMS);mg.save();mg.beginPath();mg.arc
   {const t=missionTarget(),[tx,ty]=toMM(t);mg.strokeStyle='rgba(255,255,255,.7)';mg.lineWidth=.6;mg.setLineDash([1.5,2.5]);mg.beginPath();mg.moveTo(px,py);mg.lineTo(tx,ty);mg.stroke();mg.setLineDash([]);}
   for(const it of ITEMS){if(it.got)continue;const [x,y]=toMM(it.p);mg.fillStyle={pena:'#ffd34d',uva:'#b0397a',vinil:'#111',canastra:'#fff1a8',arco:'#7fbf3f',memoria:'#fff4c8'}[it.kind];mg.beginPath();mg.arc(x,y,it.kind==='memoria'?3.2:it.kind==='canastra'?2.2:1.1,0,7);mg.fill();}
   const [bx,by]=toMM(doorWorld);mg.fillStyle='#e8b323';mg.strokeStyle='#124c85';mg.lineWidth=.8;mg.beginPath();mg.arc(bx,by,3,0,7);mg.fill();mg.stroke();
+  ATLAS.drawMini(mg,Z);
   mg.restore();
   mg.fillStyle='#e8b323';mg.beginPath();mg.moveTo(MMS/2,MMS/2-7);mg.lineTo(MMS/2+5,MMS/2+5);mg.lineTo(MMS/2,MMS/2+2);mg.lineTo(MMS/2-5,MMS/2+5);mg.fill();
   mg.strokeStyle='rgba(246,238,220,.6)';mg.lineWidth=1.5;mg.beginPath();mg.arc(MMS/2,MMS/2,MMS/2-2,0,7);mg.stroke();
@@ -357,6 +359,9 @@ function drawMinimap(){mg.clearRect(0,0,MMS,MMS);mg.save();mg.beginPath();mg.arc
 const explored=document.createElement('canvas');explored.width=explored.height=MMS;const eg=explored.getContext('2d');eg.fillStyle='#0b1220';eg.fillRect(0,0,MMS,MMS);
 function explore(){const [x,y]=toMM(G.pos);eg.globalCompositeOperation='destination-out';const gr=eg.createRadialGradient(x,y,0,x,y,16);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');eg.fillStyle=gr;eg.beginPath();eg.arc(x,y,16,0,7);eg.fill();eg.globalCompositeOperation='source-over';}
 let mapZoom=1;const trail=[];let trailT=0;
+// atlas: lugares com nome, rios, destino marcado e descobertas
+const ATLAS=createAtlas({scene,G,cam,WORLD,height,doorWorld,toast:t=>toast(t),chime:(...a)=>chime(...a),$,MMS,
+  onDiscover:p=>{if(G.mode==='game'){const pts=Math.round(150*dif().score);G.score+=pts;floatScore('+'+pts+' · '+p.name,'#ffd257');}}});window.ATLAS=ATLAS;
 // mapa aberto (M)
 const big=$('bigmapC'),bg=big.getContext('2d');
 function toggleMap(){$('bigmap').hidden=!$('bigmap').hidden;if(!$('bigmap').hidden)drawBig();}
@@ -368,7 +373,7 @@ function drawBig(){const W=big.width;bg.clearRect(0,0,W,W);bg.save();const [cx0,
   if(G.powers.wind){bg.strokeStyle='rgba(255,210,122,.8)';bg.lineWidth=4;bg.setLineDash([10,8]);bg.beginPath();WS.forEach((p,i)=>{const [x,y]=toMM(p);i?bg.lineTo(x*k,y*k):bg.moveTo(x*k,y*k);});bg.stroke();bg.setLineDash([]);}
   for(const C of COURSES){if(C.complete)continue;bg.strokeStyle='#9be05a';bg.lineWidth=3;for(const R of C.rings){const [x,y]=toMM(R.c);bg.beginPath();bg.arc(x*k,y*k,4,0,7);bg.stroke();}}
   const [bx,by]=toMM(doorWorld);bg.fillStyle='#e8b323';bg.strokeStyle='#124c85';bg.lineWidth=3;bg.beginPath();bg.arc(bx*k,by*k,9,0,7);bg.fill();bg.stroke();
-  bg.font='700 18px Archivo';bg.fillStyle='#fff';bg.fillText('Araras',bx*k+12,by*k+6);
+  ATLAS.drawBig(bg,k,mapZoom);
   const [px,py]=toMM(G.pos);bg.save();bg.translate(px*k,py*k);bg.rotate(-G.yaw+Math.PI);bg.fillStyle='#e8b323';bg.strokeStyle='#124c85';bg.lineWidth=2;bg.beginPath();bg.moveTo(0,-16);bg.lineTo(11,11);bg.lineTo(0,5);bg.lineTo(-11,11);bg.closePath();bg.fill();bg.stroke();bg.restore();bg.restore();
   bg.fillStyle='rgba(10,14,28,.6)';bg.fillRect(0,W-54,W,54);bg.font='600 17px Archivo';const L=[['#fff4c8','Lembrança'],['#ffd34d','Pena'],['#b0397a','Uva'],['#e8b323','Araras'],['#9be05a','Anéis']];
   L.forEach(([c,t],i)=>{const x=24+i*(W-40)/5;bg.fillStyle=c;bg.beginPath();bg.arc(x,W-27,7,0,7);bg.fill();bg.fillStyle='#f6eedc';bg.fillText(t,x+14,W-21);});
@@ -567,7 +572,7 @@ let acc=0,fpsAcc=0,fpsN=0,autoQ=LOWEND?.75:1,pausedDraw=0;function frame(){reque
   {const v=(G.speed-72)/70,b=G.boostT>0?.55:0;post.state.speed=G.phase==='free'?Math.min(1,Math.max(0,v)+b):0;post.state.rain=world.raining?1:0;
    const want=CFG.fx||'cinema';post.state.mode=(want==='cinema'&&autoQ<.7)?'leve':want;post.render(cam,SUN,G.t,dt);}   // camada de cinema
   trailT+=dt;if(trailT>.6&&G.phase!=='tunnel'){trailT=0;trail.push(toMM(G.pos));if(trail.length>600)trail.shift();}
-  acc+=dt;if(acc>.1){acc=0;explore();hud();if(CFG.hudMap)drawMinimap();if(!$('bigmap').hidden)drawBig();}drawArrow();}
+  acc+=dt;if(acc>.1){acc=0;explore();hud();if(CFG.hudMap)drawMinimap();if(!$('bigmap').hidden)drawBig();}drawArrow();ATLAS.update(dt);}
 frame();
 if(new URLSearchParams(location.search).has('pular')){G.rail=WORLD.tunnelLen-2;window.__G=G;window.__H=height;window.__W=world;}   // teste: pula o túnel (?pular)
 
@@ -696,5 +701,5 @@ $('setReset').onclick=()=>{Object.assign(CFG,CFG_DEF);saveCfg();syncCfg();};
 $('exitBtn').onclick=()=>{try{parent.postMessage({araras:'exit'},location.origin);}catch(e){}};if(window.parent===window)$('exitBtn').hidden=true;
 $('gear').onclick=()=>{$('values').hidden=true;$('settings').hidden=!$('settings').hidden;};
 $('valBtn').onclick=()=>{$('settings').hidden=true;$('values').hidden=!$('values').hidden;};
-$('minimap').onclick=()=>toggleMap();big.addEventListener('wheel',e=>{e.preventDefault();mapZoom=Math.min(4,Math.max(1,mapZoom*(1-e.deltaY*.0015)));drawBig();},{passive:false});$('mapZoomIn').onclick=e=>{e.stopPropagation();mapZoom=Math.min(4,mapZoom*1.5);drawBig();};$('mapZoomOut').onclick=e=>{e.stopPropagation();mapZoom=Math.max(1,mapZoom/1.5);drawBig();};$('bigmap').onclick=e=>{if(e.target.id==='bigmap')toggleMap();};
+$('minimap').onclick=()=>toggleMap();big.addEventListener('wheel',e=>{e.preventDefault();mapZoom=Math.min(4,Math.max(1,mapZoom*(1-e.deltaY*.0015)));drawBig();},{passive:false});$('mapZoomIn').onclick=e=>{e.stopPropagation();mapZoom=Math.min(4,mapZoom*1.5);drawBig();};$('mapZoomOut').onclick=e=>{e.stopPropagation();mapZoom=Math.max(1,mapZoom/1.5);drawBig();};$('bigmap').onclick=e=>{if(e.target.id==='bigmap')toggleMap();};big.addEventListener('click',e=>{ATLAS.pickBig(big,e,mapZoom,toMM(G.pos));drawBig();});$('mapClear').onclick=e=>{e.stopPropagation();ATLAS.setMark(null);drawBig();};
 syncCfg();applyCfg();initCourses();

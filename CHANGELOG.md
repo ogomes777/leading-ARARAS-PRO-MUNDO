@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.11-beta — 30/12/2026 (ARARAS WORLD™ · Atlas)
+- Oito lugares com nome no mapa: Araras, Vale das Parreiras, Cachoeira do Chapadão, Lagoa Dourada, Floresta dos Buritis, Lagoa das Garças, Picos da Serra Azul (o ponto mais alto) e Campo dos Ipês. Rios com nome: Rio das Araras e Córrego do Chapadão.
+- Lugares começam como "???" e se revelam ao chegar: aviso "Lugar descoberto" e pontos no modo jogo. Ao entrar num lugar já conhecido, o nome aparece na tela.
+- Destino marcado: toque num lugar ou em qualquer ponto do mapa grande. Aparece um feixe de luz no mundo, um losango com a distância (preso à borda da tela quando fora de vista), a linha no minimapa e no mapa; tocar de novo ou "Limpar destino" remove. Ao chegar, o destino se apaga sozinho. Fica guardado no aparelho.
+- Missão com dica de lugar: "Próxima lembrança perto da Lagoa Dourada".
+- Minimapa mostra os nomes dos lugares descobertos por perto.
+
 ## 0.9.10-beta — 30/12/2026 (ARARAS WORLD™ · Mundo aberto W1 + voo limpo)
 - Botão do olho (no alto, e tecla H) esconde toda a interface durante o voo; os controles de toque ficam discretos. A escolha fica guardada.
 - Picos com mata e morros mais baixos espalhados pelo mapa, longe do túnel, do bar e da cachoeira; rocha nas encostas e neve nos cumes.
