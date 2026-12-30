@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.14-beta — 30/12/2026 (ARARAS WORLD™ · dia que passa, tempestade, trilhas e cachoeira)
+- O jogo sempre começa no amanhecer e o dia passa sozinho (um dia inteiro em 10 minutos de voo): amanhecer, dia, pôr do sol, anoitecer e noite, com céu, luz, cores e neblina se misturando sem salto. Relógio minimalista embaixo do minimapa (arco com sol/lua e a hora). Em Configurações dá para travar uma hora fixa.
+- Chuva sozinha de vez em quando durante o dia. À noite vem uma tempestade: aviso "Tempestade se aproximando…", trovão ao longe, depois chuva forte, rajadas de vento que empurram a arara e raios no céu. Alguns raios avisam antes com um anel no chão: quem estiver embaixo perde velocidade e pontos. Passar a tempestade dá bônus (o dobro sem levar raio). Dá para desligar em Configurações.
+- Floresta dos Buritis bem mais cheia (buritizal fechado, coqueiros, vereda com paredes de buritis) e mata mais fechada no mapa todo.
+- Cinco trilhas abertas no meio da mata (Vereda dos Buritis e outras) com fileira de penas rente ao chão e portais de impulso: passar no meio do anel dá velocidade, pontos e som. As penas das trilhas voltam depois de um tempo.
+- Cachoeira refeita: a água sai da borda em arco, em três camadas de véu com fios que aceleram na queda, bordas irregulares, espuma em anéis no poço, borrifo subindo, névoa, pedras em volta do poço e no paredão, som de água que aumenta ao chegar perto e resposta à noite e aos relâmpagos.
+- Subida da cachoeira: uma escada de penas pela frente da queda, cada uma toca a próxima nota de uma escala; pegar todas dá o bônus "SUBIDA DA CACHOEIRA". Uma corrente de ar ajuda a subir.
+- Portais desenhados numa única chamada de GPU; penas das trilhas só aparecem perto da arara (celular mais leve).
+
 ## 0.9.13-beta — 30/12/2026 (ARARAS WORLD™ · flora real)
 - Mata do mapa todo com árvores reais do Poly Haven: folhas originais (textura e recorte alfa do modelo), tronco real, LOD com teto e impostor de três vistas. Ficam nas mesmas posições da mata aprovada. Ipês, coqueiros e buritis não mudaram.
 - Pinheiros (fir_tree_01) nas partes altas da serra, com a copa refeita a partir dos raminhos fotografados do próprio pinheiro.

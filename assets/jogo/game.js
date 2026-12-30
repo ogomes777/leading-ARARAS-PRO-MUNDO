@@ -4,10 +4,12 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0913';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0914';
 import * as LB from './leaderboard.js?v=0910';
 import {buildBar} from './bar.js?v=0910';
-import {createPost} from './post.js?v=3';
+import {createPost} from './post.js?v=0914';
+import {createClima} from './clima.js?v=0914';
 import {createPlay} from './play.js?v=6';
 import {createAtlas} from './atlas.js?v=3';
 
@@ -73,9 +75,9 @@ canvas.addEventListener('webglcontextrestored',()=>{birdScene.environment=new TH
 const birdKey=new THREE.DirectionalLight(0xffffff,1.6);birdKey.position.set(2,3,2);birdScene.add(birdKey);const birdBack=new THREE.DirectionalLight(0xffffff,.9);birdBack.position.set(-2,1.5,-3);birdScene.add(birdBack);
 const birdRim=new THREE.DirectionalLight(0xffc89a,0);birdScene.add(birdRim);   // contraluz do sol do tema (borda dourada nas penas)
 // C2 · a arara recebe a luz do céu do tema: chave tingida pelo sol, contraluz vindo do sol e ambiente mais fraco à noite
-function birdLight(name){const T=THEMES[name]||THEMES.amanhecer;const sc=new THREE.Color(T.sunL[0]);
-  birdKey.color.setRGB(1,1,1).lerp(sc,.45);birdKey.intensity=T.night?.9:1.6;birdBack.color.setRGB(...T.hemi?new THREE.Color(T.hemi[0]).toArray():[1,1,1]);birdBack.intensity=T.night?.55:.9;
-  birdRim.color.copy(sc);birdRim.intensity=T.night?.8:2.4;birdRim.position.copy(SUN).multiplyScalar(10);birdScene.environmentIntensity=T.night?.45:1;}
+function birdLight(name){const T=typeof name==='string'?(THEMES[name]||THEMES.amanhecer):name;const sc=new THREE.Color(T.sunL[0]),nt=T.night;
+  birdKey.color.setRGB(1,1,1).lerp(sc,.45);birdKey.intensity=1.6-.7*nt;birdBack.color.setRGB(...T.hemi?new THREE.Color(T.hemi[0]).toArray():[1,1,1]);birdBack.intensity=.9-.35*nt;
+  birdRim.color.copy(sc);birdRim.intensity=2.4-1.6*nt;birdRim.position.copy(SUN).multiplyScalar(10);birdScene.environmentIntensity=1-.55*nt;}
 // C2 · sombra da arara no chão e na água (silhueta suave, segue o relevo, some com a altura)
 const birdShadow=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');g.filter='blur(5px)';g.fillStyle='#000';
   g.beginPath();g.ellipse(64,66,9,30,0,0,6.283);g.fill();
@@ -88,7 +90,7 @@ function updateShadow(){const m=birdShadow;if(G.phase==='tunnel'||!window.GAME_R
   const g0=Math.max(height(G.pos.x,G.pos.z),WORLD.water);const alt=Math.max(0,G.pos.y-g0);
   const hx=-SUN.x,hz=-SUN.z,hl=Math.hypot(hx,hz)||1,off=Math.min(alt,60)*.3;const x=G.pos.x+hx/hl*off,z=G.pos.z+hz/hl*off;
   const th=height(x,z),wet=th<WORLD.water,gy=Math.max(th,WORLD.water);
-  const T=THEMES[CFG.theme]||THEMES.amanhecer;const base=T.night?.22:CFG.theme==='dia'?.62:.48;
+  const T=window.CLIMA?CLIMA.S.T:THEMES.amanhecer;const base=.5-.28*T.night;
   const a=base*(1-Math.min(1,Math.max(0,(alt-3)/75)))*(world.raining?.55:1)*(wet?.6:1);
   m.visible=a>.01;if(!m.visible)return;m.material.opacity=a;
   if(wet)_sn.set(0,1,0);else{const e=1.5;_sn.set(height(x-e,z)-height(x+e,z),2*e,height(x,z-e)-height(x,z+e)).normalize();}
@@ -116,13 +118,14 @@ const b64=t=>{const s=atob(t.trim()),u=new Uint8Array(s.length);for(let i=0;i<s.
  .catch(e=>{$('loading').textContent='Não consegui carregar a arara';console.error(e);});
 
 // ---------- configurações (salvas neste navegador) ----------
-const CFG_DEF={theme:'amanhecer',rainAuto:true,sfx:.8,friends:true,difficulty:'normal',music:'calma',volume:.6,camSens:1,camReturn:2.5,camTilt:1,btnScale:1,btnAlpha:.75,layout:{},sound:true,camDist:1,camHeight:.2,fov:58,sens:1,invert:false,hudMap:true,hudQuest:true,hudKeys:true,hudArrow:true,quality:1.5,fx:'cinema',autoFlap:false,joyFree:true,cv:2};
+const CFG_DEF={theme:'auto',rainAuto:true,sfx:.8,friends:true,difficulty:'normal',music:'calma',volume:.6,camSens:1,camReturn:2.5,camTilt:1,btnScale:1,btnAlpha:.75,layout:{},sound:true,camDist:1,camHeight:.2,fov:58,sens:1,invert:false,hudMap:true,hudQuest:true,hudKeys:true,hudArrow:true,quality:1.5,fx:'cinema',autoFlap:false,joyFree:true,cv:3};
 const MOBILE=matchMedia('(pointer: coarse)').matches;CFG_DEF.quality=Math.min(devicePixelRatio||1,2);if(MOBILE){CFG_DEF.fx='leve';CFG_DEF.quality=1;CFG_DEF.camDist=.36;CFG_DEF.camHeight=.08;CFG_DEF.fov=47;CFG_DEF.autoFlap=true;}
 const CFG=Object.assign({},CFG_DEF);try{Object.assign(CFG,JSON.parse(localStorage.getItem('araras-game3')||'{}'));}catch(e){}
 if((CFG.cv|0)<2){if(MOBILE){CFG.camDist=CFG_DEF.camDist;CFG.camHeight=CFG_DEF.camHeight;CFG.fov=CFG_DEF.fov;CFG.autoFlap=true;}CFG.joyFree=true;CFG.cv=2;}   // 0.9.7: câmera mais perto no celular
+if((CFG.cv|0)<3){CFG.theme='auto';CFG.rainAuto=true;CFG.cv=3;}   // 0.9.14: o dia passa sozinho, começando no amanhecer
 CFG.camDist=Math.min(1.8,Math.max(.3,+CFG.camDist||1));CFG.quality=Math.min(MOBILE?1.25:2,+CFG.quality||1);
 const saveCfg=()=>{try{localStorage.setItem('araras-game3',JSON.stringify(CFG));}catch(e){}applyCfg();};
-function applyCfg(){window.QUALITY=CFG.quality;if(typeof world!=='undefined'&&world.setTheme)world.setTheme(CFG.theme);if(typeof post!=='undefined'){post.setTheme(CFG.theme);birdLight(CFG.theme);post.state.mode=CFG.fx||'cinema';}applyLayout();setMusic&&setMusic(CFG.music);if(window.MUSICVOL)MUSICVOL.gain.value=CFG.volume*.5;document.body.classList.toggle('noMap',!CFG.hudMap);document.body.classList.toggle('noQuest',!CFG.hudQuest);document.body.classList.toggle('noKeys',!CFG.hudKeys);}
+function applyCfg(){window.QUALITY=CFG.quality;const fixedT=!!THEMES[CFG.theme];if(typeof world!=='undefined'&&world.setTheme&&fixedT)world.setTheme(CFG.theme);if(typeof post!=='undefined'){if(fixedT){post.setTheme(CFG.theme);birdLight(CFG.theme);}if(window.CLIMA){if(fixedT)CLIMA.fixed();else CLIMA.setU(CLIMA.S.u);}post.state.mode=CFG.fx||'cinema';}applyLayout();setMusic&&setMusic(CFG.music);if(window.MUSICVOL)MUSICVOL.gain.value=CFG.volume*.5;document.body.classList.toggle('noMap',!CFG.hudMap);document.body.classList.toggle('noQuest',!CFG.hudQuest);document.body.classList.toggle('noKeys',!CFG.hudKeys);}
 window.CFG=CFG;
 // ---------- estado ----------
 const G={phase:'tunnel',t:0,rail:0,railV:8,entryT:0,lat:new THREE.Vector2(),
@@ -201,6 +204,34 @@ for(let i=0;i<16;i++)addItem('pena',exit.clone().add(new THREE.Vector3(Math.sin(
 for(let i=0;i<22;i++){const a=i*.42;addItem('pena',new THREE.Vector3(Math.cos(a)*90+120,300+i*3,-1700+Math.sin(a)*90),4);}         // espiral sobre as nuvens
 for(const [z0,side] of [[-700,1],[200,-1],[1000,1]])for(let i=0;i<18;i++){const z=z0+i*32,x=WORLD.riverX(z)+side*(20+Math.sin(i*.5)*30);addItem('pena',new THREE.Vector3(x,gy(x,z,14+Math.sin(i*.7)*6),z),4);} // rasantes no rio
 for(let i=0;i<20;i++){const a=i/20*6.28;const x=-700+Math.cos(a)*120,z=300+Math.sin(a)*120;addItem('pena',new THREE.Vector3(x,gy(x,z,60),z),4);} // anel no morro
+// trilhas dentro da mata: penas no meio do corredor (abaixo das copas) e portais de impulso
+for(const C of WORLD.corridors)for(let z=C.z0+18;z<=C.z1-10;z+=20){const x=C.x(z)+Math.sin(z*.035)*4;addItem('pena',new THREE.Vector3(x,gy(x,z,8.5+Math.sin(z*.02)*2),z),4);const it=ITEMS[ITEMS.length-1];it.respawn=90;it.home=it.p.clone();}
+// todos os portais num único desenho (uma chamada de GPU): anel externo, anel interno tracejado que gira e seta
+const GATES=[];
+{const base=[new THREE.TorusGeometry(7,.35,8,48),new THREE.TorusGeometry(5.4,.14,6,64),(()=>{const sh=new THREE.Shape();sh.moveTo(-1.6,-1);sh.lineTo(0,.6);sh.lineTo(1.6,-1);sh.lineTo(1.6,-.3);sh.lineTo(0,1.3);sh.lineTo(-1.6,-.3);return new THREE.ShapeGeometry(sh);})()];
+ const parts=[],o=new THREE.Object3D();
+ for(const C of WORLD.corridors)for(let z=C.z0+110;z<C.z1-40;z+=165){const x=C.x(z),p=new THREE.Vector3(x,gy(x,z,9),z),dir=new THREE.Vector3((C.x(z+1)-C.x(z-1))/2,0,1).normalize();
+   o.position.copy(p);o.lookAt(p.clone().add(dir));o.updateMatrix();const gi=GATES.length;
+   base.forEach((g0,k)=>{const g=g0.clone().toNonIndexed();g.deleteAttribute('normal');const n=g.attributes.position.count;g.setAttribute('aK',new THREE.Float32BufferAttribute(new Float32Array(n*2).map((_,i)=>i%2?gi:k),2));g.applyMatrix4(o.matrix);parts.push(g);});
+   GATES.push({p,n:dir,prev:null,cd:0,hit:0});}
+ if(GATES.length){const geo=mergeGeometries(parts);
+  const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false,uniforms:{uTime:{value:0},uHit:{value:new Array(32).fill(0)}},
+    vertexShader:'attribute vec2 aK;uniform float uHit[32];varying vec2 vUv;varying float vK,vH;void main(){vUv=uv;vK=aK.x;vH=uHit[int(aK.y)];gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'uniform float uTime;varying vec2 vUv;varying float vK,vH;void main(){float a=.75;if(vK>.5&&vK<1.5)a=step(.45,fract(vUv.x*10.-uTime*.8))*.9;if(vK>1.5)a=.55+.35*sin(uTime*5.);gl_FragColor=vec4(mix(vec3(.5,.91,1.),vec3(1.,.95,.6),vH)*a*(1.+vH*1.5),1.);}'});
+  const m=new THREE.Mesh(geo,mat);m.frustumCulled=false;m.renderOrder=8;scene.add(m);GATES.mat=mat;}}
+let corrIn=null;
+function updateGates(dt){if(GATES.mat){GATES.mat.uniforms.uTime.value=G.t;GATES.forEach((Q,i)=>{Q.hit=Math.max(0,Q.hit-dt*1.6);if(i<32)GATES.mat.uniforms.uHit.value[i]=Q.hit;});}
+  for(const Q of GATES){Q.cd=Math.max(0,Q.cd-dt);const v=G.pos.clone().sub(Q.p),along=v.dot(Q.n),radial=v.addScaledVector(Q.n,-along).length();
+    if(Q.prev!==null&&Math.sign(Q.prev)!==Math.sign(along)&&Math.abs(Q.prev-along)<30&&radial<8.5&&Q.cd<=0){Q.cd=5;G.boostT=Math.max(G.boostT,1.1);G.speed=Math.max(G.speed,70);
+      const pts=Math.round(20*dif().score*(G.pow.x2>0?2:1));G.score+=pts;floatScore('IMPULSO! +'+pts,'#7fe8ff');chime([523,784,1046,1568],.4,.05,'triangle');pop('score');Q.hit=1;}
+    Q.prev=along;}
+  // entrou numa trilha (rente às copas): mostra o nome uma vez por entrada
+  const C=WORLD.corridors.find(C=>G.pos.z>C.z0&&G.pos.z<C.z1&&Math.abs(G.pos.x-C.x(G.pos.z))<14&&G.pos.y-Math.max(height(G.pos.x,G.pos.z),0)<30);
+  if(C&&C!==corrIn)toast(C.name+' · siga as penas');corrIn=C||null;}
+// subida da cachoeira: penas em escada pela queda, cada uma uma nota; corrente de ar ajuda a subir
+const NOTES=[523,587,659,784,880,1046,1175,1318,1568,1760,2093,2349,2637,3136];let climbN=0,climbBest=0;
+{const top=WORLD.fallTop,M=WORLD.mesa;let i=0;for(let y=12;y<=top+16;y+=10,i++){const it=(addItem('pena',new THREE.Vector3(WORLD.fallFront(y)-10-Math.sin(i*.9)*2,y,M.z+Math.sin(i*.55)*10),4),ITEMS[ITEMS.length-1]);it.note=i;it.climb=true;it.respawn=40;it.home=it.p.clone();}
+ WORLD.climbN=i;}
 // arcos de videira no céu, descendo pelas nuvens
 // provas: 5 anéis de videira (mesmo estilo do túnel), do maior ao menor, em percurso com curva
 const COURSES=[];const ringGroup=new THREE.Group();scene.add(ringGroup);
@@ -325,7 +356,7 @@ function unlockBanner(k){const [t,d,ic]=POWER_INFO[k]||['Novo poder','',''];cons
   b.classList.remove('on');void b.offsetWidth;b.classList.add('on');}
 function pop(id){const e=$(id);if(!e)return;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');}
 // ---------- HUD ----------
-let toastT=0,acc0=0,rainClock=120+Math.random()*90;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');toastT=3.2;}
+let toastT=0,acc0=0;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');toastT=3.2;}
 function hud(){$('mission').textContent=missionText();
   $('cPena').textContent=G.items.pena;$('cUva').textContent=G.items.uva;$('cVinil').textContent=G.items.vinil;$('cQueijo').textContent=G.items.canastra;
   $('pw').innerHTML=Object.entries(G.pow).filter(([k,v])=>v>0).map(([k,v])=>`<span class="pwr">${{magnet:'Ímã',x2:'×2',turbo:'Turbo'}[k]} <b>${Math.ceil(v)}</b></span>`).join('');$('lvl').textContent='Velocidade '+(G.lvl+1);$('lvlBar').style.width=(G.lvl>=5?100:(G.items.pena%8)/8*100)+'%';$('score').textContent=G.score.toLocaleString('pt-BR');if($('mems').childElementCount!==MEMS.length||$('mems').dataset.n!=G.mem){$('mems').dataset.n=G.mem;$('mems').innerHTML=MEMS.map((_,i)=>`<i class="${i<G.mem?'on':''}"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></i>`).join('');}$('memN').textContent=G.mem+'/'+MEMS.length;
@@ -420,7 +451,7 @@ function collect(it){const k=it.kind;const sc=dif().score;if(k==='esp'){const t=
   if(k==='arco'){G.rings++;toast(`Arco de videira ${G.rings}/5`);burst(it.p,0x9be05a);chime([440,554,659],.5,.05);return;}
   if(k==='memoria'){G.mem++;G.memT=7;caption(it.txt);burst(it.p,0xffe08a);burst(it.p,0xffffff);chime([392,494,587,784],1.6,.06,'triangle');makeFriend(G.mem-1);pop('memN');
     if(G.mem===MEMS.length)setTimeout(()=>toast('Todas as lembranças reunidas · agora, para casa'),3000);return;}
-  G.items[k]++;combo++;comboT=1.6;const base={pena:784,uva:659,vinil:523,canastra:392}[k];chime([base*Math.pow(1.06,Math.min(combo,12))],.35,.05);
+  G.items[k]++;combo++;comboT=1.6;const base={pena:784,uva:659,vinil:523,canastra:392}[k];if(it.note!=null){chime([NOTES[Math.min(it.note,NOTES.length-1)]],.7,.06,'triangle');climbN=it.note===0?1:climbN+1;if(climbN>=WORLD.climbN){climbN=0;const b=Math.round(300*dif().score*(G.pow.x2>0?2:1));G.score+=b;floatScore('SUBIDA DA CACHOEIRA +'+b,'#9fe8ff');chime([1046,1318,1568,2093],1,.05,'triangle');}}else chime([base*Math.pow(1.06,Math.min(combo,12))],.35,.05);
   burst(it.p,{pena:0xffd34d,uva:0xd04a8a,vinil:0xe8b323,canastra:0xfff1a8}[k]);pop({pena:'cPena',uva:'cUva',vinil:'cVinil',canastra:'cQueijo'}[k]);
 }
 // respingos e ondas quando a arara passa rente à água
@@ -473,7 +504,7 @@ function step(dt){
       G.yaw+=dy*dt*1.2*(1-Math.abs(I.turn));G.pitch=damp(G.pitch,wpi,1.5,dt);acc+=60;if(!G.windHint){G.windHint=1;toast('Corrente de vento · ela leva você para casa');chime([523,659,784,1046],.9,.05,'triangle');}}
     G.speed=Math.max(20,Math.min(G.inWind?165:(turbo?115:G.boostT>0?105:76)*lv,G.speed+acc*dt));
     if(G.rollSpin>0){G.rollSpin=Math.max(0,G.rollSpin-dt/.75);}
-    forward(G.yaw,G.pitch);G.pos.addScaledVector(fwd,G.speed*dt);
+    forward(G.yaw,G.pitch);G.pos.addScaledVector(fwd,G.speed*dt);if(window.CLIMA)G.pos.addScaledVector(CLIMA.S.push,dt);   // rajadas da tempestade
     // chão, teto e borda do mapa (curva sozinha de volta)
     {const th=height(G.pos.x,G.pos.z),overW=th<WORLD.water;const gh=overW?WORLD.water+3.4:th+6;
      if(G.pos.y<gh){G.pos.y=gh;G.pitch=Math.max(G.pitch,overW?.02:.15);}
@@ -484,8 +515,12 @@ function step(dt){
     comboT-=dt;if(comboT<=0)combo=0;
     for(const it of ITEMS){if(it.got)continue;const d=it.p.distanceTo(G.pos);
       if((G.powers.magnet||G.pow.magnet>0)&&d<dif().mag*(G.pow.magnet>0?2.4:1)&&(it.kind==='pena'||it.kind==='uva'||it.kind==='vinil'))it.p.lerp(G.pos,1-Math.exp(-6*dt));
-      if(d<it.r+4.6){it.got=true;it.o.visible=false;collect(it);}
+      if(d<it.r+4.6){it.got=true;it.gotT=G.t;it.o.visible=false;collect(it);}
       else if(G.mode==='game'&&d<48&&it.kind!=='arco'&&it.kind!=='memoria'){const v=it.p.clone().sub(G.pos).normalize();forward(G.yaw,G.pitch);if(v.dot(fwd)>.78)it.p.lerp(G.pos,1-Math.exp(-(G.pow.magnet>0?7:3.2)*dt));}}
+    for(const it of ITEMS)if(it.got&&it.respawn&&G.t-it.gotT>it.respawn&&it.home.distanceTo(G.pos)>60){it.got=false;it.p.copy(it.home);}   // trilhas e cachoeira voltam
+    updateGates(dt);
+    {const dx=G.pos.x-(WORLD.fallFront(G.pos.y)-10),dz=G.pos.z-WORLD.mesa.z;if(Math.hypot(dx,dz)<34&&G.pos.y<WORLD.fallTop+40){G.pos.y+=(I.climb>.2||I.flap?32:22)*dt;G.speed=Math.max(G.speed,34);   // corrente de ar subindo pela cachoeira
+      if(!G.fallHint){G.fallHint=1;toast('Corrente de ar da cachoeira · suba pelas penas');}}}
     if(G.mode==='game'){spawnT-=dt;const live=ITEMS.filter(i=>i.spawned&&!i.got).length;if(spawnT<=0&&live<45){spawnPattern();spawnT=3.5;}if(Math.random()<.02)cleanFar();}
     for(const u of UNLOCKS){if(!G.powers[u.k]&&u.when()){G.powers[u.k]=true;unlockBanner(u.k);chime([392,523,659,784],.8,.06,'triangle');if(u.k==='wind')windPts.visible=true;}}
     const nl=Math.min(5,Math.floor(G.items.pena/8));if(nl>G.lvl){G.lvl=nl;floatScore('VELOCIDADE '+(nl+1),'#e8b323');chime([523,784,1046],.6,.06,'triangle');pop('lvl');}
@@ -542,16 +577,21 @@ function step(dt){
   {const w=G.phase==='tunnel'?9:5.2;const ax=want.clone().sub(camPos).multiplyScalar(w*w).addScaledVector(camVel,-2*w);camVel.addScaledVector(ax,dt);camPos.addScaledVector(camVel,dt);} // mola criticamente amortecida
   if(G.phase!=='tunnel'){const gh=Math.max(height(camPos.x,camPos.z),WORLD.water)+2.5;if(camPos.y<gh){camPos.y=gh;camVel.y=Math.max(0,camVel.y);}}
   forward(G.yaw,0);const lookAt=G.phase==='landed'?doorWorld.clone().add(new THREE.Vector3(0,3,0)):G.pos.clone().addScaledVector(fwd,10).add(new THREE.Vector3(0,2.2,0));
-  camLook.lerp(lookAt,1-Math.exp(-8*dt));cam.position.copy(camPos);cam.up.set(0,1,0);cam.lookAt(camLook);cam.rotateZ(G.roll*.18*CFG.camTilt);
+  camLook.lerp(lookAt,1-Math.exp(-8*dt));cam.position.copy(camPos);cam.up.set(0,1,0);cam.lookAt(camLook);cam.rotateZ(G.roll*.18*CFG.camTilt);if(window.CLIMA&&window.CLIMA.S.shake>0){const k=window.CLIMA.S.shake;cam.rotateZ((Math.random()-.5)*.06*k);cam.rotateX((Math.random()-.5)*.04*k);}
   cam.fov=damp(cam.fov,CFG.fov+Math.min(MOBILE?14:26,Math.max(0,G.speed-25)*(MOBILE?.16:.25)),3,dt);cam.updateProjectionMatrix();
   // dentro da nuvem: véu
   const cd=world.cloudDensityAt(cam.position);$('veil').style.opacity=Math.min(.85,cd*1.4);
   // itens giram
-  for(const it of ITEMS)if(!it.got){it.o.rotation.y+=dt*1.6;}
+  const farI=(MOBILE?230:340)**2;
+  for(const it of ITEMS){if(it.respawn)it.o.visible=!it.got&&it.p.distanceToSquared(G.pos)<farI;if(!it.got){it.o.rotation.y+=dt*1.6;}}   // trilhas e cachoeira: só desenha perto
   updateFriends(dt);updateBursts(dt);PLAY.update(dt);updateWind(G.t);waterFx(dt);if(G.phase==='free'){updateCourses(dt);if(G.mode==='game'){courseT-=dt;if(courseT<=0){spawnCourse();courseT=45;}}}
-  rainClock-=dt;if(rainClock<=0){if(world.raining){world.setRain(false);rainClock=150+Math.random()*120;}else if(CFG.rainAuto&&G.phase!=='tunnel'){world.setRain(true);rainClock=40;toast('Começou a chover');}else rainClock=60;}
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').classList.remove('on');}
 }
+// som da cachoeira: ruído grave em laço, mais alto quanto mais perto da queda
+let fallSnd=null;function fallAudio(){if(!AC)return;if(!fallSnd){const sr=AC.sampleRate,b=AC.createBuffer(1,sr*2,sr),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.08*w)/1.08;d[i]=l*2.4+w*.12;}
+    const src=AC.createBufferSource();src.buffer=b;src.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=1300;const g=AC.createGain();g.gain.value=0;src.connect(f).connect(g).connect(AC.destination);src.start();fallSnd={g};}
+  const d=Math.hypot(G.pos.x-(WORLD.fallX-12),G.pos.y-70,G.pos.z-WORLD.mesa.z),on=CFG.sound!==false&&!window.PAUSED&&G.phase!=='tunnel';
+  fallSnd.g.gain.setTargetAtTime(on?Math.pow(Math.max(0,1-d/480),2)*.4*(CFG.sfx??.8):0,AC.currentTime,.3);}
 // celulares mais simples começam um degrau abaixo e sobem se aguentarem
 const LOWEND=MOBILE&&((navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4);
 let acc=0,fpsAcc=0,fpsN=0,autoQ=LOWEND?.75:1,pausedDraw=0;function frame(){requestAnimationFrame(frame);
@@ -563,6 +603,8 @@ let acc=0,fpsAcc=0,fpsN=0,autoQ=LOWEND?.75:1,pausedDraw=0;function frame(){reque
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,window.QUALITY||1.5)*autoQ;
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
   if(window.GAME_READY&&!window.PAUSED)step(dt);
+  if(window.CLIMA)window.CLIMA.update(window.GAME_READY?dt:0);
+  fallAudio();
   world.update(G.t,cam,dt);
   updateShadow();SPLASH.update(dt);
   {const want=CFG.fx||'cinema',near=cam.position.y-WORLD.water<900;if(window.GAME_READY&&want==='cinema'&&autoQ>.7&&near)REFL.render(cam,MOBILE?.33:.5);else REFL.off();}
@@ -575,7 +617,7 @@ let acc=0,fpsAcc=0,fpsN=0,autoQ=LOWEND?.75:1,pausedDraw=0;function frame(){reque
   trailT+=dt;if(trailT>.6&&G.phase!=='tunnel'){trailT=0;trail.push(toMM(G.pos));if(trail.length>600)trail.shift();}
   acc+=dt;if(acc>.1){acc=0;explore();hud();if(CFG.hudMap)drawMinimap();if(!$('bigmap').hidden)drawBig();}drawArrow();ATLAS.update(dt);}
 frame();
-if(new URLSearchParams(location.search).has('pular')){G.rail=WORLD.tunnelLen-2;window.__G=G;window.__R=R;window.__H=height;window.__W=world;}   // teste: pula o túnel (?pular)
+if(new URLSearchParams(location.search).has('pular')){G.rail=WORLD.tunnelLen-2;window.__G=G;window.__R=R;window.__H=height;window.__W=world;window.__WORLD=WORLD;window.__ITEMS=ITEMS;window.__GATES=GATES;}   // teste: pula o túnel (?pular)
 
 // ---------- tela de carregamento oficial (após o túnel) ----------
 let loadingStarted=false;
@@ -606,7 +648,7 @@ $('nickGo').onclick=async()=>{const n=$('nickIn').value;$('nickMsg').textContent
   catch(e){$('nickMsg').textContent=e.code==='nickname_taken'?'Esse apelido já existe. Escolha outro.':e.code==='invalid_nickname'?e.message:'Sem conexão com o servidor. Seu perfil fica neste aparelho e sincroniza depois.';
     if(e.code!=='nickname_taken'&&e.code!=='invalid_nickname'){try{localStorage.setItem('aw-profile',JSON.stringify({nickname:n.trim(),secret:[...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,'0')).join(''),id:null,created:Date.now()}));}catch(_){}setTimeout(()=>{panel(null);startRun();},1400);}}};
 $('nickSkip').onclick=()=>{panel(null);startRun(true);};
-function startRun(guest){$('menu').hidden=true;G.guest=!!guest;G.runStart=G.t;G.score=0;$('cPlay').onclick();}
+function startRun(guest){$('menu').hidden=true;CLIMA.reset();G.guest=!!guest;G.runStart=G.t;G.score=0;$('cPlay').onclick();}
 // ---------- ranking ----------
 let rankOff=0;
 async function loadRank(off){rankOff=off;const L=$('rankList'),S=$('rankState'),me=$('rankMe');if(!off)L.innerHTML='';S.textContent='Carregando ranking...';me.textContent='';$('rankMore').hidden=true;
@@ -686,7 +728,7 @@ const T=(k,l)=>`<label class="tg"><input type="checkbox" data-t="${k}">${l}</lab
 const SEG=(title,attr,opts)=>`<div class="seg"><span>${title}</span>${opts.map(([k,l])=>`<button data-${attr}="${k}">${l}</button>`).join('')}</div>`;
 $('setBody').innerHTML=`<div class="tabs">${[['jogo','Jogo'],['visual','Visual'],['hud','HUD'],['som','Som']].map(([k,l],i)=>`<button data-tab="${k}" class="${i?'':'on'}">${l}</button>`).join('')}</div>
 <div class="pane on" data-pane="jogo"><button id="endRunBtn">Encerrar partida e salvar recorde (P)</button>${SEG('Dificuldade','diff',[['facil','Fácil'],['normal','Normal'],['dificil','Difícil']])}${F('sens','Sensibilidade da curva',.4,1.8,.05)}${T('autoFlap','Asas automáticas (você só direciona)')}${T('joyFree','Joystick onde o dedo encostar (toque)')}${T('invert','Inverter subir/descer')}${T('friends','Araras companheiras (lembranças)')}<button id="restartGame" class="glass">Recomeçar o voo</button><button id="setReset" class="glass">Restaurar padrão</button></div>
-<div class="pane" data-pane="visual">${SEG('Tema do céu','theme',[['amanhecer','Amanhecer'],['dia','Dia'],['por','Pôr do sol'],['noite','Noite']])}${T('rainAuto','Chuva de vez em quando')}${F('camDist','Distância da câmera',.3,1.8,.01)}${F('camHeight','Altura da câmera',-.2,.9,.01)}${F('camSens','Velocidade de girar a câmera',.4,2,.05)}${F('camReturn','Câmera volta para trás após (s)',1,8,.5)}${F('camTilt','Inclinação da câmera nas curvas',0,1.5,.05)}${F('fov','Lente (FOV)',40,80,1)}${F('quality','Qualidade (resolução)',.6,2,.1)}${SEG('Efeitos de cinema','fx',[['cinema','Cinema'],['leve','Leve'],['off','Desligado']])}</div>
+<div class="pane" data-pane="visual">${SEG('Hora do dia','theme',[['auto','Passa sozinho'],['amanhecer','Amanhecer'],['dia','Dia'],['por','Pôr do sol'],['noite','Noite']])}${T('rainAuto','Chuva e tempestade de vez em quando')}${F('camDist','Distância da câmera',.3,1.8,.01)}${F('camHeight','Altura da câmera',-.2,.9,.01)}${F('camSens','Velocidade de girar a câmera',.4,2,.05)}${F('camReturn','Câmera volta para trás após (s)',1,8,.5)}${F('camTilt','Inclinação da câmera nas curvas',0,1.5,.05)}${F('fov','Lente (FOV)',40,80,1)}${F('quality','Qualidade (resolução)',.6,2,.1)}${SEG('Efeitos de cinema','fx',[['cinema','Cinema'],['leve','Leve'],['off','Desligado']])}</div>
 <div class="pane" data-pane="hud">${T('hudMap','Minimapa')}${T('hudQuest','Missão e itens')}${T('hudArrow','Seta de direção')}${F('btnScale','Tamanho dos botões (toque)',.7,1.5,.05)}${F('btnAlpha','Transparência dos botões',.3,1,.05)}<button id="editLayout" class="glass">Editar posição dos botões (toque)</button></div>
 <div class="pane" data-pane="som">${SEG('Música','music',[['calma','Calma'],['aventura','Aventura'],['playlist','Minha playlist'],['off','Sem música']])}<label class="file">Escolher músicas do aparelho<input type="file" id="musicFiles" accept="audio/*" multiple></label>${F('volume','Volume da música',0,1,.05)}${T('sound','Efeitos sonoros')}${F('sfx','Volume dos efeitos',0,1,.05)}</div>`;
 function syncCfg(){document.querySelectorAll('[data-theme]').forEach(b=>b.ariaPressed=String(b.dataset.theme===CFG.theme));document.querySelectorAll('[data-diff]').forEach(b=>b.ariaPressed=String(b.dataset.diff===CFG.difficulty));document.querySelectorAll('[data-music]').forEach(b=>b.ariaPressed=String(b.dataset.music===CFG.music));document.querySelectorAll('[data-fx]').forEach(b=>b.ariaPressed=String(b.dataset.fx===(CFG.fx||'cinema')));document.querySelectorAll('#setBody [data-k]').forEach(i=>{i.value=CFG[i.dataset.k];document.querySelector(`[data-o="${i.dataset.k}"]`).textContent=(+CFG[i.dataset.k]).toFixed(i.step<1?2:0);});document.querySelectorAll('#setBody [data-t]').forEach(i=>i.checked=!!CFG[i.dataset.t]);}
@@ -703,4 +745,10 @@ $('exitBtn').onclick=()=>{try{parent.postMessage({araras:'exit'},location.origin
 $('gear').onclick=()=>{$('values').hidden=true;$('settings').hidden=!$('settings').hidden;};
 $('valBtn').onclick=()=>{$('settings').hidden=true;$('values').hidden=!$('values').hidden;};
 $('minimap').onclick=()=>toggleMap();big.addEventListener('wheel',e=>{e.preventDefault();mapZoom=Math.min(4,Math.max(1,mapZoom*(1-e.deltaY*.0015)));drawBig();},{passive:false});$('mapZoomIn').onclick=e=>{e.stopPropagation();mapZoom=Math.min(4,mapZoom*1.5);drawBig();};$('mapZoomOut').onclick=e=>{e.stopPropagation();mapZoom=Math.max(1,mapZoom/1.5);drawBig();};$('bigmap').onclick=e=>{if(e.target.id==='bigmap')toggleMap();};big.addEventListener('click',e=>{ATLAS.pickBig(big,e,mapZoom,toMM(G.pos));drawBig();});$('mapClear').onclick=e=>{e.stopPropagation();ATLAS.setMark(null);drawBig();};
+// tempo e clima: o dia passa sozinho e o clima acompanha (chuva, tempestade com raios e rajadas à noite)
+const CLIMA=createClima({world,post,birdLight,scene,cam,G,CFG,toast,chime,audio,$,height,
+  onHit(){combo=0;if(G.mode==='game'){G.score=Math.max(0,G.score-25);floatScore('RAIO! −25','#bfe0ff');}toast('Raio perto! Segura firme');},
+  onStorm(k,hits){if(k!=='end')return;if(G.mode==='game'){const b=Math.round(150*dif().score*(hits?1:2));G.score+=b;floatScore((hits?'TEMPESTADE VENCIDA +':'SEM NENHUM RAIO +')+b,'#bfe0ff');pop('score');}
+    chime([392,494,587,784],.9,.05,'triangle');toast('A tempestade passou');}});
+window.CLIMA=CLIMA;
 syncCfg();applyCfg();initCourses();

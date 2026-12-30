@@ -118,3 +118,15 @@ O heap JS sobe 15–33 MB no desktop (geometria convertida para float e texturas
 - Serra: −9% de FPS em SwiftShader pela textura de rocha (uma leitura extra por pixel inclinado).
 - Pedras ainda sem recorte por região (InstancedMesh global com LOD); árvores só na região piloto.
 - Próximos passos sugeridos: `boulder_01` nos cumes, `river_small_rocks` nas margens, `island_tree_02`/`tree_small_02` como variações, jacarandá com decimação offline antes de entrar.
+
+## 0.9.14 — mata mais fechada, trilhas e cachoeira (medição)
+Mesma máquina e método da tabela acima (SwiftShader, sem GPU; só para comparar). Tempo fixado em dia limpo durante a medição.
+
+| Vista | 0.9.13 desktop | 0.9.14 desktop | 0.9.13 celular | 0.9.14 celular |
+|---|---|---|---|---|
+| Saída do túnel | 7,2 fps · 147 draws | 7,3 fps · 154 draws | 78 fps · 55 draws | 63 fps · 64 draws |
+| Rio | 5,6 fps · 311 draws | 5,9 fps · 324 draws | 32 fps · 85 draws | 26 fps · 91 draws |
+| Serra | 8,0 fps · 132 draws | 8,0 fps · 133 draws | 51 fps · 43 draws | 49 fps · 48 draws |
+
+- O celular ficou um pouco mais pesado no rio (mais buritis, coqueiros e árvores de companhia). Continua acima da 0.9.12 na saída e na serra. Não foi medido em aparelho real.
+- Pedras novas (boulder_01) em volta do poço da cachoeira, no riacho e encaixadas no paredão da mesa; árvores-da-ilha formando paredes nas trilhas.
