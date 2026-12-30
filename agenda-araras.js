@@ -7,7 +7,7 @@ export const agendaAraras = [
   {
     id: 'ninho', title: 'Ninho', dateLabel: 'Data em definição', categories: ['business', 'tasting'],
     image: 'assets/galeria-inicio/foto-08-detalhe.avif',
-    description: 'Encontro de vendedores em Aracaju para trocar experiências, fazer conexões e provar a cozinha do Araras.'
+    description: 'Encontro de vendedores em Araxá para trocar experiências, fazer conexões e provar a cozinha do Araras.'
   },
   {
     id: 'carnaval-2027', title: 'Carnaval Araras', at: '2027-02-06T18:00:00-03:00',

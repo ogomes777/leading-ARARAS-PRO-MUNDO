@@ -513,7 +513,7 @@ Datas especiais|Special dates|Fechas especiales
 Nenhum evento previsto para este mês.|No events scheduled this month.|No hay eventos previstos este mes.
 Data em definição|Date to be confirmed|Fecha por confirmar
 Conhecer o Ninho|Discover Ninho|Conoce Ninho
-Encontro de vendedores em Aracaju para trocar experiências, fazer conexões e provar a cozinha do Araras.|A gathering for sales professionals in Aracaju to share experiences, network and taste the food at Araras.|Encuentro de vendedores en Aracaju para compartir experiencias, hacer contactos y probar la cocina de Araras.
+Encontro de vendedores em Araxá para trocar experiências, fazer conexões e provar a cozinha do Araras.|A gathering for sales professionals in Araxá to share experiences, network and taste the food at Araras.|Encuentro de vendedores en Araxá para compartir experiencias, hacer contactos y probar la cocina de Araras.
 Vamos apresentar o projeto do Araras a marcas interessadas em patrocinar a casa. Sua marca pode aparecer nas TVs do bar, no site e na experiência web, nos cardápios e nas capas de cerveja.|We’ll present the Araras project to potential sponsors. Your brand can appear on our bar screens, website, online experience, menus and beer sleeves.|Presentaremos el proyecto Araras a posibles patrocinadores. Tu marca puede aparecer en las pantallas del bar, en la web, en la experiencia en línea, en las cartas y en las fundas de cerveza.
 Carnaval Araras|Araras Carnival|Carnaval Araras
 6 a 9 de fevereiro|February 6–9|Del 6 al 9 de febrero
