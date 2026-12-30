@@ -186,20 +186,16 @@
   background:var(--delivery-bg);border-bottom:1px solid var(--delivery-rule);
 }
 .delivery-nav,.delivery-menu-top {
-  display:grid;align-items:center;grid-template-columns:1fr auto 1fr;
+  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
   width:min(92%,1440px);min-height:var(--delivery-nav-height);margin:auto;
 }
 .delivery-preferences,.delivery-actions,.delivery-themes,.delivery-brand {
   display:flex;align-items:center;gap:clamp(12px,2vw,28px);
 }
 .delivery-actions {justify-content:flex-end}
-.delivery-brand {gap:clamp(8px,1vw,14px);text-decoration:none;color:inherit}
+.delivery-brand {justify-self:center;text-decoration:none;color:inherit}
 .delivery-brand b {font:400 clamp(1.2rem,3vw,2rem) Georgia,serif;overflow-wrap:anywhere}
-.delivery-lettering {width:clamp(118px,11vw,160px);height:auto}
-.delivery-mark {width:clamp(29px,2.6vw,38px);height:auto;filter:drop-shadow(0 0 1px #fff9)}
-.delivery-page:not(.yellow-theme) .delivery-lettering {
-  filter:brightness(0) invert(93%) sepia(12%) saturate(550%) hue-rotate(340deg);
-}
+.delivery-mark {width:auto;height:clamp(50px,4.6vw,62px);filter:drop-shadow(0 0 1px #fff9)}
 .delivery-header button,#delivery-menu button {
   padding:0;border:0;border-radius:0;color:inherit;background:none;
 }
@@ -231,7 +227,7 @@
 #delivery-menu::backdrop {background:#09233f99}
 .delivery-page:has(dialog[open]) {overflow:hidden}
 .delivery-menu-top {width:100%;margin:0}
-.delivery-menu-top .delivery-lettering {grid-column:2}
+.delivery-menu-top .delivery-mark {grid-column:2;justify-self:center}
 #delivery-close {font:300 2rem system-ui;width:44px;grid-column:3;justify-self:end}
 #delivery-menu[open] {
   display:flex;flex-direction:column;animation:arMenuCover .4s ease;
@@ -315,9 +311,7 @@
   .delivery-themes {gap:0}
   .delivery-themes button {width:26px}
   .delivery-themes button::before {width:12px;height:12px}
-  .delivery-lettering {width:clamp(88px,26vw,118px)}
-  .delivery-mark {width:clamp(22px,6vw,30px)}
-  .delivery-brand {gap:6px}
+  .delivery-mark {height:48px}
   #abrir-sacola {gap:4px}
   .delivery-page .ar-pedido-banner-track img {height:clamp(280px,79vw,360px)}
   .ar-pedido-intro {bottom:58px}
@@ -342,11 +336,9 @@
   #pedido-categorias {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
   .delivery-page .ar-pedido-toolbar button {justify-self:center;padding-inline:2px}
   .delivery-menu-top .ar-pedido-idiomas {gap:9px}
-  .delivery-menu-top .delivery-lettering {width:clamp(80px,23vw,104px)}
 }
 @media(max-width:360px){
   .delivery-nav {width:calc(100% - 14px)}
-  .delivery-lettering {width:78px}
   .delivery-actions {gap:0}
   #abrir-sacola {font-size:.8rem}
   .delivery-page .ar-pedido-toolbar button {font-size:.79rem}
@@ -423,7 +415,7 @@
   background:var(--delivery-bg);color:var(--delivery-ink);min-height:64px;
   position:sticky;top:0;z-index:2;
 }
-.ar-pedido-bar .delivery-lettering {width:102px;height:auto}
+.ar-pedido-bar .delivery-mark {height:44px}
 .ar-pedido-bar #fechar-sacola {min-width:44px;color:inherit;font:300 1.75rem/1 system-ui;padding:0;margin-right:-10px}
 .ar-pedido-signature {font:400 1.45rem Georgia,serif}
 #ar-sacola-title {
@@ -507,7 +499,7 @@
     padding-bottom:env(safe-area-inset-bottom);
   }
   .ar-pedido-bar {min-height:54px}
-  .ar-pedido-bar .delivery-lettering {width:90px}
+  .ar-pedido-bar .delivery-mark {height:38px}
   .ar-pedido-row {display:grid;grid-template-columns:auto 1fr;gap:.45rem .8rem}
   .ar-pedido-row>div:last-child {grid-column:2;justify-content:start}
   .ar-pedido-row>div:last-child button {min-width:44px;min-height:44px}
@@ -626,10 +618,6 @@
 }
 @media(max-width:410px){
   .delivery-nav .delivery-actions button {min-width:32px}
-  .delivery-brand .delivery-lettering {width:clamp(70px,22vw,90px)}
-  .delivery-brand .delivery-mark {width:20px}
-
-
 }
 @media(prefers-reduced-motion:no-preference){
   .oferta-criativo {animation:oferta-entrada .4s ease both}
