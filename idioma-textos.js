@@ -786,6 +786,7 @@ Abrir Araras Bar no Google Maps ↗|Open Araras Bar in Google Maps ↗|Abrir Ara
 Explorar a casa|Explore the venue|Explora el local
 Sair da conta|Sign out|Cerrar sesión
 Novidades do Araras|News from Araras|Novedades de Araras
+E-mail válido. Este cadastro é uma prévia.|Valid email. This sign-up is a preview.|Correo válido. Este registro es una vista previa.
 Quero receber|Sign me up|Quiero recibirlas
 Prévia do cadastro. Nenhum e-mail é enviado.|Signup preview. No emails are sent.|Vista previa del registro. No se envían correos.
 O voo|The flight|El vuelo

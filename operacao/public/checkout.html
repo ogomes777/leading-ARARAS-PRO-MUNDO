@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#124c85">
-<title>Delivery Araras</title><link rel="stylesheet" href="/araras-operacao.css"><link rel="stylesheet" href="/menu.css?v=central"><link rel="stylesheet" href="/conta.css?v=amarelo"><link rel="stylesheet" href="/araras-pedido.css?v=marcas"></head>
+<title>Delivery Araras</title><link rel="stylesheet" href="/araras-operacao.css"><link rel="stylesheet" href="/menu.css?v=central"><link rel="stylesheet" href="/conta.css?v=amarelo"><link rel="stylesheet" href="/araras-pedido.css?v=rodape"><link rel="stylesheet" href="/footer.css?v=rodape"></head>
 <body class="delivery-page">
 <header class="delivery-header">
   <div class="delivery-nav">
@@ -138,11 +138,44 @@
   </form>
 </dialog>
 </main>
-<footer class="shell">
-  <a href="/">← Voltar ao site</a>
-  <div class="delivery-credits">
-    <div><img src="/assets/set77-print.png" width="34" height="40" alt="777"><div><strong>77 Labs</strong><small>Desenvolvimento do delivery</small></div></div>
-    <div><img src="/fenix.png" width="40" height="40" alt=""><div><strong>Fênix</strong><small>Gestão que se adapta a cada negócio.<br>O Araras usa o Fênix.</small></div></div>
+<footer class="araras-footer" id="rodape">
+  <div class="footer-grid">
+    <div class="footer-news">
+      <h2 data-tr="footerNews">Novidades do Araras</h2>
+      <form id="footer-newsletter">
+        <label for="footer-email" data-tr="footerEmail">Seu e-mail</label>
+        <div class="footer-form-row">
+          <input id="footer-email" name="email" type="email" placeholder="voce@exemplo.com" required>
+          <button type="submit" data-tr="footerSubmit">Quero receber</button>
+        </div>
+        <p id="footer-news-status" aria-live="polite" data-tr="footerDemo">Prévia do cadastro. Nenhum e-mail é enviado.</p>
+      </form>
+    </div>
+    <nav class="footer-links" aria-labelledby="footer-explore">
+      <h3 id="footer-explore" data-tr="footerExplore">Explore</h3>
+      <a href="/#voo" data-tr="navFlight">O voo</a>
+      <a href="/#sabores" data-tr="navFlavors">Experiência gastronômica</a>
+    </nav>
+    <nav class="footer-links" aria-labelledby="footer-visit">
+      <h3 id="footer-visit" data-tr="footerVisit">Visite</h3>
+      <a href="/#localizacao" data-tr="navLocation">Como chegar</a>
+      <a href="/#avaliar">Avaliar o Araras</a>
+      <a href="/#reserva">Reservar mesa</a>
+      <button type="button" class="footer-account" data-house-account>Minha conta</button>
+    </nav>
+  </div>
+  <img class="footer-watermark" src="/assets/logo-contorno.svg" alt="Araras">
+  <div class="footer-signoff">
+    <small>© 2026 Araras Bar<br>Araxá, Minas Gerais</small>
+    <div class="footer-credit">
+      <button type="button" id="footer-spin" aria-label="Pausar rotação do símbolo SET77" aria-pressed="false"><img src="/assets/jogo/set77.png" alt=""></button>
+      <div><strong>SET77 LABS</strong><small data-tr="footerCredit">ESTRATÉGIA DE MARCA · DIREÇÃO CRIATIVA<br>DESIGN DE EXPERIÊNCIA · ENGENHARIA DE DESIGN</small></div>
+      <div class="footer-fenix">
+        <img src="/fenix.png" alt="" width="48" height="48" loading="lazy">
+        <div><strong>Fênix</strong><small>Gestão que se adapta a cada negócio.<br>O Araras usa o Fênix.</small></div>
+      </div>
+    </div>
+    <a href="/" class="footer-up">← Voltar ao site</a>
   </div>
 </footer>
-<script src="/menu.js?v=central"></script><script type="module" src="/idioma.js"></script><script type="module" src="/araras-pedido.js?v=porcoes-2"></script><script type="module" src="/conta.js?v=amarelo"></script></body></html>
+<script src="/footer.js?v=rodape"></script><script src="/menu.js?v=central"></script><script type="module" src="/idioma.js"></script><script type="module" src="/araras-pedido.js?v=porcoes-2"></script><script type="module" src="/conta.js?v=amarelo"></script></body></html>

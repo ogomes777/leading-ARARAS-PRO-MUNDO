@@ -57,12 +57,13 @@ const files = {
   '/garcom.webmanifest':'garcom.webmanifest','/garcom-192.png':'garcom-192.png','/garcom-512.png':'garcom-512.png',
   '/conta.js':'../../conta.js','/conta.css':'../../conta.css',
   '/combos.js':'../../combos.js',
+  '/footer.js':'../../footer.js','/footer.css':'../../footer.css',
   '/menu.js':'../../menu.js','/menu.css':'../../menu.css',
   '/idioma.js':'../../idioma.js','/idioma-textos.js':'../../idioma-textos.js','/galerias.js':'../../galerias.js'
 };
 const siteRoot=!cashierPreview&&process.env.ARARAS_LOCAL_SITE==='1'?realpathSync(join(root,'..')):null;
 const deliveryImages=new Set([...stockCatalog.values()].flatMap(item=>[item.image,item.detailImage,item.alternateImage]).filter(Boolean));
-if(!cashierPreview)for(const image of ['assets/portal-ambient-poster.jpg','assets/arara-360/arara.png','assets/logo.svg','assets/brandmark.webp','assets/BebasNeue.ttf','assets/archivo.woff2'])deliveryImages.add(image);
+if(!cashierPreview)for(const image of ['assets/jogo/set77.png','assets/logo-contorno.svg','assets/portal-ambient-poster.jpg','assets/arara-360/arara.png','assets/logo.svg','assets/brandmark.webp','assets/BebasNeue.ttf','assets/archivo.woff2'])deliveryImages.add(image);
 for(const image of Object.values(config.photos))deliveryImages.add(image);
 for(const name of ['picanha','linguica','panceta'])deliveryImages.add('assets/gastronomy/foto-'+name+'-1120.avif');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.gif':'image/gif','.mp4':'video/mp4','.webm':'video/webm','.mp3':'audio/mpeg','.ogg':'audio/ogg','.woff2':'font/woff2','.ttf':'font/ttf','.glb':'model/gltf-binary','.json':'application/json','.wasm':'application/wasm'};

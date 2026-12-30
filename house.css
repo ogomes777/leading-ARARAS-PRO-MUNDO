@@ -39,7 +39,6 @@
  #experience>header #audioToggle{width:32px}
  #experience>header .logo{width:63px}
 }
-.footer-account {font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;min-height:27px}
 
 .gastro-menu-section:is(.drink-chapter,.beverage-chapter) {padding-block:clamp(34px,5vw,78px)}
 .drink-chapter .menu-beverages,.beverage-chapter .menu-beverages {width:min(100%,1210px);margin:0 auto}
