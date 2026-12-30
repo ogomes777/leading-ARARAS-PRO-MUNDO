@@ -1152,12 +1152,24 @@ renderBeverageLibrary(document.getElementById('carta-bebidas'),'Carta de bebidas
  ['Cervejas',['Cervejas 600 ml','Long Necks','Cervejas artesanais']],
  ...['Sucos naturais','Refrigerantes','Águas','Energéticos','Sucos em lata','Doses'].map(name=>[name,[name]])
 ].map(([label,names])=>[label,names.filter(name=>menu[name]?.length)]).filter(([,names])=>names.length));
+const sponsors=[
+ {name:'777',logo:'/assets/set77-print.png'},
+ {name:'Fênix',logo:'/fenix.png'}
+];
 document.querySelectorAll('.sponsor-strip').forEach((rail,row)=>{
  const slots=Array.from({length:5},(_,index)=>{
   const card=document.createElement('div');
   card.className='sponsor-polaroid';
   card.setAttribute('role','img');
-  card.setAttribute('aria-label','Espaço '+(row*5+index+1)+' aguardando patrocinador');
+  const sponsor=index===0?sponsors[row]:null;
+  if(sponsor){
+   const logo=document.createElement('img');
+   logo.src=sponsor.logo;
+   logo.alt='';
+   logo.draggable=false;
+   card.append(logo);
+   card.setAttribute('aria-label',sponsor.name);
+  }else card.setAttribute('aria-label','Espaço '+(row*5+index+1)+' aguardando patrocinador');
   return card;
  });
  makeMovingAlbum(rail,{speed:row===0?.028:-.028}).load(slots);

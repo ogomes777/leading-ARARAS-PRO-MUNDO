@@ -16,12 +16,13 @@ writeFileSync(join(output,'index.html'),closed(landing.replaceAll('href="/delive
 const checkout=readFileSync(join(root,'operacao/public/checkout.html'),'utf8');
 writeFileSync(join(output,'delivery.html'),closed(checkout));
 copyFileSync(join(root,'operacao/public/style.css'),join(output,'araras-operacao.css'));
+copyFileSync(join(root,'operacao/public/fenix.png'),join(output,'fenix.png'));
 cpSync(join(root,'assets'),join(output,'assets'),{recursive:true});
 
 if(preview){
   const folder=join(root,'operacao','public');
   for(const filename of readdirSync(folder)){
-    if(filename!=="style.css"&&/\.(js|css|webmanifest|png)$/.test(filename))copyFileSync(join(folder,filename),join(output,filename));
+    if(!["style.css","fenix.png"].includes(filename)&&/\.(js|css|webmanifest|png)$/.test(filename))copyFileSync(join(folder,filename),join(output,filename));
   }
   for(const [page,source] of Object.entries({painel:'panel',caixa:'salao',garcom:'salao',gestao:'salao',via:'via',pdv:'pdv',ticket:'ticket',matriz:'matriz'})){
     const html=readFileSync(join(folder,source+'.html'),'utf8').replaceAll('href="/style.css"','href="/araras-operacao.css"').replaceAll('{{house}}','Araras · Teste').replaceAll('Prévia local','Demonstração · Dados temporários');

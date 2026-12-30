@@ -14,6 +14,9 @@ Siga a arara, descubra os sabores de Minas e passe pelo balcão. No fim da visit
 5 estrelas no Google|5 stars on Google|5 estrellas en Google
 Abrir delivery →|Order online →|Pedir a domicilio →
 Voltar ao site|Back to the site|Volver al sitio
+Desenvolvimento do site|Website development|Desarrollo del sitio
+Desenvolvimento do delivery|Delivery development|Desarrollo del servicio de entrega
+Sistema de gestão do Araras|Araras management system|Sistema de gestión de Araras
 Acompanhar pedido|Track order|Seguir pedido
 Site do Araras|Araras website|Sitio de Araras
 Cardápio do salão|Dine-in menu|Carta del salón
