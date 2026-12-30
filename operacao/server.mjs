@@ -275,6 +275,7 @@ export async function handle(req,res){
     if(path.startsWith('/api/cliente/')&&clients)return await clients.handle(req,res,new URL(req.url,loc),loc);
     if (siteRoot||preview) {
       if (req.method === 'GET' && path === '/api/eventos') return json(res, 200, visit.agenda());
+      if (req.method === 'POST' && path === '/api/eventos/avisos') return json(res, 200, visit.requestAlert(await read(req)));
       if (req.method === 'POST' && path === '/api/eventos/ingressos') return json(res, ...visit.bookTickets(await read(req)));
       if (req.method === 'POST' && path === '/api/eventos/pix-teste') return json(res, 200, visit.simulatePix(await read(req)));
       const admission = /^\/api\/eventos\/entrada\/([a-f0-9]{32})(\.svg)?$/.exec(path);

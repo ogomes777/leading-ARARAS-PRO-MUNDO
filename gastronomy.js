@@ -355,7 +355,7 @@ function makeTableBuilder(body){
  paper.id='event-quote-print';
  paper.hidden=true;
  document.body.append(quote,paper);
- const generate=button('Montar orçamento',openQuote);
+ const generate=button('Ver orçamento',openQuote);
  generate.classList.add('event-generate');
  const presetAmounts=new Map();
  let drawnItems=new Set();
@@ -373,8 +373,9 @@ function makeTableBuilder(body){
   mural.replaceChildren();
   count.textContent=tableSelection.size
    ? tableSelection.size+(tableSelection.size===1?' item no orçamento':' itens no orçamento')
-   : 'As fotos dos itens escolhidos aparecem aqui.';
+   : 'Comece por uma sugestão ou escolha os itens acima.';
   generate.disabled=!tableSelection.size;
+  actions.hidden=!tableSelection.size;
   for(const [index,item] of tableSelection){
    const dish=eventCatalog[index];
    const card=document.createElement('article');
@@ -543,9 +544,9 @@ function makeTableBuilder(body){
  const picks=document.createElement('div');
  picks.className='event-picks';
  picks.append(
-  button('Adicionar porções',()=>openAlbum(albumOrder,index=>change(index,1),'Porções para o seu evento'),'event-link'),
-  button('Adicionar drinks',()=>openAlbum(eventDrinks,index=>change(index,1),'Drinks para o seu evento'),'event-link'),
-  button('Escolher open de drinks',()=>openAlbum(openDrinks,index=>change(index,1),'Escolha os drinks para o open'),'event-link')
+  button('Porções',()=>openAlbum(albumOrder,index=>change(index,1),'Porções para o seu evento'),'event-link'),
+  button('Drinks',()=>openAlbum(eventDrinks,index=>change(index,1),'Drinks para o seu evento'),'event-link'),
+  button('Open de drinks',()=>openAlbum(openDrinks,index=>change(index,1),'Escolha os drinks para o open'),'event-link')
  );
  const actions=document.createElement('div');
  actions.className='table-actions';
@@ -556,14 +557,15 @@ function makeTableBuilder(body){
  wineLink.href='#vinhos';
  pairing.append(text('summary','Boas companhias à mesa'),wineLink);
  actions.append(generate,pairing);
+
  const layout=document.createElement('div');
  layout.className='event-layout';
  const presets=document.createElement('section');
  presets.className='event-presets';
- presets.append(text('h4','Predefinições'),starter);
+ presets.append(text('h4','Sugestões para o grupo'),starter);
  const choices=document.createElement('section');
  choices.className='event-choices';
- choices.append(text('h4','Sua seleção'),picks,count,mural,actions);
+ choices.append(text('h4','Seu orçamento'),picks,count,mural,actions);
  layout.append(presets,choices);
  body.append(layout);
  render();

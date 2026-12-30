@@ -21,11 +21,11 @@
 .events-copy time { color: var(--event-gold); font-size: .85rem; }
 .events-copy h3 { margin: 6px 0; font: 400 clamp(1.9rem, 4vw, 3.1rem)/1.05 var(--house-serif, Georgia, serif); }
 .events-copy p { margin: 8px 0; max-width: 30ch; }
-.events-price { font-weight: 600; }
+
 .events-copy .house-button { margin-top: 10px; }
 .events-private { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 18px; margin: 35px auto 0; text-align: center; }
 .events-private p { margin: 0; }
-.events-private a, .events-finish { color: inherit; text-decoration: underline; text-underline-offset: .3em; }
+.events-private a { color: inherit; text-decoration: underline; text-underline-offset: .3em; }
 .events-checkout {
   margin: auto;
   width: min(480px, calc(100vw - 32px));
@@ -40,13 +40,13 @@
 .events-checkout::backdrop { background: #061829bc; }
 .events-checkout h3 { margin: 0 36px 14px 0; font: 400 clamp(1.8rem, 6vw, 2.5rem)/1.05 var(--house-serif, Georgia, serif); }
 .events-close { position: absolute; top: 8px; right: 8px; font-size: 1.6rem; }
-.events-close, .events-finish { min-height: 44px; min-width: 44px; background: transparent; color: inherit; border: 0; cursor: pointer; }
-.events-total { font-weight: 600; }
-.events-demo, .events-feedback { font-size: .9rem; }
+.events-close { min-height: 44px; min-width: 44px; background: transparent; color: inherit; border: 0; cursor: pointer; }
+
+.events-feedback { font-size: .9rem; }
 .events-feedback { white-space: pre-line; margin: 12px 0; }
 .events-feedback:empty { display: none; }
 .events-form label, .rsv-booking label { display: grid; gap: 6px; font-size: .9rem; }
-.events-form select, .rsv-booking input, .rsv-quick-form select {
+.events-form input, .rsv-booking input, .rsv-quick-form select {
   font: inherit;
   min-height: 44px;
   min-width: 0;
@@ -95,12 +95,6 @@
 .events-date { color: inherit; font-weight: 600; font-size: .78rem; }
 .events-card.has-photo .events-date { color: var(--event-gold); }
 .events-copy { padding: clamp(17px, 2.5vw, 30px); }
-.events-payment input { display: block; width: 100%; margin: 8px 0 16px; padding: 10px; background: #fff; color: #144a78; border: 1px solid #b08b4e; }
-.events-tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
-.events-tickets[hidden] { display: none; }
-.events-tickets figure { margin: 0; text-align: center; }
-.events-tickets img { display: block; width: 100%; max-width: 176px; margin: 0 auto 6px; }
-.events-tickets a { color: inherit; }
 #eventos .events-checkout { height: fit-content; }
 .admission-page { margin: 0; padding: 28px; background: #10395e; color: #10395e; font-family: system-ui, sans-serif; }
 .admission-page main { max-width: 430px; margin-inline: auto; padding: 28px; background: #fbf4e5; text-align: center; }
@@ -161,7 +155,7 @@
 @media (max-width: 640px) {
   .events-agenda, .events-agenda:has(> :only-child) { grid-auto-columns: min(86%, 330px); }
   .events-controls { align-items: center; }
-  .events-card { min-height: 320px; }
+  .events-card { min-height: 300px; }
 }
 @media (max-width: 720px) {
   #experience > header { padding-inline: 14px; }
@@ -171,4 +165,29 @@
   #experience > header .utilities .icon-button { width: 34px; min-height: 44px; }
   .passage-stage .ar-atalhos { gap: clamp(8px, 3vw, 14px); white-space: nowrap; }
   .passage-stage .passage-quote { width: clamp(114px, 34vw, 175px); font-size: clamp(20px, 6vw, 27px); line-height: 1.14; text-wrap: balance; }
+}
+
+/* Agenda e orçamento */
+.events-status:empty {display:none}
+.events-card .events-copy h3 {font:400 clamp(2rem,3vw,2.65rem)/1.04 "Bebas Neue",sans-serif;letter-spacing:.015em;margin:6px 0}
+.events-card .events-copy p {line-height:1.45;font-size:.95rem}
+.events-card .events-copy .events-date {font-size:.84rem}
+.events-card .events-copy .house-button,.events-form .house-button {font:400 1.22rem/1.1 "Bebas Neue",sans-serif;letter-spacing:.035em}
+.events-form {display:grid;gap:1rem;justify-items:start}
+.events-form label {width:100%}
+.events-form input {font-size:16px;border-radius:0;border:0;border-bottom:1px solid #b08b4e;background:transparent;padding-inline:0}
+#monte-sua-experiencia .section-heading p {max-width:52ch;line-height:1.55;text-wrap:balance}
+#monte-sua-experiencia .event-layout {max-width:990px;gap:clamp(20px,5vw,68px)}
+#monte-sua-experiencia .event-layout>section>h4 {font:400 clamp(1.5rem,2.6vw,2rem)/1.12 "Bebas Neue",sans-serif;letter-spacing:.025em;color:var(--ink)}
+#monte-sua-experiencia .event-choices .table-actions[hidden] {display:none}
+#monte-sua-experiencia .event-choices .event-picks {gap:0 1.25rem;margin:0 0 .65rem}
+#monte-sua-experiencia .event-choices .event-link {font:400 1.2rem/1.1 "Bebas Neue",sans-serif;letter-spacing:.025em;min-height:44px;text-decoration:none;border-bottom:1px solid currentColor}
+#monte-sua-experiencia .event-choices .event-generate {font:400 1.45rem/1.2 "Bebas Neue",sans-serif;letter-spacing:.025em;min-height:44px}
+#monte-sua-experiencia .event-choices .table-count {font-size:.92rem;line-height:1.45}
+#monte-sua-experiencia .event-preset-caption {font:400 clamp(1rem,1.5vw,1.25rem)/1.1 "Bebas Neue",sans-serif;letter-spacing:.02em}
+#monte-sua-experiencia .event-preset[aria-pressed=true] {outline:3px solid var(--gold)}
+#monte-sua-experiencia .event-choices .event-quantity button {min-height:44px;min-width:44px}
+@media(max-width:700px){
+ #monte-sua-experiencia .event-layout>section>h4,#monte-sua-experiencia .event-choices .table-count {text-align:center}
+ #monte-sua-experiencia .event-choices .event-picks,#monte-sua-experiencia .event-choices .table-actions {justify-content:center}
 }

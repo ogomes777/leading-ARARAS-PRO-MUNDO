@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import net from 'node:net';
 import { backup, DatabaseSync } from 'node:sqlite';
+import { visits } from './visitas.mjs';
 import { localDate } from '../mapa-reservas.js';
 import menuData from '../cardapio-araras.js';
 
@@ -439,39 +440,17 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     const agenda = await result(req('/api/eventos'));
     assert.equal(agenda.events[0].title,'Ninho');
     assert.equal(agenda.events[0].available,null);
-    const event = agenda.events.find(item => item.available > 0);
-    assert(agenda.demo);
-    const tickets = { key:randomUUID(), eventId:event.id, quantity:2, expectedCents:event.cents };
-    const buy = data => req('/api/eventos/ingressos',{data});
-    assert.equal((await buy({...tickets,expectedCents:1})).status,409);
-    const purchase = await buy(tickets);
-    assert.equal(purchase.status,201);
-    const admission = await purchase.json();
-    assert.equal(admission.total,event.cents*2);
-    assert.equal(admission.paymentStatus,'aguardando_pix');
-    assert.equal(admission.admissions,undefined);
-    assert.deepEqual(await result(buy(tickets)),admission);
-    assert.equal((await result(req('/api/eventos'))).events.find(item=>item.id===event.id).available,event.available-2);
-    const simulate = key => req('/api/eventos/pix-teste',{data:{key}});
-    assert.equal((await simulate(randomUUID())).status,404);
-    const paid = await result(simulate(tickets.key));
-    assert.equal(paid.paymentStatus,'pix_simulado');
-    assert.equal(new Set(paid.admissions).size,2);
-    assert.deepEqual(await result(simulate(tickets.key)),paid);
-    for(const [index,token] of paid.admissions.entries()){
-      const path='/api/eventos/entrada/'+token;
-      assert.equal((await result(req(path))).position,index+1);
-      const qr = await req(path+'.svg');
-      assert.equal(qr.headers.get('content-type'),'image/svg+xml; charset=utf-8');
-      assert.match(await qr.text(),/<svg/);
-    }
-    for (let remaining = event.available - 2; remaining > 0; remaining -= 6) {
-      assert.equal((await buy({...tickets,key:randomUUID(),quantity:Math.min(remaining,6)})).status,201);
-    }
-    assert.equal((await buy({...tickets,key:randomUUID(),quantity:1})).status,409);
+    assert(agenda.events.every(item=>item.available===null&&!('cents' in item)));
+    const notice={eventId:'ninho',email:'teste@example.org'};
+    const subscribe=data=>req('/api/eventos/avisos',{data});
+    assert.equal((await subscribe(notice)).status,200);
+    assert.equal((await subscribe(notice)).status,200);
+    assert.equal((await subscribe({...notice,email:'invalido'})).status,400);
+    assert.equal((await subscribe({...notice,eventId:'inexistente'})).status,404);
+    assert.equal((await req('/api/eventos/ingressos',{data:{key:randomUUID(),eventId:'ninho',quantity:1,expectedCents:0}})).status,404);
     await stop();await start({ARARAS_LOCAL_SITE:'1'});
     assert(!(await availability('19:00')).available.includes('S1'));
-    assert.deepEqual(await result(buy(tickets)),paid);
+    assert.equal((await subscribe(notice)).status,200);
     await stop();await start({ARARAS_CAIXA_PREVIEW:'1',ARARAS_LOCAL_SITE:'1'});
     assert.deepEqual(await result(room('/sessao',undefined,'')),{id:'caixa-local',name:'Prévia local',role:'caixa',preview:true});
     assert.equal((await req('/caixa')).status,200);
@@ -495,4 +474,38 @@ test('checkout e salão compartilham a operação sem duplicar pedido, pagamento
     assert.equal((await req('/api/salao/login',{data:{user:'pedro',password}})).status,404);
     assert.equal((await req('/api/painel/loja',{data:{enabled:false},from:'http://localhost:9'})).status,403);
   }finally{await stop();await rm(dir,{recursive:true,force:true});}
+});
+
+test('ingressos de teste ficam isolados da agenda pública',()=>{
+  const db=new DatabaseSync(':memory:');
+  const options={db,transaction:fn=>fn(),fail:(status,message)=>Object.assign(new Error(message),{status}),keyFrom:key=>key,sign:JSON.stringify,
+    events:[{id:'fixture',title:'Teste',at:'2099-01-01T18:00:00-03:00',capacity:24,cents:3500}]};
+  try{
+    const visit=visits(options);
+    const event=visit.agenda().events[0];
+    const tickets={key:randomUUID(),eventId:event.id,quantity:2,expectedCents:event.cents};
+    const buy=data=>visit.bookTickets(data);
+    assert.throws(()=>buy({...tickets,expectedCents:1}),{status:409});
+    const [status,admission]=buy(tickets);
+    assert.equal(status,201);
+    assert.equal(admission.total,event.cents*2);
+    assert.equal(admission.paymentStatus,'aguardando_pix');
+    assert.equal(admission.admissions,undefined);
+    assert.deepEqual(buy(tickets)[1],admission);
+    assert.equal(visit.agenda().events[0].available,event.available-2);
+    assert.throws(()=>visit.simulatePix({key:randomUUID()}),{status:404});
+    const paid=visit.simulatePix({key:tickets.key});
+    assert.equal(paid.paymentStatus,'pix_simulado');
+    assert.equal(new Set(paid.admissions).size,2);
+    assert.deepEqual(visit.simulatePix({key:tickets.key}),paid);
+    for(const [index,token] of paid.admissions.entries()){
+      assert.equal(visit.admission(token).position,index+1);
+      assert.match(visit.qr(token,'http://localhost'),/<svg/);
+    }
+    for(let remaining=event.available-2;remaining>0;remaining-=6){
+      assert.equal(buy({...tickets,key:randomUUID(),quantity:Math.min(remaining,6)})[0],201);
+    }
+    assert.throws(()=>buy({...tickets,key:randomUUID(),quantity:1}),{status:409});
+    assert.deepEqual(visits(options).bookTickets(tickets)[1],paid);
+  }finally{db.close();}
 });

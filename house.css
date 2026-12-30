@@ -1,3 +1,20 @@
+/* Carta de bebidas */
+#carta-bebidas .drink-option {
+ border:0;border-radius:0;border-bottom:2px solid transparent;
+ background:none;color:inherit;min-height:44px;padding:4px 6px;
+ font:400 clamp(1.05rem,1.65vw,1.4rem)/1.1 "Bebas Neue",sans-serif;letter-spacing:.035em;
+}
+#carta-bebidas .drink-option[aria-pressed=true] {color:var(--gastro-accent);border-color:currentColor}
+#carta-bebidas .beverage-controls>.drink-options {gap:0 clamp(10px,2.2vw,26px)}
+#carta-bebidas .beverage-controls>.drink-options .drink-option {min-width:0}
+#carta-bebidas .beverage-subcategories .drink-option {font-size:1rem}
+#carta-bebidas .menu-drink-copy .beverage-price {font:400 1.45rem/1.2 "Bebas Neue",sans-serif}
+#carta-bebidas .beverage-pick span {font:400 1.05rem/1.1 "Bebas Neue",sans-serif;letter-spacing:.02em}
+#carta-bebidas .menu-drink-item .drink-option[aria-pressed=true] {color:#124c85}
+@media(max-width:540px){
+ #carta-bebidas .menu-drink-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 9px}
+}
+
 /* The later chapters and the menu share the Araras typography. */
 #experience {--house-blue:#124c85;--house-gold:#ffdb61;--house-paper:#fff7e9;--house-serif:'Bodoni Moda',Georgia,serif}
 #experience .section:is(.wine-room,.house-story,.house-awards,.house-team,.house-reservation,.house-rating) {
@@ -322,19 +339,24 @@
 .house-button:disabled {opacity:.55;cursor:default}
 .house-link {color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:.25em}
 .house-rating {background:#fff7e9;color:#143e68;text-align:center}
-.house-rating .section-heading {margin-bottom:0}
+.house-rating .section-heading {margin:0 auto;text-align:center}
+.house-rating .section-heading h2 {margin:0 auto .45em;text-wrap:balance}
+.house-rating .section-heading p,.house-rating .rating-note {margin-inline:auto;text-align:center;text-wrap:balance}
+.house-rating .section-heading p {font:400 clamp(1.15rem,2vw,1.5rem)/1.3 "Bebas Neue",sans-serif;letter-spacing:.035em;margin-block:0}
+.house-rating .rating-note {max-width:44ch;font-size:.95rem;line-height:1.55}
+.house-rating .rating-note::before {content:"";display:block;height:1px;width:64px;margin:0 auto 1.15rem;background:#b58b4870}
 .house-rating .section-heading em {color:#986112}
-.rating-stars {display:flex;justify-content:center;gap:clamp(2px,1.4vw,14px);margin:1.2rem auto .65rem}
+.rating-stars {display:flex;justify-content:center;gap:clamp(2px,1.4vw,14px);margin:1.1rem auto 1.6rem}
 .rating-stars a {
  display:grid;place-items:center;width:clamp(44px,9vw,70px);min-height:48px;
- color:#bf8118;font-size:clamp(34px,6vw,58px);line-height:1;text-decoration:none;
+ color:#bb8018;font-size:clamp(37px,6vw,60px);line-height:1;text-decoration:none;
  transition:color .16s,transform .16s;
 }
 .rating-stars:has(a:is(:hover,:focus-visible)) a {color:#cabda8}
 .rating-stars a:is(:hover,:focus-visible),.rating-stars a:has(~ a:is(:hover,:focus-visible)) {color:#a76b08}
 .rating-stars a:is(:hover,:focus-visible) {transform:translateY(-3px)}
 .rating-stars a:focus-visible {outline:2px solid #143e68;outline-offset:2px}
-.rating-note {margin:0;font-size:.94rem;line-height:1.5}
+.rating-note {margin:0}
 .welcome-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .house-welcome {width:min(94vw,550px);max-height:88svh;overflow:auto;border:1px solid #e7c17980;background:#103d69;color:#fff7e9;padding:clamp(16px,4vw,34px);border-radius:10px}
 .house-welcome::backdrop {background:#061b31ce}

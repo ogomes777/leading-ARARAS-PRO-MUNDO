@@ -2,8 +2,8 @@ export const phrases = `
 Idioma|Language|Idioma
 Como foi sua|How was your|¿Cómo fue tu
 experiência?|experience?|experiencia?
-Toque nas estrelas para avaliar o Araras no Google.|Tap the stars to review Araras on Google.|Toca las estrellas para valorar Araras en Google.
-A avaliação é concluída no Google.|Complete your review on Google.|Completa tu reseña en Google.
+Toque nas estrelas para avaliar no Google.|Tap the stars to review us on Google.|Toca las estrellas para valorarnos en Google.
+Sua opinião ajuda a gente a cuidar melhor de cada detalhe, da cozinha ao atendimento.|Your feedback helps us improve every detail, from the kitchen to the service.|Tu opinión nos ayuda a cuidar cada detalle, desde la cocina hasta el servicio.
 Avaliar o Araras|Review Araras|Valorar Araras
 Avaliar o Araras no Google ↗|Review Araras on Google ↗|Valorar Araras en Google ↗
 Siga a arara, descubra os sabores de Minas e passe pelo balcão. No fim da visita, conte como foi sua experiência.|Follow the macaw, discover the flavors of Minas and visit the bar. Tell us about your experience at the end of your visit.|Sigue a la guacamaya, descubre los sabores de Minas y pasa por la barra. Al final de tu visita, cuéntanos cómo fue tu experiencia.
@@ -45,7 +45,7 @@ Já está no bar? Veja o cardápio do salão.|Already at the bar? See the dine-i
 Delivery Araras|Araras Delivery|Delivery Araras
 Pra receber nossas porções em casa, peça exclusivamente pelo site oficial.|Order our sharing plates for home delivery exclusively on the official site.|Pide nuestras raciones a domicilio exclusivamente en la web oficial.
 Eventos no Araras|Events at Araras|Eventos en Araras
-Confira a agenda da casa e os ingressos.|Check what’s on and find tickets.|Consulta la agenda y las entradas.
+Conheça os próximos eventos da casa.|See what’s coming up at Araras.|Conoce los próximos eventos de Araras.
 Monte seu evento|Plan your event|Organiza tu evento
 Monte seu|Plan your|Organiza tu
 evento.|event.|evento.
@@ -484,8 +484,20 @@ Boas companhias à mesa|Good company at the table|Buena compañía a la mesa
 Orçamento para seu evento|Quote for your event|Presupuesto para tu evento
 Gerar orçamento|Create quote|Generar presupuesto
 Imprimir / salvar PDF|Print / save PDF|Imprimir / guardar PDF
-Escolha uma predefinição ou monte a seleção de porções e drinks para o seu grupo.|Choose a preset or put together food and cocktails for your group.|Elige una opción predefinida o selecciona raciones y cócteles para tu grupo.
-De encontros de empreendedores ao Carnaval. Escolha o próximo dia de vir ao Araras.|From business meetups to Carnival. Pick your next night at Araras.|De encuentros de emprendedores al Carnaval. Elige tu próxima visita a Araras.
+Escolha porções e drinks, ajuste as quantidades e salve o orçamento em PDF.|Choose food and cocktails, adjust quantities and save your quote as a PDF.|Elige raciones y bebidas, ajusta las cantidades y guarda el presupuesto en PDF.
+Sugestões para o grupo|Group suggestions|Sugerencias para el grupo
+Seu orçamento|Your quote|Tu presupuesto
+Ver orçamento|View quote|Ver presupuesto
+Comece por uma sugestão ou escolha os itens acima.|Start with a suggestion or choose the items above.|Empieza con una sugerencia o elige los productos de arriba.
+Open de drinks|Open bar|Barra libre
+Drinks|Cocktails|Cócteles
+Escolha um evento e peça um aviso por e-mail quando a programação estiver pronta.|Choose an event and request an email when the schedule is ready.|Elige un evento y pide un aviso por correo cuando el programa esté listo.
+Avise-me por e-mail|Notify me by email|Avísame por correo
+Pedir aviso|Request an update|Pedir aviso
+Deixe seu e-mail para receber a programação deste evento.|Enter your email to receive the schedule for this event.|Deja tu correo para recibir la programación de este evento.
+Pedido de aviso registrado. O envio por e-mail ainda está em preparação.|Request recorded. Email delivery is still being set up.|Solicitud registrada. El envío por correo aún está en preparación.
+Não foi possível registrar o aviso. Tente novamente.|We couldn’t save your request. Please try again.|No pudimos registrar la solicitud. Inténtalo de nuevo.
+Fevereiro de 2027|February 2027|Febrero de 2027
 Eventos|Events|Eventos
 no Araras.|at Araras.|en Araras.
 Categorias dos eventos|Event categories|Categorías de eventos
@@ -501,7 +513,7 @@ Datas especiais|Special dates|Fechas especiales
 Nenhum evento previsto para este mês.|No events scheduled this month.|No hay eventos previstos este mes.
 Data em definição|Date to be confirmed|Fecha por confirmar
 Conhecer o Ninho|Discover Ninho|Conoce Ninho
-Encontro de empreendedores em Araxá, com novas conexões e uma degustação da cozinha do Araras.|A gathering for entrepreneurs in Araxá, with networking and a tasting from the Araras kitchen.|Encuentro de emprendedores en Araxá, con networking y una degustación de la cocina de Araras.
+Encontro de vendedores em Aracaju para trocar experiências, fazer conexões e provar a cozinha do Araras.|A gathering for sales professionals in Aracaju to share experiences, network and taste the food at Araras.|Encuentro de vendedores en Aracaju para compartir experiencias, hacer contactos y probar la cocina de Araras.
 Vamos apresentar o projeto do Araras a marcas interessadas em patrocinar a casa. Sua marca pode aparecer nas TVs do bar, no site e na experiência web, nos cardápios e nas capas de cerveja.|We’ll present the Araras project to potential sponsors. Your brand can appear on our bar screens, website, online experience, menus and beer sleeves.|Presentaremos el proyecto Araras a posibles patrocinadores. Tu marca puede aparecer en las pantallas del bar, en la web, en la experiencia en línea, en las cartas y en las fundas de cerveza.
 Carnaval Araras|Araras Carnival|Carnaval Araras
 6 a 9 de fevereiro|February 6–9|Del 6 al 9 de febrero
@@ -540,7 +552,7 @@ Virada do Araras|New Year’s Eve at Araras|Nochevieja en Araras
 31 de dezembro|December 31|31 de diciembre
 Uma noite de música e brindes para receber o ano novo.|A night of music and toasts to welcome the new year.|Una noche de música y brindis para recibir el año nuevo.
 Aniversário, confraternização ou encontro de turma?|A birthday, group celebration or get-together?|¿Un cumpleaños, una celebración o una reunión de amigos?
-Monte seu encontro|Plan your gathering|Organiza tu encuentro
+Monte seu orçamento|Build your quote|Prepara tu presupuesto
 Ingressos|Tickets|Entradas
 Fechar ingressos|Close tickets|Cerrar entradas
 Gerar Pix de teste|Generate test Pix payment|Generar Pix de prueba

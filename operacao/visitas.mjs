@@ -8,7 +8,7 @@ const tables = new Map(reservationZones.flatMap(zone =>
 ));
 const twoHours = 120 * 60 * 1000;
 
-export function visits({ db, transaction, fail, keyFrom, sign }) {
+export function visits({ db, transaction, fail, keyFrom, sign, events=agendaAraras }) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS pilot_reservations (
       id TEXT PRIMARY KEY, idem TEXT UNIQUE NOT NULL, signature TEXT NOT NULL,
@@ -22,6 +22,10 @@ export function visits({ db, transaction, fail, keyFrom, sign }) {
       status TEXT NOT NULL, actor TEXT NOT NULL, changed_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS reservation_events_by_id ON reservation_events(reservation,id);
+    CREATE TABLE IF NOT EXISTS event_alerts (
+      event_id TEXT NOT NULL, email TEXT NOT NULL, requested_at TEXT NOT NULL,
+      PRIMARY KEY (event_id,email)
+    );
     CREATE TABLE IF NOT EXISTS pilot_tickets (
       id TEXT PRIMARY KEY, idem TEXT UNIQUE NOT NULL, signature TEXT NOT NULL,
       event_id TEXT NOT NULL, quantity INTEGER NOT NULL CHECK (quantity > 0),
@@ -120,9 +124,17 @@ export function visits({ db, transaction, fail, keyFrom, sign }) {
     },
     agenda() {
       const now = Date.now();
-      return { demo: true, events: agendaAraras.filter(event => !event.at || Date.parse(event.at) > now).map(({ capacity, ...event }) => ({
+      return { demo: true, events: events.filter(event => !event.at || Date.parse(event.at) > now).map(({ capacity, ...event }) => ({
         ...event, available: capacity ? capacity - sold.get(event.id, now).units : null
       })) };
+    },
+    requestAlert(input) {
+      const {eventId,email}=input||{};
+      const event=events.find(item=>item.id===eventId && (!item.at || Date.parse(item.at)>Date.now()));
+      if(!event)throw fail(404,'Evento indisponível.');
+      if(typeof email!=='string'||email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw fail(400,'Informe um e-mail válido.');
+      db.prepare('INSERT OR IGNORE INTO event_alerts VALUES (?,?,?)').run(eventId,email.toLowerCase(),new Date().toISOString());
+      return {message:'Pedido de aviso registrado. O envio por e-mail ainda está em preparação.'};
     },
     bookTickets(input) {
       const key = keyFrom(input.key);
@@ -135,7 +147,7 @@ export function visits({ db, transaction, fail, keyFrom, sign }) {
           if (receipt.paymentStatus === 'aguardando_pix' && receipt.expiresAt <= Date.now()) throw fail(410, 'O Pix de teste expirou.');
           return saved;
         }
-        const event = agendaAraras.find(item => item.id === eventId && item.capacity && Date.parse(item.at) > Date.now());
+        const event = events.find(item => item.id === eventId && item.capacity && Date.parse(item.at) > Date.now());
         if (!event) throw fail(404, 'Esse evento já saiu da agenda.');
         if (!Number.isInteger(quantity) || quantity < 1 || quantity > 6) throw fail(400, 'Escolha de 1 a 6 ingressos.');
         if (event.cents !== expectedCents) throw fail(409, 'O valor do ingresso mudou. Confira a agenda novamente.');
