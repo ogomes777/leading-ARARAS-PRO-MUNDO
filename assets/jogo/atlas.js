@@ -5,13 +5,13 @@ import * as THREE from 'three';
 export function createAtlas(X) {
   const { scene, G, cam, WORLD, height, doorWorld, toast, chime, $ } = X;
   const S = WORLD.size, MMS = X.MMS;
-  const toMM = v => [(v.x / S + .5) * MMS, ((v.z - 600) / S + .5) * MMS];
-  const fromMM = (mx, my) => new THREE.Vector3((mx / MMS - .5) * S, 0, (my / MMS - .5) * S + 600);
+  const toMM = v => [(v.x / S + .5) * MMS, ((v.z - WORLD.cz) / S + .5) * MMS];
+  const fromMM = (mx, my) => new THREE.Vector3((mx / MMS - .5) * S, 0, (my / MMS - .5) * S + WORLD.cz);
 
   // ---------- lugares ----------
   // o pico mais alto do mapa (dentro da área de voo) vira a Serra Azul
   let peak = { x: 0, z: 0, h: -1e9 };
-  for (let x = -2500; x <= 2500; x += 80) for (let z = -1900; z <= 3300; z += 80) {   // longe das bordas do mapa
+  for (let x = -2500; x <= 2500; x += 80) for (let z = -1900; z <= 3000; z += 80) {   // longe das bordas do mapa
     const h = height(x, z); if (h > peak.h) peak = { x, z, h };
   }
   const L = WORLD.lakes, M = WORLD.mesa, T0 = WORLD.tunnelStart;
@@ -25,6 +25,9 @@ export function createAtlas(X) {
     { id: 'garcas', name: 'Lagoa das Garças', sub: 'lagoa', x: L[1].x, z: L[1].z, r: L[1].r * 1.3, c: '#bfe6ff', icon: 'agua' },
     { id: 'serra', g: 'os', name: 'Picos da Serra Azul', sub: 'o ponto mais alto', x: peak.x, z: peak.z, r: 380, c: '#d6e2ff', icon: 'pico' },
     { id: 'ipes', g: 'o', name: 'Campo dos Ipês', sub: 'ipês floridos', x: L[2].x - 260, z: L[2].z - 200, r: 360, c: '#ff8fc8', icon: 'flor' },
+    { id: 'patrocinio', g: 'a', name: 'Floresta dos Patrocinadores', sub: 'alameda de outdoors', x: 2150, z: 1950, r: 430, c: '#ff6a55', icon: 'arvore' },
+    { id: 'gelo', g: 'o', name: 'Reino do Gelo', sub: 'arcos e esculturas de gelo', x: WORLD.riverX(4500), z: 4500, r: 900, c: '#cfefff', icon: 'pico' },
+    { id: 'lagogelo', g: 'o', name: 'Lago Congelado', sub: 'lago de gelo', x: WORLD.ice.lake.x, z: WORLD.ice.lake.z, r: WORLD.ice.lake.r * 1.2, c: '#9fdcff', icon: 'agua' },
   ];
   const RIVERS = [
     { name: 'Rio das Araras', at: z => new THREE.Vector3(rx(z), 0, z), zs: [-1800, -200, 1250] },

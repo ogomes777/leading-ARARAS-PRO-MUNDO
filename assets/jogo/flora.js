@@ -129,7 +129,7 @@ export function buildFlora(scene, { shared, terrain, height, WORLD, MOB }) {
     let n = 0;
     for (let i = 0; i < NB * 12 && n < NB; i++) {
       let x, z;
-      if (i % 3) { z = (hash(i, 1) - .5) * WORLD.size * .9 + 600; const side = hash(i, 2) < .5 ? -1 : 1; x = WORLD.riverX(z) + side * (62 + hash(i, 3) * 90); }
+      if (i % 3) { z = (hash(i, 1) - .5) * WORLD.green * .9 + 600; const side = hash(i, 2) < .5 ? -1 : 1; x = WORLD.riverX(z) + side * (62 + hash(i, 3) * 90); }
       else { const L = WORLD.lakes[i % WORLD.lakes.length]; const a = hash(i, 4) * 6.283, r = L.r * (1.02 + hash(i, 5) * .35); x = L.x + Math.cos(a) * r; z = L.z + Math.sin(a) * r; }
       const h = ground(x, z, c); if (h == null || h < 2 || h > 300 || !isGrass(c)) continue;
       if (Math.hypot(x - WORLD.bar.x, z - WORLD.bar.z) < 170) continue;
@@ -153,6 +153,7 @@ export function buildFlora(scene, { shared, terrain, height, WORLD, MOB }) {
     const ix0 = Math.floor((cx - GR) / CELL), ix1 = Math.ceil((cx + GR) / CELL), iz0 = Math.floor((cz - GR) / CELL), iz1 = Math.ceil((cz + GR) / CELL);
     for (let iz = iz0; iz <= iz1; iz++) for (let ix = ix0; ix <= ix1; ix++) {
       const x = (ix + hash(ix, iz, 1)) * CELL, z = (iz + hash(ix, iz, 2)) * CELL; const ddx = x - cx, ddz = z - cz; if (ddx * ddx + ddz * ddz > r2) continue;
+      if (z > WORLD.ice.z0 - 380 || Math.abs(x) > 3000) continue;   // neve e serras novas: sem capim tropical
       const h = ground(x, z, c); if (h == null || h < WORLD.water + .8 || !isGrass(c)) continue;
       const k = hash(ix, iz, 3); q.setFromEuler(e.set(0, hash(ix, iz, 4) * 6.283, 0));
       if (k < .05 && nn < capN) {   // samambaia

@@ -108,7 +108,7 @@ export function createPH({R, scene, height, WORLD, MOB, windify, an}) {
     box.getCenter(c); box.getSize(sz); const k = 1 / (by === 'y' ? sz.y : Math.max(sz.x, sz.y, sz.z)); for (const g of gs) { g.translate(-c.x, -box.min.y, -c.z); g.scale(k, k, k); g.computeBoundingSphere(); } return gs; };
   const near = (x, z, f = 1) => WORLD.lakes.some(L => Math.hypot(x - L.x, z - L.z) < L.r * f);
   const slope = (x, z) => Math.abs(height(x + 5, z) - height(x - 5, z)) + Math.abs(height(x, z + 5) - height(x, z - 5));
-  const offLimits = (x, z) => { const b = WORLD.bar; return Math.hypot(x - b.x, z - b.z) < 190 || Math.hypot(x - WORLD.tunnelStart.x, z - WORLD.tunnelStart.z - 150) < 260 || (WORLD.corrD && WORLD.corrD(x, z) < 15); };
+  const offLimits = (x, z) => { const b = WORLD.bar; return Math.hypot(x - b.x, z - b.z) < 190 || Math.hypot(x - WORLD.tunnelStart.x, z - WORLD.tunnelStart.z - 150) < 260 || (WORLD.corrD && WORLD.corrD(x, z) < 15) || z > WORLD.ice.z0 - 330 || (WORLD.sponsorD && WORLD.sponsorD(x, z) < 22); };
   let fs = 1777; const frnd = () => (fs = (fs * 16807) % 2147483647) / 2147483647;
   const q = new THREE.Quaternion(), eu = new THREE.Euler();
   const place = (x, y, z, yaw, k, tilt = .06, ky = 1) => { eu.set((frnd() - .5) * tilt, yaw, (frnd() - .5) * tilt); q.setFromEuler(eu); const p = new THREE.Vector3(x, y, z); return {m: new THREE.Matrix4().compose(p, q, new THREE.Vector3(k, k * ky, k)), p}; };
@@ -161,11 +161,18 @@ export function createPH({R, scene, height, WORLD, MOB, windify, an}) {
       T2.off = true; T2.ci.count = T2.wi.count = T2.hci.count = T2.hwi.count = 0;
     }
     // paredes das trilhas: duas fileiras de árvores reais de cada lado, copas quase se tocando por cima
-    for (const C of WORLD.corridors || []) { if (C.palm) continue;
+    for (const C of WORLD.corridors || []) { if (C.palm || C.ice) continue; const W0 = C.wall || 16;
       for (let z = C.z0; z <= C.z1; z += MOB ? 16 : 9) for (const sd of [-1, 1]) for (let row = 0; row < (MOB ? 1 : 2); row++) {
-        const cx = C.x(z), x = cx + sd * (row ? 27 + frnd() * 8 : 16 + frnd() * 4), zz = z + (frnd() - .5) * 5, h = height(x, zz);
+        const cx = C.x(z), x = cx + sd * (row ? W0 + 11 + frnd() * 8 : W0 + frnd() * 4), zz = z + (frnd() - .5) * 5, h = height(x, zz);
         if (h < 3 || near(x, zz, 1.02)) continue; const K = frnd() < .5 ? kinds.itree1 : kinds.itree2, k = 15 + frnd() * 9;
         const it = place(x, h - .4, zz, frnd() * 6.28, k, .05); it.r = k * .45; it.c = tint(.92, 1, .86, .28); K.items.push(it); } }
+    // pinheiros nas serras novas dos lados e na subida para o Reino do Gelo (copa salpicada de neve no norte)
+    for (let t = 0, n = MOB ? 320 : 1100, got = 0; t < n * 12 && got < n; t++) {
+      const north = t % 3 === 0, x = north ? (frnd() - .5) * 8200 : (frnd() < .5 ? -1 : 1) * (2950 + frnd() * 1250), z = north ? WORLD.ice.z0 - 520 + frnd() * 900 : WORLD.cz + (frnd() - .5) * 8000, h = height(x, z);
+      if (h < 25 || h > 720 || slope(x, z) > 13 || WORLD.edgeD(x, z) > WORLD.play - 120 || near(x, z, 1.02) || (WORLD.sponsorD && WORLD.sponsorD(x, z) < 22)) continue;
+      const lake = WORLD.ice.lake; if (Math.hypot(x - lake.x, z - lake.z) < lake.r * 1.3) continue;
+      const K = frnd() < .55 ? kinds.fir_a : kinds.fir_b, k = 17 + frnd() * 13, snowK = Math.max(0, Math.min(1, (z - WORLD.ice.z0 + 450) / 500)), cc = tint(.92 + snowK * .5, 1 + snowK * .4, .9 + snowK * .6);
+      const it = place(x, h + .4, z, frnd() * 6.28, k, .05); it.r = k * .45; it.c = cc; K.items.push(it); got++; }
     const D = LITE ? [[0, 0], [300, 30], [2400]] : MOB ? [[110, 5], [380, 45], [2800]] : [[240, 22], [900, 160], [4200]];
     for (const K of Object.values(kinds)) {
       const n = K.items.length; if (!n) continue;
@@ -199,7 +206,7 @@ export function createPH({R, scene, height, WORLD, MOB, windify, an}) {
       const lm = leafMat(sl, .3), wm = barkMat(sl, .3), split = gs => [gs.find(g => g.userData.mat === 'bark'), gs.find(g => g.userData.mat === 'leaves')];
       const V = [[split(geos(s0)), split(geos(s1))], [split(geos(m0)), split(geos(m1))]], items = [[], []];
       for (let t = 0, n = Math.round(1500 * S); t < n * 12 && items[0].length + items[1].length < n; t++) {
-        const z = (frnd() - .5) * WORLD.size * .9 + 600, x = WORLD.riverX(z) + (frnd() - .5) * WORLD.size * .8, h = height(x, z);
+        const z = (frnd() - .5) * WORLD.green * .9 + 600, x = WORLD.riverX(z) + (frnd() - .5) * WORLD.green * .8, h = height(x, z);
         if (h < 4 || h > 330 || Math.abs(x - WORLD.riverX(z)) < 45 || near(x, z, 1.05) || offLimits(x, z) || slope(x, z) > 9) continue;
         const v2 = frnd() < .45 ? 0 : 1, k = (v2 ? 2.6 : 3.4) * (.75 + frnd() * .6), it = place(x, h - .15, z, frnd() * 6.28, k, .1); it.r = k * .5; it.c = tint(1, 1, .92, .25); items[v2].push(it);
       }
@@ -216,7 +223,7 @@ export function createPH({R, scene, height, WORLD, MOB, windify, an}) {
       const items = [], M = WORLD.mesa;
       for (let t = 0, n = Math.round(260 * S); t < n * 30 && items.length < n; t++) {
         const onMesa = t % 3 === 0, a = frnd() * 6.28, r = Math.sqrt(frnd());
-        const x = onMesa ? M.x + Math.cos(a) * r * M.r * 1.05 : (frnd() - .5) * WORLD.size * .9, z = onMesa ? M.z + Math.sin(a) * r * M.r * 1.05 : (frnd() - .5) * WORLD.size * .9 + 600, h = height(x, z);
+        const x = onMesa ? M.x + Math.cos(a) * r * M.r * 1.05 : (frnd() - .5) * WORLD.size * .9, z = onMesa ? M.z + Math.sin(a) * r * M.r * 1.05 : (frnd() - .5) * WORLD.size * .9 + WORLD.cz, h = height(x, z);
         if ((onMesa ? h < M.top * .9 : (h < 260 || h > 520)) || slope(x, z) > 14 || near(x, z) || offLimits(x, z)) continue;
         const k = 4 + frnd() * 3.5, it = place(x, h - .2, z, frnd() * 6.28, k, .12); it.r = k * .4; items.push(it);
       }
@@ -237,7 +244,7 @@ export function createPH({R, scene, height, WORLD, MOB, windify, an}) {
         for (let i = 0; i < 10; i++) { const x = P.x - 30 - i * 9, z = P.z + Math.sin(x * .05) * 6 + (i % 2 ? 9 : -9) + (frnd() - .5) * 4, k = 2.5 + frnd() * 3.5;
           const it = place(x, height(x, z) - k * .25, z, frnd() * 6.28, k, .6); it.r = k * .6; it.c = tint(1, .95, .9, .25); items.push(it); } }
       for (let t = 0, n = Math.round(650 * S); t < n * 20 && items.length < n; t++) {
-        const river = t % 4 === 0, z = (frnd() - .5) * WORLD.size * .9 + 600, x = river ? WORLD.riverX(z) + (frnd() < .5 ? -1 : 1) * (30 + frnd() * 40) : (frnd() - .5) * WORLD.size * .9, h = height(x, z);
+        const river = t % 4 === 0, z = river ? (frnd() - .5) * WORLD.green * .9 + 600 : (frnd() - .5) * WORLD.size * .9 + WORLD.cz, x = river ? WORLD.riverX(z) + (frnd() < .5 ? -1 : 1) * (30 + frnd() * 40) : (frnd() - .5) * WORLD.size * .9, h = height(x, z);
         if (h < 1.5 || offLimits(x, z) || near(x, z, .98) || (!river && h < 200 && slope(x, z) < 10)) continue;
         const k = (river ? 3 : 4) + frnd() * (river ? 4 : 8), it = place(x, h - k * .18, z, frnd() * 6.28, k, .6); it.r = k * .6; it.c = tint(1, .95, .9, .25); items.push(it);
       }
@@ -258,7 +265,7 @@ export function createPH({R, scene, height, WORLD, MOB, windify, an}) {
       const items = [];
       for (let t = 0, n = Math.round(300 * S); t < n * 10 && items.length < n; t++) {
         let x, z; if (frnd() < .55) { const L = WORLD.lakes[Math.floor(frnd() * WORLD.lakes.length)], a = frnd() * 6.28, d = L.r * (1.0 + frnd() * .12); x = L.x + Math.cos(a) * d; z = L.z + Math.sin(a) * d; }
-        else { z = (frnd() - .5) * WORLD.size * .85 + 600; x = WORLD.riverX(z) + (frnd() < .5 ? -1 : 1) * (22 + frnd() * 16); }
+        else { z = (frnd() - .5) * WORLD.green * .85 + 600; x = WORLD.riverX(z) + (frnd() < .5 ? -1 : 1) * (22 + frnd() * 16); }
         const h = height(x, z); if (h < -1 || h > 40 || offLimits(x, z)) continue;
         const k = 6 + frnd() * 5, it = place(x, Math.max(h, WORLD.water) - .25, z, frnd() * 6.28, k, .08); it.r = k * .5; items.push(it);
       }
@@ -304,7 +311,7 @@ export function createPH({R, scene, height, WORLD, MOB, windify, an}) {
       for (let i = Math.floor((cx - RAD) / CELL); i <= Math.floor((cx + RAD) / CELL); i++) for (let j = Math.floor((cz - RAD) / CELL); j <= Math.floor((cz + RAD) / CELL); j++) {
         for (let s = 0; s < (MOB ? 6 : 10); s++) {
           const x = (i + hash(i, j, s)) * CELL, z = (j + hash(j, i, s + 7)) * CELL; if ((x - cx) ** 2 + (z - cz) ** 2 > RAD * RAD) continue;
-          const h = height(x, z); if (h < 2.5 || h > 300 || Math.abs(x - WORLD.riverX(z)) < 26 || near(x, z, 1.02) || slope(x, z) > 7) continue;
+          if (z > WORLD.ice.z0 - 380 || Math.abs(x) > 3000) continue; const h = height(x, z); if (h < 2.5 || h > 300 || Math.abs(x - WORLD.riverX(z)) < 26 || near(x, z, 1.02) || slope(x, z) > 7) continue;
           const r = hash(i * 3 + s, j, 3) * tw; let v = 0; while (W[v] < r) v++; if (cnt[v] >= per) continue;
           const k = kinds[v][2] * (.7 + hash(i, j * 5 + s, 11) * .7);
           q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, hash(j, i, s + 21) * 6.28); M.compose(P.set(x, h - .08, z), q, S3.set(k, k, k)); ims[v].setMatrixAt(cnt[v]++, M);
@@ -316,7 +323,7 @@ export function createPH({R, scene, height, WORLD, MOB, windify, an}) {
 
   let acc = 1;
   return {
-    stats, setTheme, setImpK, rocks, flora, scene,
+    stats, setTheme, setImpK, rocks, flora, scene, useEnv,
     update(cam, dt) { acc += dt; if (acc < .35) return; acc = 0; stats.cam = cam.position.toArray().map(Math.round); for (const u of updaters) u(cam); },
   };
 }

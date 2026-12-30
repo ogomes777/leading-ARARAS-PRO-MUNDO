@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.15-beta — 30/12/2026 (ARARAS WORLD™ · Reino do Gelo, patrocinadores e som ambiente)
+- Mapa maior e quadrado (9,4 km): o mundo verde continua igual, com serras novas dos dois lados e o Reino do Gelo ao norte. No limite do mapa sobe uma muralha de serra (sem área preta, sem terreno cortado) e a arara faz a curva de volta sozinha.
+- Reino do Gelo: neve no chão e caindo do céu, rio e Lago Congelado, cristais espetados, esculturas de gelo (espirais e ondas congeladas) e o Caminho dos Arcos de Gelo: arcos espinhosos que dão impulso e tocam um som de cristal. Neblina e luz ficam mais frias ao entrar.
+- Floresta dos Patrocinadores: alameda de outdoors com luz à noite. Primeiro patrocinador: SET77 Labs; também tem Araras Bar, o próprio ARARAS WORLD e "Seu outdoor aqui" (cota disponível). Mais outdoors espalhados pelo mapa (saída do túnel, bar, Lagoa Dourada, chapadão, entrada do gelo).
+- Buritis refeitos: cada folha nasce de um talo preso no topo do tronco, com capitel e bainhas; acabou a separação entre tronco e copa. Nada de coqueiro ou árvore tropical na neve.
+- Minimapa e mapa grande com textura nova: profundidade da água, espuma na margem, variação do capim, mata, areia, rocha nas encostas, sombreado do relevo, curvas de nível e neve. Três lugares novos no atlas.
+- Som ambiente (todo sintetizado): chuva com pingos nas folhas, vento que acompanha a velocidade e as rajadas da tempestade, passarinhos de dia (cantoria quando a chuva passa e no amanhecer), grilos à noite, vento uivando e cristais tilintando no gelo.
+- Trovão novo: estalo seco quando o raio cai perto e ronco que rola e vai sumindo. Raio novo: canal em zigue-zague com galhos e sub-galhos, núcleo branco com halo azul, líder descendo antes do clarão, re-descargas piscando e clarão no chão.
+- Como vender uma cota: coloque a arte 2:1 do patrocinador em assets/jogo/patrocinio/ e preencha `art` na entrada "cota" de SPONSORS em assets/jogo/patrocinio.js.
+
 ## 0.9.14-beta — 30/12/2026 (ARARAS WORLD™ · dia que passa, tempestade, trilhas e cachoeira)
 - O jogo sempre começa no amanhecer e o dia passa sozinho (um dia inteiro em 10 minutos de voo): amanhecer, dia, pôr do sol, anoitecer e noite, com céu, luz, cores e neblina se misturando sem salto. Relógio minimalista embaixo do minimapa (arco com sol/lua e a hora). Em Configurações dá para travar uma hora fixa.
 - Chuva sozinha de vez em quando durante o dia. À noite vem uma tempestade: aviso "Tempestade se aproximando…", trovão ao longe, depois chuva forte, rajadas de vento que empurram a arara e raios no céu. Alguns raios avisam antes com um anel no chão: quem estiver embaixo perde velocidade e pontos. Passar a tempestade dá bônus (o dobro sem levar raio). Dá para desligar em Configurações.

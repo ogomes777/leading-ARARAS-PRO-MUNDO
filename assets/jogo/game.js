@@ -5,13 +5,16 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0914';
+import {buildWorld,WORLD,height,fbm,SUN,THEMES} from './world.js?v=0915';
 import * as LB from './leaderboard.js?v=0910';
 import {buildBar} from './bar.js?v=0910';
 import {createPost} from './post.js?v=0914';
-import {createClima} from './clima.js?v=0914';
+import {createClima} from './clima.js?v=0915';
+import {createIce} from './ice.js?v=0915';
+import {createSponsors} from './patrocinio.js?v=0915';
+import {createAmbience} from './som.js?v=0915';
 import {createPlay} from './play.js?v=6';
-import {createAtlas} from './atlas.js?v=3';
+import {createAtlas} from './atlas.js?v=0915';
 
 const $=id=>document.getElementById(id);
 // celular: nada de zoom com dois toques ou pinça (no site e no jogo), nem menu de copiar ao segurar
@@ -210,7 +213,7 @@ for(const C of WORLD.corridors)for(let z=C.z0+18;z<=C.z1-10;z+=20){const x=C.x(z
 const GATES=[];
 {const base=[new THREE.TorusGeometry(7,.35,8,48),new THREE.TorusGeometry(5.4,.14,6,64),(()=>{const sh=new THREE.Shape();sh.moveTo(-1.6,-1);sh.lineTo(0,.6);sh.lineTo(1.6,-1);sh.lineTo(1.6,-.3);sh.lineTo(0,1.3);sh.lineTo(-1.6,-.3);return new THREE.ShapeGeometry(sh);})()];
  const parts=[],o=new THREE.Object3D();
- for(const C of WORLD.corridors)for(let z=C.z0+110;z<C.z1-40;z+=165){const x=C.x(z),p=new THREE.Vector3(x,gy(x,z,9),z),dir=new THREE.Vector3((C.x(z+1)-C.x(z-1))/2,0,1).normalize();
+ for(const C of WORLD.corridors)if(!C.ice)for(let z=C.z0+110;z<C.z1-40;z+=165){const x=C.x(z),p=new THREE.Vector3(x,gy(x,z,9),z),dir=new THREE.Vector3((C.x(z+1)-C.x(z-1))/2,0,1).normalize();
    o.position.copy(p);o.lookAt(p.clone().add(dir));o.updateMatrix();const gi=GATES.length;
    base.forEach((g0,k)=>{const g=g0.clone().toNonIndexed();g.deleteAttribute('normal');const n=g.attributes.position.count;g.setAttribute('aK',new THREE.Float32BufferAttribute(new Float32Array(n*2).map((_,i)=>i%2?gi:k),2));g.applyMatrix4(o.matrix);parts.push(g);});
    GATES.push({p,n:dir,prev:null,cd:0,hit:0});}
@@ -219,11 +222,15 @@ const GATES=[];
     vertexShader:'attribute vec2 aK;uniform float uHit[32];varying vec2 vUv;varying float vK,vH;void main(){vUv=uv;vK=aK.x;vH=uHit[int(aK.y)];gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:'uniform float uTime;varying vec2 vUv;varying float vK,vH;void main(){float a=.75;if(vK>.5&&vK<1.5)a=step(.45,fract(vUv.x*10.-uTime*.8))*.9;if(vK>1.5)a=.55+.35*sin(uTime*5.);gl_FragColor=vec4(mix(vec3(.5,.91,1.),vec3(1.,.95,.6),vH)*a*(1.+vH*1.5),1.);}'});
   const m=new THREE.Mesh(geo,mat);m.frustumCulled=false;m.renderOrder=8;scene.add(m);GATES.mat=mat;}}
+// Reino do Gelo e outdoors
+const ICE=createIce({scene,WORLD,height,shared:world.shared,MOB:MOBILE});for(const A of ICE.arches)GATES.push({p:A.p,n:A.n,r:A.r,prev:null,cd:0,hit:0,ice:true});
+const ADS=createSponsors({scene,WORLD,height,shared:world.shared,MOB:MOBILE});
+const AMB=createAmbience({audio:()=>AC,G,CFG,world,getClima:()=>window.CLIMA,getIce:()=>ICE,height});
 let corrIn=null;
 function updateGates(dt){if(GATES.mat){GATES.mat.uniforms.uTime.value=G.t;GATES.forEach((Q,i)=>{Q.hit=Math.max(0,Q.hit-dt*1.6);if(i<32)GATES.mat.uniforms.uHit.value[i]=Q.hit;});}
   for(const Q of GATES){Q.cd=Math.max(0,Q.cd-dt);const v=G.pos.clone().sub(Q.p),along=v.dot(Q.n),radial=v.addScaledVector(Q.n,-along).length();
-    if(Q.prev!==null&&Math.sign(Q.prev)!==Math.sign(along)&&Math.abs(Q.prev-along)<30&&radial<8.5&&Q.cd<=0){Q.cd=5;G.boostT=Math.max(G.boostT,1.1);G.speed=Math.max(G.speed,70);
-      const pts=Math.round(20*dif().score*(G.pow.x2>0?2:1));G.score+=pts;floatScore('IMPULSO! +'+pts,'#7fe8ff');chime([523,784,1046,1568],.4,.05,'triangle');pop('score');Q.hit=1;}
+    if(Q.prev!==null&&Math.sign(Q.prev)!==Math.sign(along)&&Math.abs(Q.prev-along)<30&&radial<(Q.r||8.5)&&Q.cd<=0){Q.cd=5;G.boostT=Math.max(G.boostT,1.1);G.speed=Math.max(G.speed,70);
+      const pts=Math.round(20*dif().score*(G.pow.x2>0?2:1));G.score+=pts;floatScore((Q.ice?'ARCO DE GELO! +':'IMPULSO! +')+pts,Q.ice?'#cfefff':'#7fe8ff');(Q.ice?chime([1318,1760,2093,2637,3136],.6,.045,'sine'):chime([523,784,1046,1568],.4,.05,'triangle'));pop('score');Q.hit=1;}
     Q.prev=along;}
   // entrou numa trilha (rente às copas): mostra o nome uma vez por entrada
   const C=WORLD.corridors.find(C=>G.pos.z>C.z0&&G.pos.z<C.z1&&Math.abs(G.pos.x-C.x(G.pos.z))<14&&G.pos.y-Math.max(height(G.pos.x,G.pos.z),0)<30);
@@ -363,20 +370,35 @@ function hud(){$('mission').textContent=missionText();
   for(const k of ['roll','boost','turbo','magnet','wind'])$('p_'+k).classList.toggle('on',G.powers[k]);
   $('bRoll').hidden=!G.powers.roll;$('bBoost').hidden=!G.powers.boost;}
 // minimapa: terreno pré-renderizado + itens + arara + Araras
-const mm=$('minimap'),mg=mm.getContext('2d'),MMS=mm.width;const base=document.createElement('canvas');base.width=base.height=MMS;
-{const g=base.getContext('2d'),img=g.createImageData(MMS,MMS);const S=WORLD.size,st=S/MMS;
- const H=(x,y)=>height((x/MMS-.5)*S,(y/MMS-.5)*S+600);
- for(let y=0;y<MMS;y++)for(let x=0;x<MMS;x++){const h=H(x,y);const dx=H(x+1,y)-H(x-1,y),dy=H(x,y+1)-H(x,y-1);
-   const shade=Math.max(.35,Math.min(1.25,1-(dx*.7+dy*.5)/(st*2.2)));let c;
-   if(h<1){const d=Math.min(1,-h/9);c=[22+30*(1-d),92+40*(1-d),140+30*(1-d)];}
-   else if(h<60)c=[52,112,62];else if(h<180)c=[70,124,58];else if(h<330)c=[118,128,72];else c=[168,160,128];
-   const cont=(Math.floor(h/45)!==Math.floor(H(x+1,y)/45)||Math.floor(h/45)!==Math.floor(H(x,y+1)/45))&&h>2?.82:1;
-   const i=(y*MMS+x)*4;img.data.set([c[0]*shade*cont,c[1]*shade*cont,c[2]*shade*cont,255],i);}
+const mm=$('minimap'),mg=mm.getContext('2d'),MMS=mm.width;const base=document.createElement('canvas');
+// mapa pintado: relevo sombreado (luz de noroeste), grama com variação, areia nas margens, rocha nas encostas, neve nos picos,
+// água com profundidade e espuma na margem; feito uma vez com as alturas em cache (resolução maior que o minimapa)
+{const BR=MOBILE?480:720;base.width=base.height=BR;const g=base.getContext('2d'),img=g.createImageData(BR,BR),S=WORLD.size,st=S/BR,N=BR+2;
+ const HC=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)HC[y*N+x]=height(((x-1)/BR-.5)*S,((y-1)/BR-.5)*S+WORLD.cz);
+ const H=(x,y)=>HC[(y+1)*N+x+1],nz=(x,y)=>{const v=Math.sin(x*12.9898+y*78.233)*43758.5453;return v-Math.floor(v);};
+ const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t],cl=(v,a,b)=>v<a?a:v>b?b:v;
+ const M=WORLD.mesa;
+ for(let y=0;y<BR;y++)for(let x=0;x<BR;x++){const h=H(x,y),gx=(H(x+1,y)-H(x-1,y))/(2*st),gy=(H(x,y+1)-H(x,y-1))/(2*st),slope=Math.hypot(gx,gy);
+   const wx=(x/BR-.5)*S,wz=(y/BR-.5)*S+WORLD.cz;let c;
+   if(h<.5){const d=cl(-h/11,0,1);c=mix([92,178,196],[18,70,118],d);const shore=H(x+1,y)>.5||H(x-1,y)>.5||H(x,y+1)>.5||H(x,y-1)>.5;if(shore)c=mix(c,[225,240,240],.55);}
+   else{const n1=fbm(wx*.004,wz*.004,3),n2=nz(x,y);
+     c=mix([66,126,52],[104,150,62],cl(n1*1.4-.2,0,1));                       // grama
+     c=mix(c,[42,92,44],cl((fbm(wx*.0025+5,wz*.0025,2)-.48)*4,0,.75));          // mata mais fechada
+     if(h<4)c=mix(c,[214,196,150],cl((4-h)/3.5,0,1));                            // areia na margem
+     if(h>110&&Math.hypot(wx-M.x,wz-M.z)<M.r*1.25)c=mix(c,[176,128,92],.8);       // mesa de arenito
+     c=mix(c,[132,120,104],cl((slope-.55)*1.6,0,1));                            // rocha nas encostas
+     if(h>420)c=mix(c,[150,146,140],cl((h-420)/120,0,1));
+     if(h>560)c=mix(c,[240,244,250],cl((h-560)/90,0,1));                         // neve
+     {const nk=cl((wz-(WORLD.ice.z0-380))/450,0,1);if(nk>0){c=mix(c,h<3.2?[170,214,236]:[232,238,246],nk);if(slope>.9)c=mix(c,[150,156,170],nk*.5);}}   // Reino do Gelo
+     c=c.map(v=>v*(.96+n2*.08));}
+   const sh=cl(.82+(-gx*.62-gy*.62)*1.15,.38,1.32);                             // relevo, luz de noroeste
+   const cont=h>2&&Math.floor(h/60)!==Math.floor(H(x+1,y)/60)?.9:1;
+   const i=(y*BR+x)*4;img.data[i]=c[0]*sh*cont;img.data[i+1]=c[1]*sh*cont;img.data[i+2]=c[2]*sh*cont;img.data[i+3]=255;}
  g.putImageData(img,0,0);}
-const toMM=v=>[(v.x/WORLD.size+.5)*MMS,((v.z-600)/WORLD.size+.5)*MMS];
-function drawMinimap(){mg.clearRect(0,0,MMS,MMS);mg.save();mg.beginPath();mg.arc(MMS/2,MMS/2,MMS/2-2,0,7);mg.clip();
+const toMM=v=>[(v.x/WORLD.size+.5)*MMS,((v.z-WORLD.cz)/WORLD.size+.5)*MMS];
+function drawMinimap(){mg.clearRect(0,0,MMS,MMS);mg.save();mg.beginPath();mg.arc(MMS/2,MMS/2,MMS/2-2,0,7);mg.clip();mg.fillStyle='#9a958c';mg.fillRect(0,0,MMS,MMS);   // além da borda: serras
   // centrado na arara, girando com o rumo (frente para cima)
-  const [px,py]=toMM(G.pos),Z=2.6;mg.translate(MMS/2,MMS/2);mg.rotate(G.yaw+Math.PI);mg.scale(Z,Z);mg.translate(-px,-py);mg.drawImage(base,0,0);
+  const [px,py]=toMM(G.pos),Z=2.6*WORLD.size/7000;mg.translate(MMS/2,MMS/2);mg.rotate(G.yaw+Math.PI);mg.scale(Z,Z);mg.translate(-px,-py);mg.drawImage(base,0,0,MMS,MMS);
   mg.globalAlpha=.35;mg.drawImage(explored,0,0);mg.globalAlpha=1;
   for(const C of COURSES){if(C.complete)continue;const [x,y]=toMM(C.rings[0].c);mg.strokeStyle='#9be05a';mg.lineWidth=.9;mg.beginPath();mg.arc(x,y,2.2,0,7);mg.stroke();}
   {const t=missionTarget(),[tx,ty]=toMM(t);mg.strokeStyle='rgba(255,255,255,.7)';mg.lineWidth=.6;mg.setLineDash([1.5,2.5]);mg.beginPath();mg.moveTo(px,py);mg.lineTo(tx,ty);mg.stroke();mg.setLineDash([]);}
@@ -510,7 +532,10 @@ function step(dt){
      if(G.pos.y<gh){G.pos.y=gh;G.pitch=Math.max(G.pitch,overW?.02:.15);}
      G.skim=damp(G.skim||0,overW&&G.pos.y-WORLD.water<14?1:0,3,dt);}
     if(G.pos.y>700){G.pitch=Math.min(G.pitch,-.1);}
-    const rr=Math.hypot(G.pos.x,G.pos.z-600);if(rr>3300){const back=Math.atan2(-G.pos.x,600-G.pos.z);let dy=back-G.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));G.yaw+=dy*dt*.8;}
+    {const e=WORLD.edgeD(G.pos.x,G.pos.z),lim=WORLD.play-260;if(e>lim){   // mapa quadrado: perto das serras da borda a arara faz a curva de volta
+      const back=Math.atan2(-G.pos.x,WORLD.cz-G.pos.z);let dy=back-G.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));G.yaw+=dy*dt*Math.min(2.4,.6+(e-lim)/80);
+      if(e>WORLD.play-60){const k=(WORLD.play-60)/e;G.pos.x*=k;G.pos.z=WORLD.cz+(G.pos.z-WORLD.cz)*k;}
+      if(!G.edgeHint||G.t-G.edgeHint>25){G.edgeHint=G.t;toast('Serras do fim do mapa · a arara volta');}}}
     // coleta
     comboT-=dt;if(comboT<=0)combo=0;
     for(const it of ITEMS){if(it.got)continue;const d=it.p.distanceTo(G.pos);
@@ -605,6 +630,8 @@ let acc=0,fpsAcc=0,fpsN=0,autoQ=LOWEND?.75:1,pausedDraw=0;function frame(){reque
   if(window.GAME_READY&&!window.PAUSED)step(dt);
   if(window.CLIMA)window.CLIMA.update(window.GAME_READY?dt:0);
   fallAudio();
+  if(G.phase!=='tunnel'){ICE.update(dt,cam);world.setIce(ICE.k);ADS.update();}
+  AMB.update(dt);
   world.update(G.t,cam,dt);
   updateShadow();SPLASH.update(dt);
   {const want=CFG.fx||'cinema',near=cam.position.y-WORLD.water<900;if(window.GAME_READY&&want==='cinema'&&autoQ>.7&&near)REFL.render(cam,MOBILE?.33:.5);else REFL.off();}
