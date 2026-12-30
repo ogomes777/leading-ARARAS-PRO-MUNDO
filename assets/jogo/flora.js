@@ -141,7 +141,7 @@ export function buildFlora(scene, { shared, terrain, height, WORLD, MOB }) {
   }
 
   // ---------- campo vivo em volta da câmera: grama, samambaias e flores ----------
-  const GR = MOB ? 46 : 74, CELL = MOB ? 1.9 : 1.55;   // raio e espaçamento da grama
+  const GR = MOB ? 34 : 74, CELL = MOB ? 2.1 : 1.55;   // celular: ~5× menos trabalho por reconstrução   // raio e espaçamento da grama
   const capG = Math.ceil(Math.PI * (GR / CELL) ** 2 * .92), capF = Math.ceil(capG * .06), capN = Math.ceil(capG * .05);
   const grass = new THREE.InstancedMesh(blades, grassM, capG), ferns = new THREE.InstancedMesh(fern, fernM, capN), flowers = new THREE.InstancedMesh(flower, flowerM, capF);
   for (const im of [grass, ferns, flowers]) { im.userData.noRefl = true; im.count = 0; im.frustumCulled = false; im.setColorAt(0, new THREE.Color(1, 1, 1)); scene.add(im); }
@@ -172,10 +172,10 @@ export function buildFlora(scene, { shared, terrain, height, WORLD, MOB }) {
   return {
     update(cam) {
       const cx = cam.position.x, cz = cam.position.z; const gy = height(cx, cz);
-      const show = cam.position.y - Math.max(gy, WORLD.water) < 140;   // lá do alto não precisa
+      const show = cam.position.y - Math.max(gy, WORLD.water) < (MOB ? 60 : 140) && !(MOB && (window.AUTOQ ?? 1) < .7);   // lá do alto não precisa; celular apertado desliga
       if (!show) { if (!hidden) { grass.visible = ferns.visible = flowers.visible = false; hidden = true; } return; }
       if (hidden) { grass.visible = ferns.visible = flowers.visible = true; hidden = false; }
-      if (Math.hypot(cx - lastX, cz - lastZ) > GR * .2) { lastX = cx; lastZ = cz; rebuild(cx, cz); }
+      if (Math.hypot(cx - lastX, cz - lastZ) > GR * (MOB ? .32 : .2)) { lastX = cx; lastZ = cz; rebuild(cx, cz); }
     },
   };
 }

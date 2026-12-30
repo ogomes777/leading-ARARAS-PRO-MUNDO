@@ -41,3 +41,10 @@ Tradução para a arara: uma etapa por vez, cada uma com opção de desligar e t
 | C8 | Noite | Araras Bar aceso como farol de volta para casa (sem inventar arquitetura), vagalumes, lua refletida na água | PLANNED |
 | C9 | Sensação | Som do vento pela velocidade, whoosh nas curvas, mata, chuva, trovão, cachoeira 3D; chute de FOV e tremor leve na arrancada | PLANNED |
 | C10 | Desempenho | Perfis automáticos por aparelho e medição em iPhone/Android reais | PLANNED |
+
+## TRILHA JOGABILIDADE
+| # | Etapa | O que entra | Status |
+|---|---|---|---|
+| J1 | Controle e ritmo | Sem zoom no celular, joystick livre, asas automáticas, câmera perto, partida mais rápida, sequência ×5, portais de vento, desafios-relâmpago, troféus e medalhas | IMPLEMENTED (0.9.7) |
+| J2 | Curiosidade | Segredos no mapa (ninhos, baús de lembranças), desafio do dia, recompensas visuais (rastros e cores de asa ganhos voando) | PLANNED |
+| J3 | Bar novo | Maquete do bar do responsável no lugar do bar atual | AGUARDANDO ARQUIVO |

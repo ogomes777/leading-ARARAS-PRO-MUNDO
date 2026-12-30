@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.7-beta — 30/12/2026 (ARARAS WORLD™ · Jogabilidade 1)
+- Celular: sem zoom com dois toques ou pinça (no jogo e no site com o jogo aberto), sem menu de copiar ao segurar.
+- Joystick livre: aparece onde o dedo encostar na metade esquerda da tela, com zona morta e curva suave. Botões maiores.
+- Asas automáticas no celular: a arara mantém a velocidade sozinha e você só direciona (Asas acelera além disso). Liga/desliga em Configurações › Jogo.
+- Câmera mais perto no celular e lente que abre menos com a velocidade (quem tinha a configuração antiga recebe a nova).
+- Partida mais rápida: mais força nas asas, menos arrasto, velocidade máxima maior.
+- Sequência: pegar coisas seguidas multiplica os pontos (×2, ×3, ×4, ×5), com medidor que esvazia.
+- Portais de vento (ciano): atravessar dá impulso e pontos; aparecem em trilhas à frente.
+- Desafios-relâmpago: a cada ~50 s uma missão curta com tempo (penas, portais, piruetas, velocidade, rasante, sequência). Vencer dá pontos e um poder.
+- Troféus: 12 conquistas com bronze, prata e ouro, guardadas no aparelho; cartão animado ao ganhar; painel Troféus no menu com progresso até o próximo nível.
+- Fim de partida: medalha (Bronze 2.000, Prata 6.000, Ouro 12.000, Diamante 25.000), resumo e próximo troféu.
+- Fluidez no celular: grama perto da câmera com ~5× menos trabalho, some mais cedo no alto e quando o aparelho aperta; qualidade se ajusta a cada 1,5 s.
+
 ## 0.9.6-beta — 29/12/2026 (ARARAS WORLD™ · Trilha Cinema C5)
 - Reflexo de verdade na água: margens, árvores, palmeiras e o bar espelhados no rio e nos lagos (segunda câmera espelhada em meia resolução; só no modo Cinema). A água parada fica mais espelhada onde há margem refletida.
 - Cáusticas: luz dançando no fundo raso do rio e dos lagos.

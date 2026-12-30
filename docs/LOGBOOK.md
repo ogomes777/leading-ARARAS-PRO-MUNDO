@@ -56,3 +56,12 @@
 **Descoberta**: os testes anteriores em navegador sem GPU rodavam com qualidade reduzida automaticamente (FPS baixo), então reflexo e Cinema pleno só apareceram a partir deste teste. `?pular` agora fixa a qualidade.
 **Testes**: pôr do sol, voo baixo sobre o rio, com Cinema e com Leve. Sem erros. Captura em `docs/cinema-c5-agua.png`.
 **Custo**: o reflexo redesenha o mundo (sem grama/flores) em meia resolução; no celular, que abre em Leve, fica desligado. Não medido em GPU real.
+
+## 30/12/2026 — Jogabilidade 1 (0.9.7)
+**Pedido**: jogo travando, zoom ao tocar duas vezes no celular, câmera longe, botões difíceis, mais dinâmica, premiações e curiosidade para prender as crianças.
+**Feito**: novo módulo `assets/jogo/play.js` (sequência, portais de vento, desafios-relâmpago, troféus, medalha). Joystick livre e asas automáticas em `game.js`. Bloqueio de zoom em `game.js`/`index.html` do jogo e em `portal-intro.js` (só enquanto o jogo está aberto no site). Grama do `flora.js` mais leve no celular.
+**Causa provável da travada**: a grama em volta da câmera era refeita inteira a cada ~9 m (≈5×/s em velocidade), ~2.300 pontos por vez. Agora ~800 pontos a cada ~11 m, e some acima de 60 m no celular.
+**Publicação**: a Vercel tira a barra final de `/assets/jogo/`; o jogo agora reconhece os dois endereços, e a página do jogo não fica mais em cache de 1 ano.
+**Testes**: navegador sem GPU, desktop e celular emulado (844×390): desafio, sequência ×3, portais, cartão de troféu, fim de partida com medalha e painel de troféus. Sem erros. Captura em `docs/jogabilidade-097.jpg`.
+**Sem sorteio nem compra**: tudo se ganha voando. **Não medido**: desempenho em celular real.
+**Próximo**: maquete do bar enviada pelo responsável substitui o bar atual do jogo.
