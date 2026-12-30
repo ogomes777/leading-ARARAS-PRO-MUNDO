@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.13-beta — 30/12/2026 (ARARAS WORLD™ · flora real)
+- Mata do mapa todo com árvores reais do Poly Haven: folhas originais (textura e recorte alfa do modelo), tronco real, LOD com teto e impostor de três vistas. Ficam nas mesmas posições da mata aprovada. Ipês, coqueiros e buritis não mudaram.
+- Pinheiros (fir_tree_01) nas partes altas da serra, com a copa refeita a partir dos raminhos fotografados do próprio pinheiro.
+- Arbustos (searsia), pau-de-aljava, pedregulhos (boulder_01), troncos caídos, pedrinhas de margem.
+- Capim (grass_medium_01) e samambaia reais com recorte alfa em volta da câmera.
+- Celular: modo leve com menos instâncias e sem LOD0; a cena ficou mais leve que a 0.9.12.
+- Relatório e métricas em docs/ASSETS-POLYHAVEN.md.
+
 ## 0.9.12-beta — 30/12/2026 (ARARAS WORLD™ · Asset Pipeline V2)
 - Assets do Poly Haven (CC0) baixados pela API oficial, otimizados e integrados (relatório em docs/ASSETS-POLYHAVEN.md).
 - Pedras escaneadas com musgo no mapa todo (LOD 0/1), no lugar das pedras procedurais.

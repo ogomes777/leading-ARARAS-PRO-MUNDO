@@ -2,7 +2,7 @@
 // coqueiros e buritis, nuvens, chuva e túnel de videiras em curva.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {createPH} from './ph.js?v=1';
+import {createPH} from './ph.js?v=2';
 import {buildFlora} from './flora.js?v=3';
 
 // ---------- ruído determinístico ----------
@@ -230,7 +230,7 @@ export function buildWorld(R,scene){
   // C4 · LOD: as árvores mais próximas da câmera trocam pela versão 3D; as demais seguem leves
   const NEAR_CAP=MOB?36:90,NEAR_R=MOB?170:290,treeSets=[];let lodT=0;
   function treeLod(cam){const cx=cam.position.x,cz=cam.position.z,R2=NEAR_R*NEAR_R;
-    for(const T2 of treeSets){const A=T2.all,n=T2.total;let near=[];
+    for(const T2 of treeSets){if(T2.off)continue;const A=T2.all,n=T2.total;let near=[];
       for(let i=0;i<n;i++){const dx=A[i*16+12]-cx,dz=A[i*16+14]-cz,d=dx*dx+dz*dz;if(d<R2)near.push([d,i]);}
       if(near.length>NEAR_CAP){near.sort((a,b)=>a[0]-b[0]);near.length=NEAR_CAP;}
       near=near.map(v=>v[1]).sort((a,b)=>a-b);const key=near.join(',');if(key===T2.key)continue;T2.key=key;
@@ -242,7 +242,7 @@ export function buildWorld(R,scene){
       for(const i of near){const src=A.subarray(i*16,i*16+16);HM.set(src,h*16);HW.set(src,h*16);if(T2.allC)HC.set(T2.allC.subarray(i*3,i*3+3),h*3);h++;}
       T2.hci.count=T2.hwi.count=h;T2.hci.instanceMatrix.needsUpdate=T2.hwi.instanceMatrix.needsUpdate=true;T2.hci.instanceColor.needsUpdate=true;}}
   const LAND=[];
-  LAND.push(()=>{PH.rocks(rocksOld);PH.trees();});
+  LAND.push(()=>{PH.rocks(rocksOld);});
   LAND.push(()=>{
   // ---------- cachoeira: queda na borda da mesa até o lago, com névoa ----------
   let fx=0,fy=0;const M=WORLD.mesa;for(let x=M.x-M.r*1.4;x<M.x;x+=2){const hh=height(x,M.z);if(hh>M.top*.5){fx=x;fy=hh;break;}}
@@ -443,6 +443,7 @@ export function buildWorld(R,scene){
 
   function setRain(on){rainTarget=on?1:0;}
   let landDone=false;
+  LAND.push(()=>{PH.flora(treeSets);});   // flora real do Poly Haven: troca as árvores verdes procedurais pelas reais, nas mesmas posições
   async function buildLand(onStep){if(landDone)return;const n=LAND.length;for(let i=0;i<n;i++){LAND[i]();onStep&&onStep((i+1)/n);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));}landDone=true;}
   return {reflU,treeSets,shared,cloudDensityAt,terrain,makeRing,setTheme,setRain,buildLand,
     get raining(){return rainAmt>.05;},

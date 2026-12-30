@@ -1,14 +1,16 @@
 {
- "generated": "2026-12-30T06:16:35.173Z",
+ "generated": "2026-12-30T13:38:37.397Z",
  "source": "https://polyhaven.com/ (API oficial /files e /info)",
  "budget": {
   "p0_MB": 250,
-  "total_MB": 600
+  "total_MB": 600,
+  "obs": "U = pedidos diretos do responsável em 30/12/2026; o pacote do pinheiro (487 MB) leva a biblioteca acima de 600 MB — fica fora do git e do site"
  },
  "downloaded_MB": {
-  "P0": 167.9,
-  "P1": 229.8,
-  "P2": 0
+  "P0": 168.8,
+  "P1": 230.1,
+  "P2": 0,
+  "U": 577
  },
  "assets": [
   {
@@ -389,7 +391,7 @@
     "Rico Cilliers"
    ],
    "version": "publicado 2022-10-12 · arquivos conferidos pelo MD5 da API",
-   "size_bytes": 229608704,
+   "size_bytes": 231001186,
    "downloaded_bytes": 0,
    "status": "adiado",
    "note": "pacote de 219 MB (geometria de 199 MB; a versão 1K tem 205 MB): sozinho estoura o orçamento de 250 MB do P0",
@@ -470,6 +472,13 @@
      "md5": "ae25eacd5e67ea2e9bbbaa2854b6ed99",
      "sha256": null,
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/jacaranda_tree/jacaranda_tree.bin"
+    },
+    {
+     "path": "textures/jacaranda_tree_leaves_alpha_2k.jpg",
+     "size": 1392482,
+     "md5": "b274823460ef6a3c773ca95dad9b2bdc",
+     "sha256": null,
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/jacaranda_tree/jacaranda_tree_leaves_alpha_2k.jpg"
     }
    ]
   },
@@ -486,10 +495,10 @@
     "Rico Cilliers"
    ],
    "version": "publicado 2022-10-21 · arquivos conferidos pelo MD5 da API",
-   "size_bytes": 79783969,
-   "downloaded_bytes": 79783969,
+   "size_bytes": 79973353,
+   "downloaded_bytes": 79973353,
    "status": "integrado",
-   "note": "tree_l0.glb (~4,4k tri) · tree_l1.glb (~1,2k tri) · tree_imp.webp (impostor) · região piloto Vale das Parreiras",
+   "note": "itree1_l0.glb (16k tri de folhas ORIGINAIS + 2,6k de tronco) · itree1_l1.glb (2,6k + 0,7k) · itree1_imp.webp (frente/lado/topo) · mata do mapa todo, nas posições das árvores verdes procedurais",
    "files": [
     {
      "path": "island_tree_01_2k.gltf",
@@ -567,6 +576,13 @@
      "md5": "8271f2d12c2727bd647ce0c242acdcec",
      "sha256": "1faa817b46e24ed6fc90d3ec72188a0dc5ac75e82c89b3dd3c5fdaecf7cc005c",
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/island_tree_01/island_tree_01.bin"
+    },
+    {
+     "path": "textures/island_tree_01_leaves_alpha_2k.jpg",
+     "size": 189384,
+     "md5": "38e12b7531d4c13ec9d3cf70342ccb6c",
+     "sha256": "d202ec020ad2dda57a9d36cfd4045e530146f8793bd46ce3ab779e7845fb28f5",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/island_tree_01/island_tree_01_leaves_alpha_2k.jpg"
     }
    ]
   },
@@ -637,10 +653,10 @@
     "Rico Cilliers"
    ],
    "version": "publicado 2022-05-27 · arquivos conferidos pelo MD5 da API",
-   "size_bytes": 1146361,
-   "downloaded_bytes": 1146361,
+   "size_bytes": 1392399,
+   "downloaded_bytes": 1392399,
    "status": "integrado",
-   "note": "fern.glb · cobertura de chão nos bosques da região piloto (desligada no modo leve)",
+   "note": "fern.glb + fern_rgba_512.webp · samambaias reais em volta da câmera (desligadas no modo leve)",
    "files": [
     {
      "path": "fern_02_1k.gltf",
@@ -676,6 +692,13 @@
      "md5": "c061e9255f7d36ae9ce0e92ef3e100b2",
      "sha256": "fe1abb762bcbbc7ad9e86925c8080437a62add257d9280e9142fdc85c226e64c",
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/fern_02/fern_02.bin"
+    },
+    {
+     "path": "textures/fern_02_alpha_1k.jpg",
+     "size": 246038,
+     "md5": "f2f725efc89ed87132c8706ca3ad223e",
+     "sha256": "4d8c4d57373651e500f1a3b2071cd59d2d9cc031bc30ff73bc8a5d2b2c91571a",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_alpha_1k.jpg"
     }
    ]
   },
@@ -692,10 +715,10 @@
     "Rico Cilliers"
    ],
    "version": "publicado 2022-07-29 · arquivos conferidos pelo MD5 da API",
-   "size_bytes": 3065099,
-   "downloaded_bytes": 3065099,
+   "size_bytes": 3512636,
+   "downloaded_bytes": 3512636,
    "status": "integrado",
-   "note": "grass.glb (só tufos médios) · cobertura de chão na região piloto (desligada no modo leve)",
+   "note": "grass.glb + grass_rgba_512.webp · touceiras de capim real em volta da câmera, até 115 m (desligadas no modo leve)",
    "files": [
     {
      "path": "grass_medium_01_1k.gltf",
@@ -731,6 +754,13 @@
      "md5": "e0527a0561c2dae5b7b5c1b478d8c6bf",
      "sha256": "f4587cabdb96a2e96d8be644923dc954a248edfaaa717a0ff224cacb898bee1f",
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/grass_medium_01/grass_medium_01.bin"
+    },
+    {
+     "path": "textures/grass_medium_01_alpha_1k.jpg",
+     "size": 447537,
+     "md5": "f1ffbffd4b568bfa72f53649bdfff20b",
+     "sha256": "90ad8db2b471de6b61597c60bc218d1295c4bf68230be9083aa2001b9067b2e2",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_01/grass_medium_01_alpha_1k.jpg"
     }
    ]
   },
@@ -1038,10 +1068,10 @@
     "Rico Cilliers"
    ],
    "version": "publicado 2022-10-26 · arquivos conferidos pelo MD5 da API",
-   "size_bytes": 46172406,
-   "downloaded_bytes": 46172406,
-   "status": "baixado",
-   "note": "biblioteca; integração em etapa futura",
+   "size_bytes": 46256634,
+   "downloaded_bytes": 46256634,
+   "status": "integrado",
+   "note": "itree2_l0/l1.glb + impostor · mata do mapa todo (alterna com a árvore-da-ilha 01)",
    "files": [
     {
      "path": "island_tree_02_1k.gltf",
@@ -1119,6 +1149,13 @@
      "md5": "7fa9d6ee752b670cabb65053a5c6395b",
      "sha256": "427d69ccc1ea12d1fb9c6af89691563b4a097f39a6f34c15be6e45ef5e5fd4ce",
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/island_tree_02/island_tree_02.bin"
+    },
+    {
+     "path": "textures/island_tree_02_leaves_alpha_1k.jpg",
+     "size": 84228,
+     "md5": "da7ea0a883265115f2c0f5fbc6101f8d",
+     "sha256": "554272801b722756a02a32530ea12bae1a2a46fb72c1d294cd2751817ae5ea95",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_02/island_tree_02_leaves_alpha_1k.jpg"
     }
    ]
   },
@@ -1134,10 +1171,10 @@
     "Rico Cilliers"
    ],
    "version": "publicado 2023-04-28 · arquivos conferidos pelo MD5 da API",
-   "size_bytes": 100974143,
-   "downloaded_bytes": 100974143,
+   "size_bytes": 101219226,
+   "downloaded_bytes": 101219226,
    "status": "baixado",
-   "note": "biblioteca; integração em etapa futura",
+   "note": "biblioteca: as folhas vêm em cachos de 15–170 triângulos e a redução para quadrados não preserva o formato",
    "files": [
     {
      "path": "tree_small_02_1k.gltf",
@@ -1215,6 +1252,13 @@
      "md5": "7a7019a87e6fe0d7475c0fa2e08d8962",
      "sha256": "8da6c3c389ad8748286d1b7488cd827f75ebdad9d8f59ef7dfb0916df5edc634",
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/tree_small_02/tree_small_02.bin"
+    },
+    {
+     "path": "textures/tree_small_02_leaves_alpha_1k.jpg",
+     "size": 245083,
+     "md5": "d36f9fbfa91af8dc1bca0cbafee70070",
+     "sha256": "66d49e18d043c483d0f4a8638f379ec164e30a61e9c10e60384e72815ca0bb40",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_leaves_alpha_1k.jpg"
     }
    ]
   },
@@ -1230,10 +1274,10 @@
     "Rico Cilliers"
    ],
    "version": "publicado 2022-04-15 · arquivos conferidos pelo MD5 da API",
-   "size_bytes": 1450530,
+   "size_bytes": 1615925,
    "downloaded_bytes": 1450530,
-   "status": "baixado",
-   "note": "biblioteca; integração em etapa futura",
+   "status": "adiado",
+   "note": "não baixado",
    "files": [
     {
      "path": "grass_bermuda_01_1k.gltf",
@@ -1269,6 +1313,13 @@
      "md5": "2940aa3405004b62983fd70bede8e47f",
      "sha256": "b98be48b43afb9d57f6c722d918a49996635064b829b16dc14ef4a48c0f04dae",
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/grass_bermuda_01/grass_bermuda_01.bin"
+    },
+    {
+     "path": "textures/grass_bermuda_01_alpha_1k.jpg",
+     "size": 165395,
+     "md5": "6708f6560bc02997fbf936e2eb43b5d9",
+     "sha256": null,
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_bermuda_01/grass_bermuda_01_alpha_1k.jpg"
     }
    ]
   },
@@ -1285,10 +1336,10 @@
     "Rico Cilliers"
    ],
    "version": "publicado 2022-05-06 · arquivos conferidos pelo MD5 da API",
-   "size_bytes": 1876209,
+   "size_bytes": 1966509,
    "downloaded_bytes": 1876209,
-   "status": "baixado",
-   "note": "biblioteca; integração em etapa futura",
+   "status": "adiado",
+   "note": "não baixado",
    "files": [
     {
      "path": "calathea_orbifolia_01_1k.gltf",
@@ -1324,6 +1375,13 @@
      "md5": "93ff03e73a6483a29c272f8704f9d8dd",
      "sha256": "52aac88c18bf42c369aad9b2b5e41dbe58b015ca2fac7ff6ed4cb21147cb49c8",
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/calathea_orbifolia_01/calathea_orbifolia_01_nor_gl_1k.jpg"
+    },
+    {
+     "path": "textures/calathea_orbifolia_01_alpha_1k.jpg",
+     "size": 90300,
+     "md5": "91a687d52d9a06793064bbb6177132f2",
+     "sha256": null,
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/calathea_orbifolia_01/calathea_orbifolia_01_alpha_1k.jpg"
     }
    ]
   },
@@ -1341,8 +1399,8 @@
    "version": "publicado 2024-02-06 · arquivos conferidos pelo MD5 da API",
    "size_bytes": 13536339,
    "downloaded_bytes": 13536339,
-   "status": "baixado",
-   "note": "biblioteca; integração em etapa futura",
+   "status": "integrado",
+   "note": "boulder_l0/l1 · forma simplificada (as ilhas de UV travavam a redução) com rocha triplanar do cliff_side · cumes, encostas e margens",
    "files": [
     {
      "path": "boulder_01_2k.gltf",
@@ -1442,7 +1500,7 @@
     "Rico Cilliers"
    ],
    "version": "publicado 2022-11-04 · arquivos conferidos pelo MD5 da API",
-   "size_bytes": 84885466,
+   "size_bytes": 84969694,
    "downloaded_bytes": 0,
    "status": "adiado",
    "note": "P2 opcional: só entra com ganho visual comprovado e folga de desempenho",
@@ -1523,6 +1581,13 @@
      "md5": "fc2c29ce9665baa6964ea137d1f25ec7",
      "sha256": null,
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/island_tree_03/island_tree_03.bin"
+    },
+    {
+     "path": "textures/island_tree_03_leaves_alpha_1k.jpg",
+     "size": 84228,
+     "md5": "da7ea0a883265115f2c0f5fbc6101f8d",
+     "sha256": null,
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_03/island_tree_03_leaves_alpha_1k.jpg"
     }
    ]
   },
@@ -1538,7 +1603,7 @@
     "Rob Tuytel"
    ],
    "version": "publicado 2023-06-21 · arquivos conferidos pelo MD5 da API",
-   "size_bytes": 921103,
+   "size_bytes": 1096314,
    "downloaded_bytes": 0,
    "status": "adiado",
    "note": "P2 opcional: só entra com ganho visual comprovado e folga de desempenho",
@@ -1577,6 +1642,13 @@
      "md5": "cdb092878a81b3208a162d79546892fe",
      "sha256": null,
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/moss_01/moss_01.bin"
+    },
+    {
+     "path": "textures/moss_01_alpha_1k.jpg",
+     "size": 175211,
+     "md5": "ee449cf9ea926b8b5a412b6da88e8c6d",
+     "sha256": null,
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moss_01/moss_01_alpha_1k.jpg"
     }
    ]
   },
@@ -1592,7 +1664,7 @@
     "Rico Cilliers"
    ],
    "version": "publicado 2024-02-06 · arquivos conferidos pelo MD5 da API",
-   "size_bytes": 6877527,
+   "size_bytes": 7022284,
    "downloaded_bytes": 0,
    "status": "adiado",
    "note": "P2 opcional: só entra com ganho visual comprovado e folga de desempenho",
@@ -1631,6 +1703,13 @@
      "md5": "c5ac2665a0e2b4f11fd20b3296d62fe2",
      "sha256": null,
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_diff_1k.jpg"
+    },
+    {
+     "path": "textures/shrub_01_alpha_1k.jpg",
+     "size": 144757,
+     "md5": "a14ff795b6f93fa54e3668b56b45a251",
+     "sha256": null,
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_alpha_1k.jpg"
     }
    ]
   },
@@ -1800,7 +1879,7 @@
   },
   {
    "id": "dead_tree_trunk_02",
-   "priority": "P2",
+   "priority": "U",
    "kind": "model",
    "resolution": "2k",
    "link": "https://polyhaven.com/a/dead_tree_trunk_02",
@@ -1812,52 +1891,374 @@
    ],
    "version": "publicado 2024-02-06 · arquivos conferidos pelo MD5 da API",
    "size_bytes": 13351323,
-   "downloaded_bytes": 0,
-   "status": "adiado",
-   "note": "P2 opcional: só entra com ganho visual comprovado e folga de desempenho",
+   "downloaded_bytes": 13351323,
+   "status": "integrado",
+   "note": "deadtrunk_l0/l1 · troncos caídos no chão da mata",
    "files": [
     {
      "path": "dead_tree_trunk_02_2k.gltf",
      "size": 2849,
      "md5": "7f970c5713209f3babce57a9d1a07e83",
-     "sha256": null,
+     "sha256": "47699d11f00d22d5f87f8776f94c9f2516f839a0de9c5da80126b355200edd42",
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/dead_tree_trunk_02/dead_tree_trunk_02_2k.gltf"
     },
     {
      "path": "textures/dead_tree_trunk_02_nor_gl_2k.jpg",
      "size": 4920531,
      "md5": "50337a23125956306c1f7948e838d42f",
-     "sha256": null,
+     "sha256": "c01134451c6610e3c9225f16d8da2080b0eaba4df137e2bf1a7980d7ce417f35",
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dead_tree_trunk_02/dead_tree_trunk_02_nor_gl_2k.jpg"
     },
     {
      "path": "textures/dead_tree_trunk_02_diff_2k.jpg",
      "size": 3484654,
      "md5": "016bd2d6b12a49c130ffd1a34c0e50e9",
-     "sha256": null,
+     "sha256": "d5b928c12885249e5a5fbe13619ac9693a67f6196137cc9eadedd5a6b90a87de",
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dead_tree_trunk_02/dead_tree_trunk_02_diff_2k.jpg"
     },
     {
      "path": "textures/dead_tree_trunk_02_arm_2k.jpg",
      "size": 2968937,
      "md5": "6c34b9bcc1f65d9f3c8e14016ceda09f",
-     "sha256": null,
+     "sha256": "0be2e1a7c945090c385c7ae2636e6e6c341d4da14d741164b5cfe3080655331d",
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dead_tree_trunk_02/dead_tree_trunk_02_arm_2k.jpg"
     },
     {
      "path": "dead_tree_trunk_02.bin",
      "size": 1974352,
      "md5": "7848170c88b67d9e1d5e7d111db7b7ff",
-     "sha256": null,
+     "sha256": "2b1b7ca07d98396ddc1987e367dcff9734df16b62e997c14837512d134687ded",
      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/dead_tree_trunk_02/dead_tree_trunk_02.bin"
+    }
+   ]
+  },
+  {
+   "id": "fir_tree_01",
+   "priority": "U",
+   "kind": "model",
+   "resolution": "2k",
+   "link": "https://polyhaven.com/a/fir_tree_01",
+   "license": "CC0 1.0 (Poly Haven)",
+   "name": "Fir Tree 01",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "version": "publicado 2023-06-16 · arquivos conferidos pelo MD5 da API",
+   "size_bytes": 511041039,
+   "downloaded_bytes": 511041039,
+   "status": "integrado",
+   "note": "fir_a/fir_b (l0/l1 + impostor) · as agulhas são modeladas uma a uma (805 mil tirinhas): a copa foi refeita com os raminhos fotografados da própria textura do pinheiro, onde as agulhas estão · serras altas",
+   "files": [
+    {
+     "path": "fir_tree_01_2k.gltf",
+     "size": 30279,
+     "md5": "937cc3176a17f40d47d655c54571dbd7",
+     "sha256": "f9a463483151e7e699a7ff0f8e59dbba4a1a26965c5318e5d4c14fc87b82bf6f",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/fir_tree_01/fir_tree_01_2k.gltf"
+    },
+    {
+     "path": "textures/fir_tree_01_bark_nor_gl_2k.jpg",
+     "size": 3920997,
+     "md5": "5fa93c73d145cacdb258a29e3860a1ae",
+     "sha256": "fc12db22e058f81340a4d4d08c0f2a50bb0a8960c9fc23a760e625bf2d9d1970",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_bark_nor_gl_2k.jpg"
+    },
+    {
+     "path": "textures/fir_tree_01_bark_diff_2k.jpg",
+     "size": 2839282,
+     "md5": "e9375177560503904ece137474cfde0b",
+     "sha256": "c3dbce0207d9b0e6d1ef3d2e3c3ba394722464c898e6d4eb6b76439ada76e0b3",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_bark_diff_2k.jpg"
+    },
+    {
+     "path": "textures/fir_tree_01_bark_arm_2k.jpg",
+     "size": 2783615,
+     "md5": "1ffec60c862633f2bb5c47f2102651cf",
+     "sha256": "774c585e2f92082de4bf2955ade4f405dc73bf62899a71b1876788ce21d54784",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_bark_arm_2k.jpg"
+    },
+    {
+     "path": "textures/fir_tree_01_trunk_a_nor_gl_2k.jpg",
+     "size": 3642074,
+     "md5": "97ce92fcba67201ace1c4ed3d6e154f6",
+     "sha256": "783e714a9916f411ed6686e2558f469e4b3e0de407c9e2ed797f97020b7bf6e9",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_trunk_a_nor_gl_2k.jpg"
+    },
+    {
+     "path": "textures/fir_tree_01_trunk_a_diff_2k.jpg",
+     "size": 3028704,
+     "md5": "44fd71883c0e29551243c8937c47b65c",
+     "sha256": "34dc75688c783a9ecbbd79f072449f270baededb5787f556846c03759fa2f818",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_trunk_a_diff_2k.jpg"
+    },
+    {
+     "path": "textures/fir_tree_01_trunk_a_arm_2k.jpg",
+     "size": 2974686,
+     "md5": "7f6bfdfd4987848b09b119cc1294e177",
+     "sha256": "16af3415ff42805b26443da5063d0dae3ea37475a1b65eced181c50ff785cb43",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_trunk_a_arm_2k.jpg"
+    },
+    {
+     "path": "textures/fir_tree_01_twig_nor_gl_2k.jpg",
+     "size": 1611490,
+     "md5": "2072f6b164184f0ca9b41f8623bfec06",
+     "sha256": "874596561e6fa69ae6fc381e77180298441bd469b3918bb493436ea829ccd815",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_twig_nor_gl_2k.jpg"
+    },
+    {
+     "path": "textures/fir_tree_01_twig_diff_2k.jpg",
+     "size": 1141996,
+     "md5": "6d023f52dab632b031a2ab8e5a27541f",
+     "sha256": "5504646d484a08649a9cd14402860063e69fd10072238f5afe72214e6bf478be",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_twig_diff_2k.jpg"
+    },
+    {
+     "path": "textures/fir_tree_01_twig_arm_2k.jpg",
+     "size": 1271524,
+     "md5": "2fcac76cebb4f5fdc7fba2f31e02a490",
+     "sha256": "16f785953e0c72931c478801064b8e552675e76c62a2880bedc7e8e90593ca14",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_twig_arm_2k.jpg"
+    },
+    {
+     "path": "textures/fir_tree_01_trunk_b_nor_gl_2k.jpg",
+     "size": 3269280,
+     "md5": "007dee669d056d81043ed0d171a731c2",
+     "sha256": "e8c30af34534ae51f24f445b4a77f650f52f3e0771ef92ce834bbc148b2ad979",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_trunk_b_nor_gl_2k.jpg"
+    },
+    {
+     "path": "textures/fir_tree_01_trunk_b_diff_2k.jpg",
+     "size": 2548347,
+     "md5": "cba156ed09519ca12bea8c7ff90585ee",
+     "sha256": "ce30477f492b6aeee5c467350024fa375eb5f95e19f4ab60a2dc778c1559b696",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_trunk_b_diff_2k.jpg"
+    },
+    {
+     "path": "textures/fir_tree_01_trunk_b_arm_2k.jpg",
+     "size": 2718246,
+     "md5": "3d0e1b965f2ac48b894d259e4ec5f10c",
+     "sha256": "d865a74f5fcd3871e99898612fa93ce7bd9ab396cd9208794ca349d30aef8c8e",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_trunk_b_arm_2k.jpg"
+    },
+    {
+     "path": "fir_tree_01.bin",
+     "size": 478462204,
+     "md5": "26d2bf6d4d2e32d3524e8fa3760f643f",
+     "sha256": "ba2ef15a1061a84c73b0a74643e88c118f801ce1664ca7a25a6a79bcc2c63790",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/fir_tree_01/fir_tree_01.bin"
+    },
+    {
+     "path": "textures/fir_tree_01_twig_alpha_2k.jpg",
+     "size": 798315,
+     "md5": "2adf3baea4bc1efc98693c5427cd872f",
+     "sha256": "69c1a0ab17e57ef3b74913ba883b853e1c7a9409a9a43743cce1dd756a7adfee",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_twig_alpha_2k.jpg"
+    }
+   ]
+  },
+  {
+   "id": "searsia_burchellii",
+   "priority": "U",
+   "kind": "model",
+   "resolution": "2k",
+   "link": "https://polyhaven.com/a/searsia_burchellii",
+   "license": "CC0 1.0 (Poly Haven)",
+   "name": "Searsia Burchellii",
+   "authors": [
+    "James Ray Cock",
+    "Jenelle van Heerden"
+   ],
+   "version": "publicado 2024-10-08 · arquivos conferidos pelo MD5 da API",
+   "size_bytes": 38625885,
+   "downloaded_bytes": 38625885,
+   "status": "integrado",
+   "note": "shrub_l/shrub_m (folhas originais) · arbustos nos campos abertos e na beira da mata",
+   "files": [
+    {
+     "path": "searsia_burchellii_2k.gltf",
+     "size": 15079,
+     "md5": "02f6ca91643bd14ef264f1c575baca99",
+     "sha256": "4d4b912ea3cc9dfe306e47c572f4373d2785301671f2bc94eae276a9ad1442db",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/searsia_burchellii/searsia_burchellii_2k.gltf"
+    },
+    {
+     "path": "textures/searsia_burchellii_nor_gl_2k.jpg",
+     "size": 1888915,
+     "md5": "c0b76a91e280df7dafbd682244bab3b1",
+     "sha256": "86a665c52e1cb88b211ccd8ce0d691a097c33ca4031b2975e6154b05cdff72dc",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/searsia_burchellii/searsia_burchellii_nor_gl_2k.jpg"
+    },
+    {
+     "path": "searsia_burchellii.bin",
+     "size": 33273876,
+     "md5": "a415e710a2b077d2b1b33401a13f8b9a",
+     "sha256": "28d37b817d3d09d2bf9a765e247786ea65200927cb28d631ba59680ebbf6931f",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/searsia_burchellii/searsia_burchellii.bin"
+    },
+    {
+     "path": "textures/searsia_burchellii_diff_2k.jpg",
+     "size": 1558401,
+     "md5": "4eaa95cb6016f417e8240f4a8ec755d1",
+     "sha256": "2c069713677c6f47228420fe837ecbed76677198db306ae864b53224cc5448a6",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/searsia_burchellii/searsia_burchellii_diff_2k.jpg"
+    },
+    {
+     "path": "textures/searsia_burchellii_arm_2k.jpg",
+     "size": 1624015,
+     "md5": "ad01d0e2ff0f34da5bab209ea0f928da",
+     "sha256": "1c9c814767e46301a01cbf7218b181cd209046ec8c3729e271c67780e3600807",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/searsia_burchellii/searsia_burchellii_arm_2k.jpg"
+    },
+    {
+     "path": "textures/searsia_burchellii_alpha_2k.jpg",
+     "size": 265599,
+     "md5": "c9e56f7b5cf016accdc8008d3b3a3927",
+     "sha256": "3558273ace9ba331512f448a74e4f4f746c37824108632d3ceda429bcffa4710",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/searsia_burchellii/searsia_burchellii_alpha_2k.jpg"
+    }
+   ]
+  },
+  {
+   "id": "sand_rocks_small_01",
+   "priority": "U",
+   "kind": "model",
+   "resolution": "2k",
+   "link": "https://polyhaven.com/a/sand_rocks_small_01",
+   "license": "CC0 1.0 (Poly Haven)",
+   "name": "Sand Rocks Small 01",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "version": "publicado 2023-10-14 · arquivos conferidos pelo MD5 da API",
+   "size_bytes": 30956212,
+   "downloaded_bytes": 30956212,
+   "status": "integrado",
+   "note": "sandrocks_l0/l1 · pedrinhas nas margens dos lagos e do rio",
+   "files": [
+    {
+     "path": "sand_rocks_small_01_2k.gltf",
+     "size": 2887,
+     "md5": "0274616a70df07024eafdea5c5ccbb15",
+     "sha256": "a4b05d1ab4323aa0ffc4af1092093be3e957548a79cc55e9a1ebee0b556c8d12",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/sand_rocks_small_01/sand_rocks_small_01_2k.gltf"
+    },
+    {
+     "path": "sand_rocks_small_01.bin",
+     "size": 21253052,
+     "md5": "327c5e2efdde87ecf9d89bbe90ed923e",
+     "sha256": "77ea63c7cb39654b3e804f3b3a3dafdb5a39ff828192465276908dc3a963a44e",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/sand_rocks_small_01/sand_rocks_small_01.bin"
+    },
+    {
+     "path": "textures/sand_rocks_small_01_diff_2k.jpg",
+     "size": 2785116,
+     "md5": "e66b8a2f4d6c0837be5a7c570fbc92ef",
+     "sha256": "6bd0ad55a3f4e628cc291b7d6eb34958471fcdd5cd9fe931bef94bcec88ffd1a",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/sand_rocks_small_01/sand_rocks_small_01_diff_2k.jpg"
+    },
+    {
+     "path": "textures/sand_rocks_small_01_nor_gl_2k.jpg",
+     "size": 4231854,
+     "md5": "f91fef4b39ecb45884bcf9f3e25f26a5",
+     "sha256": "8452cb2079a822256339acbc23158e1f8b0980bb76f350f64c2da62203c1574f",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/sand_rocks_small_01/sand_rocks_small_01_nor_gl_2k.jpg"
+    },
+    {
+     "path": "textures/sand_rocks_small_01_arm_2k.jpg",
+     "size": 2683303,
+     "md5": "ed5e5ff4d4e45754491400b2093eb50b",
+     "sha256": "8504aa069f4429f18b9e2c439635f9f5bb88a3ffda425f02bfcd3d7413c1a6c2",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/sand_rocks_small_01/sand_rocks_small_01_arm_2k.jpg"
+    }
+   ]
+  },
+  {
+   "id": "quiver_tree_02",
+   "priority": "U",
+   "kind": "model",
+   "resolution": "2k",
+   "link": "https://polyhaven.com/a/quiver_tree_02",
+   "license": "CC0 1.0 (Poly Haven)",
+   "name": "Quiver Tree 02",
+   "authors": [
+    "Dario Barresi",
+    "Rico Cilliers"
+   ],
+   "version": "publicado 2024-10-08 · arquivos conferidos pelo MD5 da API",
+   "size_bytes": 11099232,
+   "downloaded_bytes": 11099232,
+   "status": "integrado",
+   "note": "quiver_l0/l1 · chapadão da cachoeira e encostas secas e rochosas",
+   "files": [
+    {
+     "path": "quiver_tree_02_2k.gltf",
+     "size": 2809,
+     "md5": "ca906b93677cf1d6491ddcfd25ade1f8",
+     "sha256": "300c41efba0db85a64f4536ec0f164abb192d02768865410b80343a9342dee38",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/quiver_tree_02/quiver_tree_02_2k.gltf"
+    },
+    {
+     "path": "textures/quiver_tree_02_nor_gl_2k.jpg",
+     "size": 3785769,
+     "md5": "eb298b95f8624d14643ef3d17b83a131",
+     "sha256": "2654f889507e5df4b50b7239d5875e79ef63c60a12a4b5b3750bcc2c4c8d6c9f",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/quiver_tree_02/quiver_tree_02_nor_gl_2k.jpg"
+    },
+    {
+     "path": "textures/quiver_tree_02_diff_2k.jpg",
+     "size": 2532058,
+     "md5": "75a084c57c6072d519c95008d3bb74f8",
+     "sha256": "5b63b897af5a964af3d75ee1184a6e82648a7c4ad26c7e59bd6addca5f8aebfb",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/quiver_tree_02/quiver_tree_02_diff_2k.jpg"
+    },
+    {
+     "path": "quiver_tree_02.bin",
+     "size": 2060604,
+     "md5": "63635d61c58151eb4fb0b2caaf6b373c",
+     "sha256": "fd3598b4aea34bc6864452d2dbb37a04e4bfa7ad1ab6062a3b97c485fae258f3",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/quiver_tree_02/quiver_tree_02.bin"
+    },
+    {
+     "path": "textures/quiver_tree_02_arm_2k.jpg",
+     "size": 2717992,
+     "md5": "a94c6b76f6c10d7421994d46335b1cd3",
+     "sha256": "ff43c4c0702828e8780b37028d54c1918d3e629f546b04116f20838f3e331522",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/quiver_tree_02/quiver_tree_02_arm_2k.jpg"
     }
    ]
   }
  ],
  "runtime": {
   "dir": "assets/jogo/ph",
-  "total_bytes": 3310866,
+  "total_bytes": 8798137,
   "files": [
+   {
+    "file": "boulder_diff_1024.jpg",
+    "bytes": 222781,
+    "sha256": "f5f8d75eb8ecbd1689868f755624a4654a3486ebf42e944515e4faaa9766ed68"
+   },
+   {
+    "file": "boulder_diff_512.jpg",
+    "bytes": 59339,
+    "sha256": "ce7787d5550bc434dfc1d4657ce6224721ac425b0112b9ceacadc8c82bca1646"
+   },
+   {
+    "file": "boulder_l0.glb",
+    "bytes": 48180,
+    "sha256": "2bde2566129a88303ecbe01b007e2b313db1cc8ce56edeac8ceaf5d98a7143a7"
+   },
+   {
+    "file": "boulder_l1.glb",
+    "bytes": 11528,
+    "sha256": "9c6a1b550496385f2f8cb30b088a5e60b0cb6c48858f7e7d464cdcef43d69454"
+   },
+   {
+    "file": "boulder_nor_512.jpg",
+    "bytes": 107874,
+    "sha256": "db490cc2f1255160d3ed811cdcc8506be13e310c2fdbc6709481e44d1163b4b7"
+   },
    {
     "file": "cliff_diff_1024.jpg",
     "bytes": 168320,
@@ -1869,14 +2270,89 @@
     "sha256": "708ceaef62db159668e489bd60bb4d01e3e19601dea78176e3fc6367764304b3"
    },
    {
+    "file": "deadtrunk_diff_1024.jpg",
+    "bytes": 208074,
+    "sha256": "ad159830d28aef919cd873c9ecb4544b7552c3ccdec8f6d76fd0f4807dc6908a"
+   },
+   {
+    "file": "deadtrunk_diff_512.jpg",
+    "bytes": 56847,
+    "sha256": "41d994cb5c701a7701e170d925a5ff6f893982ff975581aea989b8bb0875d9de"
+   },
+   {
+    "file": "deadtrunk_l0.glb",
+    "bytes": 29160,
+    "sha256": "178fff39a6ff59d48aad7f3c30b85d2b2fc96500363f65dffe671196eb6c75f9"
+   },
+   {
+    "file": "deadtrunk_l1.glb",
+    "bytes": 16288,
+    "sha256": "5231c2581746e8a92410acedd3cbb2da1f6d8d76db113a270f4c603b429bd719"
+   },
+   {
+    "file": "deadtrunk_nor_512.jpg",
+    "bytes": 97590,
+    "sha256": "6fb8d308198b00945562bd252ad0eafdb3cc9dbd77a79db2fec05f8b5ebe4190"
+   },
+   {
     "file": "fern.glb",
     "bytes": 57456,
     "sha256": "b4aed46ae1ae4956ba34d464b89be40b35c16b48752fe7ff8e04c3a8e656e961"
    },
    {
-    "file": "fern_diff_512.jpg",
-    "bytes": 19190,
-    "sha256": "15ed9885f28cd3f8e496a982e72aba6ad66035eab25b7f098d801f23b5cdf88e"
+    "file": "fern_rgba_512.webp",
+    "bytes": 50826,
+    "sha256": "ab03181c663caee05d72aa6f2f5009e6ea1571420af0ac996a24fc0c3820f102"
+   },
+   {
+    "file": "fir_a_imp.webp",
+    "bytes": 39642,
+    "sha256": "b790c01cf51cfb1bc0e933dbd1e64c84981e172083f176f3ea4fef2f3a18898f"
+   },
+   {
+    "file": "fir_a_l0.glb",
+    "bytes": 285096,
+    "sha256": "f45c19ad4ec71e0670b1942d7a14577cbf48a8660ce33177239bbdcb9f5c25c2"
+   },
+   {
+    "file": "fir_a_l1.glb",
+    "bytes": 81204,
+    "sha256": "8ed04069d49db1b340a87d7c55a5b527884f82739e7b4fe9f4e6e0343d3944e6"
+   },
+   {
+    "file": "fir_b_imp.webp",
+    "bytes": 45846,
+    "sha256": "b723326e3c4b71fec31fb4d5bcf9192738ddcfa21ccbd12eef4b2a605e40785e"
+   },
+   {
+    "file": "fir_b_l0.glb",
+    "bytes": 234568,
+    "sha256": "15e591b8800f8235766741ee3e6f7b24d3326515a7e7d78dfa1ab23be9c1b7cd"
+   },
+   {
+    "file": "fir_b_l1.glb",
+    "bytes": 69584,
+    "sha256": "07d843f887d0232914bbe6bd272d7d7778fbc1a4b535ef817464214db88b7b54"
+   },
+   {
+    "file": "fir_bark_1024.jpg",
+    "bytes": 170518,
+    "sha256": "0836c1a8faf5c1e41f7c84c4ac9c10561c7ed8824469e0b69e6b05f0f66e5d6a"
+   },
+   {
+    "file": "fir_bark_512.jpg",
+    "bytes": 42346,
+    "sha256": "50f314cc862e88fe0969140f737399784ccd821682a5a3a6c7f37f62602f5913"
+   },
+   {
+    "file": "fir_leaves_1024.webp",
+    "bytes": 188022,
+    "sha256": "71959830019569f3e6bc9dfc73706a70009fe687c1a623cac13978cfb83564c8"
+   },
+   {
+    "file": "fir_leaves_512.webp",
+    "bytes": 66854,
+    "sha256": "90d7b9d016c1533a8a9f3716b97d0225eeb0b00dcd186630dc6271be6fbceba9"
    },
    {
     "file": "grass.glb",
@@ -1884,9 +2360,104 @@
     "sha256": "64acd8eecec4de6f5d9209eb4ccc7fbbdbcfabd97f25bdea276a6fd208c8b50c"
    },
    {
-    "file": "grass_diff_512.jpg",
-    "bytes": 35996,
-    "sha256": "33dc0349073b043e7c24cd702359da39e8a000a8a5189aeee7ac57445ce5f629"
+    "file": "grass_rgba_512.webp",
+    "bytes": 149192,
+    "sha256": "58a093cdb57581782685d5033b644963d8648ab16a57e70de86492d74040010d"
+   },
+   {
+    "file": "itree1_bark_1024.jpg",
+    "bytes": 174948,
+    "sha256": "0b1915e0ecae5aba9d135bf7649040e3db9a7f266b0d13e2c44919c3fd31a1b4"
+   },
+   {
+    "file": "itree1_bark_512.jpg",
+    "bytes": 45135,
+    "sha256": "59ec21e3a054a5f7e1cfffe6ca5f32279b77095e990ac076d3018577b3a30fc2"
+   },
+   {
+    "file": "itree1_imp.webp",
+    "bytes": 109452,
+    "sha256": "95a5ba58d5a6b01285c66639a28e7fe470db225b478016531fb20f2c805c9d7a"
+   },
+   {
+    "file": "itree1_l0.glb",
+    "bytes": 590676,
+    "sha256": "03ea72cef95434e1363496fed20accf0300dbbdd493cddd5906bc582a984811a"
+   },
+   {
+    "file": "itree1_l1.glb",
+    "bytes": 110832,
+    "sha256": "82ced4c24052f698d8a44192037a553a9b725c71200fb5b82258b855f44fea95"
+   },
+   {
+    "file": "itree1_leaves_1024.webp",
+    "bytes": 65532,
+    "sha256": "4a0e2d979db782cfe7e4fe7b78753a6b6cf59dabb9ae459fba40109aca24bcc7"
+   },
+   {
+    "file": "itree1_leaves_512.webp",
+    "bytes": 29422,
+    "sha256": "ce9c6c8e3bc7fc690dba772d1f0f581619a29958d2102d3bc97bd76e3658afa8"
+   },
+   {
+    "file": "itree2_bark_1024.jpg",
+    "bytes": 156986,
+    "sha256": "a089793943bdbe21c912f074fb00967eb330bb85f7e09df18492f02022c952de"
+   },
+   {
+    "file": "itree2_bark_512.jpg",
+    "bytes": 41163,
+    "sha256": "3b8ddfbc68c72f48637a0454862b46607da78bfd00a245f9749c097a4ca51076"
+   },
+   {
+    "file": "itree2_imp.webp",
+    "bytes": 100384,
+    "sha256": "73d8e9ccdda7e967702a804f7521f60a608262eec02ac7fcd79297a08f656995"
+   },
+   {
+    "file": "itree2_l0.glb",
+    "bytes": 516820,
+    "sha256": "82d84d68966ec1098e8390f3f9f6e88c7069dbfa545b49ca878aca876230999b"
+   },
+   {
+    "file": "itree2_l1.glb",
+    "bytes": 98688,
+    "sha256": "ea1ac36142d16b035cb6632415fa255d2ee0147ada2c5f8d5aecbd608fd8bf85"
+   },
+   {
+    "file": "itree2_leaves_1024.webp",
+    "bytes": 68004,
+    "sha256": "0906575b4d197d9a626b4bf62604ef43bcfd8781a09422086343dc6f7cc1420c"
+   },
+   {
+    "file": "itree2_leaves_512.webp",
+    "bytes": 29418,
+    "sha256": "ea0e6c250b7c444e9d255c9ef9ecddf809832b7b52d8a45c9c3d9c5528e00ce5"
+   },
+   {
+    "file": "quiver_diff_1024.jpg",
+    "bytes": 157704,
+    "sha256": "4eec12c02e703cc77fec92b28260c3f4ebe44e2ff973b7ffa4e7d70d78757d5c"
+   },
+   {
+    "file": "quiver_diff_512.jpg",
+    "bytes": 48131,
+    "sha256": "92c8efcf6f650f726bd37586df865a3366067f1d835dce86162db90577b94320"
+   },
+   {
+    "file": "quiver_l0.glb",
+    "bytes": 49120,
+    "sha256": "4cea9b90c671d3f2039927bf6c8cfe0d871afbbb7cf7cbb9cea31a91f983e88d"
+   },
+   {
+    "file": "quiver_l1.glb",
+    "bytes": 20304,
+    "sha256": "0b84f31a0c8b64ad9dc9f1fc414368be2fd9b1282340937228ee013a61ad8e86"
+   },
+   {
+    "file": "quiver_nor_512.jpg",
+    "bytes": 87368,
+    "sha256": "ee72bd23953765034f259e35754b2fa25ddb64a03c95458ad33495769b08d5a3"
    },
    {
     "file": "rocks_diff_1024.jpg",
@@ -1929,6 +2500,61 @@
     "sha256": "5ec6110c2d7d39fe234c7c257fd1ceabcb8c03b0f823edf24c92b4d3b9cbc093"
    },
    {
+    "file": "sandrocks_diff_1024.jpg",
+    "bytes": 159896,
+    "sha256": "fe76af88421ce20ae2e30723daf301700ee4828f67a85c79647dc57658c52b5f"
+   },
+   {
+    "file": "sandrocks_diff_512.jpg",
+    "bytes": 43832,
+    "sha256": "afb325c1e75936b437c5fdb18b7f42b94b20350d768dec5429d9e919aed814f6"
+   },
+   {
+    "file": "sandrocks_l0.glb",
+    "bytes": 67988,
+    "sha256": "256c42f5107ea2dcceb0c0fe3a7cc0e961a79629c4dbb0e60e43017926d02e6a"
+   },
+   {
+    "file": "sandrocks_l1.glb",
+    "bytes": 26840,
+    "sha256": "18a58d2d4855bd59fb7c61e2305d7237c45df581457c96ce69c64fbb1d636596"
+   },
+   {
+    "file": "sandrocks_nor_512.jpg",
+    "bytes": 63913,
+    "sha256": "6e4ffda2d9b21627b644988adf9a539c7af76287c2628d97df770ffe73d70f44"
+   },
+   {
+    "file": "shrub_l_l0.glb",
+    "bytes": 357084,
+    "sha256": "abad896d1cabc37031bb96d11915577eb716400da85481881ea65e89f6b94242"
+   },
+   {
+    "file": "shrub_l_l1.glb",
+    "bytes": 98952,
+    "sha256": "415cb21fcd4043020569e97e356983a20c0c2edfd73e76a247c198ad1c45129d"
+   },
+   {
+    "file": "shrub_leaves_1024.webp",
+    "bytes": 158414,
+    "sha256": "cc566d4f4fb04abe58ecea4c278ec4eb2cca048320e7aaf4314add06b26e586e"
+   },
+   {
+    "file": "shrub_leaves_512.webp",
+    "bytes": 52820,
+    "sha256": "5541496deb89219acb01097e8c463908ab844a6f79fb66131ed84beb3d741f95"
+   },
+   {
+    "file": "shrub_m_l0.glb",
+    "bytes": 237076,
+    "sha256": "04035d4c048220dd67ad90e568f20afc89d5ff953e6f6958ab442dc9422cbe82"
+   },
+   {
+    "file": "shrub_m_l1.glb",
+    "bytes": 58804,
+    "sha256": "cb7eceeacba677a10896d151ad64a09305c34ab5f564c802a3cc77ed7ff51b4c"
+   },
+   {
     "file": "sky_day.hdr",
     "bytes": 524409,
     "sha256": "f664ac4fb479447498e7999b746e8f55c99503dfc245f0b9ae90fd988889b28a"
@@ -1942,41 +2568,6 @@
     "file": "sky_sunset.hdr",
     "bytes": 524403,
     "sha256": "1bc00eed01254e8735fcfbbd9f93fac64adfc119a42a251c40c73f00b97535b0"
-   },
-   {
-    "file": "tree_bark_diff_1024.jpg",
-    "bytes": 174948,
-    "sha256": "0b1915e0ecae5aba9d135bf7649040e3db9a7f266b0d13e2c44919c3fd31a1b4"
-   },
-   {
-    "file": "tree_bark_diff_512.jpg",
-    "bytes": 45135,
-    "sha256": "59ec21e3a054a5f7e1cfffe6ca5f32279b77095e990ac076d3018577b3a30fc2"
-   },
-   {
-    "file": "tree_bark_nor_512.jpg",
-    "bytes": 121237,
-    "sha256": "5964c22a73c2022056cf9b617d6725fcfeefd084e461f932e4e2488f62e091ef"
-   },
-   {
-    "file": "tree_imp.webp",
-    "bytes": 52046,
-    "sha256": "06ed64cc0cb98cf52a55ee24bcb9f2ef75c0972b578d400d1c7945013911dca6"
-   },
-   {
-    "file": "tree_l0.glb",
-    "bytes": 107244,
-    "sha256": "0e58307bb2bbe2b03cacd5ef1a18da54cb2552e4db9646e1158cf81e6a467df5"
-   },
-   {
-    "file": "tree_l1.glb",
-    "bytes": 32420,
-    "sha256": "9860dae93d92f95317242674b2b8e76f40d18c4c3e3bfd5f0a1f69e7229a823c"
-   },
-   {
-    "file": "tree_leaves.webp",
-    "bytes": 31578,
-    "sha256": "8be6aac30500398a6fd824a7140efe8e30af7759d7c5017b190d9be9b813abcc"
    }
   ]
  }

@@ -1,0 +1,160 @@
+{
+ "itree1": {
+  "height": 5.023,
+  "leaves": 44168,
+  "lod": [
+   {
+    "leafTris": 16000,
+    "woodTris": 2598,
+    "leafScale": 2.51
+   },
+   {
+    "leafTris": 2600,
+    "woodTris": 688,
+    "leafScale": 5.9
+   }
+  ],
+  "radius": 0.567,
+  "imp": {
+   "h": 0.5148194181919098,
+   "c": [
+    0.008017897605895996,
+    0.50472491979599,
+    -0.03285825252532956
+   ]
+  }
+ },
+ "shrub_l": {
+  "height": 3.218,
+  "leaves": 61812,
+  "lod": [
+   {
+    "leafTris": 9000,
+    "woodTris": 1679,
+    "leafScale": 2.8
+   },
+   {
+    "leafTris": 1800,
+    "woodTris": 1054,
+    "leafScale": 5.5
+   }
+  ],
+  "radius": 0.889
+ },
+ "quiver": {
+  "lod": [
+   2599,
+   678
+  ]
+ },
+ "itree2": {
+  "height": 3.404,
+  "leaves": 29781,
+  "lod": [
+   {
+    "leafTris": 14000,
+    "woodTris": 2198,
+    "leafScale": 2.15
+   },
+   {
+    "leafTris": 2400,
+    "woodTris": 441,
+    "leafScale": 4.95
+   }
+  ],
+  "radius": 0.945,
+  "imp": {
+   "h": 0.614009417295456,
+   "c": [
+    0.01865828037261963,
+    0.5019490718841553,
+    0.27781009674072266
+   ]
+  }
+ },
+ "fir_a": {
+  "height": 18.924,
+  "leaves": 804651,
+  "lod": [
+   {
+    "leafTris": 6800,
+    "woodTris": 2353,
+    "leafScale": 3
+   },
+   {
+    "leafTris": 1900,
+    "woodTris": 500,
+    "leafScale": 3
+   }
+  ],
+  "radius": 0.187,
+  "imp": {
+   "h": 0.5178415632247925,
+   "c": [
+    0.0011852681636810303,
+    0.5076878070831299,
+    -0.010959021747112274
+   ]
+  }
+ },
+ "fir_b": {
+  "height": 14.052,
+  "leaves": 432704,
+  "lod": [
+   {
+    "leafTris": 5600,
+    "woodTris": 1978,
+    "leafScale": 3
+   },
+   {
+    "leafTris": 1600,
+    "woodTris": 449,
+    "leafScale": 3
+   }
+  ],
+  "radius": 0.229,
+  "imp": {
+   "h": 0.5194139492511749,
+   "c": [
+    0.014078646898269653,
+    0.5092293620109558,
+    -0.011750355362892151
+   ]
+  }
+ },
+ "shrub_m": {
+  "height": 2.588,
+  "leaves": 37630,
+  "lod": [
+   {
+    "leafTris": 6000,
+    "woodTris": 997,
+    "leafScale": 2.8
+   },
+   {
+    "leafTris": 1300,
+    "woodTris": 239,
+    "leafScale": 5.5
+   }
+  ],
+  "radius": 0.623
+ },
+ "boulder": {
+  "lod": [
+   1600,
+   320
+  ]
+ },
+ "deadtrunk": {
+  "lod": [
+   1594,
+   664
+  ]
+ },
+ "sandrocks": {
+  "lod": [
+   4199,
+   1007
+  ]
+ }
+}

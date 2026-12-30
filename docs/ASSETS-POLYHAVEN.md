@@ -1,7 +1,58 @@
 # ARARAS WORLD™ · Asset Pipeline V2 (Poly Haven)
 
+> Seções abaixo de "Onde fica cada coisa" descrevem a 0.9.12 (região piloto); a 0.9.13 levou a flora real ao mapa todo.
+
 Versão do jogo: **0.9.12-beta** (base medida: 0.9.11-beta, commit `97993ca`). Data: 30/12/2026.
 Licença dos assets: **CC0** (Poly Haven, https://polyhaven.com). URLs, tamanhos e MD5 vieram da API oficial (`/files/{id}` e `/info/{id}`), com User-Agent SET77/Araras World. O jogo não consulta a API em tempo real.
+
+## 0.9.13 — flora real no mapa todo (30/12/2026)
+Pedido do responsável: árvores de verdade (não cartões de folha inventados), grama, e os modelos `fir_tree_01`, `grass_medium_01`, `searsia_burchellii`, `boulder_01`, `dead_tree_trunk_02`, `sand_rocks_small_01`, `quiver_tree_02`.
+
+- **Folhas originais.** `scripts/asset-pipeline/build-flora.mjs` lê cada folha do modelo (componente da malha), ajusta um quadrado de 2 triângulos no retângulo de UV dela e mantém a textura e o recorte alfa originais do Poly Haven. Ficam as folhas da casca da copa e do topo, que são as que aparecem, ampliadas para a copa continuar cheia. Tronco e galhos grossos são simplificados com meshoptimizer.
+- **Pinheiro.** O `fir_tree_01` tem as agulhas modeladas uma a uma (805 mil tirinhas de 0,1 m), sem cartões. A copa foi refeita com os raminhos fotografados da própria textura do pinheiro, colocados onde as agulhas originais estão e apontando para fora do tronco.
+- **Mata.** As árvores verdes procedurais foram trocadas por árvores-da-ilha 01/02 reais **nas mesmas posições** da mata aprovada. Uma árvore companheira ao lado de metade delas compensa a copa mais aberta. Pinheiros ficam nas partes altas da serra. Ipês rosa e amarelo, coqueiros e buritis continuam como estavam: o Poly Haven não tem essas espécies.
+- **Novos elementos:**
+  - arbustos (searsia) nos campos;
+  - pau-de-aljava no chapadão da cachoeira e nas encostas rochosas;
+  - pedregulhos nos cumes, encostas e margens (forma simplificada com rocha triplanar, porque as milhares de ilhas de UV do escaneamento travavam a redução);
+  - troncos caídos no chão da mata;
+  - pedrinhas nas margens de lagos e rio;
+  - touceiras de capim e samambaias reais em volta da câmera (até 115 m), normalizadas para 1,2–2,5 m, já que os tufos originais têm 15–28 cm.
+- **LOD com teto:**
+  - árvores: LOD0 para as 22 mais próximas de cada tipo (até 240 m), LOD1 para as 160 seguintes (até 900 m) e impostor de três vistas (frente, lado e topo) até 4,2 km;
+  - o que fica atrás da câmera vira impostor;
+  - no celular os tetos são menores; no modo leve não há LOD0, capim nem samambaia.
+- **Desktop, contagens:** 9.168 árvores reais, 1.500 arbustos, 260 paus-de-aljava, 650 pedregulhos, 320 troncos caídos e 300 grupos de pedrinhas.
+- **Celular em modo leve:** cerca de 2.000 árvores e 30–45% dos demais elementos.
+- **Runtime:** `assets/jogo/ph` tem 8,4 MB no total, baixados depois do túnel. A página do jogo ficou com +4,4 MB no desktop (39,5 MB) e +3,4 MB no celular (36,5 MB) em relação à 0.9.12.
+
+### Métricas 0.9.13 (Chromium + SwiftShader, sem GPU; só comparação relativa, com oscilação de ~10% entre rodadas)
+FPS · draw calls · triângulos (inclui a passada de reflexo da água) · heap JS.
+
+| Desktop 1280×720 | 0.9.12 | 0.9.13 |
+|---|---|---|
+| Saída do túnel | 8,1 · 124 · 11,2 mi · 111 MB | 7,2–8,5 · 147–171 · 12,0 mi · 102–106 MB |
+| Rio | 7,6 · 318 · 11,9 mi · 93 MB | 5,6–6,1 · 311–336 · 14,8 mi · 101–125 MB |
+| Serra | 9,5 · 104 · 7,5 mi · 105 MB | 7,6–8,0 · 132 · 10,4 mi · 96–102 MB |
+
+| Celular 844×390 (modo leve) | 0.9.12 | 0.9.13 |
+|---|---|---|
+| Saída / Rio / Serra (FPS) | 61,7 / 30,3 / 44,0 | 78,0 / 31,8 / 51,5 |
+| Triângulos (saída) | 1,25 mi | 0,82 mi |
+
+- **Tempo até o jogo aparecer** (site → jogo, desktop simulado): 28–29 s na 0.9.12 e 25–32 s na 0.9.13, sem piora.
+- **Testes de navegador:** sem erros de página. O fluxo de saída do jogo para o site continua funcionando.
+- **Riscos:**
+  - o desktop simulado perde até ~20% de FPS na vista do rio e da serra;
+  - não foi medido em GPU real nem em aparelho real;
+  - a biblioteca de originais passou de 600 MB por causa do pacote do pinheiro (487 MB). Ela continua fora do git e do site.
+- **Ficou de fora:**
+  - `tree_small_02`, porque as folhas vêm em cachos e a redução não preserva o formato;
+  - `jacaranda_tree` (219 MB de geometria).
+
+Imagens: `docs/flora-antes-depois-0913.jpg` (0.9.12 à esquerda, 0.9.13 à direita), `docs/flora-mata-0913.jpg` e `docs/flora-modelos-0913.jpg`.
+
+Recriar a flora: `node --max-old-space-size=12000 scripts/asset-pipeline/build-flora.mjs`, depois o servidor na porta 4190 e `node scripts/asset-pipeline/impostor-flora.cjs itree1 itree2 fir_a fir_b`. A prévia local fica em `scripts/asset-pipeline/flora.html?n=itree1,fir_a`.
 
 ## Onde fica cada coisa
 | Pasta | Conteúdo | No git? |
@@ -11,9 +62,9 @@ Licença dos assets: **CC0** (Poly Haven, https://polyhaven.com). URLs, tamanhos
 | `assets-source/polyhaven/manifest.json` | ID, link, licença, versão, tamanho, MD5 + SHA-256 de cada arquivo, status | sim |
 | `assets-source/polyhaven/defer.json` | assets adiados e motivo | sim |
 | `assets/jogo/ph/` | runtime otimizado (3,16 MB no total) | sim |
-| `scripts/asset-pipeline/` | `build.mjs` (otimização), `preview.html` (prévia), `impostor.cjs` | sim (ferramentas fora do build da Vercel) |
+| `scripts/asset-pipeline/` | `build.mjs` (pedras, capim, terreno, céus), `build-flora.mjs` (árvores, arbustos e objetos), `flora.html` (prévia), `impostor-flora.cjs` | sim (ferramentas fora do build da Vercel) |
 
-Recriar o runtime: `cd scripts/asset-pipeline && npm i` → na raiz: `node scripts/asset-pipeline/build.mjs` → servidor na porta 4190 → `node scripts/asset-pipeline/impostor.cjs` → `node scripts/polyhaven-manifest.mjs`.
+Recriar o runtime: `cd scripts/asset-pipeline && npm i` → na raiz: `node scripts/asset-pipeline/build.mjs` e `node --max-old-space-size=12000 scripts/asset-pipeline/build-flora.mjs` → servidor na porta 4190 → `node scripts/asset-pipeline/impostor-flora.cjs itree1 itree2 fir_a fir_b` → `node scripts/polyhaven-manifest.mjs`.
 
 ## Status por asset
 **P0 (14)** — baixados 13 (167,9 MB, dentro do limite de 250 MB):
