@@ -24,6 +24,10 @@ export const WORLD={size:7000,water:0,
 export function height(x,z){
   let h=fbm(x*.0009,z*.0009,5)*260-60;              // colinas
   h+=Math.pow(Math.max(0,fbm(x*.0004+7,z*.0004+3,3)-.45),2)*1400; // serras ao fundo
+  {const pm=vnoise(x*.00055+11.3,z*.00055-4.1);if(pm>.48){                   // W1 · picos com mata
+    const r=1-Math.abs(2*fbm(x*.0021+3.7,z*.0021+9.2,3)-.9),k=ss(.48,.7,pm);
+    const b=WORLD.bar,M=WORLD.mesa,keep=ss(520,900,Math.hypot(x,z+2480))*ss(330,650,Math.hypot(x-b.x,z-b.z))*ss(M.r*1.3,M.r*2.2,Math.hypot(x-M.x,z-M.z));
+    if(keep>0)h+=Math.pow(Math.max(0,r),3.2)*560*k*keep+r*k*keep*40;}}
   const d=Math.abs(x-WORLD.riverX(z));
   const s=ss(35,295,d);h=-9+(h+9)*s;               // vale do rio
   const M=WORLD.mesa,dm=Math.hypot(x-M.x,z-M.z);h=Math.max(h,h+(M.top-h)*ss(M.r*1.07,M.r*.95,dm)); // mesa da cachoeira
@@ -98,7 +102,7 @@ export function buildWorld(R,scene){
   const pos=tg.attributes.position,col=new Float32Array(pos.count*3);const c=new THREE.Color();
   for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i)+600;const h=height(x,z);pos.setY(i,h);pos.setZ(i,z);
     const n=fbm(x*.008,z*.008,3);
-    if(h<1.5)c.setRGB(.80,.74,.60);else if(h>380)c.setRGB(.82+n*.1,.80+n*.1,.72);
+    if(h<1.5)c.setRGB(.80,.74,.60);else if(h>520)c.setRGB(.93+n*.05,.95+n*.04,.98);else if(h>410)c.setRGB(.58+n*.12,.55+n*.1,.50+n*.08);
     else if(h>110&&Math.hypot(x-WORLD.mesa.x,z-WORLD.mesa.z)<WORLD.mesa.r*1.25)c.setRGB(.78,.68,.55);
     else c.setRGB(.42+n*.25,.78+n*.2,.30+n*.12);
     col.set([c.r,c.g,c.b],i*3);}
@@ -120,6 +124,36 @@ export function buildWorld(R,scene){
     #endif`);};
   const terrain=new THREE.Mesh(tg,tMat);scene.add(terrain);
   const flora=buildFlora(scene,{shared,terrain,height,WORLD,MOB});   // C4 · grama 3D, samambaias, flores e bananeiras
+  // ---------- W1 · cordilheira no horizonte: rocha e neve, fora da área de voo ----------
+  {const RN=MOB?180:300,RR=MOB?14:22,R0=4300,R1=8600;const g=new THREE.RingGeometry(R0,R1,RN,RR);g.rotateX(-Math.PI/2);
+   const p=g.attributes.position,cc=new Float32Array(p.count*3),q=new THREE.Color();
+   for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z),a=Math.atan2(z,x),t=(r-R0)/(R1-R0);
+     const u=Math.cos(a)*9,v=Math.sin(a)*9;const rid=1-Math.abs(2*fbm(u+t*2.2,v+t*2.2,5)-1);
+     const y=-90+ss(0,.32,t)*(Math.pow(rid,2.4)*1500+fbm(u*2+5,v*2,3)*420+160)*(1-ss(.8,1,t)*.5);
+     p.setY(i,y);p.setZ(i,z+600);const n=fbm(x*.004,z*.004,2);
+     if(y>820)q.setRGB(.95,.96,1);else if(y>520)q.setRGB(.55+n*.1,.54+n*.1,.56+n*.1);else q.setRGB(.22+n*.1,.36+n*.12,.20+n*.06);
+     cc.set([q.r,q.g,q.b],i*3);}
+   g.setAttribute('color',new THREE.BufferAttribute(cc,3));g.computeVertexNormals();
+   {const nr=g.attributes.normal;for(let i=0;i<p.count;i++){const st=1-nr.getY(i);if(st>.3&&p.getY(i)<900){const k=Math.min(1,(st-.3)/.3);cc[i*3]+=(.5-cc[i*3])*k;cc[i*3+1]+=(.48-cc[i*3+1])*k;cc[i*3+2]+=(.46-cc[i*3+2])*k;}}}
+   const rm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1});rm.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <fog_fragment>','#ifdef USE_FOG\nfloat fogFactor=(1.0-exp(-fogDensity*fogDensity*vFogDepth*vFogDepth))*.62;gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,fogFactor);\n#endif');};
+   const ring=new THREE.Mesh(g,rm);ring.name='cordilheira';scene.add(ring);}
+  // ---------- W1 · pedras e rochedos: encostas, margens do rio e cumes ----------
+  {const geo=new THREE.IcosahedronGeometry(1,MOB?1:2);const gp=geo.attributes.position,gc=new Float32Array(gp.count*3);const v=new THREE.Vector3();
+   for(let i=0;i<gp.count;i++){v.fromBufferAttribute(gp,i);const n=fbm(v.x*1.7+3,v.z*1.7+v.y*1.3,3);v.multiplyScalar(.72+n*.6);v.y*=.62;gp.setXYZ(i,v.x,v.y,v.z);
+     const d=.26+n*.34;gc.set([d*1.02,d*.96,d*.88],i*3);}
+   geo.setAttribute('color',new THREE.BufferAttribute(gc,3));geo.computeVertexNormals();
+   const NR=MOB?320:900,rocks=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,metalness:0}),NR);
+   const m=new THREE.Matrix4(),qq=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3(),ps=new THREE.Vector3(),col=new THREE.Color();
+   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;let k=0,tries=0;
+   while(k<NR&&tries<NR*40){tries++;const x=(rnd()-.5)*S*.96,z=(rnd()-.5)*S*.96+600;const h=height(x,z);if(h<1.2)continue;
+     const sl=Math.abs(height(x+6,z)-height(x-6,z))+Math.abs(height(x,z+6)-height(x,z-6));const dr=Math.abs(x-WORLD.riverX(z));
+     const want=sl>9||(dr>36&&dr<120)||h>300;if(!want&&rnd()>.08)continue;
+     const b=WORLD.bar;if(Math.hypot(x-b.x,z-b.z)<200||Math.hypot(x,z+2480)<500)continue;
+     const big=rnd()<.18,s0=big?7+rnd()*16:1.6+rnd()*5;sc.set(s0*(.8+rnd()*.5),s0*(.7+rnd()*.6),s0*(.8+rnd()*.5));
+     e.set((rnd()-.5)*.5,rnd()*6.28,(rnd()-.5)*.5);qq.setFromEuler(e);ps.set(x,h-sc.y*.28,z);m.compose(ps,qq,sc);rocks.setMatrixAt(k,m);
+     const t=.75+rnd()*.35;col.setRGB(t,t*.95,t*(h>300?.95:.86));rocks.setColorAt(k,col);k++;}
+   rocks.count=k;rocks.instanceMatrix.needsUpdate=true;if(rocks.instanceColor)rocks.instanceColor.needsUpdate=true;rocks.name='pedras';scene.add(rocks);}
+   // C4 · grama 3D, samambaias, flores e bananeiras
 
   // ---------- água: profundidade real (mapa de alturas), margens com espuma, reflexo do céu ----------
   const HN=256,hd=new Uint8Array(HN*HN*4);
@@ -269,8 +303,8 @@ export function buildWorld(R,scene){
     return {S2,ci,wi,n,hci,hwi};});
   const nearLake=(x,z,f=1)=>WORLD.lakes.some(L=>Math.hypot(x-L.x,z-L.z)<L.r*f);
   for(let i=0,placed=0;i<NT*7&&placed<NT;i++){
-    const z=(r()-.5)*S*.9+600,x=WORLD.riverX(z)+(r()-.5)*(r()<.85?1900:S*.9);const h=height(x,z);
-    if(h<4||h>360)continue;if(Math.abs(x-WORLD.riverX(z))<55||nearLake(x,z,.95))continue;
+    const z=(r()-.5)*S*.9+600,x=WORLD.riverX(z)+(r()-.5)*(r()<.72?1900:S*.9);const h=height(x,z);
+    if(h<4||h>430)continue;   // W1: a mata sobe pelas encostas dos picosif(Math.abs(x-WORLD.riverX(z))<55||nearLake(x,z,.95))continue;
     {const dx=x-WORLD.bar.x,dz=z-WORLD.bar.z;if(Math.hypot(dx,dz)<170||(dz<0&&dz>-500&&Math.abs(dx)<60))continue;}
     if(fbm(x*.004,z*.004,2)<.33)continue;
     let k=r(),j=0;while(j<sp.length-1&&k>sp[j].S2.w){k-=sp[j].S2.w;j++;}const T2=sp[j];if(T2.ci.count>=T2.n)continue;

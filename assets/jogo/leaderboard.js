@@ -2,7 +2,7 @@
 // Lógica separada da apresentação. Gameplay funciona offline; o ranking só usa o backend quando configurado.
 // Backend: Supabase (RPCs em docs/supabase/001_araras_world_leaderboard.sql). Só a chave pública (anon/publishable) vai no cliente.
 import {BACKEND} from './aw-config.js?v=0910';
-export const VERSION='0.9.9-beta';
+export const VERSION='0.9.10-beta';
 const LS={profile:'aw-profile',pending:'aw-pending',best:'aw-best'};
 const board=()=>(/[?&]board=dev/.test(location.search)||/^(localhost|127\.)/.test(location.hostname))?'dev':'beta';
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;}};

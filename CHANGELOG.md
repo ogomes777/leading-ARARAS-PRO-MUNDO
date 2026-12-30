@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.10-beta — 30/12/2026 (ARARAS WORLD™ · Mundo aberto W1 + voo limpo)
+- Botão do olho (no alto, e tecla H) esconde toda a interface durante o voo; os controles de toque ficam discretos. A escolha fica guardada.
+- Picos com mata e morros mais baixos espalhados pelo mapa, longe do túnel, do bar e da cachoeira; rocha nas encostas e neve nos cumes.
+- Cordilheira rochosa com neve no horizonte, fora da área de voo.
+- Pedras e rochedos nas encostas, margens do rio e cumes (um só desenho na tela).
+- A mata sobe pelas encostas dos picos.
+
 ## 0.9.9-beta — 30/12/2026 (ARARAS WORLD™ · Entrada contínua)
 - Abertura do voo no site: no lugar do vídeo, a marca 777 surge em opacidade ("bum") enquanto o jogo carrega e se abre direto no túnel de uvas. O vídeo antigo fica guardado para uma abertura nova.
 - A arara chega voando da esquerda para o centro do túnel assim que o voo começa; o túnel já anda sozinho desde o início.

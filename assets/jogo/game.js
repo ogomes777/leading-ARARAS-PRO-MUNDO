@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0962';
+import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0910';
 import * as LB from './leaderboard.js?v=0910';
 import {buildBar} from './bar.js?v=0910';
 import {createPost} from './post.js?v=3';
@@ -152,6 +152,11 @@ const joy={x:0,y:0,id:null,ox:0,oy:0};const btn={flap:false,dive:false};
  {let seen={};try{seen=JSON.parse(localStorage.getItem('aw-tips')||'{}');}catch(e){}
   for(const id of ['bFlap','bDive','bRoll','bBoost']){const b=$(id);b.addEventListener('pointerdown',()=>{if((seen[id]|0)>=3)return;seen[id]=(seen[id]|0)+1;try{localStorage.setItem('aw-tips',JSON.stringify(seen));}catch(e){}
    const r=b.getBoundingClientRect(),t=document.createElement('div');t.className='tbTip';t.textContent=b.getAttribute('aria-label');t.style.left=(r.left+r.width/2)+'px';t.style.top=(r.top-8)+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),1400);});}}
+ // voo limpo: esconder/mostrar a interface (botão do olho ou tecla H); a escolha fica guardada no aparelho
+ {const set=on=>{document.body.classList.toggle('hudOff',on);$('hudBtn').setAttribute('aria-pressed',on);try{localStorage.setItem('aw-hud',on?'0':'1');}catch(e){}};
+  let off=false;try{off=localStorage.getItem('aw-hud')==='0';}catch(e){}set(off);
+  $('hudBtn').addEventListener('click',()=>set(!document.body.classList.contains('hudOff')));
+  addEventListener('keydown',e=>{if(e.code==='KeyH'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))set(!document.body.classList.contains('hudOff'));});}
  $('bRoll').addEventListener('pointerdown',()=>doRoll(1));$('bBoost').addEventListener('pointerdown',()=>doBoost());$('bLand').onclick=()=>tryLand();}
 // câmera: arrastar (mouse ou dedo fora dos controles) gira com inércia; solta e ela volta suave para trás da arara
 {const ptrs=new Map();let pinch=0;

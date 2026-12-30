@@ -281,13 +281,23 @@ body:has(#chal:not([hidden])) #cap{opacity:0!important}
 }
 @media (max-height:520px){.mbtns{grid-template-columns:1fr 1fr;column-gap:22px}#mPlay{grid-column:1/-1}}
 </style>
+<style>
+/* ---------- 0.9.10 · voo limpo: um toque no olho esconde a interface; controles de toque ficam discretos ---------- */
+#hudBtn{position:fixed;left:calc(186px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;z-index:11;
+ background:none!important;border:0!important;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7));transition:opacity .3s}
+body:not(.embed) #hudBtn{left:calc(142px + env(safe-area-inset-left,0px))}
+#hudBtn .eyeOff,body.hudOff #hudBtn .eyeOn{display:none}body.hudOff #hudBtn .eyeOff{display:block}
+body.hudOff :is(#gear,#helpBtn,#valBtn,#exitBtn,#quest,#fbar,#combo,#chal,#mmWrap,#dist,#cap,#toast,#arrow,#keys,.hint,#toGame,#wm){opacity:0!important;pointer-events:none!important;transition:opacity .45s}
+body.hudOff #hudBtn{opacity:.55}body.hudOff #touch{opacity:.32;transition:opacity .45s}body.hudOff #touch:active{opacity:.7}
+body:has(#menu:not([hidden])) #hudBtn{visibility:hidden}
+</style>
 </head><body><canvas id="view"></canvas>
 <div id="veil"></div>
 <div id="fbar" hidden><span id="fbA">0 m</span><i id="fbS"></i><span id="fbV">0 <small>km/h</small></span></div>
 <div id="cap"></div>
 <button id="gear" class="glass" aria-label="Configurações"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <button id="helpBtn" class="glass" aria-label="Como jogar">?</button>
-<button id="exitBtn" class="glass" aria-label="Sair do jogo" title="Sair"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4v16h6M13 8l4 4-4 4M8 12h13"/></svg></button>
+<button id="hudBtn" class="glass" aria-label="Esconder a interface (H)" aria-pressed="false" title="Esconder a interface (H)"><svg class="eyeOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eyeOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button id="exitBtn" class="glass" aria-label="Sair do jogo" title="Sair"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4v16h6M13 8l4 4-4 4M8 12h13"/></svg></button>
 <button id="valBtn" class="glass" aria-label="Valor das recompensas"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></button>
 <div id="values" class="glass" hidden><h2>Recompensas</h2><ul>
 <li><i style="background:#ffd34d"></i><b>Pena dourada</b><span>10 pts · a cada 8 penas: +velocidade</span></li>
@@ -325,7 +335,7 @@ body:has(#chal:not([hidden])) #cap{opacity:0!important}
  <div id="rankPanel" class="mpanel glass" hidden><h2>Ranking global · BETA</h2><p id="rankState" class="msg"></p><ol id="rankList"></ol><button id="rankMore" class="glass" hidden>Ver mais</button><p id="rankMe" class="me"></p><p class="tiny">Desempate: quem alcançou a pontuação primeiro fica à frente.</p><button data-close class="x">×</button></div>
  <div id="profilePanel" class="mpanel glass" hidden><h2>Perfil</h2><dl><dt>Apelido</dt><dd id="profNick"></dd><dt>Melhor pontuação neste aparelho</dt><dd id="profBest"></dd><dt>Sincronização</dt><dd id="profSync"></dd><dt>Código de recuperação</dt><dd id="profCode" class="code"></dd></dl><p class="tiny">Guarde o código para usar seu perfil em outro aparelho. Ele não é uma senha: não compartilhe.</p><input id="profIn" placeholder="Colar código de recuperação"><button id="profRestore" class="glass">Recuperar perfil</button><p id="profMsg" class="msg"></p><button data-close class="x">×</button></div>
  <div id="trophyPanel" class="mpanel glass" hidden><h2>Troféus</h2><div id="trophyBody"></div><button data-close class="x">×</button></div>
- <div id="aboutPanel" class="mpanel glass" hidden><h2>Sobre o jogo</h2><p><b>ARARAS WORLD™</b> é um jogo de voo desenvolvido pela <b>SET77 Labs</b>. O <b>Araras Bar</b> é o primeiro parceiro comercial e laboratório de testes.</p><p>Leve a arara de volta para casa: encontre as lembranças, atravesse os anéis de videira, colete penas e faça seu recorde.</p><p class="tiny">SET77 LABS · Human vision. Engineered into reality.<br>Versão 0.9.9-beta · Texturas de natureza: Poly Haven (CC0) · Motor: three.js (MIT)</p><button data-close class="x">×</button></div>
+ <div id="aboutPanel" class="mpanel glass" hidden><h2>Sobre o jogo</h2><p><b>ARARAS WORLD™</b> é um jogo de voo desenvolvido pela <b>SET77 Labs</b>. O <b>Araras Bar</b> é o primeiro parceiro comercial e laboratório de testes.</p><p>Leve a arara de volta para casa: encontre as lembranças, atravesse os anéis de videira, colete penas e faça seu recorde.</p><p class="tiny">SET77 LABS · Human vision. Engineered into reality.<br>Versão 0.9.10-beta · Texturas de natureza: Poly Haven (CC0) · Motor: three.js (MIT)</p><button data-close class="x">×</button></div>
  <div id="resultPanel" class="mpanel glass" hidden><h2>Fim da partida</h2><div id="resMedal"></div><p class="big" id="resScore">0</p><div id="resStats"></div><p id="resInfo" class="msg"></p><p id="resRank" class="me"></p><div class="row"><button id="resAgain">Jogar de novo</button><button id="resRankBtn" class="glass">Ver ranking</button></div></div>
 </div>
 <div id="choice" hidden><button id="cStory" class="glass">Continuar a história</button><button id="cPlay" class="glass">Jogar · ajude a arara a voltar para casa</button></div>
@@ -337,5 +347,5 @@ body:has(#chal:not([hidden])) #cap{opacity:0!important}
 <div id="loading">Carregando…</div>
 <img id="wm" src="set77.png" alt="SET77 Labs" title="Developed by SET77 Labs">
 <script type="importmap">{"imports":{"three":"../vendor/three170/build/three.module.js","three/addons/":"../vendor/three170/examples/jsm/"}}</script>
-<script type="module" src="game.js?v=0990"></script>
+<script type="module" src="game.js?v=0910"></script>
 </body></html>
