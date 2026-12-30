@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.12-beta — 30/12/2026 (ARARAS WORLD™ · Asset Pipeline V2)
+- Assets do Poly Haven (CC0) baixados pela API oficial, otimizados e integrados (relatório em docs/ASSETS-POLYHAVEN.md).
+- Pedras escaneadas com musgo no mapa todo (LOD 0/1), no lugar das pedras procedurais.
+- Árvore-da-ilha na região piloto (Vale das Parreiras): LOD0 ~4,4k tri, LOD1 ~1,2k tri e impostor; samambaias e capim aos pés dos bosques.
+- Relevo de pedra nas encostas e cumes, preservando a cor aprovada do terreno.
+- Céu HDR por tema como iluminação de ambiente dos novos materiais (o céu visível não mudou).
+- Modo leve automático em celulares fracos; distâncias de LOD caem quando o jogo reduz a qualidade.
+- Correção: o ambiente da arara volta depois de uma perda de contexto WebGL.
+
 ## 0.9.11-beta — 30/12/2026 (ARARAS WORLD™ · Atlas)
 - Oito lugares com nome no mapa: Araras, Vale das Parreiras, Cachoeira do Chapadão, Lagoa Dourada, Floresta dos Buritis, Lagoa das Garças, Picos da Serra Azul (o ponto mais alto) e Campo dos Ipês. Rios com nome: Rio das Araras e Córrego do Chapadão.
 - Lugares começam como "???" e se revelam ao chegar: aviso "Lugar descoberto" e pontos no modo jogo. Ao entrar num lugar já conhecido, o nome aparece na tela.

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
-import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0910';
+import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0912';
 import * as LB from './leaderboard.js?v=0910';
 import {buildBar} from './bar.js?v=0910';
 import {createPost} from './post.js?v=3';
@@ -69,6 +69,7 @@ const doorWorld=bar.door.clone().applyMatrix4(bar.group.matrixWorld.compose(bar.
 // ---------- arara: cena própria (luz do laboratório) compartilhando a profundidade do mundo ----------
 const birdScene=new THREE.Scene();
 birdScene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+canvas.addEventListener('webglcontextrestored',()=>{birdScene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;});   // o ambiente da arara é um render target: refeito quando o contexto volta
 const birdKey=new THREE.DirectionalLight(0xffffff,1.6);birdKey.position.set(2,3,2);birdScene.add(birdKey);const birdBack=new THREE.DirectionalLight(0xffffff,.9);birdBack.position.set(-2,1.5,-3);birdScene.add(birdBack);
 const birdRim=new THREE.DirectionalLight(0xffc89a,0);birdScene.add(birdRim);   // contraluz do sol do tema (borda dourada nas penas)
 // C2 · a arara recebe a luz do céu do tema: chave tingida pelo sol, contraluz vindo do sol e ambiente mais fraco à noite
@@ -574,7 +575,7 @@ let acc=0,fpsAcc=0,fpsN=0,autoQ=LOWEND?.75:1,pausedDraw=0;function frame(){reque
   trailT+=dt;if(trailT>.6&&G.phase!=='tunnel'){trailT=0;trail.push(toMM(G.pos));if(trail.length>600)trail.shift();}
   acc+=dt;if(acc>.1){acc=0;explore();hud();if(CFG.hudMap)drawMinimap();if(!$('bigmap').hidden)drawBig();}drawArrow();ATLAS.update(dt);}
 frame();
-if(new URLSearchParams(location.search).has('pular')){G.rail=WORLD.tunnelLen-2;window.__G=G;window.__H=height;window.__W=world;}   // teste: pula o túnel (?pular)
+if(new URLSearchParams(location.search).has('pular')){G.rail=WORLD.tunnelLen-2;window.__G=G;window.__R=R;window.__H=height;window.__W=world;}   // teste: pula o túnel (?pular)
 
 // ---------- tela de carregamento oficial (após o túnel) ----------
 let loadingStarted=false;
