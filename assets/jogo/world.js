@@ -2,9 +2,9 @@
 // coqueiros e buritis, nuvens, chuva e túnel de videiras em curva.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {createPH} from './ph.js?v=0915';
-import {planSponsors} from './patrocinio.js?v=0915';
-import {buildFlora} from './flora.js?v=0915';
+import {createPH} from './ph.js?v=0916';
+import {planSponsors} from './patrocinio.js?v=0916';
+import {buildFlora} from './flora.js?v=0916';
 
 // ---------- ruído determinístico ----------
 const H=(x,y)=>{let h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h);};
@@ -15,7 +15,7 @@ const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t
 
 export const SUN=new THREE.Vector3(0,.06,1).normalize();
 // mapa quadrado de 9,4 km: o mundo verde original (7 km, centro z=600) + serras dos lados + o Reino do Gelo ao norte
-export const WORLD={size:9400,cz:1600,play:4500,green:7000,gcz:600,ice:{z0:3500,z1:4300,lake:{x:-250,z:4950,r:520}},water:0,edgeD(x,z){const a=Math.abs(x),b=Math.abs(z-1600);return Math.pow(Math.pow(a,8)+Math.pow(b,8),1/8);},
+export const WORLD={size:9400,cz:1600,play:4500,green:7000,gcz:600,volc:{x:3150,z:-1500,r:1050,h:800,cr:120},inVolc(x,z,k=.92){const V=this.volc;return Math.hypot(x-V.x,z-V.z)<V.r*k;},ice:{z0:3500,z1:4300,lake:{x:-250,z:4950,r:520}},water:0,edgeD(x,z){const a=Math.abs(x),b=Math.abs(z-1600);return Math.pow(Math.pow(a,8)+Math.pow(b,8),1/8);},
   riverX:z=>Math.sin(z*.0011)*520+Math.sin(z*.0031+1.3)*130,
   bar:new THREE.Vector3(),tunnelStart:new THREE.Vector3(0,420,-2600),tunnelLen:150,deck:[235,300],
   lakes:[{x:700,z:-300,r:230},{x:-1150,z:-900,r:260},{x:1400,z:850,r:220},{x:-600,z:1450,r:240},{x:250,z:-1650,r:300},{x:-1500,z:400,r:200}],
@@ -42,6 +42,12 @@ export function height(x,z){
   const b=WORLD.bar,db=Math.hypot(x-b.x,z-b.z);       // clareira plana do bar
   if(db<140){const k=ss(70,140,db);h=b.y+(h-b.y)*k;}
   {const ax=Math.abs(x);if(ax>2900){const k=ss(2900,3900,ax),rid=1-Math.abs(2*fbm(x*.0011-4,z*.0011+8,4)-1);h+=k*(Math.pow(rid,2.2)*820+160);}}   // serras dos lados
+  {const V=WORLD.volc,dv=Math.hypot(x-V.x,z-V.z);if(dv<V.r*1.08){   // Vulcão: cone de lava com sulcos e cratera funda no topo
+    const a=Math.atan2(z-V.z,x-V.x),f=Math.max(0,1-dv/V.r),gul=1-.06*Math.abs(Math.sin(a*11+fbm(x*.004,z*.004,2)*4))*ss(V.cr,V.r*.75,dv);
+    let cone=V.h*Math.pow(f,1.32)*gul+fbm(x*.01+5,z*.01,2)*18*f;const rim=V.h*Math.pow(1-V.cr/V.r,1.32);
+    if(dv<V.cr*1.25){const kr=ss(V.cr*1.25,V.cr*.85,dv);cone=cone+(rim+6-cone)*kr;}
+    if(dv<V.cr){cone=rim-170*ss(V.cr,V.cr*.45,dv);}
+    const kk=Math.max(h-cone,0)/60;h=Math.max(h,cone)+(kk<1?(1-kk)*(1-kk)*15:0);}}
   if(z>WORLD.ice.z0-200){const I=WORLD.ice,k=ss(I.z0-200,I.z1,z);   // Reino do Gelo: planalto gelado com cristas, rio e lago congelados
     const rid=1-Math.abs(2*fbm(x*.0024+31,z*.0024-12,4)-1),ice=40+fbm(x*.0012+9,z*.0012,3)*140+Math.pow(rid,3)*260;
     h=h+(Math.max(h*.55,ice)-h)*k;h=Math.max(h,2.6*k-9*(1-k));
@@ -140,11 +146,12 @@ export function buildWorld(R,scene){
   const snowA=new Float32Array(tg.attributes.position.count*2);   // [neve, gelo] por vértice
   const pos=tg.attributes.position,col=new Float32Array(pos.count*3);const c=new THREE.Color();
   for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i)+CZ;const h=height(x,z);pos.setY(i,h);pos.setZ(i,z);
-    {const nn=fbm(x*.01+2,z*.01,2),north=ss(WORLD.ice.z0-450+nn*200,WORLD.ice.z0+150,z),alt=ss(500,600,h+nn*60);snowA[i*2]=Math.max(north,alt);snowA[i*2+1]=z>WORLD.ice.z0-300&&h<3.2?ss(WORLD.ice.z0-300,WORLD.ice.z0,z):0;}
+    {const nn=fbm(x*.01+2,z*.01,2),north=ss(WORLD.ice.z0-450+nn*200,WORLD.ice.z0+150,z),alt=ss(500,600,h+nn*60)*ss(WORLD.volc.r*.95,WORLD.volc.r*1.25,Math.hypot(x-WORLD.volc.x,z-WORLD.volc.z));snowA[i*2]=Math.max(north,alt);snowA[i*2+1]=z>WORLD.ice.z0-300&&h<3.2?ss(WORLD.ice.z0-300,WORLD.ice.z0,z):0;}
     const n=fbm(x*.008,z*.008,3);
     if(h<1.5)c.setRGB(.80,.74,.60);else if(h>520)c.setRGB(.93+n*.05,.95+n*.04,.98);else if(h>410)c.setRGB(.58+n*.12,.55+n*.1,.50+n*.08);
     else if(h>110&&Math.hypot(x-WORLD.mesa.x,z-WORLD.mesa.z)<WORLD.mesa.r*1.25)c.setRGB(.78,.68,.55);
     else c.setRGB(.42+n*.25,.78+n*.2,.30+n*.12);
+    {const V=WORLD.volc,dv=Math.hypot(x-V.x,z-V.z);if(dv<V.r*1.1){const k=ss(V.r*1.1,V.r*.62,dv),ash=ss(V.r*.45,V.r*.15,dv);c.lerp(new THREE.Color(.17+n*.06+ash*.16,.15+n*.05+ash*.14,.14+n*.05+ash*.13),k);}}
     col.set([c.r,c.g,c.b],i*3);}
   tg.setAttribute('color',new THREE.BufferAttribute(col,3));tg.setAttribute('aSnow',new THREE.BufferAttribute(snowA,2));tg.computeVertexNormals();
   {const nr=tg.attributes.normal;for(let i=0;i<pos.count;i++){const st=1-nr.getY(i);if(st>.22){const k=Math.min(1,(st-.22)/.25),n=fbm(pos.getX(i)*.05,pos.getZ(i)*.05,2);
@@ -157,12 +164,19 @@ export function buildWorld(R,scene){
   const rockU={uCliff:{value:null},uRocky:{value:null},uRockOn:{value:0}};
   if(!(MOB&&((navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4))){const q=MOB?512:1024;let n=0;const ok=()=>{if(++n===2)rockU.uRockOn.value=1;};
    for(const [k,f] of [['uCliff','cliff_diff'],['uRocky','rocky_diff']])TL.load(`ph/${f}_${q}.jpg?v=1`,t=>{t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=an;rockU[k].value=t;ok();});}
+  // lava: lago na cratera e três rios que descem o cone, crosta escura rachada com brasa por baixo
+  const VV=WORLD.volc,f1=v=>v.toFixed(1);
+  const LAVA_GLSL=`float lavaK(vec2 p){vec2 q=p-vec2(${f1(VV.x)},${f1(VV.z)});float d=length(q);if(d>${f1(VV.r*.82)})return 0.;float a=atan(q.y,q.x),L=smoothstep(${f1(VV.cr*.8)},${f1(VV.cr*.55)},d);
+    for(int i=0;i<3;i++){float a0=2.3+float(i)*.85;float da=a-a0-sin(d*.011+float(i)*1.7)*.32;da=atan(sin(da),cos(da));float w=(15.+d*.04)/max(d,1.);
+      L=max(L,smoothstep(w,w*.3,abs(da))*smoothstep(${f1(VV.r*.82)},${f1(VV.r*.45)},d)*smoothstep(${f1(VV.cr*1.05)},${f1(VV.cr*1.5)},d));}return L;}
+    float lavaGlow(vec2 p,float t){vec2 s=p*.09;float c=abs(sin(s.x*3.3+sin(s.y*2.6+t*.25)*2.1)*sin(s.y*3.1+sin(s.x*2.2-t*.2)*2.3));return smoothstep(.3,0.,c);}`;
   tMat.onBeforeCompile=sh=>{sh.uniforms.uTime=shared.uTime;sh.uniforms.uNight=shared.uNight;Object.assign(sh.uniforms,rockU);
     sh.vertexShader='attribute vec2 aSnow;varying vec2 vSnow;varying vec3 vCW;varying vec3 vWN;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCW=(modelMatrix*vec4(transformed,1.)).xyz;vWN=normal;vSnow=aSnow;');
     // C5 · cáusticas: luz dançando no fundo raso do rio e dos lagos
-    sh.fragmentShader='varying vec2 vSnow;varying vec3 vCW;varying vec3 vWN;uniform float uTime,uNight,uRockOn;uniform sampler2D uCliff,uRocky;\nfloat cauL(vec2 p,float t){vec2 q=p+vec2(sin(p.y*.9+t),cos(p.x*.8-t*.9))*.8;float v=sin(q.x*1.7)+sin(q.y*1.9)+sin((q.x+q.y)*1.3+t);return exp(-v*v*7.);}float cau(vec2 p){return cauL(p,uTime*.6)*.6+cauL(p*1.37+3.,uTime*.75)*.5;}\n'+sh.fragmentShader;
-    sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(vSnow.y>.01){totalEmissiveRadiance+=vec3(.06,.09,.12)*vSnow.y*(1.-uNight*.7);}\nif(vCW.y<-.1){float dp=-vCW.y;totalEmissiveRadiance+=vec3(.75,.95,.9)*cau(vCW.xz*.3)*.28*smoothstep(.1,.8,dp)*smoothstep(7.,1.5,dp)*(1.-uNight*.85);}');
+    sh.fragmentShader='varying vec2 vSnow;varying vec3 vCW;varying vec3 vWN;uniform float uTime,uNight,uRockOn;uniform sampler2D uCliff,uRocky;\n'+LAVA_GLSL+'\nfloat cauL(vec2 p,float t){vec2 q=p+vec2(sin(p.y*.9+t),cos(p.x*.8-t*.9))*.8;float v=sin(q.x*1.7)+sin(q.y*1.9)+sin((q.x+q.y)*1.3+t);return exp(-v*v*7.);}float cau(vec2 p){return cauL(p,uTime*.6)*.6+cauL(p*1.37+3.,uTime*.75)*.5;}\n'+sh.fragmentShader;
+    sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{float lk=lavaK(vCW.xz);if(lk>.01){float gl=lavaGlow(vCW.xz,uTime);totalEmissiveRadiance+=vec3(1.,.3,.04)*lk*(.35+gl*2.4)*(.85+.15*sin(uTime*1.7+vCW.x*.02));}}\nif(vSnow.y>.01){totalEmissiveRadiance+=vec3(.06,.09,.12)*vSnow.y*(1.-uNight*.7);}\nif(vCW.y<-.1){float dp=-vCW.y;totalEmissiveRadiance+=vec3(.75,.95,.9)*cau(vCW.xz*.3)*.28*smoothstep(.1,.8,dp)*smoothstep(7.,1.5,dp)*(1.-uNight*.85);}');
     sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    {float lk=lavaK(vCW.xz);if(lk>.01){float gl=lavaGlow(vCW.xz,uTime);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.06,.04,.035),vec3(.75,.22,.04),gl),lk);}}
     if(vSnow.x>.01){   // neve: branco frio com grão e sombra azulada nas encostas; gelo: azul claro liso com rachaduras
       vec3 wn2=normalize(vWN);float g=dot(tA.rgb,vec3(.3,.59,.11)),g2=dot(tC.rgb,vec3(.3,.59,.11));
       vec3 snow=vec3(.72,.8,.94)*(.86+.2*g+.08*g2)*mix(vec3(1.),vec3(.78,.86,1.),smoothstep(.15,.5,1.-wn2.y));
@@ -399,7 +413,7 @@ export function buildWorld(R,scene){
     return {S2,ci,wi,n,hci,hwi};});
   const nearLake=(x,z,f=1)=>WORLD.lakes.some(L=>Math.hypot(x-L.x,z-L.z)<L.r*f);
   for(let i=0,placed=0;i<NT*7&&placed<NT;i++){
-    const z=(r()-.5)*SG*.9+600,x=WORLD.riverX(z)+(r()-.5)*(r()<.72?1900:SG*.9);if(z>WORLD.ice.z0-380)continue;const h=height(x,z);
+    const z=(r()-.5)*SG*.9+600,x=WORLD.riverX(z)+(r()-.5)*(r()<.72?1900:SG*.9);if(z>WORLD.ice.z0-380||WORLD.inVolc(x,z))continue;const h=height(x,z);
     if(h<4||h>430)continue;   // W1: a mata sobe pelas encostas dos picosif(Math.abs(x-WORLD.riverX(z))<55||nearLake(x,z,.95))continue;
     {const dx=x-WORLD.bar.x,dz=z-WORLD.bar.z;if(Math.hypot(dx,dz)<170||(dz<0&&dz>-500&&Math.abs(dx)<60))continue;}
     if(fbm(x*.004,z*.004,2)<.33)continue;
@@ -450,7 +464,7 @@ export function buildWorld(R,scene){
   const iBT=new THREE.InstancedMesh(burTrunk,trunkM,NBU),iBL=new THREE.InstancedMesh(burLeaf,fanM,NBU),iBD=new THREE.InstancedMesh(burDry,dryM,NBU);
   let co=0,bu=0;
   for(let i=0;i<NCO0*6&&co<NCO0;i++){let x,z;if(r()<.5){const L=WORLD.lakes[Math.floor(r()*WORLD.lakes.length)];const a=r()*6.28,d=L.r*(.95+r()*.45);x=L.x+Math.cos(a)*d;z=L.z+Math.sin(a)*d;}
-    else{z=(r()-.5)*SG*.85+600;x=WORLD.riverX(z)+(r()<.5?-1:1)*(50+r()*170);if(z>WORLD.ice.z0-380)continue;}
+    else{z=(r()-.5)*SG*.85+600;x=WORLD.riverX(z)+(r()<.5?-1:1)*(50+r()*170);if(z>WORLD.ice.z0-380||WORLD.inVolc(x,z))continue;}
     if(i<60){const a=r()*6.28,d=60+r()*90;x=WORLD.bar.x+Math.cos(a)*d;z=WORLD.bar.z+Math.sin(a)*d*.8;if(z<WORLD.bar.z-10&&Math.abs(x-WORLD.bar.x)<30)continue;}
     const h=height(x,z);if(h<2||h>140)continue;const th=15+r()*12;
     q.setFromEuler(e.set(0,r()*6.28,0));m.compose(p.set(x,h-.5,z),q,s.set(th,th,th));iCT.setMatrixAt(co,m);iCL.setMatrixAt(co,m);iCN.setMatrixAt(co,m);co++;}

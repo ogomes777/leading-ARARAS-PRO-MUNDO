@@ -5,16 +5,18 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {buildWorld,WORLD,height,fbm,SUN,THEMES} from './world.js?v=0915';
+import {buildWorld,WORLD,height,fbm,SUN,THEMES} from './world.js?v=0916';
 import * as LB from './leaderboard.js?v=0910';
 import {buildBar} from './bar.js?v=0910';
 import {createPost} from './post.js?v=0914';
-import {createClima} from './clima.js?v=0915';
-import {createIce} from './ice.js?v=0915';
-import {createSponsors} from './patrocinio.js?v=0915';
-import {createAmbience} from './som.js?v=0915';
+import {createClima} from './clima.js?v=0916';
+import {createIce} from './ice.js?v=0916';
+import {createSponsors} from './patrocinio.js?v=0916';
+import {createAmbience} from './som.js?v=0916';
+import {createRace,fmtTime} from './corrida.js?v=0916';
+import {createVolcano} from './vulcao.js?v=0916';
 import {createPlay} from './play.js?v=6';
-import {createAtlas} from './atlas.js?v=0915';
+import {createAtlas} from './atlas.js?v=0916';
 
 const $=id=>document.getElementById(id);
 // celular: nada de zoom com dois toques ou pinça (no site e no jogo), nem menu de copiar ao segurar
@@ -143,7 +145,7 @@ if(EMBED){document.body.classList.add('embed');window.PAUSED=true;addEventListen
 // ---------- entrada: teclado, mouse, touch ----------
 const key={};
 addEventListener('keydown',e=>{key[e.code]=true;
-  if(e.code==='KeyM')toggleMap();if(e.code==='KeyP'&&G.mode==='game'&&G.phase==='free')endRun('manual');if(e.code==='Escape'){$('settings').hidden=true;$('bigmap').hidden=true;}if(e.code==='KeyQ')doRoll(-1);if(e.code==='KeyE')doRoll(1);if(e.code==='KeyF')doBoost();if(e.code==='KeyL')tryLand();
+  if(e.code==='KeyM')toggleMap();if(e.code==='KeyP'&&G.mode==='game'&&G.phase==='free')endRun('manual');if(e.code==='KeyP'&&window.RACE&&window.RACE.active)quitRace();if(e.code==='Escape'){$('settings').hidden=true;$('bigmap').hidden=true;}if(e.code==='KeyQ')doRoll(-1);if(e.code==='KeyE')doRoll(1);if(e.code==='KeyF')doBoost();if(e.code==='KeyL')tryLand();
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();});
 addEventListener('keyup',e=>{key[e.code]=false;});
 addEventListener('wheel',e=>{if(e.target.closest&&e.target.closest('#settings'))return;if(G.phase==='tunnel'){G.railV=Math.min(26,Math.max(2,G.railV+e.deltaY*.02));}else{CFG.camDist=Math.min(1.8,Math.max(.3,CFG.camDist*(1+e.deltaY*.001)));saveCfg();window.syncCfg&&window.syncCfg();}},{passive:true});
@@ -224,7 +226,20 @@ const GATES=[];
   const m=new THREE.Mesh(geo,mat);m.frustumCulled=false;m.renderOrder=8;scene.add(m);GATES.mat=mat;}}
 // Reino do Gelo e outdoors
 const ICE=createIce({scene,WORLD,height,shared:world.shared,MOB:MOBILE});for(const A of ICE.arches)GATES.push({p:A.p,n:A.n,r:A.r,prev:null,cd:0,hit:0,ice:true});
+const VOLC=createVolcano({scene,WORLD,height,shared:world.shared,G,MOB:MOBILE,audio:()=>AC,CFG,onEvent:(k,d)=>{
+  if(k==='erupt'&&d<3200)toast('O vulcão entrou em erupção!');
+  if(k==='updraft')toast('Corrente quente do vulcão · deixa ela te levar pro alto');
+  if(k==='brave'&&G.mode==='game'){const pts=Math.round(300*dif().score);G.score+=pts;floatScore('CORAGEM NO VULCÃO +'+pts,'#ff8a3a');pop('score');chime([392,523,659,784],.8,.06,'triangle');}}});window.VOLC=VOLC;
 const ADS=createSponsors({scene,WORLD,height,shared:world.shared,MOB:MOBILE});
+const RACE=createRace({scene,WORLD,height,G,cam,chime,toast,$,MOB:MOBILE,onFinish:raceDone});window.RACE=RACE;
+function startRace(){panel(null);$('menu').hidden=true;audio();curMusic=null;setMusic(CFG.music);CLIMA.reset();G.mode='race';G.phase='free';G.ended=false;G.landing=null;$('choice').hidden=true;document.body.classList.add('playing','racing');RACE.start();window.SNAP&&window.SNAP();}
+function quitRace(){RACE.abort();document.body.classList.remove('racing');G.mode='race-end';$('menu').hidden=false;raceInfo();panel('racePanel');}
+function raceInfo(r){const B=RACE.best,P=RACE.PAR;$('raceLen').textContent=(RACE.len/1000).toFixed(1).replace('.',',')+' km · '+RACE.course.pts.length+' controles';
+  $('raceBest').textContent=B?fmtTime(B.time):'ainda sem tempo';$('raceMedals').innerHTML=[['ouro','Ouro'],['prata','Prata'],['bronze','Bronze']].map(([k,n])=>`<span class="rm ${k}">${n} <b>${fmtTime(P[k])}</b></span>`).join('');
+  const o=$('raceResult');if(!r){o.hidden=true;return;}o.hidden=false;
+  o.innerHTML=`<p class="big">${fmtTime(r.time)}</p><p>${r.medal?'<b class="rm '+r.medal+'">Medalha de '+{ouro:'Ouro',prata:'Prata',bronze:'Bronze'}[r.medal]+'</b>':'Sem medalha desta vez'}</p>`+
+    `<p class="msg">${r.record?(r.prev?'Novo recorde! '+(r.prev-r.time).toFixed(2).replace('.',',')+' s mais rápido. Seu fantasma foi atualizado.':'Primeiro tempo salvo. Na próxima, voe contra o seu fantasma.'):'Seu recorde continua '+fmtTime(r.prev)+'.'}</p>`;}
+function raceDone(r){document.body.classList.remove('racing');G.mode='race-end';$('menu').hidden=false;raceInfo(r);panel('racePanel');}
 const AMB=createAmbience({audio:()=>AC,G,CFG,world,getClima:()=>window.CLIMA,getIce:()=>ICE,height});
 let corrIn=null;
 function updateGates(dt){if(GATES.mat){GATES.mat.uniforms.uTime.value=G.t;GATES.forEach((Q,i)=>{Q.hit=Math.max(0,Q.hit-dt*1.6);if(i<32)GATES.mat.uniforms.uHit.value[i]=Q.hit;});}
@@ -316,7 +331,7 @@ const UNLOCKS=[
  {k:'turbo',when:()=>G.items.canastra>=1,msg:'Poder liberado · Mergulho turbo (Shift)'},
  {k:'wind',when:()=>G.mem>=5,msg:'A corrente de vento dourada apareceu · ela leva você para casa'}];
 function missionText(){if(G.phase==='landed')return 'Em casa';if(G.mem<MEMS.length){const n=ATLAS.near(missionTarget());return n?`Próxima lembrança ${n}`:`Encontre as lembranças · siga a luz dourada`;}return 'Leve todas as lembranças para casa';}
-function missionTarget(){if(G.mem>=MEMS.length||G.phase==='landing')return doorWorld;let best=null,bd=1e9;
+function missionTarget(){if(window.RACE&&window.RACE.active)return window.RACE.target();if(G.mem>=MEMS.length||G.phase==='landing')return doorWorld;let best=null,bd=1e9;
   for(const it of ITEMS){if(it.got||it.kind!=='memoria')continue;const d=it.p.distanceToSquared(G.pos);if(d<bd){bd=d;best=it;}}return best?best.p:doorWorld;}
 // ---------- corrente de vento dourada até o Araras ----------
 const windCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-300,200,-900),new THREE.Vector3(WORLD.riverX(-300),120,-300),new THREE.Vector3(WORLD.riverX(400)+80,90,400),new THREE.Vector3(WORLD.riverX(1100),70,1100),WORLD.bar.clone().add(new THREE.Vector3(0,45,-330))]);
@@ -390,6 +405,9 @@ const mm=$('minimap'),mg=mm.getContext('2d'),MMS=mm.width;const base=document.cr
      if(h>420)c=mix(c,[150,146,140],cl((h-420)/120,0,1));
      if(h>560)c=mix(c,[240,244,250],cl((h-560)/90,0,1));                         // neve
      {const nk=cl((wz-(WORLD.ice.z0-380))/450,0,1);if(nk>0){c=mix(c,h<3.2?[170,214,236]:[232,238,246],nk);if(slope>.9)c=mix(c,[150,156,170],nk*.5);}}   // Reino do Gelo
+     {const VV=WORLD.volc,dv=Math.hypot(wx-VV.x,wz-VV.z);if(dv<VV.r*1.1){c=mix(c,[58,50,48],cl((VV.r*1.1-dv)/(VV.r*.45),0,1));   // vulcão: basalto e lava
+       const a=Math.atan2(wz-VV.z,wx-VV.x);let L=dv<VV.cr*.75?1:0;for(let i=0;i<3;i++){let da=a-(2.3+i*.85)-Math.sin(dv*.011+i*1.7)*.32;da=Math.atan2(Math.sin(da),Math.cos(da));if(dv>VV.cr*1.05&&dv<VV.r*.8&&Math.abs(da)*dv<15+dv*.04)L=1;}
+       if(L)c=[255,96,24];}}
      c=c.map(v=>v*(.96+n2*.08));}
    const sh=cl(.82+(-gx*.62-gy*.62)*1.15,.38,1.32);                             // relevo, luz de noroeste
    const cont=h>2&&Math.floor(h/60)!==Math.floor(H(x+1,y)/60)?.9:1;
@@ -462,7 +480,7 @@ function autopilot(){const tgt=route[Math.min(rIdx,route.length-1)];if(G.pos.dis
   const wantPitch=Math.atan2(d.y,Math.hypot(d.x,d.z));return {turn:Math.max(-1,Math.min(1,-dy*2)),climb:Math.max(-1,Math.min(1,(wantPitch-G.pitch)*3)),flap:G.speed<26,dive:false};}
 
 // ---------- pouso ----------
-function tryLand(auto){if(G.landing||G.phase==='landed')return;const d=G.pos.distanceTo(doorWorld);
+function tryLand(auto){if(G.landing||G.phase==='landed'||(window.RACE&&window.RACE.active))return;const d=G.pos.distanceTo(doorWorld);
   if(d>420&&!auto){toast('Chegue mais perto do Araras para pousar');return;}
   $('hintTunnel').classList.remove('on');G.phase='landing';G.landing={t:0,from:G.pos.clone(),yaw:G.yaw,ctl:G.pos.clone().lerp(doorWorld,.5).add(new THREE.Vector3(0,70,0))};caption('Prepare-se para pousar');}
 
@@ -552,7 +570,7 @@ function step(dt){
     if(G.memT>0)G.memT-=dt;
     if(G.mode==='story'){const dist=G.pos.distanceTo(doorWorld);caption(dist>2600?'Existe um mundo além do horizonte':dist>1800?'O sabor de Minas espera por você':dist>1200?'É hora de descer':dist>700?'Queijo Canastra. Receitas com a nossa assinatura.':dist>350?'Drinks autorais. Novas histórias à mesa.':'Estamos chegando');}
     else if(G.memT<=0)caption(G.mem===0&&G.t<60?'Sozinha no céu, ela procura o caminho de casa.':'');
-    $('bLand').hidden=G.pos.distanceTo(doorWorld)>420;
+    $('bLand').hidden=G.pos.distanceTo(doorWorld)>420||!!(window.RACE&&window.RACE.active);
   }
   if(G.phase==='landing'||G.phase==='landed'){$('bLand').hidden=true;$('keys').style.display='none';}
   if(false){
@@ -609,7 +627,7 @@ function step(dt){
   // itens giram
   const farI=(MOBILE?230:340)**2;
   for(const it of ITEMS){if(it.respawn)it.o.visible=!it.got&&it.p.distanceToSquared(G.pos)<farI;if(!it.got){it.o.rotation.y+=dt*1.6;}}   // trilhas e cachoeira: só desenha perto
-  updateFriends(dt);updateBursts(dt);PLAY.update(dt);updateWind(G.t);waterFx(dt);if(G.phase==='free'){updateCourses(dt);if(G.mode==='game'){courseT-=dt;if(courseT<=0){spawnCourse();courseT=45;}}}
+  updateFriends(dt);updateBursts(dt);PLAY.update(dt);updateWind(G.t);waterFx(dt);if(G.phase==='free'){updateCourses(dt);if(window.RACE)window.RACE.update(dt);if(G.mode==='game'){courseT-=dt;if(courseT<=0){spawnCourse();courseT=45;}}}
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').classList.remove('on');}
 }
 // som da cachoeira: ruído grave em laço, mais alto quanto mais perto da queda
@@ -630,7 +648,7 @@ let acc=0,fpsAcc=0,fpsN=0,autoQ=LOWEND?.75:1,pausedDraw=0;function frame(){reque
   if(window.GAME_READY&&!window.PAUSED)step(dt);
   if(window.CLIMA)window.CLIMA.update(window.GAME_READY?dt:0);
   fallAudio();
-  if(G.phase!=='tunnel'){ICE.update(dt,cam);world.setIce(ICE.k);ADS.update();}
+  if(G.phase!=='tunnel'){ICE.update(dt,cam);world.setIce(ICE.k);ADS.update();VOLC.update(dt,G.t);}
   AMB.update(dt);
   world.update(G.t,cam,dt);
   updateShadow();SPLASH.update(dt);
@@ -665,7 +683,8 @@ async function startLoading(){if(loadingStarted)return;loadingStarted=true;const
 $('bootRetry').onclick=()=>location.reload();
 // ---------- menu principal ----------
 function openMenu(){$('menu').hidden=false;$('menuNick').textContent=LB.profile()?'Explorador: '+LB.profile().nickname:'';}
-const panel=id=>{for(const p of ['rankPanel','profilePanel','aboutPanel','nickPanel','resultPanel','trophyPanel'])$(p).hidden=p!==id;$('menu').classList.toggle('panelOpen',!!id);};
+const panel=id=>{for(const p of ['rankPanel','profilePanel','aboutPanel','nickPanel','resultPanel','trophyPanel','racePanel'])$(p).hidden=p!==id;$('menu').classList.toggle('panelOpen',!!id);};
+$('mRace').onclick=()=>{raceInfo();panel('racePanel');};$('raceGo').onclick=()=>startRace();$('raceQuit').onclick=()=>quitRace();
 $('mPlay').onclick=()=>{if(!LB.profile()){panel('nickPanel');$('nickIn').focus();return;}startRun();};
 $('mRank').onclick=()=>{panel('rankPanel');loadRank(0);};$('mProfile').onclick=()=>{panel('profilePanel');renderProfile();};$('mAbout').onclick=()=>panel('aboutPanel');$('mTroph').onclick=()=>{$('trophyBody').innerHTML=PLAY.trophyPanelHTML();panel('trophyPanel');};
 $('mSet').onclick=()=>{$('settings').hidden=false;};$('mStory').onclick=()=>{$('menu').hidden=true;$('cStory').onclick();};

@@ -108,7 +108,7 @@ export function createPH({R, scene, height, WORLD, MOB, windify, an}) {
     box.getCenter(c); box.getSize(sz); const k = 1 / (by === 'y' ? sz.y : Math.max(sz.x, sz.y, sz.z)); for (const g of gs) { g.translate(-c.x, -box.min.y, -c.z); g.scale(k, k, k); g.computeBoundingSphere(); } return gs; };
   const near = (x, z, f = 1) => WORLD.lakes.some(L => Math.hypot(x - L.x, z - L.z) < L.r * f);
   const slope = (x, z) => Math.abs(height(x + 5, z) - height(x - 5, z)) + Math.abs(height(x, z + 5) - height(x, z - 5));
-  const offLimits = (x, z) => { const b = WORLD.bar; return Math.hypot(x - b.x, z - b.z) < 190 || Math.hypot(x - WORLD.tunnelStart.x, z - WORLD.tunnelStart.z - 150) < 260 || (WORLD.corrD && WORLD.corrD(x, z) < 15) || z > WORLD.ice.z0 - 330 || (WORLD.sponsorD && WORLD.sponsorD(x, z) < 22); };
+  const offLimits = (x, z) => { const b = WORLD.bar; return Math.hypot(x - b.x, z - b.z) < 190 || Math.hypot(x - WORLD.tunnelStart.x, z - WORLD.tunnelStart.z - 150) < 260 || (WORLD.corrD && WORLD.corrD(x, z) < 15) || z > WORLD.ice.z0 - 330 || (WORLD.sponsorD && WORLD.sponsorD(x, z) < 22) || WORLD.inVolc(x, z); };
   let fs = 1777; const frnd = () => (fs = (fs * 16807) % 2147483647) / 2147483647;
   const q = new THREE.Quaternion(), eu = new THREE.Euler();
   const place = (x, y, z, yaw, k, tilt = .06, ky = 1) => { eu.set((frnd() - .5) * tilt, yaw, (frnd() - .5) * tilt); q.setFromEuler(eu); const p = new THREE.Vector3(x, y, z); return {m: new THREE.Matrix4().compose(p, q, new THREE.Vector3(k, k * ky, k)), p}; };
@@ -169,7 +169,7 @@ export function createPH({R, scene, height, WORLD, MOB, windify, an}) {
     // pinheiros nas serras novas dos lados e na subida para o Reino do Gelo (copa salpicada de neve no norte)
     for (let t = 0, n = MOB ? 320 : 1100, got = 0; t < n * 12 && got < n; t++) {
       const north = t % 3 === 0, x = north ? (frnd() - .5) * 8200 : (frnd() < .5 ? -1 : 1) * (2950 + frnd() * 1250), z = north ? WORLD.ice.z0 - 520 + frnd() * 900 : WORLD.cz + (frnd() - .5) * 8000, h = height(x, z);
-      if (h < 25 || h > 720 || slope(x, z) > 13 || WORLD.edgeD(x, z) > WORLD.play - 120 || near(x, z, 1.02) || (WORLD.sponsorD && WORLD.sponsorD(x, z) < 22)) continue;
+      if (h < 25 || h > 720 || slope(x, z) > 13 || WORLD.edgeD(x, z) > WORLD.play - 120 || near(x, z, 1.02) || (WORLD.sponsorD && WORLD.sponsorD(x, z) < 22) || WORLD.inVolc(x, z, 1)) continue;
       const lake = WORLD.ice.lake; if (Math.hypot(x - lake.x, z - lake.z) < lake.r * 1.3) continue;
       const K = frnd() < .55 ? kinds.fir_a : kinds.fir_b, k = 17 + frnd() * 13, snowK = Math.max(0, Math.min(1, (z - WORLD.ice.z0 + 450) / 500)), cc = tint(.92 + snowK * .5, 1 + snowK * .4, .9 + snowK * .6);
       const it = place(x, h + .4, z, frnd() * 6.28, k, .05); it.r = k * .45; it.c = cc; K.items.push(it); got++; }
@@ -311,7 +311,7 @@ export function createPH({R, scene, height, WORLD, MOB, windify, an}) {
       for (let i = Math.floor((cx - RAD) / CELL); i <= Math.floor((cx + RAD) / CELL); i++) for (let j = Math.floor((cz - RAD) / CELL); j <= Math.floor((cz + RAD) / CELL); j++) {
         for (let s = 0; s < (MOB ? 6 : 10); s++) {
           const x = (i + hash(i, j, s)) * CELL, z = (j + hash(j, i, s + 7)) * CELL; if ((x - cx) ** 2 + (z - cz) ** 2 > RAD * RAD) continue;
-          if (z > WORLD.ice.z0 - 380 || Math.abs(x) > 3000) continue; const h = height(x, z); if (h < 2.5 || h > 300 || Math.abs(x - WORLD.riverX(z)) < 26 || near(x, z, 1.02) || slope(x, z) > 7) continue;
+          if (z > WORLD.ice.z0 - 380 || Math.abs(x) > 3000 || WORLD.inVolc(x, z, 1)) continue; const h = height(x, z); if (h < 2.5 || h > 300 || Math.abs(x - WORLD.riverX(z)) < 26 || near(x, z, 1.02) || slope(x, z) > 7) continue;
           const r = hash(i * 3 + s, j, 3) * tw; let v = 0; while (W[v] < r) v++; if (cnt[v] >= per) continue;
           const k = kinds[v][2] * (.7 + hash(i, j * 5 + s, 11) * .7);
           q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, hash(j, i, s + 21) * 6.28); M.compose(P.set(x, h - .08, z), q, S3.set(k, k, k)); ims[v].setMatrixAt(cnt[v]++, M);

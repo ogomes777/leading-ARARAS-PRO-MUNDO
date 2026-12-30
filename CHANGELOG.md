@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.9.16-beta — 30/12/2026 (ARARAS WORLD™ · Corrida de Orientação e Vulcão)
+- Corrida de Orientação (Circuito SET77), no menu "Corrida":
+  - 14 controles numerados pelo mapa (lagoas, trilhas, cachoeira, Araras), com chegada na Alameda dos Patrocinadores;
+  - você passa por dentro de cada anel na ordem e escolhe o caminho;
+  - contagem 3-2-1, cronômetro, diferença para o recorde em cada controle e medalhas de ouro, prata e bronze;
+  - o seu melhor voo vira um fantasma azul que corre junto na próxima tentativa;
+  - só o controle atual (dourado, com feixe de luz) e o seguinte aparecem.
+- Outdoors ao lado de cada controle aberto da corrida, virados para quem chega.
+- Vulcão Brasa no sudeste do mapa:
+  - cone de basalto com sulcos, cratera com lago de lava e três rios de lava que brilham à noite;
+  - coluna de fumaça e erupções de tempos em tempos, com bombas de lava e estrondo;
+  - ronco grave quando a arara chega perto;
+  - corrente quente em cima da cratera que joga a arara para o alto;
+  - no modo Jogar, passar por cima da cratera durante a erupção dá o bônus "CORAGEM NO VULCÃO".
+- Vulcão no minimapa e no atlas.
+- docs/CORRIDA-ONLINE-SKINS.md: o que já existe, o que falta para jogar online e vender skins, e o que não precisa.
+
 ## 0.9.15-beta — 30/12/2026 (ARARAS WORLD™ · Reino do Gelo, patrocinadores e som ambiente)
 - Mapa maior e quadrado (9,4 km): o mundo verde continua igual, com serras novas dos dois lados e o Reino do Gelo ao norte. No limite do mapa sobe uma muralha de serra (sem área preta, sem terreno cortado) e a arara faz a curva de volta sozinha.
 - Reino do Gelo: neve no chão e caindo do céu, rio e Lago Congelado, cristais espetados, esculturas de gelo (espirais e ondas congeladas) e o Caminho dos Arcos de Gelo: arcos espinhosos que dão impulso e tocam um som de cristal. Neblina e luz ficam mais frias ao entrar.

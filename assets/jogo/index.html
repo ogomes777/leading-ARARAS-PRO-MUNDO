@@ -291,6 +291,16 @@ body:not(.embed) #hudBtn{left:calc(142px + env(safe-area-inset-left,0px))}
 body.hudOff :is(#gear,#helpBtn,#valBtn,#exitBtn,#quest,#fbar,#combo,#chal,#mmWrap,#dist,#cap,#toast,#arrow,#keys,.hint,#toGame,#wm){opacity:0!important;pointer-events:none!important;transition:opacity .45s}
 body.hudOff #hudBtn{opacity:.55}body.hudOff #touch{opacity:.32;transition:opacity .45s}body.hudOff #touch:active{opacity:.7}
 body:has(#menu:not([hidden])) #hudBtn{visibility:hidden}
+/* corrida (0.9.16) */
+#raceHud{position:fixed;top:max(46px,calc(env(safe-area-inset-top) + 40px));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:12px;padding:7px 10px 7px 14px;border-radius:99px;background:rgba(8,14,30,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f6eedc;font:700 13px Archivo;pointer-events:auto}
+#raceHud b{font:800 22px Archivo;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#ffd257;min-width:96px;text-align:center}
+#raceHud span{opacity:.85;font-variant-numeric:tabular-nums}#raceHud em{font-style:normal;font-variant-numeric:tabular-nums;min-width:58px}#raceHud em.fast{color:#7dff9a}#raceHud em.slow{color:#ff8a7a}
+#raceHud button{font:800 10px Archivo;letter-spacing:.1em;text-transform:uppercase;color:#f6eedc;background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:6px 10px;cursor:pointer}
+#raceCount{position:fixed;inset:0;display:grid;place-items:center;z-index:31;pointer-events:none;font:900 min(28vw,180px) Archivo;color:#ffd257;text-shadow:0 6px 40px rgba(0,0,0,.45);animation:rcPop .9s ease-out infinite}
+@keyframes rcPop{0%{transform:scale(1.25);opacity:.4}25%{transform:scale(1);opacity:1}100%{transform:scale(.96);opacity:1}}
+body.racing #mission,body.racing #score,body.racing #pw{opacity:.25}body.racing #cap{opacity:0}
+.rms{display:flex;gap:8px;flex-wrap:wrap}.rm{font-size:12px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.07)}.rm.ouro{color:#ffd257}.rm.prata{color:#dfe6f0}.rm.bronze{color:#e3a06a}
+#raceResult .big{font:900 40px Archivo;margin:0;color:#ffd257;font-variant-numeric:tabular-nums}
 </style>
 </head><body><canvas id="view"></canvas>
 <div id="veil"></div>
@@ -329,16 +339,18 @@ body:has(#menu:not([hidden])) #hudBtn{visibility:hidden}
 <div id="keys" class="glass" hidden><kbd>A</kbd><kbd>D</kbd> virar · <kbd>W</kbd><kbd>S</kbd> subir/descer · <kbd>Espaço</kbd> bater asas · <kbd>Shift</kbd> mergulhar · <kbd>Q</kbd><kbd>E</kbd> pirueta · <kbd>F</kbd> arrancada · <kbd>M</kbd> mapa · roda do mouse aproxima</div>
 <div id="boot" hidden><img src="loading.webp" alt="SET77 Labs × Araras Bar"><div class="bootUI"><div class="bootRow"><span id="bootTxt">Carregando experiência...</span><b id="bootPct">0%</b></div><div class="bootTrack"><i id="bootBar"></i></div><button id="bootRetry" hidden>Tentar novamente</button></div></div>
 <div id="menu" hidden><div class="mcard glass"><img src="logo.png" alt="Araras" class="mlogo"><h1>Araras World<sup>™</sup></h1><span class="beta">BETA</span><p class="mtag">A arara está sozinha no céu. Leve-a de volta para casa.</p>
- <div class="mbtns"><button id="mPlay">Jogar</button><button id="mRank" class="glass">Ranking global</button><button id="mTroph" class="glass">Troféus</button><button id="mProfile" class="glass">Perfil</button><button id="mSet" class="glass">Configurações</button><button id="mAbout" class="glass">Sobre o jogo</button></div>
+ <div class="mbtns"><button id="mPlay">Jogar</button><button id="mRace" class="glass">Corrida</button><button id="mRank" class="glass">Ranking global</button><button id="mTroph" class="glass">Troféus</button><button id="mProfile" class="glass">Perfil</button><button id="mSet" class="glass">Configurações</button><button id="mAbout" class="glass">Sobre o jogo</button></div>
  <button id="mStory" class="linkbtn">Só assistir o voo</button><p id="menuNick" class="mnick"></p>
  <p class="mfoot">Developed by <b>SET77 Labs</b> · Primeiro parceiro: <b>Araras Bar</b></p></div>
  <div id="nickPanel" class="mpanel glass" hidden><h2>Seu nome de explorador</h2><p>Escolha um apelido para o ranking. Não use seu nome completo nem dados pessoais.</p><input id="nickIn" maxlength="16" placeholder="ex.: Arara_Azul" autocomplete="off"><p id="nickMsg" class="msg"></p><div class="row"><button id="nickGo">Começar</button><button id="nickSkip" class="glass">Jogar sem ranking</button></div><button data-close class="x">×</button></div>
  <div id="rankPanel" class="mpanel glass" hidden><h2>Ranking global · BETA</h2><p id="rankState" class="msg"></p><ol id="rankList"></ol><button id="rankMore" class="glass" hidden>Ver mais</button><p id="rankMe" class="me"></p><p class="tiny">Desempate: quem alcançou a pontuação primeiro fica à frente.</p><button data-close class="x">×</button></div>
  <div id="profilePanel" class="mpanel glass" hidden><h2>Perfil</h2><dl><dt>Apelido</dt><dd id="profNick"></dd><dt>Melhor pontuação neste aparelho</dt><dd id="profBest"></dd><dt>Sincronização</dt><dd id="profSync"></dd><dt>Código de recuperação</dt><dd id="profCode" class="code"></dd></dl><p class="tiny">Guarde o código para usar seu perfil em outro aparelho. Ele não é uma senha: não compartilhe.</p><input id="profIn" placeholder="Colar código de recuperação"><button id="profRestore" class="glass">Recuperar perfil</button><p id="profMsg" class="msg"></p><button data-close class="x">×</button></div>
+ <div id="racePanel" class="mpanel glass" hidden><h2>Corrida de Orientação · Circuito SET77</h2><p>Passe por dentro dos controles na ordem, do 1 até a chegada na Alameda dos Patrocinadores. O caminho entre eles é você quem escolhe. Seu melhor voo vira um fantasma azul para você bater.</p><dl><dt>Pista</dt><dd id="raceLen"></dd><dt>Seu recorde neste aparelho</dt><dd id="raceBest"></dd></dl><div id="raceMedals" class="rms"></div><div id="raceResult" hidden></div><button id="raceGo">Correr</button><p class="tiny">Ranking online da corrida: em breve.</p><button data-close class="x">×</button></div>
  <div id="trophyPanel" class="mpanel glass" hidden><h2>Troféus</h2><div id="trophyBody"></div><button data-close class="x">×</button></div>
- <div id="aboutPanel" class="mpanel glass" hidden><h2>Sobre o jogo</h2><p><b>ARARAS WORLD™</b> é um jogo de voo desenvolvido pela <b>SET77 Labs</b>. O <b>Araras Bar</b> é o primeiro parceiro comercial e laboratório de testes.</p><p>Leve a arara de volta para casa: encontre as lembranças, atravesse os anéis de videira, colete penas e faça seu recorde.</p><p class="tiny">SET77 LABS · Human vision. Engineered into reality.<br>Versão 0.9.15-beta · Texturas de natureza: Poly Haven (CC0) · Motor: three.js (MIT)</p><button data-close class="x">×</button></div>
+ <div id="aboutPanel" class="mpanel glass" hidden><h2>Sobre o jogo</h2><p><b>ARARAS WORLD™</b> é um jogo de voo desenvolvido pela <b>SET77 Labs</b>. O <b>Araras Bar</b> é o primeiro parceiro comercial e laboratório de testes.</p><p>Leve a arara de volta para casa: encontre as lembranças, atravesse os anéis de videira, colete penas e faça seu recorde.</p><p class="tiny">SET77 LABS · Human vision. Engineered into reality.<br>Versão 0.9.16-beta · Texturas de natureza: Poly Haven (CC0) · Motor: three.js (MIT)</p><button data-close class="x">×</button></div>
  <div id="resultPanel" class="mpanel glass" hidden><h2>Fim da partida</h2><div id="resMedal"></div><p class="big" id="resScore">0</p><div id="resStats"></div><p id="resInfo" class="msg"></p><p id="resRank" class="me"></p><div class="row"><button id="resAgain">Jogar de novo</button><button id="resRankBtn" class="glass">Ver ranking</button></div></div>
 </div>
+<div id="raceHud" hidden><span id="raceCp">1/14</span><b id="raceTime">0:00,00</b><em id="raceDelta"></em><button id="raceQuit" aria-label="Sair da corrida">Sair</button></div><div id="raceCount" hidden>3</div>
 <div id="choice" hidden><button id="cStory" class="glass">Continuar a história</button><button id="cPlay" class="glass">Jogar · ajude a arara a voltar para casa</button></div>
 <button id="toGame" class="glass">Assumir o voo</button>
 <div id="touch"><div id="joy" class="glass"><div id="knob"></div></div>
@@ -348,5 +360,5 @@ body:has(#menu:not([hidden])) #hudBtn{visibility:hidden}
 <div id="loading">Carregando…</div>
 <img id="wm" src="set77.png" alt="SET77 Labs" title="Developed by SET77 Labs">
 <script type="importmap">{"imports":{"three":"../vendor/three170/build/three.module.js","three/addons/":"../vendor/three170/examples/jsm/"}}</script>
-<script type="module" src="game.js?v=0915"></script>
+<script type="module" src="game.js?v=0916"></script>
 </body></html>

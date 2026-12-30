@@ -3,6 +3,7 @@
 // preencha `art` no patrocinador abaixo. Sem arte, o outdoor usa o modelo desenhado aqui.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {raceCourse} from './corrida.js?v=0916';
 
 export const SPONSORS = [
   {id: 'set77', kind: 'set77', name: 'SET77 Labs'},          // quem desenvolveu o jogo
@@ -28,6 +29,15 @@ export function planSponsors(WORLD, height) {
     [WORLD.riverX(-1150) - 120, -1150, [.4, -1], 1],
   ];
   for (const [x, z, n, s] of extra) { if (height(x, z) < 3) continue; spots.push({x, z, n, s}); }
+  // Corrida de Orientação: um outdoor ao lado de cada controle aberto, virado para quem chega
+  { const R = raceCourse(WORLD); let prev = R.start, k = 0;
+    for (const p of R.pts) { const dx = p.x - prev.x, dz = p.z - prev.z, l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l; prev = p;
+      if (p.trail || (WORLD.corridors.find(c => c.id === 'patrocinio') && Math.abs(p.x - 2150) < 120 && p.z > 1500)) continue;
+      put: for (const sd of [1, -1]) for (const off of [p.r + 34, p.r + 70]) {
+        const x = p.x + uz * sd * off - ux * 30, z = p.z - ux * sd * off - uz * 30;
+        if (height(x, z) < 3 || spots.some(q => Math.hypot(q.x - x, q.z - z) < 60)) continue;
+        spots.push({x, z, n: [-ux * .8 - uz * sd * .45, -uz * .8 + ux * sd * .45], s: [0, 3, 1, 2][k++ % 4], race: true}); break put; }
+    } }
   for (const p of spots) { const l = Math.hypot(p.n[0], p.n[1]); p.n = [p.n[0] / l, p.n[1] / l]; }
   WORLD.sponsors = spots;
   WORLD.sponsorD = (x, z) => { let b = Infinity; for (const p of spots) { const d = Math.hypot(x - p.x, z - p.z); if (d < b) b = d; } return b; };

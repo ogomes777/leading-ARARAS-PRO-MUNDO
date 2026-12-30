@@ -1,7 +1,7 @@
 // Araras World · tempo e clima: o dia passa sozinho (amanhecer → dia → pôr do sol → noite) e o clima
 // muda com ele (chuva de manhã, tempestade com raios e rajadas à noite). Relógio discreto junto do mapa.
 import * as THREE from 'three';
-import {THEMES, mixTheme} from './world.js?v=0915';
+import {THEMES, mixTheme} from './world.js?v=0916';
 
 // ciclo de 10 min: [início da fase, tema]; entre uma fase e a seguinte há uma transição suave
 const DAY = 600;

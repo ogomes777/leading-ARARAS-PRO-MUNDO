@@ -153,7 +153,7 @@ export function buildFlora(scene, { shared, terrain, height, WORLD, MOB }) {
     const ix0 = Math.floor((cx - GR) / CELL), ix1 = Math.ceil((cx + GR) / CELL), iz0 = Math.floor((cz - GR) / CELL), iz1 = Math.ceil((cz + GR) / CELL);
     for (let iz = iz0; iz <= iz1; iz++) for (let ix = ix0; ix <= ix1; ix++) {
       const x = (ix + hash(ix, iz, 1)) * CELL, z = (iz + hash(ix, iz, 2)) * CELL; const ddx = x - cx, ddz = z - cz; if (ddx * ddx + ddz * ddz > r2) continue;
-      if (z > WORLD.ice.z0 - 380 || Math.abs(x) > 3000) continue;   // neve e serras novas: sem capim tropical
+      if (z > WORLD.ice.z0 - 380 || Math.abs(x) > 3000 || WORLD.inVolc(x, z, 1)) continue;   // neve e serras novas: sem capim tropical
       const h = ground(x, z, c); if (h == null || h < WORLD.water + .8 || !isGrass(c)) continue;
       const k = hash(ix, iz, 3); q.setFromEuler(e.set(0, hash(ix, iz, 4) * 6.283, 0));
       if (k < .05 && nn < capN) {   // samambaia

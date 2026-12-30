@@ -27,6 +27,7 @@ export function createAtlas(X) {
     { id: 'ipes', g: 'o', name: 'Campo dos Ipês', sub: 'ipês floridos', x: L[2].x - 260, z: L[2].z - 200, r: 360, c: '#ff8fc8', icon: 'flor' },
     { id: 'patrocinio', g: 'a', name: 'Floresta dos Patrocinadores', sub: 'alameda de outdoors', x: 2150, z: 1950, r: 430, c: '#ff6a55', icon: 'arvore' },
     { id: 'gelo', g: 'o', name: 'Reino do Gelo', sub: 'arcos e esculturas de gelo', x: WORLD.riverX(4500), z: 4500, r: 900, c: '#cfefff', icon: 'pico' },
+    { id: 'vulcao', g: 'o', name: 'Vulcão Brasa', sub: 'cratera de lava', x: WORLD.volc.x, z: WORLD.volc.z, r: WORLD.volc.r * .9, c: '#ff6a2a', icon: 'pico' },
     { id: 'lagogelo', g: 'o', name: 'Lago Congelado', sub: 'lago de gelo', x: WORLD.ice.lake.x, z: WORLD.ice.lake.z, r: WORLD.ice.lake.r * 1.2, c: '#9fdcff', icon: 'agua' },
   ];
   const RIVERS = [
