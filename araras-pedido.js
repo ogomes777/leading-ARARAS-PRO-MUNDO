@@ -284,11 +284,31 @@ function productPhoto(image,className){
   photo.className=className;
   return photo;
 }
+function partySizePicker(product, variant) {
+  const group=element('fieldset',null,'ar-pedido-pessoas');
+  group.append(element('legend',product.variantLabel));
+  for(const option of product.variants){
+    const label=element('label');
+    const input=element('input');
+    input.type='radio';
+    input.name='pedido-pessoas';
+    input.value=option.id;
+    input.checked=variant.value===option.id;
+    input.onchange=()=>{
+      variant.value=input.value;
+      variant.dispatchEvent(new Event('change'));
+    };
+    label.append(input,element('span',option.name));
+    group.append(label);
+  }
+  return group;
+}
 function selectOptions(product, oldLine) {
   if (!dialog.open) dialog.showModal();
   title.textContent = product.displayName || product.name;
   checkout.hidden = true;
   const preview=product.pending||!product.available;
+  const family=product.group==='Pratos'&&product.variantRequired;
   const variant = element('select');
   variant.id = 'pedido-variante';
   const variantLabel = element('label', product.variantLabel || 'Versão');
@@ -297,7 +317,7 @@ function selectOptions(product, oldLine) {
     option.name + (product.variantRequired ? ' · '+brl(product.cents+option.cents) : option.cents ? ' · +'+brl(option.cents) : ''),
     option.id
   )));
-  if(product.variantRequired)variant.add(new Option(product.group==='Pratos'?'Escolha a quantidade de pessoas':'Selecione um tamanho',''),0);
+  if(product.variantRequired&&!family)variant.add(new Option('Selecione um tamanho',''),0);
   if(product.variantRequired)variant.value='';
   if (oldLine?.variant) variant.value = oldLine.variant;
   const extras = product.addons.map(addon => {
@@ -330,6 +350,7 @@ function selectOptions(product, oldLine) {
   let quantity = oldLine?.qty || 1;
   const qty = element('output', quantity);
   const breakdown = element('strong');
+  breakdown.setAttribute('aria-live','polite');
   const maximum = Math.max(1, limitFor(product) - countProduct(product.id) + (oldLine?.qty || 0));
   const minus = button('−', () => { quantity--; price(); }, 'Diminuir quantidade');
   const plus = button('+', () => { quantity++; price(); }, 'Aumentar quantidade');
@@ -367,7 +388,7 @@ function selectOptions(product, oldLine) {
     minus.disabled = quantity<=1;
     plus.disabled = quantity>=maximum;
     apply.disabled = product.variantRequired&&!variant.value;
-    breakdown.textContent=apply.disabled?'Escolha a quantidade de pessoas':brl(quantity*linePrice(product,{variant:variant.value,addons:extras.filter(extra=>extra.input.checked).map(extra=>extra.id)}));
+    breakdown.textContent=apply.disabled?'':brl(quantity*linePrice(product,{variant:variant.value,addons:extras.filter(extra=>extra.input.checked).map(extra=>extra.id)}));
   }
   variant.onchange=price;
   for(const extra of extras)extra.input.onchange=()=>{
@@ -406,9 +427,11 @@ function selectOptions(product, oldLine) {
     if(product.serves)options.append(element('h3','Serve até 6 pessoas','ar-pedido-extra-title'));
     options.append(element('p',product.note));
   }
-  if (product.variants.length) options.append(variantLabel, variant);
+  if(family)options.append(partySizePicker(product,variant),breakdown);
+  else if(product.variants.length)options.append(variantLabel,variant);
   const footer=element('div');footer.className='ar-pedido-editor-footer';
-  footer.append(amount,breakdown);
+  footer.append(amount);
+  if(!family)footer.append(breakdown);
   const adjustments=extras.filter(extra=>!extra.photo);
   const sauces=extras.filter(extra=>extra.photo);
   if(adjustments.length)options.append(element('h3','Personalize seu pedido','ar-pedido-extra-title'),...adjustments.map(extra=>extra.label));
@@ -458,9 +481,19 @@ function renderOffers(){
     }
     if(offer.extra)images.append(productPhoto(offer.extra.image,'oferta-extra'));
     const gift=offer.options.find(option=>option.balance>=offer.units);
-    if(gift)images.append(productPhoto(gift.image,'oferta-garrafa'));
+    if(gift){
+      const bottles=element('div',null,'oferta-bebidas');
+      for(let i=0;i<offer.units;i++)bottles.append(productPhoto(gift.image,'oferta-garrafa'));
+      images.append(bottles);
+    }
     const label=offer.freeDelivery?'Entrega grátis':offer.always?'Parmegiana Araras':offer.id==='picanha-coca'?'Picanha do Araras':offer.name;
-    copy.append(element('strong',label),element('p',offer.description));
+    copy.append(element('strong',label));
+    if(gift){
+      const reward=offer.units===3?'3 Coca-Cola 200 ml grátis':offer.extra?'Coca-Cola 2 L grátis':'Coca-Cola 200 ml grátis';
+      const detail=offer.always?'Uma por parmegiana, na entrega ou na retirada.':offer.extra?'E uma porção de dadinhos de bacon por conta da casa.':'';
+      copy.append(element('span',reward,'oferta-premio'));
+      if(detail)copy.append(element('p',detail));
+    }else copy.append(element('p',offer.description));
     if(offer.always)copy.append(button('Ver parmegianas',()=>menu.querySelector('[data-category="Parmegianas"]').click()));
     else for(const product of selected){
       copy.append(button(product.displayName||product.name,()=>{
@@ -609,7 +642,8 @@ function renderProducts() {
       const price=product.cents === null ? 'Preço a confirmar' : (product.starting||product.variantRequired?'A partir de ':'')+brl(product.cents);
       const title=product.displayName||product.name;
       const state=product.pending?'Opções em revisão':product.available<1?'Esgotado':null;
-      const choose=button(state?'Ver detalhes':product.deliveryPaused?'Só retirada':product.variantRequired?'Escolher para 2 ou 4':'Escolher',()=>{
+      const family=group==='Pratos'&&product.variantRequired;
+      const choose=button(state?'Ver detalhes':product.deliveryPaused?'Só retirada':family?'Escolher porção':'Escolher',()=>{
         if(!state&&product.deliveryPaused && mode.value==='delivery'){
           mode.value='pickup';
           mode.dispatchEvent(new Event('change'));
@@ -618,9 +652,8 @@ function renderProducts() {
       },(state?'Ver detalhes de ':'Escolher ')+title);
       choose.className='ar-pedido-escolher';
       copy.append(element('h3',title));
-      if(group==='Pratos'&&product.variantRequired){
-        for(const option of product.variants)copy.append(element('strong',option.name+' · '+brl(product.cents+option.cents)));
-      }else copy.append(element('strong',price));
+      if(family)copy.append(element('small','2 ou 4 pessoas','ar-pedido-bonus'));
+      else copy.append(element('strong',price));
       if(product.serves)copy.append(element('small','Serve até 6 pessoas','ar-pedido-bonus'));
       const promotion=offers.find(offer=>offer.eligible&&offer.requires?.[0].includes(product.id)&&(offer.always||offer.extra));
       if(group==='Parmegianas')copy.append(element('small','Tamanho único'));

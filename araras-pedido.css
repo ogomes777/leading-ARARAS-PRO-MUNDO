@@ -568,6 +568,17 @@
 .ar-pedido-escolha-cola button[aria-pressed=true] {font-weight:700;color:var(--o-ink);text-decoration:underline;text-decoration-color:#c1932e;text-underline-offset:.35em}
 .ar-pedido-escolha-cola small {display:block}
 
+/* Porções para compartilhar */
+.ar-pedido-dialog .ar-pedido-pessoas {display:flex;justify-content:center;gap:1.5rem;border:0;padding:0;margin:1rem 0 0}
+.ar-pedido-pessoas legend {padding:0;text-align:center;font-weight:600;color:var(--o-ink)}
+.ar-pedido-dialog .ar-pedido-pessoas label {position:relative;cursor:pointer;margin:.25rem 0}
+.ar-pedido-dialog .ar-pedido-pessoas input {position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.ar-pedido-pessoas span {display:block;line-height:44px;padding:0 .25rem;color:var(--delivery-blue);border-bottom:2px solid #b4a38360}
+.ar-pedido-pessoas input:checked+span {font-weight:700;border-color:#d59616}
+.ar-pedido-pessoas input:focus-visible+span {outline:2px solid var(--delivery-blue);outline-offset:3px}
+#pedido-opcoes>.ar-pedido-pessoas+strong {min-height:1.35em;font:400 1.85rem "Bebas Neue",sans-serif;letter-spacing:.025em}
+.ar-pedido-pessoas~.ar-pedido-editor-footer {justify-content:center}
+
 /* Vitrine de campanhas */
 #pedido-ofertas {display:block;border:0;padding:0;margin:1.4rem 0 .9rem}
 .ofertas-faixas {display:grid;grid-template-columns:1fr}
@@ -580,9 +591,16 @@
 #pedido-ofertas .oferta-criativo[data-offer=frete-gratis] {background:#104b80}
 .oferta-imagens {display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.4vw,20px);min-width:0}
 .oferta-imagens img {display:block;min-width:0;object-fit:contain;max-height:200px}
-.oferta-prato,.oferta-extra {flex:1 1 0;max-width:68%;padding:5px;background:#fff9ed;box-shadow:0 5px 14px #00132450}
-.oferta-prato+.oferta-prato,.oferta-extra {flex:.8 1 0;max-width:32%}
-.oferta-garrafa {flex:none;width:20%;height:clamp(120px,16vw,190px);filter:drop-shadow(0 4px 4px #0005)}
+.oferta-prato,.oferta-extra {flex:1 1 0;max-width:68%;padding:2px 2px 6px;background:#fff9ed;box-shadow:0 5px 14px #00132450;transform:rotate(-3deg)}
+.oferta-prato+.oferta-prato,.oferta-extra {flex:.8 1 0;max-width:32%;transform:rotate(3deg)}
+.oferta-bebidas {
+  flex:none;display:flex;align-items:center;justify-content:center;width:25%;
+  background:radial-gradient(ellipse,#ff582e85 0%,#e82a3255 36%,transparent 72%);
+}
+.oferta-bebidas:has(img:nth-child(2)) {width:33%;padding-block:1.4rem}
+.oferta-garrafa {width:100%;height:clamp(155px,19vw,220px);transform:scale(1.25);filter:drop-shadow(0 6px 5px #0006)}
+.oferta-bebidas:has(img:nth-child(2)) img {width:33.33%;height:auto;transform:scale(1.8)}
+.oferta-premio {display:block;margin:.3rem 0;font:400 clamp(1.35rem,2vw,2rem)/1.1 "Bebas Neue",sans-serif;color:#fff;letter-spacing:.025em}
 .oferta-entrega {width:100%;height:clamp(140px,18vw,205px)}
 #pedido-ofertas .oferta-texto strong {display:block;font:400 clamp(1.65rem,2.3vw,2.45rem)/1.02 "Bebas Neue",sans-serif;letter-spacing:.025em;color:#ffdf73}
 #pedido-ofertas .oferta-texto p {color:inherit;margin:.45rem 0;font-size:.92rem;line-height:1.4}
@@ -598,9 +616,11 @@
   #pedido-ofertas .oferta-criativo {min-height:200px;grid-template-columns:1fr;gap:.55rem;padding:1rem;text-align:center}
   .oferta-imagens {min-height:116px}
   .oferta-imagens img {max-height:132px}
-  .oferta-garrafa {height:118px;width:22%}
-  .oferta-prato,.oferta-extra {max-width:52%;padding:4px}
-  .oferta-prato+.oferta-prato,.oferta-extra {max-width:30%}
+  .oferta-garrafa {height:142px}
+  .oferta-prato,.oferta-extra {max-width:52%}
+  .oferta-prato+.oferta-prato,.oferta-extra {max-width:28%}
+  .oferta-bebidas {width:24%}
+  .oferta-bebidas:has(img:nth-child(2)) {width:30%;padding-block:1rem}
   #pedido-ofertas .oferta-texto strong {font-size:1.55rem}
   #pedido-ofertas .oferta-texto p {font-size:.88rem}
   #pedido-ofertas .oferta-texto button {font-size:.88rem;margin:0 .35rem}
@@ -619,6 +639,4 @@
 }
 
 .oferta-quantidade {position:absolute;right:0;bottom:0;color:#ffdf73;font:400 1.4rem "Bebas Neue",sans-serif;text-shadow:0 1px 4px #321}
-.oferta-criativo[data-offer=parme-coca] .oferta-prato {aspect-ratio:1.5;object-fit:contain;background:#fff7e7}
-.oferta-criativo[data-offer=parme-coca] .oferta-garrafa {right:-6%;width:39%}
-.oferta-criativo[data-offer=picanha-coca] .oferta-garrafa {right:-10%;width:40%}
+.oferta-criativo[data-offer=parme-coca] .oferta-prato {aspect-ratio:1.5;object-fit:cover;background:#fff7e7}

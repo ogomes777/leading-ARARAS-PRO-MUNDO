@@ -117,7 +117,13 @@ Preço a confirmar|Price to be confirmed|Precio por confirmar
 Escolher|Choose|Elegir
 Para quantas pessoas?|How many people?|¿Para cuántas personas?
 Escolha a quantidade de pessoas|Choose the number of people|Elige la cantidad de personas
-Escolher para 2 ou 4|Choose for 2 or 4|Elegir para 2 o 4
+Uma por parmegiana, na entrega ou na retirada.|One per parmigiana, for delivery or pickup.|Una por cada parmesana, a domicilio o para recoger.
+E uma porção de dadinhos de bacon por conta da casa.|Plus a free serving of bacon bites.|Y una ración de dados de bacon por cuenta de la casa.
+Escolher porção|Choose portion|Elegir porción
+2 ou 4 pessoas|2 or 4 people|2 o 4 personas
+Coca-Cola 200 ml grátis|Free 200 ml Coca-Cola|Coca-Cola de 200 ml gratis
+Coca-Cola 2 L grátis|Free 2 L Coca-Cola|Coca-Cola de 2 L gratis
+3 Coca-Cola 200 ml grátis|3 free 200 ml Coca-Cola bottles|3 Coca-Cola de 200 ml gratis
 Serve até 6 pessoas|Serves up to 6|Para hasta 6 personas
 2 pessoas|2 people|2 personas
 4 pessoas|4 people|4 personas
