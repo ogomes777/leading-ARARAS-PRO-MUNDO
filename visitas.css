@@ -96,6 +96,19 @@
 .events-card.has-photo .events-date { color: var(--event-gold); }
 .events-copy { padding: clamp(17px, 2.5vw, 30px); }
 #eventos .events-checkout { height: fit-content; }
+#eventos .events-checkout.has-details {width:min(650px,calc(100vw - 24px));overflow-y:auto;overscroll-behavior:contain}
+.events-checkout .events-date {margin:0 32px 6px 0;color:#805414;font:400 1.15rem/1.15 "Bebas Neue",sans-serif;letter-spacing:.04em}
+.events-checkout.has-details h3 {font-size:clamp(2.6rem,6vw,3.8rem);margin-bottom:8px}
+.events-details h4 {margin:1.2rem 0 .25rem;color:#805414;font:400 1.45rem/1.12 "Bebas Neue",sans-serif;letter-spacing:.025em}
+.events-checkout .events-details p,.events-checkout .events-session {margin:0;font-size:1rem;line-height:1.55;max-width:none}
+.events-checkout .events-details .events-intro {font:400 clamp(1.16rem,3vw,1.45rem)/1.28 var(--house-serif,Georgia,serif);text-wrap:balance}
+.events-checkout .events-session {margin:1.15rem 0 .85rem}
+.events-checkout.has-details .events-session {padding-top:1rem;border-top:1px solid #b08b4e66}
+.events-checkout.has-details .events-form {grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1.25rem}
+@media(max-width:480px){
+ .events-checkout.has-details .events-form {grid-template-columns:1fr;gap:.3rem}
+ .events-checkout .events-details p,.events-checkout .events-session {font-size:.95rem}
+}
 .admission-page { margin: 0; padding: 28px; background: #10395e; color: #10395e; font-family: system-ui, sans-serif; }
 .admission-page main { max-width: 430px; margin-inline: auto; padding: 28px; background: #fbf4e5; text-align: center; }
 .admission-brand { width: 120px; }

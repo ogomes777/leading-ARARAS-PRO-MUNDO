@@ -1,12 +1,13 @@
 import { visitRequest } from './visitas.js';
 import { advanceRail, enableRail, holdRail } from './galerias.js';
-import { agendaAraras, eventCategories } from './agenda-araras.js';
+import { agendaAraras, eventCategories } from './agenda-araras.js?v=ninho';
 
 const section = document.querySelector('#eventos');
 const agenda = section.querySelector('.events-agenda');
 const status = section.querySelector('.events-status');
 const dialog = section.querySelector('dialog');
 const form = dialog.querySelector('form');
+const details = dialog.querySelector('.events-details');
 const feedback = dialog.querySelector('.events-feedback');
 const submit = form.querySelector('button');
 const filters = section.querySelector('.events-categories');
@@ -24,9 +25,21 @@ function element(tag, text, className) {
 function openEvent(event) {
   selected = event;
   feedback.textContent = '';
+  dialog.querySelector('.events-date').textContent = event.dateLabel;
   dialog.querySelector('h3').textContent = event.title;
-  dialog.querySelector('.events-session').textContent = 'Deixe seu e-mail para receber a programação deste evento.';
+  details.replaceChildren();
+  if (event.details?.length) {
+    details.append(element('p', event.description, 'events-intro'));
+    for (const part of event.details) {
+      details.append(element('h4', part.title), element('p', part.text));
+    }
+  }
+  dialog.classList.toggle('has-details', Boolean(event.details?.length));
+  dialog.querySelector('.events-session').textContent = event.details?.length
+    ? 'O dia e o horário serão confirmados em breve. Peça um aviso por e-mail.'
+    : 'Deixe seu e-mail para receber a programação deste evento.';
   dialog.showModal();
+  dialog.scrollTop = 0;
 }
 
 dialog.querySelector('.events-close').onclick = () => dialog.close();
@@ -57,7 +70,8 @@ function eventCard(event) {
   }
   const copy = element('div', '', 'events-copy');
   const date = element('p', event.dateLabel, 'events-date');
-  const button = element('button', 'Avise-me por e-mail', 'house-button');
+  const button = element('button', event.id === 'ninho' ? 'Conhecer o Ninho' : 'Avise-me por e-mail', 'house-button');
+  button.setAttribute('aria-haspopup', 'dialog');
   button.type = 'button';
   button.onclick = () => openEvent(event);
   copy.append(date, element('h3', event.title));
@@ -68,10 +82,15 @@ function eventCard(event) {
 }
 
 function renderAgenda(reset = false) {
-  const month = new Intl.DateTimeFormat('en-CA', { month: 'numeric', year: 'numeric', timeZone: 'America/Sao_Paulo' });
-  const current = month.format(new Date());
-  const matches = events.filter(event => category === 'all' ||
-    (category === 'month' ? event.at && month.format(new Date(event.at)) === current : event.categories.includes(category)));
+  const month = new Intl.DateTimeFormat('en-CA', { month: '2-digit', year: 'numeric', timeZone: 'America/Sao_Paulo' });
+  const now = new Date();
+  const {year, month: number} = Object.fromEntries(month.formatToParts(now).map(part => [part.type, part.value]));
+  const matches = events.filter(event => {
+    if (category === 'all') return true;
+    if (category !== 'month') return event.categories.includes(category);
+    if (event.month) return event.month === year + '-' + number;
+    return event.at && month.format(new Date(event.at)) === month.format(now);
+  });
   const left = reset ? 0 : agenda.scrollLeft;
   agenda.replaceChildren(...matches.map(eventCard));
   agenda.scrollLeft = left;

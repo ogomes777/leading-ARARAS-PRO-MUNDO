@@ -491,7 +491,7 @@ Ver orçamento|View quote|Ver presupuesto
 Comece por uma sugestão ou escolha os itens acima.|Start with a suggestion or choose the items above.|Empieza con una sugerencia o elige los productos de arriba.
 Open de drinks|Open bar|Barra libre
 Drinks|Cocktails|Cócteles
-Escolha um evento e peça um aviso por e-mail quando a programação estiver pronta.|Choose an event and request an email when the schedule is ready.|Elige un evento y pide un aviso por correo cuando el programa esté listo.
+Conheça os próximos encontros e peça um aviso por e-mail quando a programação estiver pronta.|Explore upcoming events and request an email when the schedule is ready.|Conoce los próximos encuentros y pide un aviso por correo cuando el programa esté listo.
 Avise-me por e-mail|Notify me by email|Avísame por correo
 Pedir aviso|Request an update|Pedir aviso
 Deixe seu e-mail para receber a programação deste evento.|Enter your email to receive the schedule for this event.|Deja tu correo para recibir la programación de este evento.
@@ -513,7 +513,15 @@ Datas especiais|Special dates|Fechas especiales
 Nenhum evento previsto para este mês.|No events scheduled this month.|No hay eventos previstos este mes.
 Data em definição|Date to be confirmed|Fecha por confirmar
 Conhecer o Ninho|Discover Ninho|Conoce Ninho
-Encontro de vendedores em Araxá para trocar experiências, fazer conexões e provar a cozinha do Araras.|A gathering for sales professionals in Araxá to share experiences, network and taste the food at Araras.|Encuentro de vendedores en Araxá para compartir experiencias, hacer contactos y probar la cocina de Araras.
+Janeiro de 2027 · Araxá|January 2027 · Araxá|Enero de 2027 · Araxá
+Encontro de empreendedores de Araxá com networking e degustação.|An evening of networking and food tasting for entrepreneurs in Araxá.|Una noche de contactos y degustación para emprendedores de Araxá.
+Conexões à mesa|Connections around the table|Conexiones en la mesa
+Em uma noite de degustação da cozinha do Araras, você vai conhecer outros empreendedores, apresentar seu negócio e descobrir novas parcerias.|Over an evening of tastings from the Araras kitchen, meet fellow entrepreneurs, introduce your business and explore new partnerships.|En una noche de degustación de la cocina de Araras, conocerás a otros emprendedores, presentarás tu negocio y descubrirás nuevas alianzas.
+O novo site do Araras|The new Araras website|La nueva web de Araras
+Vamos apresentar o espaço digital que reúne o cardápio, as reservas, o delivery e os eventos da casa. Você também vai conhecer o Araras World, o jogo que transforma o voo da arara em uma aventura no site.|We’ll introduce our new website, where guests can browse the menu, book a table, order delivery and find events. You’ll also discover Araras World, a game that turns the macaw’s flight into an online adventure.|Presentaremos la web que reúne la carta, las reservas, el servicio a domicilio y los eventos de la casa. También conocerás Araras World, el juego que convierte el vuelo del guacamayo en una aventura en la web.
+Sua marca no projeto|Your brand in the project|Tu marca en el proyecto
+Conheça as opções de patrocínio para levar sua marca ao novo site, às TVs do bar, aos cardápios e às capas de cerveja.|We’ll show how your business can partner with Araras and feature your brand on our website, bar screens, menus and beer sleeves.|Mostraremos cómo tu empresa puede colaborar con Araras y dar a conocer su marca en la web, las pantallas del bar, las cartas y las fundas de cerveza.
+O dia e o horário serão confirmados em breve. Peça um aviso por e-mail.|The day and time will be confirmed soon. Request an email update.|Pronto confirmaremos el día y la hora. Solicita un aviso por correo.
 Vamos apresentar o projeto do Araras a marcas interessadas em patrocinar a casa. Sua marca pode aparecer nas TVs do bar, no site e na experiência web, nos cardápios e nas capas de cerveja.|We’ll present the Araras project to potential sponsors. Your brand can appear on our bar screens, website, online experience, menus and beer sleeves.|Presentaremos el proyecto Araras a posibles patrocinadores. Tu marca puede aparecer en las pantallas del bar, en la web, en la experiencia en línea, en las cartas y en las fundas de cerveza.
 Carnaval Araras|Araras Carnival|Carnaval Araras
 6 a 9 de fevereiro|February 6–9|Del 6 al 9 de febrero

@@ -5,9 +5,23 @@ export const eventCategories = [
 
 export const agendaAraras = [
   {
-    id: 'ninho', title: 'Ninho', dateLabel: 'Data em definição', categories: ['business', 'tasting'],
+    id: 'ninho', title: 'Ninho', dateLabel: 'Janeiro de 2027 · Araxá', month: '2027-01', categories: ['business', 'tasting'],
     image: 'assets/galeria-inicio/foto-08-detalhe.avif',
-    description: 'Encontro de vendedores em Araxá para trocar experiências, fazer conexões e provar a cozinha do Araras.'
+    description: 'Encontro de empreendedores de Araxá com networking e degustação.',
+    details: [
+      {
+        title: 'Conexões à mesa',
+        text: 'Em uma noite de degustação da cozinha do Araras, você vai conhecer outros empreendedores, apresentar seu negócio e descobrir novas parcerias.'
+      },
+      {
+        title: 'O novo site do Araras',
+        text: 'Vamos apresentar o espaço digital que reúne o cardápio, as reservas, o delivery e os eventos da casa. Você também vai conhecer o Araras World, o jogo que transforma o voo da arara em uma aventura no site.'
+      },
+      {
+        title: 'Sua marca no projeto',
+        text: 'Conheça as opções de patrocínio para levar sua marca ao novo site, às TVs do bar, aos cardápios e às capas de cerveja.'
+      }
+    ]
   },
   {
     id: 'carnaval-2027', title: 'Carnaval Araras', at: '2027-02-06T18:00:00-03:00',
