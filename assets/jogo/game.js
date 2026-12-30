@@ -10,7 +10,8 @@ import {buildBar} from './bar.js?v=0910';
 import {createPost} from './post.js?v=3';
 
 const $=id=>document.getElementById(id);
-const IN_SITE=/\/assets\/jogo\//.test(location.pathname);window.IN_SITE=IN_SITE;
+const IN_SITE=/\/assets\/jogo(\/|$)/.test(location.pathname);   // a Vercel tira a barra final do endereço
+window.IN_SITE=IN_SITE;
 const canvas=$('view');
 const TEXP={loaded:0,total:0,err:null};THREE.DefaultLoadingManager.onProgress=(u,l,t)=>{TEXP.loaded=l;TEXP.total=t;};THREE.DefaultLoadingManager.onError=u=>{TEXP.err=u;};
 const R=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});

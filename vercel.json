@@ -4,9 +4,15 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/assets/(.*)",
+      "source": "/assets/(.*)\\.(js|css|png|jpg|jpeg|webp|avif|gif|svg|glb|gltf|bin|hdr|mp4|webm|mp3|ogg|wav|woff|woff2|ttf|json)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/assets/jogo",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     }
   ]
