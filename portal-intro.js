@@ -107,7 +107,7 @@
   function fitGame(){if(!game)return;const portrait=coarse.matches&&innerHeight>innerWidth;
     game.style.cssText=portrait?'position:fixed;left:50%;top:50%;width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg);border:0;z-index:4;opacity:'+game.style.opacity
       :'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:4;touch-action:none;opacity:'+game.style.opacity;}
-  function loadGame(){if(game)return;game=document.createElement('iframe');game.title='Araras World';game.allow='fullscreen; autoplay';game.src='assets/jogo/?embed=1&v=7';
+  function loadGame(){if(game)return;game=document.createElement('iframe');game.title='Araras World';game.allow='fullscreen; autoplay';game.src='assets/jogo/?embed=1&v=8';
     game.style.opacity='0';game.style.pointerEvents='none';layer.appendChild(game);fitGame();}
   function landscape(){if(!coarse.matches)return;const el=document.documentElement;
     (el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):Promise.reject()).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});}
@@ -129,6 +129,7 @@
     showGame();
     layer.inert=false;intro.classList.add('dissolving');
     timer=setTimeout(()=>{if(!dialog.open)return;video.pause();intro.hidden=true;opening=false;dialog.classList.remove('showing-portal');},reduce.matches?0:1250);
+    if(BRAND_ONLY)opening=false;
     return;
     dialog.dispatchEvent(new Event('flighttakeoff'));
     if(!renderer){
@@ -152,8 +153,31 @@
       dialog.classList.remove('showing-portal');
     },reduce.matches?0:1250);
   }
+  // abertura limpa: a marca 777 surge ("bum") enquanto o jogo carrega; o vídeo antigo fica guardado para uma nova abertura
+  const BRAND_ONLY=true;
+  const brand=document.createElement('div');brand.className='brand-open';brand.hidden=true;brand.setAttribute('aria-hidden','true');
+  brand.innerHTML='<img src="assets/jogo/set77.png" alt="" decoding="async">';dialog.appendChild(brand);
+  const bst=document.createElement('style');bst.textContent=`.brand-open{position:fixed;inset:0;z-index:6;display:grid;place-items:center;background:#07060c;pointer-events:none;transition:opacity .9s ease}
+  .brand-open img{width:clamp(70px,11vmin,120px);opacity:0;filter:drop-shadow(0 0 0 rgba(255,40,40,0));animation:brandBum 1.5s cubic-bezier(.2,.9,.25,1) .15s forwards}
+  .brand-open.wait img{animation:brandBum 1.5s cubic-bezier(.2,.9,.25,1) .15s forwards,brandBreath 2.4s ease-in-out 1.7s infinite}
+  .brand-open.out{opacity:0}.brand-open.out img{transform:scale(1.18);transition:transform .9s ease}
+  @keyframes brandBum{0%{opacity:0;transform:scale(.86);filter:drop-shadow(0 0 0 rgba(255,40,40,0))}38%{opacity:.95;transform:scale(1.04);filter:drop-shadow(0 0 34px rgba(255,40,40,.55))}100%{opacity:.82;transform:scale(1);filter:drop-shadow(0 0 14px rgba(255,40,40,.25))}}
+  @keyframes brandBreath{50%{opacity:.6}}
+  @media (prefers-reduced-motion:reduce){.brand-open img{animation:none;opacity:.8}}`;document.head.appendChild(bst);
+  let gameReady=false,brandAt=0;
+  addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.araras==='ready'){gameReady=true;brandGo();}});
+  function brandGo(){if(!BRAND_ONLY||!opening||transitioning||brand.hidden)return;const wait=Math.max(0,1650-(performance.now()-brandAt));
+    if(!gameReady){brand.classList.add('wait');return;}
+    clearTimeout(timer);timer=setTimeout(()=>{if(!dialog.open||transitioning)return;handoff();brand.classList.add('out');setTimeout(()=>{brand.hidden=true;brand.classList.remove('out','wait');},950);},wait);}
   trigger.onclick=()=>{
     if(dialog.open)return;
+    if(BRAND_ONLY){landscape();loadGame();const token=++session;opening=true;transitioning=false;
+      brand.classList.remove('out','wait');brand.hidden=false;brandAt=performance.now();
+      intro.hidden=true;layer.inert=true;dialog.showModal();dialog.dispatchEvent(new Event('flightstart'));
+      document.getElementById('closeFlight').focus({preventScroll:true});
+      setTimeout(()=>{if(token===session)brandGo();},1660);
+      setTimeout(()=>{if(token===session&&opening&&!transitioning){gameReady=true;brandGo();}},12000); // rede lenta: abre assim mesmo
+      return;}
     prepare();landscape();loadGame();
     const token=++session;
     opening=true;transitioning=false;shown=0;start=null;skyStart=null;
@@ -201,6 +225,7 @@
     session++;clearTimeout(timer);cancelAnimationFrame(frame);frame=0;start=null;
     opening=false;transitioning=false;
     video.pause();intro.hidden=true;dialog.classList.remove('showing-portal');
+    brand.hidden=true;gameReady=false;
     playAmbient();
   });
   new ResizeObserver(()=>{if(start!==null)renderer?.(shown,(performance.now()-start)/1000,reduce.matches);}).observe(layer);
@@ -208,7 +233,7 @@
     playAmbient();
     if(document.hidden){cancelAnimationFrame(frame);frame=0;video.pause();}
     else if(dialog.open){
-      if(opening&&!transitioning)video.play().catch(handoff);
+      if(opening&&!transitioning&&!BRAND_ONLY)video.play().catch(handoff);
       resumeDraw();
     }
   });

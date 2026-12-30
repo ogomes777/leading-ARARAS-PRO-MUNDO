@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.9-beta — 30/12/2026 (ARARAS WORLD™ · Entrada contínua)
+- Abertura do voo no site: no lugar do vídeo, a marca 777 surge em opacidade ("bum") enquanto o jogo carrega e se abre direto no túnel de uvas. O vídeo antigo fica guardado para uma abertura nova.
+- A arara chega voando da esquerda para o centro do túnel assim que o voo começa; o túnel já anda sozinho desde o início.
+- O jogo avisa o site quando está pronto (`araras: 'ready'`); enquanto a marca está na tela, o jogo carregado fica quase parado.
+- Celulares mais simples (até 4 GB ou 4 núcleos) começam com qualidade um degrau abaixo e sobem se aguentarem.
+- Base: versão integrada do site (galeria, cardápio, agenda com o Ninho em Araxá, maquete de reservas, delivery e painéis Fênix).
+
 ## 0.9.8-beta — 30/12/2026 (ARARAS WORLD™ · Interface limpa)
 - Interface sem caixas: pontos, missão, avisos, sequência e desafio viram texto direto sobre a cena, com sombra suave (referência: HUD de jogos de voo modernos).
 - Barra de voo no alto: altitude · 16 segmentos de velocidade (branco, laranja, vermelho) · km/h.

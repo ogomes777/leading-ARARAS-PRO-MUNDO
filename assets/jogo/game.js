@@ -110,7 +110,7 @@ const b64=t=>{const s=atob(t.trim()),u=new Uint8Array(s.length);for(let i=0;i<s.
    mixer.update(0);model.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(model,true);
    const c=b.getCenter(new THREE.Vector3());span=b.getSize(new THREE.Vector3()).x;model.position.sub(c);
    comp.add(model);comp.scale.setScalar(3.9/span);           // envergadura de 3,9 m no mundo
-   $('loading').hidden=true;window.GAME_READY=true;})
+   $('loading').hidden=true;window.GAME_READY=true;if(EMBED){try{parent.postMessage({araras:'ready'},location.origin);}catch(e){}}})
  .catch(e=>{$('loading').textContent='Não consegui carregar a arara';console.error(e);});
 
 // ---------- configurações (salvas neste navegador) ----------
@@ -123,7 +123,7 @@ const saveCfg=()=>{try{localStorage.setItem('araras-game3',JSON.stringify(CFG));
 function applyCfg(){window.QUALITY=CFG.quality;if(typeof world!=='undefined'&&world.setTheme)world.setTheme(CFG.theme);if(typeof post!=='undefined'){post.setTheme(CFG.theme);birdLight(CFG.theme);post.state.mode=CFG.fx||'cinema';}applyLayout();setMusic&&setMusic(CFG.music);if(window.MUSICVOL)MUSICVOL.gain.value=CFG.volume*.5;document.body.classList.toggle('noMap',!CFG.hudMap);document.body.classList.toggle('noQuest',!CFG.hudQuest);document.body.classList.toggle('noKeys',!CFG.hudKeys);}
 window.CFG=CFG;
 // ---------- estado ----------
-const G={phase:'tunnel',t:0,rail:0,railV:4,lat:new THREE.Vector2(),
+const G={phase:'tunnel',t:0,rail:0,railV:8,entryT:0,lat:new THREE.Vector2(),
   pos:new THREE.Vector3().copy(WORLD.tunnelStart).add(new THREE.Vector3(0,0,-8)),yaw:0,pitch:0,roll:0,speed:22,
   flap:0,rollSpin:0,rollDir:0,boostT:0,boostCD:0,mode:'story',
   powers:{roll:true,boost:false,turbo:false,magnet:false,wind:false},mem:0,lvl:0,score:0,pow:{magnet:0,x2:0,turbo:0},inWind:false,memT:0,items:{pena:0,uva:0,vinil:0,canastra:0},rings:0,landing:null,orbit:{yaw:0,pitch:0,tYaw:0,tPitch:0,rel:0,vy:0,vp:0,drag:false}};
@@ -433,11 +433,12 @@ function whoosh(){if(CFG.sound===false||!audio())return;const t0=AC.currentTime,
 const PLAY=createPlay({scene,G,height,WORLD,CFG,dif,toast,floatScore,chime,burst,whoosh,spawnPattern,t:()=>G.t});window.PLAY=PLAY;
 // ---------- laço principal ----------
 const clock=new THREE.Clock();const camPos=new THREE.Vector3().copy(G.pos).add(new THREE.Vector3(0,3,-10)),camLook=new THREE.Vector3(),camVel=new THREE.Vector3();
+const ENTRY=2.4,ENTRY_X=12;
 function step(dt){
   G.t+=dt;const I=G.mode==='story'&&G.phase==='free'?autopilot():input();
   if(G.phase==='tunnel'){
     // trilho: scroll/toque define a velocidade; desvio limitado dentro dos arcos
-    G.railV=damp(G.railV,Math.max(4,G.railV*.985),2,dt);G.rail+=G.railV*dt;
+    G.entryT+=dt;G.railV=damp(G.railV,Math.max(6,G.railV*.985),2,dt);G.rail+=G.railV*dt;
     G.lat.x=Math.max(-2.2,Math.min(2.2,G.lat.x-I.turn*dt*3));G.lat.y=Math.max(-1.8,Math.min(1.8,G.lat.y+I.climb*dt*3));G.lat.multiplyScalar(Math.pow(.6,dt));
     const TP=WORLD.tunnelPath(G.rail-8,TPo);TPr.set(TP.t.z,0,-TP.t.x).normalize();
     G.pos.copy(TP.p).addScaledVector(TPr,G.lat.x);G.pos.y+=G.lat.y-1.2;
@@ -494,7 +495,9 @@ function step(dt){
       seq.forEach(([t,d])=>setTimeout(()=>caption(t),d));setTimeout(()=>{if(G.mode==='game')endRun('landed');else $('end').hidden=false;},9000);}
   }
   // orientação do corpo
-  flyer.position.copy(G.pos);flyer.rotation.set(-G.pitch,G.yaw,G.roll+(G.skim||0)*Math.sin(G.t*2.6)*.42,'YXZ');
+  flyer.position.copy(G.pos);{let ey=0,er=0;if(G.phase==='tunnel'&&G.entryT<ENTRY+.3){const u=Math.max(0,G.entryT-.3)/ENTRY,k=1-(1-Math.pow(1-u,3));   // chegada pela esquerda
+      flyer.position.addScaledVector(TPr,ENTRY_X*k);flyer.position.y+=Math.sin(u*Math.PI)*1.1;ey=-.75*k;er=.8*k*(1-k*.4);}
+    flyer.rotation.set(-G.pitch,G.yaw+ey,G.roll+er+(G.skim||0)*Math.sin(G.t*2.6)*.42,'YXZ');}
   roller.rotation.z=G.rollSpin>0?G.rollDir*(1-G.rollSpin)*Math.PI*2:0;
   // animação: clip pelo estado, batida ligada à velocidade
   if(mixer){const w={AERO:1,BANK:0,FLAP:0,GLIDE:0,LANDING:0};
@@ -538,8 +541,14 @@ function step(dt){
   rainClock-=dt;if(rainClock<=0){if(world.raining){world.setRain(false);rainClock=150+Math.random()*120;}else if(CFG.rainAuto&&G.phase!=='tunnel'){world.setRain(true);rainClock=40;toast('Começou a chover');}else rainClock=60;}
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').classList.remove('on');}
 }
-let acc=0,fpsAcc=0,fpsN=0,autoQ=1;function frame(){requestAnimationFrame(frame);const raw=clock.getDelta();const dt=Math.min(raw,.05);
-  fpsAcc+=raw;fpsN++;if(fpsAcc>1.5){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;if(window.GAME_READY&&!window.__G){if(fps<(MOBILE?40:30)&&autoQ>.5){autoQ=Math.max(.5,autoQ-(fps<24?.2:.1));}else if(fps>56&&autoQ<1){autoQ=Math.min(1,autoQ+.04);}}window.FPS=fps;window.AUTOQ=autoQ;}
+// celulares mais simples começam um degrau abaixo e sobem se aguentarem
+const LOWEND=MOBILE&&((navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4);
+let acc=0,fpsAcc=0,fpsN=0,autoQ=LOWEND?.75:1,pausedDraw=0;function frame(){requestAnimationFrame(frame);
+  // no site, enquanto a marca 777 está na tela, o jogo carregado espera quase parado (não disputa o celular)
+  if(EMBED&&window.PAUSED&&window.GAME_READY){const n=performance.now();if(n-pausedDraw<500){clock.getDelta();return;}pausedDraw=n;}
+  flyer.visible=!(EMBED&&window.PAUSED&&G.entryT===0);
+  const raw=clock.getDelta();const dt=Math.min(raw,.05);
+  fpsAcc+=raw;fpsN++;if(fpsAcc>1.5){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;if(window.GAME_READY&&!window.__G){if(fps<(MOBILE?40:30)&&autoQ>.5){autoQ=Math.max(.5,autoQ-(fps<24?.2:.1));}else if(fps>56&&autoQ<1){autoQ=Math.min(1,autoQ+.04);}}window.FPS=fps;window.AUTOQ=autoQ;}else if(window.PAUSED){fpsAcc=0;fpsN=0;}
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,window.QUALITY||1.5)*autoQ;
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
   if(window.GAME_READY&&!window.PAUSED)step(dt);
