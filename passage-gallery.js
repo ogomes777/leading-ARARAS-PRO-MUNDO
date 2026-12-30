@@ -27,6 +27,7 @@
   const viewer = gallery.querySelector('.passage-viewer');
   const viewerFrame = viewer.querySelector('.passage-viewer-frame');
   const viewerImage = viewerFrame.querySelector('img');
+  const purchase = viewer.querySelector('.passage-purchase');
   const viewerDim = viewer.querySelector('.passage-viewer-dim');
   const search = gallery.querySelector('.passage-search');
   const searchToggle = document.getElementById('photoSearchToggle');
@@ -71,14 +72,14 @@
     target *= spacing / previousSpacing;
     perspective.style.perspective = lens + 'px';
 
-    const halfWidth = width * (compact ? .31 : .29);
+    const halfWidth = width * (compact ? .34 : .29);
     const halfHeight = height * .34;
     const poses = [];
     for (const side of [-1, 1]) {
       for (const y of compact ? [0] : [-halfHeight * .49, halfHeight * .49]) {
         poses.push({
           kind: 'wall', x: side * halfWidth, y,
-          width: spacing * .92, height: halfHeight * (compact ? 1.48 : .81),
+          width: spacing * .92, height: halfHeight * (compact ? 1.19 : .81),
           angleSide: -side, rotation: `rotateY(${-side * 90}deg)`
         });
       }
@@ -350,6 +351,16 @@
     const state = opened;
     viewerImage.src = photoSrc(panel.photo.src);
     viewerImage.alt = panel.photo.alt || 'Foto do Araras';
+    const offer = purchase?.querySelector('a');
+    if (offer) {
+      let url;
+      try { url = new URL(panel.photo.purchaseUrl); } catch {}
+      offer.hidden = url?.protocol !== 'https:';
+      if (offer.hidden) offer.removeAttribute('href');
+      else offer.href = url.href;
+      purchase.querySelector('span').hidden = !offer.hidden;
+      viewer.querySelector('.passage-watermark').textContent = offer.hidden ? 'Araras · Prévia' : 'Masson · Fotografia';
+    }
     viewer.showModal();
     placeViewer();
     panel.tile.setAttribute('aria-expanded', 'true');
@@ -477,7 +488,7 @@
       const words=normalize(query.value).trim().split(/\s+/).filter(Boolean);
       const matches=[];
       for(const [index,photo] of photos.entries()){
-        const label=normalize([photo.alt,photo.date,photo.code,String(index+1).padStart(2,'0')].join(' '));
+        const label=normalize([photo.alt,window.ararasTranslate?.(photo.alt),photo.date,photo.code,String(index+1).padStart(2,'0')].join(' '));
         if(words.every(word=>label.includes(word)))matches.push(index);
       }
       list(matches.slice(0,24),matches.length>24?'Digite data ou legenda para refinar a busca.':'');
@@ -616,6 +627,7 @@
     event.preventDefault();
     portal.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth' });
     document.getElementById('portalTrigger')?.focus({ preventScroll: true });
+    document.dispatchEvent(new Event('araras:abertura'));
   });
 
   function sceneVisibility([entry]) {

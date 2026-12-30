@@ -1,0 +1,101 @@
+.arara-studio {
+  position: relative;
+  width: 100%;
+  overflow: clip;
+  background: #fff;
+  color: #124a7b;
+  scroll-margin-top: 94px;
+}
+.arara-studio-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 76svh, 900px);
+  cursor: grab;
+  touch-action: pan-y;
+}
+.arara-studio-stage:active { cursor: grabbing; }
+.arara-studio-stage:focus-visible { outline: none; }
+.arara-studio-stage canvas, .arara-studio-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.arara-studio-poster {
+  inset: 8% 6%;
+  width: 88%;
+  height: 84%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.arara-studio [hidden] { display: none; }
+.arara-studio-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.arara-studio-hud {
+  position: absolute;
+  bottom: clamp(12px, 2vw, 28px);
+  right: 10px;
+  left: 10px;
+  display: flex;
+  gap: 4px;
+  flex-direction: column-reverse;
+  align-items:center;
+  pointer-events: none;
+}
+.arara-studio-tools, .arara-studio-motions, .arara-studio-view {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1px;
+}
+.arara-studio-tools {
+  margin: 0;
+  align-items: end;
+  background: #fff;
+  pointer-events: auto;
+}
+.arara-studio-hud button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #124a7b;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.arara-studio-hud svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.arara-studio-hud .arara-studio-toggle { display:flex;justify-content:center;gap:8px;width:auto;opacity:.86;font:600 .85rem system-ui,sans-serif }
+.arara-studio-toggle span {letter-spacing:.06em}
+.arara-studio-hud button[aria-pressed="true"], .arara-studio-hud button[aria-expanded="true"],
+.arara-studio-hud button:hover, .arara-studio-hud button:focus-visible,
+.arara-studio:has(.arara-studio-stage:focus-visible) .arara-studio-toggle {
+  color: #95600a;
+  opacity: 1;
+}
+.arara-studio-hud button:focus-visible { outline: 1px solid currentColor; outline-offset: -4px; }
+@media (max-width: 720px) {
+  .arara-studio { scroll-margin-top: 82px; }
+  .arara-studio-stage { height: clamp(330px, 52svh, 570px); }
+}

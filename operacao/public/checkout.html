@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#124c85">
+<title>Delivery Araras</title><link rel="stylesheet" href="/araras-operacao.css"><link rel="stylesheet" href="/menu.css?v=central"><link rel="stylesheet" href="/conta.css?v=amarelo"><link rel="stylesheet" href="/araras-pedido.css?v=marcas"></head>
+<body class="delivery-page">
+<header class="delivery-header">
+  <div class="delivery-nav">
+    <div class="delivery-preferences">
+      <div class="delivery-themes" role="group" aria-label="Tema">
+        <button type="button" data-theme="blue" aria-label="Tema azul" aria-pressed="true"></button>
+        <button type="button" data-theme="yellow" aria-label="Tema amarelo" aria-pressed="false"></button>
+      </div>
+      <div class="ar-pedido-idiomas" role="group" aria-label="Idioma">
+        <button data-local-lang="pt" type="button">PT</button><button data-local-lang="en" type="button">EN</button><button data-local-lang="es" type="button">ES</button>
+      </div>
+    </div>
+    <a class="delivery-brand" href="/" aria-label="Voltar ao site">
+      <img class="delivery-mark" src="/assets/brandmark.webp" alt="" width="36" height="48">
+      <img class="delivery-lettering" src="/assets/logo.svg" alt="Araras" width="146" height="57">
+      <b id="delivery-house" hidden></b>
+    </a>
+    <div class="delivery-actions">
+      <button type="button" data-house-account aria-label="Minha conta"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+      <button id="abrir-sacola" type="button" aria-haspopup="dialog" aria-controls="araras-sacola" aria-label="Abrir sacola" hidden>
+        <span class="ar-pedido-bag-icon" aria-hidden="true"></span><span class="delivery-bag-label">Sacola</span>
+        <span id="pedido-resumo" aria-hidden="true"></span>
+      </button>
+      <button id="delivery-toggle" type="button" aria-haspopup="dialog" aria-controls="delivery-menu" aria-label="Abrir menu" aria-expanded="false"><span class="menu-lines"></span></button>
+    </div>
+  </div>
+</header>
+<dialog id="delivery-menu" aria-label="Menu">
+  <div class="delivery-menu-top">
+    <div class="ar-pedido-idiomas" role="group" aria-label="Idioma">
+      <button data-local-lang="pt" type="button">PT</button><button data-local-lang="en" type="button">EN</button><button data-local-lang="es" type="button">ES</button>
+    </div>
+    <img class="delivery-lettering" src="/assets/logo.svg" alt="Araras" width="146" height="57">
+    <button type="button" id="delivery-close" aria-label="Fechar menu">×</button>
+  </div>
+  <nav aria-label="Delivery Araras">
+    <a href="#delivery">Delivery</a>
+    <a href="#pedido-filtros" data-category="Tudo" hidden>Cardápio completo</a>
+    <a href="#pedido-filtros" data-category="Porções" hidden>Porções</a>
+    <a href="#pedido-filtros" data-category="Parmegianas" hidden>Parmegianas</a>
+    <a href="#pedido-filtros" data-category="Pratos" hidden>Pratos</a>
+    <a href="#pedido-filtros" data-category="Bebidas" hidden>Bebidas</a>
+    <a href="#pedido-filtros" data-category="Sucos" hidden>Sucos</a>
+    <a href="#delivery-progress" id="delivery-tracking-link" hidden>Acompanhar pedido</a>
+  </nav>
+  <nav class="delivery-site-links" aria-label="Araras">
+    <a href="/">Voltar ao site</a>
+    <a href="/#reserva">Reservar mesa</a>
+  </nav>
+</dialog>
+<main>
+<section id="delivery" class="ar-pedido-section" aria-labelledby="ar-pedido-title">
+  <div class="ar-pedido-banners" aria-label="Destaques do delivery">
+    <div class="ar-pedido-banner-track" tabindex="0"></div>
+    <div class="ar-pedido-intro">
+      <h1 id="ar-pedido-title">Delivery <em>Araras.</em></h1>
+      <p>Peça para receber em casa ou retire no Araras.</p>
+    </div>
+    <div class="ar-pedido-banner-nav" aria-label="Escolher destaque"></div>
+  </div>
+  <div class="ar-pedido-store">
+    <details id="delivery-progress" hidden>
+      <summary id="delivery-summary"></summary>
+      <p id="delivery-estimate"></p>
+      <ol id="delivery-history"></ol>
+    </details>
+    <div class="ar-pedido-top">
+      <p id="pedido-estado" role="status">Consultando o atendimento…</p>
+      <div class="ar-pedido-tools" id="pedido-sacola-fixa" hidden>
+        <label class="ar-pedido-busca">
+          <span class="ar-pedido-sr">Buscar no delivery</span>
+          <span class="ar-pedido-search-icon" aria-hidden="true"></span>
+          <input id="pedido-busca" type="search" placeholder="Buscar no delivery">
+        </label>
+      </div>
+    </div>
+    <section id="pedido-ofertas" aria-label="Ofertas do delivery" hidden></section>
+    <div id="delivery-address" hidden></div>
+    <nav class="ar-pedido-toolbar" id="pedido-filtros" aria-label="Categorias do delivery" hidden>
+      <div id="pedido-categorias"></div>
+      <div id="pedido-porcoes" role="group" aria-label="Seções de porções" hidden></div>
+    </nav>
+    <div id="pedido-produtos" class="ar-pedido-produtos"></div>
+    <p id="pedido-mensagem" class="ar-pedido-mensagem" role="status"></p>
+  </div>
+</section>
+<dialog id="araras-sacola" class="ar-pedido-dialog" aria-labelledby="ar-sacola-title">
+  <form id="ar-pedido-form">
+    <div class="ar-pedido-bar">
+      <img class="delivery-lettering" src="/assets/logo.svg" alt="Araras" width="105" height="41">
+      <span class="ar-pedido-signature" hidden></span>
+      <button id="fechar-sacola" type="button" aria-label="Fechar sacola ou produto">×</button>
+    </div>
+    <h2 id="ar-sacola-title" tabindex="-1">Sua sacola</h2>
+    <fieldset id="pedido-opcoes" hidden></fieldset>
+    <div id="pedido-checkout">
+      <div id="pedido-dados">
+        <div id="pedido-itens"></div>
+        <div id="pedido-sugestao" hidden></div>
+        <div id="pedido-brindes" hidden></div>
+        <div id="pedido-destino">
+          <label for="pedido-modo">Como quer receber?</label>
+          <select id="pedido-modo" name="mode"><option value="pickup">Retirar no Araras</option><option value="delivery">Receber por delivery</option></select>
+          <fieldset id="pedido-area" hidden>
+            <legend>Endereço de entrega</legend>
+            <div id="saved-addresses" hidden></div>
+            <button type="button" data-house-account id="login-address">Entrar para usar meus endereços</button>
+            <p id="delivery-hint">Use o CEP 00000-001 ou 00000-002 e um número fictício.</p>
+            <label>CEP<input id="pedido-cep" name="cep" inputmode="numeric" maxlength="9" autocomplete="off"></label>
+            <label>Número<input id="pedido-numero" name="number" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+          </fieldset>
+        </div>
+      </div>
+      <div id="pedido-conferencia" hidden>
+        <p id="pedido-local"></p>
+        <ul id="pedido-conferencia-itens"></ul>
+      </div>
+      <dl id="pedido-valores"><div><dt>Subtotal</dt><dd id="pedido-subtotal"></dd></div><div id="pedido-frete"><dt>Entrega</dt><dd id="pedido-taxa"></dd></div><div><dt>Total</dt><dd id="pedido-total"></dd></div></dl>
+      <p id="pedido-prazo"></p>
+      <p id="pedido-aviso" role="status"></p>
+      <button id="pedido-recibo" type="button" hidden>Conferir envio anterior</button>
+      <button id="pedido-revisar" type="button" disabled>Revisar total e prazo</button>
+      <button id="pedido-enviar" type="submit" disabled hidden>Enviar pedido de teste</button>
+      <button id="pedido-editar" type="button" hidden>Voltar à sacola</button>
+      <p class="ar-pedido-nota">Use dados fictícios. Ambiente sem cobrança ou entrega real.</p>
+    </div>
+    <div id="pedido-confirmado" hidden>
+      <p id="pedido-codigo" role="status"></p>
+      <p id="pedido-confirmado-total"></p>
+      <p>Nenhum pagamento foi feito.</p>
+      <button type="button" id="pedido-acompanhar">Acompanhar pedido</button>
+      <button type="button" id="pedido-continuar">Voltar ao cardápio</button>
+    </div>
+  </form>
+</dialog>
+</main>
+<footer class="shell">
+  <a href="/">← Voltar ao site</a>
+  <div class="delivery-credits">
+    <div><img src="/assets/set77-print.png" width="34" height="40" alt="777"><div><strong>77 Labs</strong><small>Desenvolvimento do delivery</small></div></div>
+    <div><img src="/fenix.png" width="40" height="40" alt=""><div><strong>Fênix</strong><small>Gestão que se adapta a cada negócio.<br>O Araras usa o Fênix.</small></div></div>
+  </div>
+</footer>
+<script src="/menu.js?v=central"></script><script type="module" src="/idioma.js"></script><script type="module" src="/araras-pedido.js?v=porcoes-2"></script><script type="module" src="/conta.js?v=amarelo"></script></body></html>

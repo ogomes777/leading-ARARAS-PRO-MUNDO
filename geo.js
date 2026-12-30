@@ -129,6 +129,8 @@
     event.stopPropagation();
     rotation+=event.key==='ArrowRight'?14:-14;
   };
+  let earthSurface;
+  let earthRequested=false;
   function globe(x,y,r,opacity,gold){
     const align=smooth((progress-.07)/.18);
     const turn=(rotation+(((-48-rotation)%360+540)%360-180)*align)*rad;
@@ -139,34 +141,41 @@
     }
     ctx.save();
     ctx.globalAlpha=opacity;
-    const gradient=ctx.createRadialGradient(x-r*.4,y-r*.4,0,x,y,r);
-    (gold?['#fff1aa','#eebd40','#aa7024']:['#56a6c7','#174e80','#061f40'])
-      .forEach((color,i)=>gradient.addColorStop([0,.56,1][i],color));
-    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
-    ctx.fillStyle=gradient;ctx.fill();ctx.clip();
-    ctx.strokeStyle=gold?'#634324':'#d2e2ee';
-    ctx.globalAlpha=opacity*.25;ctx.lineWidth=.8;
-    function grid(start,end,point){
-      ctx.beginPath();
-      let past=false;
-      for(let i=start;i<=end;i+=3){
-        const [lon,lat]=point(i);
-        const [px,py,z]=project(lon*rad,Math.sin(lat*rad),Math.cos(lat*rad));
-        if(z<0){past=false;continue;}
-        if(past)ctx.lineTo(px,py);else ctx.moveTo(px,py);
-        past=true;
-      }
-      ctx.stroke();
+    if(!earthRequested){
+      earthRequested=true;
+      import('./geo-earth.js').then(module=>module.createEarthSurface())
+        .then(surface=>{earthSurface=surface;}).catch(()=>{});
     }
-    for(let lat=-60;lat<=60;lat+=30)grid(-180,180,i=>[i,lat]);
-    for(let lon=-180;lon<180;lon+=30)grid(-90,90,i=>[lon,i]);
-    ctx.fillStyle=gold?'#153f72':'#f5c84d';
-    const size=Math.max(1,r*.017);
-    for(const point of dots){
-      const [px,py,z]=project(...point);
-      if(z<=0)continue;
-      ctx.globalAlpha=opacity*(.35+z*.65);
-      ctx.fillRect(px-size/2,py-size/2,size,size);
+    if(!earthSurface?.draw(ctx,x,y,r,turn,tilt)){
+      const gradient=ctx.createRadialGradient(x-r*.4,y-r*.4,0,x,y,r);
+      (gold?['#fff1aa','#eebd40','#aa7024']:['#56a6c7','#174e80','#061f40'])
+        .forEach((color,i)=>gradient.addColorStop([0,.56,1][i],color));
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle=gradient;ctx.fill();ctx.clip();
+      ctx.strokeStyle=gold?'#634324':'#d2e2ee';
+      ctx.globalAlpha=opacity*.25;ctx.lineWidth=.8;
+      function grid(start,end,point){
+        ctx.beginPath();
+        let past=false;
+        for(let i=start;i<=end;i+=3){
+          const [lon,lat]=point(i);
+          const [px,py,z]=project(lon*rad,Math.sin(lat*rad),Math.cos(lat*rad));
+          if(z<0){past=false;continue;}
+          if(past)ctx.lineTo(px,py);else ctx.moveTo(px,py);
+          past=true;
+        }
+        ctx.stroke();
+      }
+      for(let lat=-60;lat<=60;lat+=30)grid(-180,180,i=>[i,lat]);
+      for(let lon=-180;lon<180;lon+=30)grid(-90,90,i=>[lon,i]);
+      ctx.fillStyle=gold?'#153f72':'#f5c84d';
+      const size=Math.max(1,r*.017);
+      for(const point of dots){
+        const [px,py,z]=project(...point);
+        if(z<=0)continue;
+        ctx.globalAlpha=opacity*(.35+z*.65);
+        ctx.fillRect(px-size/2,py-size/2,size,size);
+      }
     }
     const lat=destination[1]*rad;
     const [px,py,z]=project(destination[0]*rad,Math.sin(lat),Math.cos(lat));

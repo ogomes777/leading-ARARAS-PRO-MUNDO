@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fênix × {{house}} · Operação</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/fenix.png">
+<link rel="manifest" href="/garcom.webmanifest">
+<link rel="stylesheet" href="/araras-operacao.css"></head>
+<body class="fenix">
+<header><div class="shell head">
+  <div class="ops-brand"><img src="/fenix.png" alt="" width="40" height="40"><b>Fênix<small>77 Labs</small></b><span>× {{house}}</span></div>
+  <span class="badge">Ambiente de teste</span>
+</div></header>
+<main class="shell room">
+  <section class="intro"><h1 id="room-title">Operação</h1><p id="identity"></p></section>
+  <form id="room-login" class="card" hidden>
+    <h2>Entrar com sua conta de teste</h2>
+    <label>Usuário <input name="user" autocomplete="username" required></label>
+    <label>Senha <input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit" class="primary">Entrar</button>
+    <p id="login-status" role="status"></p>
+  </form>
+  <div id="room-app" hidden>
+    <nav id="room-nav" class="tools" aria-label="Áreas da operação"></nav>
+    <p id="room-status" role="status"></p>
+    <section id="room-online" class="card" hidden><h2>Pedidos online</h2><div id="room-channel-toggles" class="tools"></div><a href="/painel" id="room-queue">Ver fila de delivery e retirada</a> · <a href="/painel#produtos">Produtos do delivery</a></section>
+    <section id="room-tables">
+      <div class="toolbar"><h2>Mesas</h2><label for="table-search">Buscar mesa <input id="table-search" inputmode="numeric" maxlength="2"></label></div>
+      <div id="table-grid"></div>
+    </section>
+    <section id="room-tab" hidden>
+      <div class="toolbar"><h2 id="tab-title"></h2><button id="back-tables">Voltar às mesas</button></div>
+      <div id="tab-contents"></div>
+    </section>
+    <section id="room-history" hidden><h2>Comandas fechadas</h2><div id="history-list" class="tools"></div></section>
+    <section id="room-stock" class="card" hidden><h2>Estoque unitário de teste</h2><div id="stock-controls"></div></section>
+  </div>
+</main>
+<script type="module" src="/salao.js"></script></body></html>

@@ -1,9 +1,14 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => document.querySelectorAll(selector);
 const state = {lang:'pt'};
+try {
+  const saved = localStorage.getItem('araras-idioma');
+  if (['pt','en','es'].includes(saved)) state.lang=saved;
+} catch {}
 function render(){
   const labels=copy[state.lang];
   document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[state.lang];
+  try { localStorage.setItem('araras-idioma',state.lang); } catch {}
   $$('[data-i18n]').forEach(el=>{if(labels[el.dataset.i18n])el.textContent=labels[el.dataset.i18n];});
   $$('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.lang===state.lang));
 }

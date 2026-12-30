@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-BR"><head><base href="/assets/araras-virtual-v3/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Araras — Tour 3D de mesas</title><link rel="stylesheet" href="tour.css?v=3"></head><body><div id="araras-v3">
+<div class="top">
+  <div class="modes" role="group" aria-label="Visualização">
+    <button type="button" id="av-orbit" class="on" aria-pressed="true">Maquete</button>
+    <button type="button" id="av-walk" aria-pressed="false">Passear</button>
+  </div>
+  <select id="av-zones" aria-label="Ir para um ambiente">
+    <option value="">Ambientes</option>
+    <option value="entrada">Entrada</option><option value="salao">Salão</option>
+    <option value="drinks">Balcão de drinks</option><option value="grafite">Grafite</option>
+    <option value="palco">Palco</option><option value="wc">Banheiro PCD</option>
+    <option value="masc">Banheiro masculino</option><option value="externa">Parreiras</option>
+  </select>
+  <button type="button" id="av-quality" aria-pressed="false">Modo leve</button>
+</div>
+<div class="stage" id="av-stage">
+  <div class="fallback" id="av-fallback"><img id="av-fallbackImg" alt="Interior do Araras Bar"></div>
+  <div class="world" id="av-world" tabindex="0" role="region" aria-label="Arraste para girar. Toque numa mesa para selecionar."></div>
+  <div class="pins" id="av-pins"></div>
+  <div id="av-where"></div>
+  <div class="action-stack">
+    <button type="button" id="av-forward" aria-label="Avançar">↑</button>
+    <button type="button" id="av-in" aria-label="Aproximar">+</button>
+    <button type="button" id="av-out" aria-label="Afastar">−</button>
+  </div>
+  <div class="loading" id="av-load">Preparando a maquete…</div>
+</div>
+<div class="selection">
+  <div class="table-choice">
+    <select id="av-select" aria-label="Selecionar mesa"><option value="">Escolha uma mesa</option></select>
+    <div class="notice" id="av-notice" aria-live="polite"></div>
+  </div>
+  <div class="actions">
+    <button type="button" id="av-seat" disabled>Sentar à mesa</button>
+    <button type="button" id="av-confirm" class="main" disabled>Escolher para reserva</button>
+  </div>
+</div>
+<script src="../three.js"></script><script type="module" src="tour.js?v=5"></script></div></body></html>

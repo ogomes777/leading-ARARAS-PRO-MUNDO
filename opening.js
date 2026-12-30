@@ -93,6 +93,7 @@
   const next=document.getElementById('voo');
   window.scrollTo({top:scrollY+next.getBoundingClientRect().top-header.offsetHeight,behavior:reduced.matches?'instant':'smooth'});
   document.getElementById('portalTrigger').focus({preventScroll:true});
+  document.dispatchEvent(new Event('araras:abertura'));
  };
  addEventListener('scroll',layout,{passive:true});
  addEventListener('resize',()=>{layout();request();});

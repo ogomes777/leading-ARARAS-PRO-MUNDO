@@ -1,69 +1,21 @@
-# Como publicar na Vercel — Araras Pro Mundo
+# Araras na Vercel e no Supabase
 
-Este site é **100% estático** (só HTML, imagens, vídeo e JavaScript no navegador).
-Não precisa de servidor, banco de dados nem build. O deploy é **zero-config**.
+## Teste local
 
-Escolha **uma** das três opções abaixo.
+A landing, o checkout de teste e as áreas da equipe compartilham um servidor Node 24 em `127.0.0.1`. O [roteiro local](operacao/TESTE-INTEGRADO.md) mostra como testar a operação com um banco SQLite isolado. O processo recusa iniciar em modo de produção.
 
----
+## Prévia do site na Vercel
 
-## Opção A — Arrastar e soltar (mais rápido, sem conta técnica)
+O repositório tem uma configuração para gerar somente o site público. Execute `node operacao/build-site.mjs` e confira a saída em `dist/`. O pacote inclui a landing, as fotos, o globo, o cardápio e o jogo. A seção Delivery informa que pedidos online estão em preparação. A saída contém os arquivos públicos, sem o banco, as contas ou o servidor local.
 
-1. Descompacte o arquivo `.zip`. Você vai ter uma pasta chamada `araras-pro-mundo`.
-2. Acesse **https://vercel.com/new** e faça login (pode entrar com Google/GitHub).
-3. Procure a área **"Deploy"** e a opção de subir arquivos direto
-   (**"Upload"** / arrastar pasta).
-4. **Arraste a pasta `araras-pro-mundo` inteira** para lá.
-5. Clique em **Deploy** e aguarde alguns segundos.
-6. A Vercel te dá um link no formato `https://araras-pro-mundo.vercel.app`. Pronto.
+Quando a prévia for autorizada, importe este repositório na Vercel, use o preset **Other** e o Node 24. O comando de build e a pasta de saída já vêm de `vercel.json`. Use primeiro a URL provisória de preview. O domínio `ararasbar.com.br` é para a etapa de produção depois de validar o endereço provisório. Os mapas mantêm a configuração existente do Google Cloud.
 
-> Dica: se pedir para escolher um "Framework Preset", selecione **"Other"**
-> (nenhum). Não há nada para compilar.
+## Operação compartilhada
 
----
+A implantação do checkout e dos painéis precisa de uma API na Vercel e de persistência no Supabase. O protótipo local é a referência testável do comportamento e seus dados são sintéticos. A prévia estática funciona independentemente da implantação desses serviços.
 
-## Opção B — Importar do Git (recomendado para atualizar depois)
-
-1. Crie um repositório no GitHub e suba o conteúdo da pasta `araras-pro-mundo`
-   (o `index.html` precisa ficar na **raiz** do repositório).
-2. Em **https://vercel.com/new**, clique em **Import Git Repository** e escolha o repo.
-3. Framework Preset: **Other**. Build Command: **deixe vazio**.
-   Output Directory: **deixe vazio** (a raiz já é o site).
-4. Clique em **Deploy**.
-5. A partir daí, todo `git push` publica a nova versão automaticamente.
-
----
-
-## Opção C — Linha de comando (CLI)
-
-Se você usa terminal:
-
-```bash
-npm i -g vercel        # instala a CLI (uma vez)
-cd araras-pro-mundo    # entre na pasta do site
-vercel                 # primeiro deploy (responda as perguntas com Enter)
-vercel --prod          # publica em produção
-```
-
----
-
-## Depois de publicar
-
-- O **vídeo do topo toca sozinho**: a Vercel serve por HTTPS com suporte a streaming
-  (HTTP Range), então o autoplay funciona liso — melhor até do que abrir o
-  arquivo direto pelo computador.
-- As **fontes do Google** carregam normalmente (o navegador do visitante tem
-  internet).
-- O arquivo `vercel.json` já vem incluído: ele deixa as URLs limpas e coloca cache
-  longo nas imagens/vídeo (`/assets`), deixando o site mais rápido em visitas
-  seguintes. Você não precisa mexer nele.
-
-## Domínio próprio (opcional)
-
-No painel do projeto na Vercel: **Settings → Domains → Add**, e siga as
-instruções para apontar seu domínio (ex.: `ararasarax.com.br`).
-
----
-
-Qualquer atualização de conteúdo é só trocar os arquivos e publicar de novo
-(arrastar a pasta de novo, ou `git push`, ou `vercel --prod`).
+- Funções HTTP na mesma origem do site, com acesso ao Postgres via conexão apropriada para Functions. Na configuração futura, usar a região São Paulo (`gru1` na Vercel e `sa-east-1` no Supabase). [Regiões da Vercel](https://vercel.com/docs/functions/configuring-functions/region) · [Regiões do Supabase](https://supabase.com/docs/guides/platform/regions)
+- Identidade da equipe pelo Supabase Auth. Funções de garçom, caixa e gestor verificadas no servidor. Sessões locais de demonstração são substituídas na hospedagem. Prever RLS e revogar o acesso público às tabelas operacionais. [Segurança do banco no Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security)
+- Persistir abertura de mesa, rodada, baixa de estoque e vias com restrições e transações no Postgres. Uma comanda aberta por mesa. Chaves distintas de idempotência para rodada, pagamento e reimpressão. A entrega física da via será feita por um agente local depois de confirmar os modelos Epson no Araras.
+- Checkout público com catálogo aprovado por canal, entrega e retirada inicialmente fechadas, estoque persistente, backups e política de retenção validada. Acrescentar confirmação de pagamento autenticada no servidor quando o provedor for escolhido.
+- Homologar com a equipe em preview antes de ativar o domínio ou abrir canais. Testar em celulares reais, recuperar backup e conferir as três impressoras físicas. Manter Zig e Saipos até a validação do atendimento e do caixa.

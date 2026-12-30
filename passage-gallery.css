@@ -82,6 +82,17 @@
   background:transparent;
 }
 .passage-viewer::backdrop {background:transparent}
+.passage-watermark {
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  color:#fff;opacity:.49;transform:rotate(-20deg);
+  font:400 clamp(18px,4vw,54px) Georgia,serif;text-shadow:0 1px 7px #081624;
+}
+.passage-purchase {
+  position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  max-width:92%;width:max-content;text-align:center;background:#09243ce8;color:#fff5df;
+}
+.passage-purchase a,.passage-purchase span {display:block;padding:12px 16px;color:inherit;font-size:.87rem}
+.passage-purchase [hidden] {display:none}
 .passage-viewer-dim {position:absolute;inset:0;background:#04111bea}
 .passage-viewer-frame {position:absolute;transform-origin:0 0}
 .passage-viewer-frame>img {

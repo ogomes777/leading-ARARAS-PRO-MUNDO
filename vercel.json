@@ -1,7 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node operacao/build-site.mjs",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/preview?demoPath=:path*" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)\\.(js|css|png|jpg|jpeg|webp|avif|gif|svg|glb|gltf|bin|hdr|mp4|webm|mp3|ogg|wav|woff|woff2|ttf|json)",

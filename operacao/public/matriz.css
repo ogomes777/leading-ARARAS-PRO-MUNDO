@@ -1,0 +1,38 @@
+.matrix {background:#f7f7f8;min-height:100vh}
+.matrix .shell {width:min(1120px,92%)}
+.matrix header {position:static}
+.matrix main {padding-top:clamp(1.6rem,4vw,3.4rem)}
+.matrix h1 {margin:0;font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-.06em}
+.matrix h2 {font-size:1.35rem;letter-spacing:-.04em}
+.matrix h3 {margin:0 0 .25rem;font-size:1.45rem;letter-spacing:-.03em}
+.matrix p,.matrix span,.matrix small,.matrix footer,.matrix label {color:var(--muted);font-size:.9rem}
+.matrix p {margin:.3rem 0}
+.matrix .environment {color:var(--red);font-size:.8rem;font-weight:650}
+.matrix button,.matrix select {background:white;border:1px solid #d7d7da;color:var(--ink);font-weight:550;font-size:.9rem}
+.matrix select {margin-left:.5rem}
+#summary,#units,.metrics {display:grid;gap:1rem}
+#summary {grid-template-columns:repeat(4,1fr);margin:2rem 0}
+#summary>div,#units article {background:#fff;padding:1.4rem;border:1px solid var(--line);border-radius:14px}
+#summary>div:first-child {background:var(--red);color:white;border-color:var(--red)}
+#summary>div:first-child span {color:white}
+#summary strong,.metrics strong {display:block;font-size:2rem;margin-top:.45rem;font-variant-numeric:tabular-nums}
+#units {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1rem}
+#units article {display:flex;flex-direction:column;gap:1.2rem}
+.connection {font-size:.85rem;color:var(--red);display:flex;align-items:center;gap:.45rem}
+.connection::before {content:'';display:block;width:8px;height:8px;border-radius:50%;background:currentColor}
+.connection[data-state="Conectada"] {color:#167143}
+.connection[data-state="Pausada"] {color:var(--muted)}
+.channels {display:flex;gap:1.2rem;border-block:1px solid var(--line);padding:1rem 0;flex-wrap:wrap}
+.channels span {font-weight:600;color:var(--ink)}
+.metrics {grid-template-columns:repeat(3,1fr)}
+.metrics strong {font-size:1.55rem}
+#units small {margin-top:auto;font-size:.8rem}
+.matrix footer {line-height:1.5}
+@media(max-width:760px){
+  #summary {grid-template-columns:repeat(2,1fr);gap:.6rem}
+  #summary>div,#units article {padding:1rem}
+  #units {grid-template-columns:1fr}
+  .matrix span,.matrix small {font-size:.78rem}
+  .metrics {gap:.65rem}
+  .matrix .toolbar {gap:.6rem}
+}

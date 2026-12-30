@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
+<title>Fênix × {{house}}</title><link rel="icon" href="/fenix.png"><link rel="stylesheet" href="/araras-operacao.css?v=gestao"></head>
+<body class="ops fenix">
+<div class="ops-shell">
+  <aside class="ops-sidebar">
+    <a class="ops-brand" href="/painel"><img src="/fenix.png" width="40" height="40" alt=""><b>Fênix<small>77 Labs</small></b></a>
+    <nav class="ops-nav" id="ops-nav" aria-label="Navegação da operação">
+      <a href="#pedidos" aria-current="page"><i aria-hidden="true">▥</i> Pedidos <span id="ops-nav-count"></span></a>
+      <a href="#reservas"><i aria-hidden="true">◷</i> Reservas <span id="reserve-count"></span></a>
+      <a href="#faturamento"><i aria-hidden="true">▥</i> Faturamento</a>
+      <a href="#financeiro"><i aria-hidden="true">◈</i> Financeiro</a>
+      <a href="#equipe"><i aria-hidden="true">◎</i> Equipe</a>
+      <a href="#mesas"><i aria-hidden="true">⊞</i> Mesas</a>
+      <a href="/caixa"><i aria-hidden="true">▤</i> Caixa</a>
+      <a href="#historico"><i aria-hidden="true">◷</i> Histórico</a>
+      <a href="#produtos"><i aria-hidden="true">◫</i> Produtos <span id="ops-paused-count"></span></a>
+      <a href="#estoque"><i aria-hidden="true">◇</i> Estoque</a>
+      <a href="#fichas"><i aria-hidden="true">☷</i> Fichas</a>
+      <a href="#assessor"><i aria-hidden="true">✧</i> Assessor</a>
+    </nav>
+    <div class="ops-aside-foot"><span>Ambiente de teste</span><a href="/caixa">Abrir comandas ↗</a></div>
+  </aside>
+  <main class="ops-main">
+    <header class="ops-heading">
+      <div><p class="ops-context"><span id="ops-house">× {{house}}</span> <span id="ops-city"></span></p><h1 id="ops-title">Pedidos</h1></div>
+      <div class="ops-sync"><span id="ops-live">Conectando</span><button id="refresh" type="button">Atualizar</button></div>
+    </header>
+    <div id="ops-channels" class="ops-channels" aria-label="Canais de venda">
+      <article><div><h2>Delivery</h2><p id="delivery-state">Consultando…</p></div><button id="storeToggle" type="button" disabled>Abrir delivery</button></article>
+      <article><div><h2>Retirada</h2><p id="pickup-state">Consultando…</p></div><button id="pickupToggle" type="button" disabled>Abrir retirada</button></article>
+    </div>
+    <p id="message" role="status" class="ops-message"></p>
+    <section id="ops-reservas" hidden>
+      <div class="ops-toolbar"><div><h2>Agenda da casa</h2><p id="reserve-summary"></p></div>
+        <div class="ops-filters">
+          <select id="reserve-filter" aria-label="Período"><option value="next">Próximas</option><option value="today">Hoje</option><option value="all">Todas</option></select>
+          <input id="reserve-date" type="date" aria-label="Filtrar por data">
+          <input id="reserve-search" type="search" aria-label="Buscar reserva" placeholder="Nome ou mesa">
+        </div>
+      </div>
+      <div id="reserve-list" class="ops-records"></div>
+    </section>
+    <section id="ops-financeiro" hidden>
+      <div class="sales-header"><div><h2>Caixa da casa</h2><p>Recebimentos registrados menos contas pagas. Valores de teste.</p></div>
+        <select id="finance-month" aria-label="Mês financeiro"></select>
+      </div>
+      <div id="finance-summary" class="sales-summary"></div>
+      <div id="finance-split" class="ops-split"></div>
+      <div class="ops-toolbar"><h2>Contas a pagar e pagas</h2><button id="add-bill" class="ops-primary">Nova conta</button></div>
+      <form id="bill-form" class="ops-entry" hidden>
+        <label>Descrição<input name="description" required maxlength="100" placeholder="Ex. Fornecedor de bebidas"></label>
+        <label>Categoria<select name="category" id="bill-category"></select></label>
+        <label>Valor em R$<input type="number" name="amount" min=".01" max="1000000" step=".01" required></label>
+        <label>Vencimento<input type="date" name="due" required></label>
+        <label class="ops-check"><input type="checkbox" name="paid"> Já paguei</label>
+        <button class="ops-primary">Salvar conta</button>
+      </form>
+      <div id="bill-list" class="ops-records"></div>
+      <div class="ops-toolbar"><div><h2>Recebimentos a conferir</h2><p>Confirme apenas pagamentos que entraram no caixa.</p></div></div>
+      <div id="receivables" class="ops-records"></div>
+    </section>
+    <section id="ops-equipe" hidden>
+      <div class="ops-toolbar"><div><h2>Contas da equipe</h2><p>Consumos a preço de cardápio. Cada lançamento baixa o estoque.</p></div>
+        <button id="add-person">Cadastrar funcionário</button>
+      </div>
+      <form id="person-form" class="ops-entry" hidden>
+        <label>Nome<input name="name" required minlength="2" maxlength="60"></label>
+        <button class="ops-primary">Cadastrar</button>
+      </form>
+      <div id="team-list" class="ops-team"></div>
+      <div class="ops-toolbar"><h2 id="team-heading">Consumos</h2></div>
+      <form id="consume-form" class="ops-entry">
+        <label>Produto<select name="sku" required></select></label>
+        <label>Quantidade<input type="number" name="quantity" min="1" max="20" required value="1"></label>
+        <button class="ops-primary">Registrar consumo</button>
+        <button type="button" id="settle-person">Receber saldo</button>
+      </form>
+      <div id="team-history" class="ops-records"></div>
+    </section>
+    <section id="ops-faturamento" hidden>
+      <div class="sales-header">
+        <div>
+          <h2>Vendas do Araras</h2>
+          <p>Salão por lançamento na comanda. Delivery, retirada e balcão por conclusão. Horário de Araxá.</p>
+        </div>
+        <label>Canal
+          <select id="sales-channel">
+            <option value="house">Todos os canais</option>
+            <option value="table">Salão</option>
+            <option value="counter">Balcão</option>
+            <option value="delivery">Delivery</option>
+            <option value="pickup">Retirada</option>
+            <option value="all">Entrega e retirada</option>
+          </select>
+        </label>
+      </div>
+      <div class="sales-summary" id="sales-summary"></div>
+      <div class="ops-split" id="sales-split"></div>
+      <div class="sales-card">
+        <div class="sales-header">
+          <h2 id="sales-heading">Vendas por dia</h2>
+          <div class="sales-controls">
+            <button type="button" id="sales-days" aria-pressed="true">Dias</button>
+            <button type="button" id="sales-months" aria-pressed="false">Meses</button>
+            <select id="sales-month" aria-label="Mês"></select>
+          </div>
+        </div>
+        <div class="sales-bars" id="sales-bars" role="group" aria-label="Selecione um período"></div>
+        <div id="sales-detail" aria-live="polite"></div>
+      </div>
+      <div class="sales-card">
+        <h2 id="sales-best-title">Mais pedidos</h2>
+        <div id="sales-best"></div>
+      </div>
+    </section>
+    <section id="ops-pedidos" aria-labelledby="queue-heading">
+      <div id="ops-pulse" class="ops-pulse" aria-label="Visão do mês"></div>
+      <div class="ops-stats" aria-label="Resumo da operação">
+        <article><span>A autorizar</span><strong id="ops-new">–</strong></article>
+        <article><span>Em andamento</span><strong id="ops-active">–</strong></article>
+        <article><span>Mesas ocupadas</span><strong id="ops-tables-stat">–</strong><a href="#mesas">Ver salão</a></article>
+        <article><span>Em rota</span><strong id="ops-route-count">–</strong><a href="#rotas">Ver entregas</a></article>
+      </div>
+      <div class="ops-toolbar">
+        <div><h2 id="queue-heading">Fila de pedidos</h2><p id="queue-count"></p></div>
+        <div class="ops-filters">
+          <label>Buscar pedido <input id="order-search" type="search" placeholder="Ex. AR-0001"></label>
+          <label>Canal <select id="filter"><option value="">Todos</option><option value="delivery">Delivery</option><option value="pickup">Retirada</option><option value="counter">Balcão</option></select></label>
+        </div>
+      </div>
+      <div id="ops-stages" class="ops-stage-picker" aria-label="Etapa dos pedidos"></div>
+      <div id="queue" class="ops-board"></div>
+    </section>
+    <section id="ops-rotas" hidden>
+      <div class="ops-toolbar"><h2>Entregas por prazo</h2><a class="ops-link" href="#pedidos">Voltar aos pedidos</a></div>
+      <div id="ops-routes" class="ops-stock"></div>
+    </section>
+    <section id="ops-mesas" aria-labelledby="ops-room-title" hidden>
+      <div class="ops-toolbar"><div><h2 id="ops-room-title">Salão</h2><p id="ops-room-count"></p></div><a class="ops-link" href="/caixa">Abrir comandas</a></div>
+      <div id="ops-room-grid" class="ops-tables"></div>
+    </section>
+    <section id="ops-historico" aria-labelledby="history-heading" hidden>
+      <div class="ops-toolbar"><div><h2 id="history-heading">Pedidos encerrados</h2><p id="history-count"></p></div><a class="ops-link" href="/caixa#room-history">Comandas do salão</a></div>
+      <div id="history" class="ops-history"></div>
+    </section>
+    <section id="ops-produtos" aria-labelledby="ops-products-title" hidden>
+      <div class="ops-toolbar">
+        <div><h2 id="ops-products-title">Produtos do delivery</h2>
+          <p>Pause a entrega de um item até reativá-lo. A retirada e o salão seguem disponíveis.</p>
+          <a class="ops-link" href="#ofertas" id="ops-offers-link">Promoções e combos ↗</a>
+        </div>
+        <div class="ops-filters">
+          <label>Buscar produto <input id="product-search" type="search" placeholder="Ex. Coca-Cola"></label>
+          <label>Exibir <select id="product-filter"><option value="">Todos</option><option value="paused">Pausados</option></select></label>
+        </div>
+      </div>
+      <div class="ops-stock" id="productItems"></div>
+    </section>
+    <section id="ops-ofertas" hidden>
+      <div class="ops-toolbar">
+        <div><h2>Ofertas do delivery</h2><p>Ative as campanhas do dia. A parmegiana ganha uma Coca por unidade. Os demais brindes valem uma vez por entrega.</p></div>
+        <a href="#produtos" class="ops-link">Voltar aos produtos</a>
+      </div>
+      <div id="ops-offers"></div>
+    </section>
+    <section id="ops-estoque" aria-labelledby="ops-stock-title" hidden>
+      <div class="ops-toolbar"><div><h2 id="ops-stock-title">Saldo por seção</h2><p>Selecione o saldo para ver as movimentações.</p></div>
+      <label>Buscar produto <input id="stock-search" type="search" placeholder="Nome do produto"></label></div>
+      <div class="ops-stock" id="stockItems"></div>
+    </section>
+    <section id="ops-fichas" hidden>
+      <div class="ops-toolbar"><div><h2>Ficha técnica por porção</h2><p>Revise a composição e informe os pesos da casa.</p></div>
+        <label>Buscar produto <input id="recipe-search" type="search" placeholder="Nome do produto"></label>
+      </div>
+      <div id="ops-recipes" class="ops-stock"></div>
+    </section>
+    <section id="ops-assessor" hidden>
+      <div class="fenix-chat">
+        <header><img src="/fenix.png" width="46" height="46" alt=""><div><h2>Fênix</h2><p>Consulte a casa ou registre um consumo.</p></div>
+          <button type="button" id="speak-answer" aria-pressed="false">Ler em voz alta</button>
+        </header>
+        <div class="chat-suggestions">
+          <button type="button">Faturamento do mês</button><button type="button">Reservas de hoje</button>
+          <button type="button">Contas a pagar</button><button type="button">Saldo do Siqueira</button>
+        </div>
+        <div id="ops-answer" role="log" aria-live="polite"></div>
+        <form id="ops-question">
+          <input id="ops-query" required maxlength="500" aria-label="Mensagem para o Fênix" placeholder="Ex. Anota uma Coca-Cola pro Siqueira">
+          <button type="button" id="ops-mic" aria-label="Ditar mensagem" aria-pressed="false">Falar</button>
+          <button class="ops-primary">Enviar</button>
+        </form>
+        <small id="ops-voice-status">O navegador pode usar um serviço externo para reconhecer a fala. Confira o texto antes de enviar.</small>
+      </div>
+      <div class="ops-toolbar"><h2>Diário da operação</h2></div>
+      <form id="ops-note" class="ops-entry"><label>Anotar para a equipe<textarea id="ops-notetext" maxlength="500" rows="2" required placeholder="Ex. Conferir a entrega de bebidas"></textarea></label>
+        <button class="ops-primary">Salvar anotação</button>
+      </form>
+      <div class="ops-stock" id="ops-notes"></div>
+    </section>
+  </main>
+</div>
+<dialog id="ops-detail" class="ops-detail" aria-labelledby="ops-detail-title">
+  <div class="ops-detail-top"><h2 id="ops-detail-title"></h2><button id="ops-detail-close" type="button" aria-label="Fechar detalhe">Fechar</button></div>
+  <div id="ops-detail-body"></div>
+  <p id="ops-detail-message" role="status"></p>
+</dialog>
+<dialog id="recipe-editor" class="ops-detail" aria-labelledby="recipe-title">
+  <div class="ops-detail-top"><h2 id="recipe-title"></h2><button id="recipe-close" type="button">Fechar</button></div>
+  <form id="recipe-form">
+    <p class="ops-faded">Confira os ingredientes e preencha os gramas por porção. Campos vazios ficam pendentes.</p>
+    <div id="recipe-rows"></div>
+    <div class="ops-detail-actions"><button id="recipe-add" type="button">+ Ingrediente</button><button class="ops-primary">Salvar ficha</button></div>
+    <p id="recipe-message" role="status"></p>
+  </form>
+</dialog>
+<script type="module" src="/panel.js?v=gestao"></script></body></html>

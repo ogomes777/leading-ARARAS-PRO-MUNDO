@@ -1,0 +1,29 @@
+#reserva .rsv-tour iframe {
+  display:block;
+  width:100%;
+  height:clamp(520px,62vw,800px);
+  border:0;
+}
+#reserva .rsv-summary {
+  border:0;
+  padding:0;
+  background:none;
+  margin-bottom:1rem;
+}
+#reserva .rsv-edit {
+  border:none;
+  background:none;
+  color:#ffdb61;
+  text-decoration:underline;
+  text-underline-offset:5px;
+  padding:0;
+}
+#reserva .rsv-panel[hidden] {display:none}
+#reserva .rsv-panel {scroll-margin-top:6rem}
+#reserva .rsv-panel .rsv-booking {grid-template-columns:1fr 1fr auto;align-items:end}
+#reserva .rsv-panel .rsv-confirm {min-height:44px}
+@media(max-width:760px) {
+  #reserva .rsv-panel .rsv-booking {grid-template-columns:1fr}
+  #reserva .rsv-summary {gap:0 1rem}
+  #reserva .rsv-summary p {font-size:.89rem}
+}
