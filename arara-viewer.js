@@ -31,6 +31,8 @@ function fitCamera() {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
   if (!camera || !width || !height) return;
+  const resolution = Math.min(2.5, Math.max(1.8, devicePixelRatio || 1), Math.sqrt(4800000 / (width * height)));
+  renderer.setPixelRatio(resolution);
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
@@ -103,7 +105,6 @@ async function loadViewer() {
       canvas, alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'low-power'
     });
     stagedRenderer.setClearColor(0x000000, 0);
-    stagedRenderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.7));
     stagedRenderer.toneMapping = THREE.AgXToneMapping;
     stagedRenderer.toneMappingExposure = 1.3;
     const model = await new GLTFLoader().loadAsync(new URL('./assets/arara-360/arara.glb', import.meta.url).href);
@@ -120,7 +121,7 @@ async function loadViewer() {
       if (!object.isMesh) return;
       for (const material of [].concat(object.material)) {
         for (const texture of [material.map, material.normalMap]) {
-          if (texture) texture.anisotropy = Math.min(8, stagedRenderer.capabilities.getMaxAnisotropy());
+          if (texture) texture.anisotropy = stagedRenderer.capabilities.getMaxAnisotropy();
         }
       }
     });

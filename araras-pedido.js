@@ -284,6 +284,31 @@ function productPhoto(image,className){
   photo.className=className;
   return photo;
 }
+function mealBox(product){
+  const box=element('div',null,'marmita-view');
+  const photo=productPhoto(product.detailImage,'marmita-photo');
+  photo.alt=product.name;
+  const caption=element('p','Toque nos pontos para conhecer a marmita.','marmita-caption');
+  caption.setAttribute('aria-live','polite');
+  const portions=[
+    ['Arroz branco','rice'],
+    ['Batata frita','fries'],
+    [product.name+' · '+product.note,'main']
+  ];
+  const spots=portions.map(([description,position])=>{
+    const spot=button('+',()=>{
+      const selected=spot.getAttribute('aria-pressed')!=='true';
+      for(const other of spots)other.setAttribute('aria-pressed',String(selected&&other===spot));
+      caption.textContent=selected?description:'Toque nos pontos para conhecer a marmita.';
+    },description);
+    spot.className='marmita-point';
+    spot.dataset.position=position;
+    spot.setAttribute('aria-pressed','false');
+    return spot;
+  });
+  box.append(photo,...spots);
+  return [box,caption];
+}
 function partySizePicker(product, variant) {
   const group=element('fieldset',null,'ar-pedido-pessoas');
   group.append(element('legend',product.variantLabel));
@@ -398,10 +423,12 @@ function selectOptions(product, oldLine) {
     price();
   };
   options.replaceChildren();
-  if(product.image){
+  if(product.group==='Parmegianas'&&product.detailImage){
+    options.append(...mealBox(product));
+  }else if(product.image){
     const picture=element('img');picture.src='/'+(product.detailImage||product.image);picture.alt='';picture.className='ar-pedido-detalhe-foto';
     if(product.group==='Bebidas')picture.classList.add('ar-pedido-bebida');
-    if(['Pratos','Parmegianas'].includes(product.group))picture.classList.add('ar-pedido-prato');
+    if(product.group==='Pratos')picture.classList.add('ar-pedido-prato');
     options.append(picture);
     const separate=extras.find(extra=>extra.id==='goiabada-parte');
     if(separate&&product.alternateImage){
@@ -472,7 +499,8 @@ function renderOffers(){
       const product=group.map(id=>products.get(id)).find(item=>item?.available&&!item.deliveryPaused);
       if(!product)continue;
       selected.push(product);
-      images.append(productPhoto(product.detailImage||product.image,'oferta-prato'));
+      const photo=productPhoto(product.detailImage||product.image,offer.id==='parme-coca'?'oferta-marmita':'oferta-prato');
+      images.append(photo);
     }
     if(offer.image){
       const photo=productPhoto(offer.image,'oferta-entrega');

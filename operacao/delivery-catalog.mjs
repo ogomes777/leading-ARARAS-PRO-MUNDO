@@ -11,7 +11,7 @@ function menuItem(id,name,cents,group,note,image,extra={}) {
 function platedDish(id,name,cents,group,note,extra={}) {
   const photo = group === 'Parmegianas' ? 'parmegiana' : id;
   return menuItem(id,name,cents,group,note,webp('delivery-'+photo),{
-    detailImage:'assets/menu-acervo/delivery-'+photo+'-820.webp',...extra
+    detailImage:group==='Parmegianas'?'assets/menu-acervo/marmita-araras.png':'assets/menu-acervo/delivery-'+photo+'-820.webp',...extra
   });
 }
 

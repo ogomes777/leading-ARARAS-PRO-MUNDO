@@ -92,6 +92,11 @@ Porções|Sharing plates|Raciones
 Todas as porções|All sharing plates|Todas las raciones
 Seções de porções|Sharing plate sections|Secciones de raciones
 Parmegianas|Parmesan-style dishes|Platos a la parmesana
+Toque nos pontos para conhecer a marmita.|Tap the dots to explore your meal.|Toca los puntos para ver qué incluye tu comida.
+Arroz branco|White rice|Arroz blanco
+Batata frita|French fries|Patatas fritas
+Pedir agora|Order now|Pedir ahora
+Parmegiana do Araras com arroz e fritas|Araras parmigiana with rice and fries|Parmesana de Araras con arroz y patatas fritas
 Parmegiana na marmitinha|Parmigiana in a takeaway box|Parmesana para llevar
 Escolha a parmegiana|Choose your parmigiana|Elige tu parmesana
 Ver opções|See options|Ver opciones

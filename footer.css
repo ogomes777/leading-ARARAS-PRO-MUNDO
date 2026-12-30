@@ -27,10 +27,11 @@
   border-bottom: 1px solid var(--delivery-rule);
 }
 .delivery-page .house-rating h2 {
-  font: 400 clamp(44px, 5.9vw, 88px)/1.03 "Bodoni Moda", Georgia, serif;
-  letter-spacing: -.045em;
+  font: 400 clamp(44px, 5.9vw, 88px)/1.03 "Bebas Neue", sans-serif;
+  letter-spacing: .025em;
   max-width: 820px;
 }
+.delivery-page .house-rating .section-heading em {font-style:normal}
 .delivery-page .house-rating .section-heading em,
 .delivery-page .rating-stars a { color: var(--delivery-accent); }
 .delivery-page .rating-stars:has(a:is(:hover,:focus-visible)) a { color: var(--delivery-rule); }
@@ -55,8 +56,8 @@
 }
 .footer-news h2 {
   margin: 0 0 16px;
-  font: 900 clamp(32px, 3.3vw, 62px)/1 Arial, Helvetica, sans-serif;
-  letter-spacing: -.065em;
+  font: 400 clamp(34px, 3.3vw, 62px)/1 "Bebas Neue", sans-serif;
+  letter-spacing: .025em;
 }
 .footer-news label, .footer-news p {
   display: block;
@@ -102,6 +103,10 @@
   height: auto;
   margin: clamp(35px, 5vw, 85px) 0 13px;
 }
+.footer-watermark { display:grid; }
+.footer-watermark img { display:block; grid-area:1/1; width:100%; height:auto; }
+.footer-watermark img+img { opacity:0; transition:opacity .45s ease; }
+.footer-watermark:hover img+img { opacity:1; }
 .footer-signoff {
   border-top: 1px solid #124c8550;
   display: grid;
@@ -134,7 +139,8 @@
 .delivery-page .footer-signoff,.delivery-page .footer-form-row input { border-color: var(--delivery-rule); }
 .delivery-page .footer-form-row input::placeholder { color: inherit; opacity: .8; }
 .delivery-page .footer-form-row button { color: var(--delivery-bg); border: 0; border-radius: 0; cursor: pointer; }
-.delivery-page:not(.yellow-theme) .footer-watermark { filter: brightness(0) invert(1); }
+.delivery-page:not(.yellow-theme) .footer-watermark img:first-child { filter: brightness(0) invert(1); }
+.delivery-page:not(.yellow-theme) .footer-watermark img+img { filter: brightness(0) saturate(100%) invert(83%) sepia(73%) saturate(753%) hue-rotate(333deg); }
 .delivery-page:not(.yellow-theme) #footer-spin img { filter: drop-shadow(0 0 1px #fff8e8); }
 .delivery-page .footer-form-row input { border-radius: 0; }
 @keyframes footer-spin { to { transform: rotateY(360deg); } }
@@ -150,5 +156,5 @@
   .footer-fenix > div { border-left: 1px solid; padding-left: 12px; }
 }
 @media (max-width: 380px) { .footer-credit { gap: 8px; } .footer-credit small { letter-spacing: .015em; } }
-@media (prefers-reduced-motion: reduce) { #footer-spin img { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #footer-spin img { animation: none; } .footer-watermark img+img { transition:none; } }
 

@@ -487,3 +487,17 @@
   body.printing-event-quote #event-quote-print {display:block!important;position:static!important}
   #event-quote-print .event-quote-sheet {border:0;padding:0;print-color-adjust:exact}
 }
+
+/* Títulos das seções, da abertura gastronômica ao rodapé. */
+#experience :is(.section-heading,.menu-beverages,.wine-intro,.geo-heading)>h2,
+#experience .gastro-menu-section>h2,
+#experience .menu-album-chapter>h3,
+#experience .araras-guide-album strong,
+#experience #experiencias-araras .ag-heading h3 {
+ font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.025em;line-height:1.04;
+}
+#experience :is(.section-heading,.menu-beverages,.wine-intro,.geo-heading,.gastro-menu-section)>h2 em {font-style:normal}
+#experience #carta-bebidas .menu-beverages>h2 {color:var(--gastro-accent)}
+#experience .araras-guide-album strong {font-size:clamp(1.25rem,2vw,1.65rem)}
+#experience .gastro-menu-section>h2 {font-size:clamp(2.6rem,5.4vw,5.1rem)}
+#experience #patrocinadores>h2 {font-size:clamp(2.2rem,4vw,3.5rem)}

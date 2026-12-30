@@ -1,11 +1,22 @@
 #delivery {scroll-margin-top:5rem}
 .ar-pedido-link {
-  display:grid;place-items:center;text-align:center;padding:clamp(3rem,7vw,6rem) 1rem;
-  color:#fff4da;background:linear-gradient(90deg,#082b4bdd,#0a3455bb),url('/assets/gastronomy/foto-picanha-1120.avif') center 52%/cover;
+  --offer-ink:#fff4da;--offer-accent:#ffda6e;--offer-bg:#123e69;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  align-items:center;gap:clamp(16px,4vw,60px);padding:clamp(38px,6vw,92px) 8vw;
+  color:var(--offer-ink);background:var(--offer-bg);
 }
-.ar-pedido-link h2 {margin:0;font:400 clamp(2.55rem,5vw,4.6rem)/1.15 Georgia,serif}
-.ar-pedido-link em,.ar-pedido-link a {color:#ffda6e}
-.ar-pedido-link a {display:inline-block;padding:.65rem 0;text-underline-offset:.42rem}
+.yellow-theme .ar-pedido-link {--offer-bg:#e8b323;--offer-ink:#123e69;--offer-accent:#102f54}
+.ar-pedido-link h2 {margin:0;font:400 clamp(3rem,6vw,6rem)/1 "Bebas Neue",sans-serif;letter-spacing:.02em}
+.ar-pedido-link em,.ar-pedido-link a {color:var(--offer-accent);font-style:normal}
+.ar-pedido-link p {margin:.8rem 0 1rem;font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.45;text-wrap:balance}
+.ar-pedido-link a {display:inline-flex;align-items:center;gap:.65em;min-height:44px;font:400 1.55rem/1 "Bebas Neue",sans-serif;letter-spacing:.05em;text-decoration:none;border-bottom:1px solid}
+.ar-pedido-link a span {transition:transform .22s ease}
+.ar-pedido-link a:hover span {transform:translate(3px,-3px)}
+.ar-pedido-link>img {width:100%;max-width:620px;justify-self:center;filter:drop-shadow(0 12px 10px #09264355) drop-shadow(0 0 22px #ffcc6940)}
+@media(max-width:680px){
+ .ar-pedido-link {grid-template-columns:1fr;text-align:center}
+ .ar-pedido-link>img {grid-row:1}
+}
 #delivery-progress {padding:1rem 1.35rem;background:#fffaf0;border-left:3px solid #c79538;margin-bottom:1.5rem}
 #delivery-progress summary {cursor:pointer;font-weight:700}
 #delivery-progress ol {padding-left:1.3rem;margin-bottom:0;line-height:1.75}
@@ -625,4 +636,24 @@
 }
 
 .oferta-quantidade {position:absolute;right:0;bottom:0;color:#ffdf73;font:400 1.4rem "Bebas Neue",sans-serif;text-shadow:0 1px 4px #321}
-.oferta-criativo[data-offer=parme-coca] .oferta-prato {aspect-ratio:1.5;object-fit:cover;background:#fff7e7}
+.oferta-marmita {
+  width:72%;height:auto;filter:drop-shadow(0 8px 7px #03193088) drop-shadow(0 0 16px #ffcc6970);
+}
+.oferta-imagens:has(.oferta-marmita) {
+  background:radial-gradient(ellipse at 37% 52%,#ffc95a65 0%,#ffb24a38 30%,transparent 64%);
+}
+.marmita-view {position:relative;width:100%;aspect-ratio:1757/895;margin:8px auto 0}
+.marmita-photo {width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 7px #17395025)}
+.ar-pedido-dialog .marmita-point {
+  position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);
+  width:44px;height:44px;min-height:44px;padding:0;border:0;
+  color:#fff;font:400 1.6rem/1 Arial,sans-serif;text-shadow:0 1px 2px #051626;
+  background:radial-gradient(circle,#123e69 0 13px,#ffffffdb 14px 15px,transparent 16px);
+}
+.marmita-point[data-position=rice] {left:25%;top:26%}
+.marmita-point[data-position=fries] {left:25%;top:59%}
+.marmita-point[data-position=main] {left:69%;top:45%}
+.ar-pedido-dialog .marmita-point[aria-pressed=true] {
+  color:#123e69;text-shadow:none;background:radial-gradient(circle,#ffdb61 0 14px,white 15px 16px,transparent 17px);
+}
+.ar-pedido-dialog .marmita-caption {margin:.6rem auto 1rem;text-align:center;line-height:1.4;color:#123e69;text-wrap:balance}

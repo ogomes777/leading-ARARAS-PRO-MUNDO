@@ -1,4 +1,4 @@
-import data from './cardapio-araras.js';
+import data from './cardapio-araras.js?v=casarao';
 
 (()=>{
 'use strict';

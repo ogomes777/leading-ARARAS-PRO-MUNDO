@@ -984,6 +984,10 @@ export default {
       },
       {
         "name": "Cachaça Casarão",
+        "thumb": "assets/menu-acervo/cachaca-casarao.png",
+        "src": "assets/menu-acervo/cachaca-casarao.png",
+        "width": 1133,
+        "height": 1388,
         "story": "Disponibilidade a validar."
       }
     ],
