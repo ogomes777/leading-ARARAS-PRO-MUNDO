@@ -204,8 +204,83 @@ input{-webkit-user-select:text;user-select:text;touch-action:manipulation}
  #trophy{top:calc(42% + env(safe-area-inset-top,0px));padding:9px 16px 9px 9px}#trophy strong{font-size:16px}#trophy .trMedal svg{width:54px;height:auto}}
 @media (max-height:520px){#trophyPanel .trGrid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}#resMedal svg{width:64px;height:auto}}
 </style>
+<style>
+/* ---------- 0.9.8 · interface limpa: texto direto sobre a cena, sem caixas; só o essencial tem forma ---------- */
+:root{--ts:0 1px 2px rgba(0,0,0,.6),0 2px 16px rgba(0,0,0,.35)}
+/* barra de voo (altitude · velocidade), no alto ao centro */
+#fbar{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;font:800 13px Archivo;color:#fff;text-shadow:var(--ts);pointer-events:none;z-index:5;white-space:nowrap}
+#fbar small{font-size:9px;opacity:.8}#fbS{display:flex;gap:3px}#fbS b{width:9px;height:6px;border-radius:2px;background:rgba(255,255,255,.28);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#fbS b.on{background:#fff}#fbS b.on.o{background:#ffb020}#fbS b.on.r{background:#ff4a3a}#fbA,#fbV{min-width:58px}#fbA{text-align:right}
+#cap{top:calc(40px + env(safe-area-inset-top,0px))}#quest .speed{white-space:nowrap}
+body:has(#menu:not([hidden])) :is(#gear,#helpBtn,#valBtn,#exitBtn,#quest,#fbar,#combo,#chal,#touch,#mmWrap,#cap,#toast,#arrow,#keys,.hint){visibility:hidden}
+body:has(#chal:not([hidden])) #cap{opacity:0!important}
+/* botões do alto: só o ícone */
+#gear,#helpBtn,#valBtn,#exitBtn{background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7));z-index:11}
+#helpBtn{font:800 18px Archivo}#valBtn{color:#ffd257}
+/* missão e pontos: texto flutuando no canto */
+#quest{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;width:auto!important;max-width:250px;justify-items:end;text-align:right;text-shadow:var(--ts);gap:4px!important}
+#quest .row2{order:-2;gap:12px;align-items:baseline}#quest .score{font:900 28px Archivo;color:#fff}#quest .bar{order:-1;width:110px;height:3px}#quest .speed{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+#quest>b{margin-top:6px;font-size:9px}#quest .powers{display:none}#mission{font:600 12px Archivo;opacity:.92}.items{justify-content:flex-end}.items .it{background:none;padding:0}
+.mems i svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+/* avisos, dicas e teclas: texto com sombra */
+#toast,.hint,#keys{background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:var(--ts);color:#fff}
+#toast{font:800 15px Archivo;letter-spacing:.02em}#keys{font-size:11px;opacity:.75}
+#toGame{background:none!important;border:0!important;backdrop-filter:none!important;text-shadow:var(--ts);font-size:12px}#toGame::after{content:" ›";font-size:16px}
+#dist{text-shadow:var(--ts)}#minimap{box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 6px 22px rgba(0,0,0,.35)!important}
+/* sequência: número grande + traço que esvazia */
+#combo b{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;font:900 44px/1 Archivo!important;color:var(--cc,#fff);text-shadow:0 0 22px var(--cc,#7fe0ff),var(--ts)}
+#combo::after{content:"";width:64px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--cc,#fff) calc(var(--t)*100%),rgba(255,255,255,.22) 0)}
+#combo span{order:2;font-size:9px}
+/* desafio-relâmpago: título no estilo de legenda de filme */
+#chal{background:none!important;border:0!important;box-shadow:none!important;justify-items:center;text-align:center;text-shadow:var(--ts);top:calc(96px + env(safe-area-inset-top,0px))!important;gap:4px}
+#chal .chTop{justify-content:center;gap:8px}#chal .chTop small{flex:none}#chal strong{font:900 24px Archivo}#chal .chBar{width:220px;height:3px}
+#chal.hurry{animation:none}#chal.hurry strong{color:#ffb4a8}#chal.win strong{color:#c9f59a}
+/* troféu e poder liberado: faixa que some nas pontas, sem moldura */
+#trophy,#unlock{background:linear-gradient(90deg,transparent,rgba(6,10,24,.78) 16%,rgba(6,10,24,.78) 84%,transparent)!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:10px 80px!important;color:#fff!important;text-shadow:var(--ts)}
+#unlock svg{background:none!important}#unlock svg path{stroke:#ffd257}#unlock small{color:#ffd257;opacity:1}
+/* controles de toque: anéis finos com ícone */
+.tb{background:none!important;border:1.6px solid rgba(255,255,255,.8)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:inset 0 0 20px rgba(0,0,0,.2),0 2px 10px rgba(0,0,0,.25);color:#fff;display:grid!important;place-items:center;align-content:center;gap:1px;text-shadow:var(--ts)}
+.tb svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}.tb span{font:800 8px Archivo;letter-spacing:.1em}.tb:active{background:rgba(255,255,255,.18)!important}
+#bFlap{border-color:#ffd257!important;color:#ffd257}
+#joy{background:radial-gradient(circle,rgba(0,0,0,.12),transparent 70%)!important;border:1.6px solid rgba(255,255,255,.6)!important;backdrop-filter:none!important}#knob{background:rgba(255,255,255,.9)!important;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+/* menu: coluna à esquerda, sem cartão; botões como lista */
+#menu{background:linear-gradient(90deg,rgba(4,7,18,.9),rgba(4,7,18,.55) 55%,rgba(4,7,18,.25))!important;place-items:center start!important;padding-left:max(7vw,24px)!important}
+#menu.panelOpen{background:rgba(4,7,18,.9)!important;place-items:center!important;padding-left:16px!important}
+.mcard{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;justify-items:start!important;text-align:left!important;padding:0!important;width:min(380px,100%)!important}
+.mcard h1{font-size:34px!important;text-shadow:0 0 24px rgba(255,190,40,.35)}.mlogo{width:64px}.beta{margin-top:-6px}
+.mbtns{justify-items:start;gap:2px!important}
+.mbtns button:not(#mPlay){background:none!important;border:0!important;backdrop-filter:none!important;padding:9px 0!important;font:700 13px Archivo!important;letter-spacing:.16em;opacity:.72;transition:opacity .2s,transform .2s,color .2s;text-align:left}
+.mbtns button:not(#mPlay):hover,.mbtns button:not(#mPlay):focus-visible{opacity:1;color:#ffd257;transform:translateX(8px);outline:0}
+#mPlay{justify-self:start;padding:16px 56px!important;margin-bottom:10px;border-radius:99px}
+.linkbtn{text-decoration:none!important;padding:0}.linkbtn::after{content:" ›"}
+/* painéis: conteúdo direto sobre o fundo escuro */
+.mpanel{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.mpanel input{background:none!important;border:0!important;border-bottom:1.5px solid rgba(246,238,220,.45)!important;border-radius:0!important;padding:10px 2px!important}
+.mpanel button.glass{background:none!important;border:0!important;opacity:.78}.mpanel button.glass:hover{opacity:1;color:#ffd257}
+.x{background:none!important;border:0!important;font-size:28px!important;opacity:.8}
+#rankList li{background:none!important;border-radius:0!important;border-bottom:1px solid rgba(255,255,255,.08)}
+.trCard{background:none!important;border:0!important}
+/* configurações e recompensas: painel lateral de altura inteira */
+#settings,#values{left:0!important;top:0!important;bottom:0;height:100%;max-height:none!important;width:min(330px,88vw)!important;border-radius:0!important;border:0!important;padding:calc(58px + env(safe-area-inset-top,0px)) 20px 20px!important;
+ background:linear-gradient(90deg,rgba(5,8,20,.95),rgba(5,8,20,.86))!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:10!important}
+.tabs{background:none!important;border-radius:0!important;border-bottom:1px solid rgba(255,255,255,.12);padding:0!important}.tabs button{border-radius:0!important;padding:9px 4px!important}.tabs button.on{background:none!important;color:#ffd257!important;box-shadow:inset 0 -2px #ffd257}
+.seg button{background:none!important;border:1px solid rgba(246,238,220,.22)!important}.seg button[aria-pressed=true]{background:#e8b323!important;border-color:transparent!important}
+#setReset,#editLayout{background:none!important;border:0!important;text-align:left;padding:6px 0!important;opacity:.75}#endRunBtn,#restartGame{border-radius:99px!important}
+#help{background:rgba(4,7,18,.82)!important}.helpCard{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+#choice button.glass{background:none!important;border:0!important;backdrop-filter:none!important;text-shadow:var(--ts)}
+@media (pointer:coarse){
+ #fbar{top:calc(10px + env(safe-area-inset-top,0px));font-size:11px;gap:7px}#fbS b{width:7px;height:5px}#fbA,#fbV{min-width:44px}
+ #wm{top:auto!important;bottom:calc(6px + env(safe-area-inset-bottom,0px))!important;width:18px!important}
+ #chal{top:calc(34px + env(safe-area-inset-top,0px))!important}#cap{top:calc(96px + env(safe-area-inset-top,0px))}#chal strong{font-size:17px}#chal .chBar{width:160px}
+ #quest .score{font-size:20px}#quest{max-width:170px}
+ #trophy,#unlock{padding:8px 50px!important}
+ .mcard h1{font-size:24px!important}#mPlay{padding:13px 44px!important;margin-bottom:4px}.mbtns button:not(#mPlay){padding:6px 0!important}
+}
+@media (max-height:520px){.mbtns{grid-template-columns:1fr 1fr;column-gap:22px}#mPlay{grid-column:1/-1}}
+</style>
 </head><body><canvas id="view"></canvas>
 <div id="veil"></div>
+<div id="fbar" hidden><span id="fbA">0 m</span><i id="fbS"></i><span id="fbV">0 <small>km/h</small></span></div>
 <div id="cap"></div>
 <button id="gear" class="glass" aria-label="Configurações"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <button id="helpBtn" class="glass" aria-label="Como jogar">?</button>
@@ -247,17 +322,17 @@ input{-webkit-user-select:text;user-select:text;touch-action:manipulation}
  <div id="rankPanel" class="mpanel glass" hidden><h2>Ranking global · BETA</h2><p id="rankState" class="msg"></p><ol id="rankList"></ol><button id="rankMore" class="glass" hidden>Ver mais</button><p id="rankMe" class="me"></p><p class="tiny">Desempate: quem alcançou a pontuação primeiro fica à frente.</p><button data-close class="x">×</button></div>
  <div id="profilePanel" class="mpanel glass" hidden><h2>Perfil</h2><dl><dt>Apelido</dt><dd id="profNick"></dd><dt>Melhor pontuação neste aparelho</dt><dd id="profBest"></dd><dt>Sincronização</dt><dd id="profSync"></dd><dt>Código de recuperação</dt><dd id="profCode" class="code"></dd></dl><p class="tiny">Guarde o código para usar seu perfil em outro aparelho. Ele não é uma senha: não compartilhe.</p><input id="profIn" placeholder="Colar código de recuperação"><button id="profRestore" class="glass">Recuperar perfil</button><p id="profMsg" class="msg"></p><button data-close class="x">×</button></div>
  <div id="trophyPanel" class="mpanel glass" hidden><h2>Troféus</h2><div id="trophyBody"></div><button data-close class="x">×</button></div>
- <div id="aboutPanel" class="mpanel glass" hidden><h2>Sobre o jogo</h2><p><b>ARARAS WORLD™</b> é um jogo de voo desenvolvido pela <b>SET77 Labs</b>. O <b>Araras Bar</b> é o primeiro parceiro comercial e laboratório de testes.</p><p>Leve a arara de volta para casa: encontre as lembranças, atravesse os anéis de videira, colete penas e faça seu recorde.</p><p class="tiny">SET77 LABS · Human vision. Engineered into reality.<br>Versão 0.9.7-beta · Texturas de natureza: Poly Haven (CC0) · Motor: three.js (MIT)</p><button data-close class="x">×</button></div>
+ <div id="aboutPanel" class="mpanel glass" hidden><h2>Sobre o jogo</h2><p><b>ARARAS WORLD™</b> é um jogo de voo desenvolvido pela <b>SET77 Labs</b>. O <b>Araras Bar</b> é o primeiro parceiro comercial e laboratório de testes.</p><p>Leve a arara de volta para casa: encontre as lembranças, atravesse os anéis de videira, colete penas e faça seu recorde.</p><p class="tiny">SET77 LABS · Human vision. Engineered into reality.<br>Versão 0.9.8-beta · Texturas de natureza: Poly Haven (CC0) · Motor: three.js (MIT)</p><button data-close class="x">×</button></div>
  <div id="resultPanel" class="mpanel glass" hidden><h2>Fim da partida</h2><div id="resMedal"></div><p class="big" id="resScore">0</p><div id="resStats"></div><p id="resInfo" class="msg"></p><p id="resRank" class="me"></p><div class="row"><button id="resAgain">Jogar de novo</button><button id="resRankBtn" class="glass">Ver ranking</button></div></div>
 </div>
 <div id="choice" hidden><button id="cStory" class="glass">Continuar a história</button><button id="cPlay" class="glass">Jogar · ajude a arara a voltar para casa</button></div>
 <button id="toGame" class="glass">Assumir o voo</button>
 <div id="touch"><div id="joy" class="glass"><div id="knob"></div></div>
- <button id="bFlap" class="tb glass">Asas</button><button id="bDive" class="tb glass">Mergulho</button><button id="bRoll" class="tb glass" hidden>Pirueta</button><button id="bBoost" class="tb glass" hidden>Turbo</button></div>
+ <button id="bFlap" class="tb glass" aria-label="Asas"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14c4-1 7-4 10-9 3 5 6 8 10 9M5 14c2 2 4 3 7 3s5-1 7-3"/></svg><span>Asas</span></button><button id="bDive" class="tb glass" aria-label="Mergulho"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6 6-6M6 12l6 6 6-6"/></svg><span>Mergulho</span></button><button id="bRoll" class="tb glass" hidden aria-label="Pirueta"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3-6.2M20 3v4h-4"/></svg><span>Pirueta</span></button><button id="bBoost" class="tb glass" hidden aria-label="Turbo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Turbo</span></button></div>
 <button id="bLand" hidden>Pousar no Araras</button>
 <div id="end" hidden><button id="again" class="glass">Voar de novo</button></div>
 <div id="loading">Carregando…</div>
 <img id="wm" src="set77.png" alt="SET77 Labs" title="Developed by SET77 Labs">
 <script type="importmap">{"imports":{"three":"../vendor/three170/build/three.module.js","three/addons/":"../vendor/three170/examples/jsm/"}}</script>
-<script type="module" src="game.js?v=0973"></script>
+<script type="module" src="game.js?v=0981"></script>
 </body></html>

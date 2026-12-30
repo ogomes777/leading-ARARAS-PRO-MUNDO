@@ -64,6 +64,15 @@ export function createPlay(X) {
 <div id="chal" hidden><div class="chTop"><svg viewBox="0 0 24 24" width="15" height="15"><path d="${ICON.raio}"/></svg><small>Desafio-relâmpago</small><em id="chalP">0/12</em></div><strong id="chalT"></strong><div class="chBar"><i id="chalBar"></i></div></div>
 <div id="trophy" aria-live="polite"></div>`;
   while (ui.firstChild) document.body.appendChild(ui.firstChild);
+  const fbS = $('fbS'); if (fbS) fbS.innerHTML = Array.from({ length: 16 }, (_, i) => `<b class="${i >= 13 ? 'r' : i >= 9 ? 'o' : ''}"></b>`).join('');
+  let fbT = 0, fbN = -1;
+  function flightBar(dt) {
+    const fb = $('fbar'); if (!fb) return; const on = G.phase === 'free' || G.phase === 'landing'; fb.hidden = !on; if (!on) return;
+    fbT -= dt; if (fbT > 0) return; fbT = .1;
+    const alt = Math.max(0, G.pos.y - Math.max(height(G.pos.x, G.pos.z), WORLD.water));
+    $('fbA').textContent = Math.round(alt) + ' m'; $('fbV').firstChild.textContent = Math.round(G.speed * 3.6) + ' ';
+    const n = Math.round(Math.max(0, Math.min(1, (G.speed - 20) / 110)) * 16); if (n !== fbN) { fbN = n; [...fbS.children].forEach((b, i) => b.classList.toggle('on', i < n)); }
+  }
 
   // ---------- sequência: pegar coisas seguidas multiplica os pontos ----------
   let chain = 0, chainT = 0, mult = 1; const CH = 3.2, STEPS = [[4, 2], [10, 3], [20, 4], [35, 5]];
@@ -174,7 +183,7 @@ export function createPlay(X) {
   function showTrophy(dt) {
     if (performance.now() < showUntil) return; const nx = queue.shift(); if (!nx) return;
     const [T, i] = nx, [tn, c1, c2] = TIER[i]; const el = $('trophy');
-    el.innerHTML = `<div class="trMedal">${medalSVG(T.ic, c1, c2, 70)}</div><div><small>Troféu ${tn}</small><strong>${T.t}</strong><span>${T.n[i].toLocaleString('pt-BR')} ${T.n[i] === 1 ? (T.s || T.d) : T.d}</span></div>`;
+    el.innerHTML = `<div class="trMedal">${medalSVG(T.ic, c1, c2, 70)}</div><div><small>Troféu ${tn}</small><strong>${T.t}</strong><span>${T.d[0].toUpperCase() + T.d.slice(1)}: ${T.n[i].toLocaleString('pt-BR')}</span></div>`;
     el.style.setProperty('--c', c1); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); showUntil = performance.now() + 4200;
     X.chime([392, 523, 659, 784, 1046], 1.4, .06, 'triangle'); X.burst(G.pos, 0xffe08a);
   }
@@ -210,7 +219,7 @@ export function createPlay(X) {
     update(dt) {
       const playing = G.mode === 'game' && G.phase === 'free';
       if (chainT > 0) { chainT -= dt; if (chainT <= 0) { chain = 0; mult = 1; } }
-      comboHud(); updateGates(dt); updateChal(dt);
+      comboHud(); updateGates(dt); updateChal(dt); flightBar(dt);
       if (playing) {
         this.gateT -= dt; if (this.gateT <= 0) { spawnGates(4 + Math.floor(Math.random() * 3)); this.gateT = 22 + Math.random() * 12; }
         if ((G.skim || 0) > .6) { run.skim += dt; S.rasante += dt; }

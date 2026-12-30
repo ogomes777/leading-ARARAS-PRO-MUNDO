@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.8-beta — 30/12/2026 (ARARAS WORLD™ · Interface limpa)
+- Interface sem caixas: pontos, missão, avisos, sequência e desafio viram texto direto sobre a cena, com sombra suave (referência: HUD de jogos de voo modernos).
+- Barra de voo no alto: altitude · 16 segmentos de velocidade (branco, laranja, vermelho) · km/h.
+- Botões de toque como anéis finos com ícone (Asas em dourado); joystick em anel fino.
+- Botões do alto só com o ícone. Troféu e poder liberado aparecem numa faixa que some nas pontas.
+- Menu em coluna à esquerda, sem cartão, com opções em lista; painéis sem moldura sobre fundo escuro; configurações e recompensas em painel lateral de altura inteira, abas sublinhadas.
+- O HUD some atrás do menu; a frase da história some enquanto há desafio-relâmpago.
+
 ## 0.9.7-beta — 30/12/2026 (ARARAS WORLD™ · Jogabilidade 1)
 - Celular: sem zoom com dois toques ou pinça (no jogo e no site com o jogo aberto), sem menu de copiar ao segurar.
 - Joystick livre: aparece onde o dedo encostar na metade esquerda da tela, com zona morta e curva suave. Botões maiores.

@@ -65,3 +65,9 @@
 **Testes**: navegador sem GPU, desktop e celular emulado (844×390): desafio, sequência ×3, portais, cartão de troféu, fim de partida com medalha e painel de troféus. Sem erros. Captura em `docs/jogabilidade-097.jpg`.
 **Sem sorteio nem compra**: tudo se ganha voando. **Não medido**: desempenho em celular real.
 **Próximo**: maquete do bar enviada pelo responsável substitui o bar atual do jogo.
+
+## 30/12/2026 — Interface limpa (0.9.8)
+**Pedido**: botões e caixas de diálogo mais clean, como em jogos modernos; reel de referência (voo de drone com HUD só de texto e barra segmentada).
+**Feito**: folha de estilo "interface limpa" no fim de `assets/jogo/index.html` (sobrepõe a anterior, sem apagar), barra de voo atualizada por `play.js`, ícones nos botões de toque.
+**Do reel**: das 12 técnicas visuais citadas, o jogo já tem céu HDRI, shader de água, reflexo planar, texturas, sombras, partículas, mapa de ambiente, raios de sol e color grade; faltam oclusão de ambiente e path tracing (pesados para celular).
+**Testes**: celular emulado e desktop, jogo, menu e configurações. Sem erros. Captura em `docs/ui-limpa-098.jpg`.

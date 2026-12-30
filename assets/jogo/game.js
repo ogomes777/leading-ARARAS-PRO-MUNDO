@@ -8,7 +8,7 @@ import {buildWorld,WORLD,height,SUN,THEMES} from './world.js?v=0962';
 import * as LB from './leaderboard.js?v=0910';
 import {buildBar} from './bar.js?v=0910';
 import {createPost} from './post.js?v=3';
-import {createPlay} from './play.js?v=4';
+import {createPlay} from './play.js?v=6';
 
 const $=id=>document.getElementById(id);
 // celular: nada de zoom com dois toques ou pinça (no site e no jogo), nem menu de copiar ao segurar
