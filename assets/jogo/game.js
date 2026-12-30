@@ -148,6 +148,10 @@ const joy={x:0,y:0,id:null,ox:0,oy:0};const btn={flap:false,dive:false};
  const end=e=>{if(e.pointerId!==joy.id)return;joy.id=null;joy.x=joy.y=0;knob.style.transform='';if(pad.classList.contains('float')){pad.classList.remove('float');applyLayout();}};joy.end=end;
  joy.startFree=e=>{joy.id=e.pointerId;joy.ox=e.clientX;joy.oy=e.clientY;pad.classList.add('float');pad.style.left=(e.clientX-60)+'px';pad.style.top=(e.clientY-60)+'px';pad.style.right=pad.style.bottom='auto';pad.style.transform='none';move(e);};pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end);
  for(const [id,k] of [['bFlap','flap'],['bDive','dive']]){const b=$(id);b.addEventListener('pointerdown',()=>btn[k]=true);for(const ev of ['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>btn[k]=false);}
+ // botões só com símbolo: nas 3 primeiras vezes que cada um é tocado, o nome aparece rapidinho em cima dele
+ {let seen={};try{seen=JSON.parse(localStorage.getItem('aw-tips')||'{}');}catch(e){}
+  for(const id of ['bFlap','bDive','bRoll','bBoost']){const b=$(id);b.addEventListener('pointerdown',()=>{if((seen[id]|0)>=3)return;seen[id]=(seen[id]|0)+1;try{localStorage.setItem('aw-tips',JSON.stringify(seen));}catch(e){}
+   const r=b.getBoundingClientRect(),t=document.createElement('div');t.className='tbTip';t.textContent=b.getAttribute('aria-label');t.style.left=(r.left+r.width/2)+'px';t.style.top=(r.top-8)+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),1400);});}}
  $('bRoll').addEventListener('pointerdown',()=>doRoll(1));$('bBoost').addEventListener('pointerdown',()=>doBoost());$('bLand').onclick=()=>tryLand();}
 // câmera: arrastar (mouse ou dedo fora dos controles) gira com inércia; solta e ela volta suave para trás da arara
 {const ptrs=new Map();let pinch=0;

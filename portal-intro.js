@@ -119,7 +119,7 @@
   for(const ev of ['gesturestart','gesturechange','dblclick'])document.addEventListener(ev,block,{passive:false});
   document.addEventListener('touchend',e=>{const n=performance.now();if(noZoom&&n-lastTap<320)e.preventDefault();lastTap=n;},{passive:false});
   document.addEventListener('touchmove',e=>{if(noZoom&&e.touches.length>1)e.preventDefault();},{passive:false});
-  function lockZoom(on){noZoom=on;if(vp)vp.content=on?'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no':vp0;document.documentElement.style.touchAction=on?'none':'';}
+  function lockZoom(on){noZoom=on;if(vp)vp.content=on?'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no':vp0;document.documentElement.style.touchAction=on?'none':'';document.documentElement.style.webkitUserSelect=document.documentElement.style.userSelect=on?'none':'';}
   function showGame(){lockZoom(true);if(!game)loadGame();dialog.classList.add('game-on');game.style.transition='opacity 1.2s';game.style.opacity='1';game.style.pointerEvents='auto';fitGame();const go=()=>{try{game.contentWindow.postMessage({araras:'start'},location.origin);}catch(e){}};go();game.addEventListener('load',go,{once:true});setTimeout(()=>game?.focus(),300);}
   function endGame(){lockZoom(false);if(game){game.remove();game=null;}dialog.classList.remove('game-on');
     if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});screen.orientation?.unlock?.();}

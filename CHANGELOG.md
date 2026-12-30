@@ -7,6 +7,7 @@
 - Botões do alto só com o ícone. Troféu e poder liberado aparecem numa faixa que some nas pontas.
 - Menu em coluna à esquerda, sem cartão, com opções em lista; painéis sem moldura sobre fundo escuro; configurações e recompensas em painel lateral de altura inteira, abas sublinhadas.
 - O HUD some atrás do menu; a frase da história some enquanto há desafio-relâmpago.
+- Botões de toque só com o símbolo; nas 3 primeiras vezes que cada um é tocado, o nome aparece rapidinho em cima dele. Nada seleciona texto ao segurar (jogo e site com o jogo aberto).
 
 ## 0.9.7-beta — 30/12/2026 (ARARAS WORLD™ · Jogabilidade 1)
 - Celular: sem zoom com dois toques ou pinça (no jogo e no site com o jogo aberto), sem menu de copiar ao segurar.
