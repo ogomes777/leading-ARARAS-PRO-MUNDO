@@ -66,7 +66,7 @@ const deliveryImages=new Set([...stockCatalog.values()].flatMap(item=>[item.imag
 if(!cashierPreview)for(const image of ['assets/jogo/set77.png','assets/logo-contorno.svg','assets/portal-ambient-poster.jpg','assets/arara-360/arara.png','assets/logo.svg','assets/brandmark.webp','assets/BebasNeue.ttf','assets/archivo.woff2'])deliveryImages.add(image);
 for(const image of Object.values(config.photos))deliveryImages.add(image);
 for(const name of ['picanha','linguica','panceta'])deliveryImages.add('assets/gastronomy/foto-'+name+'-1120.avif');
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.gif':'image/gif','.mp4':'video/mp4','.webm':'video/webm','.mp3':'audio/mpeg','.ogg':'audio/ogg','.woff2':'font/woff2','.ttf':'font/ttf','.glb':'model/gltf-binary','.json':'application/json','.wasm':'application/wasm'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.gif':'image/gif','.mp4':'video/mp4','.webm':'video/webm','.mp3':'audio/mpeg','.ogg':'audio/ogg','.woff2':'font/woff2','.ttf':'font/ttf','.hdr':'application/octet-stream','.glb':'model/gltf-binary','.json':'application/json','.wasm':'application/wasm'};
 function serveLocalSite(req,res,path){
  if(!['GET','HEAD'].includes(req.method))return false;
  const deliveryImage=deliveryImages.has(path.slice(1));
