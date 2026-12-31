@@ -1,0 +1,32 @@
+{
+ "rocks_l0": {
+  "modelShape.005": 934,
+  "modelShape.002": 932,
+  "modelShape": 424,
+  "medium.001": 900,
+  "modelShape.003": 1406,
+  "mesh1-geometry.003": 764
+ },
+ "rocks_l1": {
+  "modelShape.005": 176,
+  "modelShape.002": 228,
+  "modelShape": 80,
+  "medium.001": 168,
+  "modelShape.003": 264,
+  "mesh1-geometry.003": 142
+ },
+ "fern": {
+  "Plane.024": 1311,
+  "Plane.044": 1236,
+  "Plane.006": 431,
+  "Plane.059": 448
+ },
+ "grass": {
+  "Plane.037": 416,
+  "Plane.039": 628,
+  "Plane.042": 155,
+  "Plane.045": 170,
+  "Plane.047": 326,
+  "Plane.048": 733
+ }
+}

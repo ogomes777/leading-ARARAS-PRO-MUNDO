@@ -1,1 +1,4 @@
 /dist/
+# Poly Haven: pacotes originais ficam fora do git (≈400 MB); o manifesto e os scripts os recriam com MD5 conferido
+/assets-source/polyhaven/*/
+/scripts/asset-pipeline/node_modules

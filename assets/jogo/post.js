@@ -130,6 +130,9 @@ export function createPost(R) {
   return {
     state,
     setTheme(name) { state.theme = name; Object.assign(target, GRADES[name] || GRADES.amanhecer); },
+    // ciclo do dia: grading entre dois temas
+    setMix(a, b, f) { const A = GRADES[a] || GRADES.amanhecer, B = GRADES[b] || A; state.theme = f < .5 ? a : b;
+      for (const k in A) target[k] = Array.isArray(A[k]) ? A[k].map((v, i) => v + (B[k][i] - v) * f) : A[k] + (B[k] - A[k]) * f; },
     // chamada depois que o mundo e a arara já foram desenhados na tela
     render(worldCam, sunDir, t, dt) {
       if (state.mode === 'off') return;

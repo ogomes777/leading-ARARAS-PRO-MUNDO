@@ -1,5 +1,72 @@
 # Changelog
 
+## 0.9.16-beta — 30/12/2026 (ARARAS WORLD™ · Corrida de Orientação e Vulcão)
+- Corrida de Orientação (Circuito SET77), no menu "Corrida":
+  - 14 controles numerados pelo mapa (lagoas, trilhas, cachoeira, Araras), com chegada na Alameda dos Patrocinadores;
+  - você passa por dentro de cada anel na ordem e escolhe o caminho;
+  - contagem 3-2-1, cronômetro, diferença para o recorde em cada controle e medalhas de ouro, prata e bronze;
+  - o seu melhor voo vira um fantasma azul que corre junto na próxima tentativa;
+  - só o controle atual (dourado, com feixe de luz) e o seguinte aparecem.
+- Outdoors ao lado de cada controle aberto da corrida, virados para quem chega.
+- Vulcão Brasa no sudeste do mapa:
+  - cone de basalto com sulcos, cratera com lago de lava e três rios de lava que brilham à noite;
+  - coluna de fumaça e erupções de tempos em tempos, com bombas de lava e estrondo;
+  - ronco grave quando a arara chega perto;
+  - corrente quente em cima da cratera que joga a arara para o alto;
+  - no modo Jogar, passar por cima da cratera durante a erupção dá o bônus "CORAGEM NO VULCÃO".
+- Vulcão no minimapa e no atlas.
+- docs/CORRIDA-ONLINE-SKINS.md: o que já existe, o que falta para jogar online e vender skins, e o que não precisa.
+
+## 0.9.15-beta — 30/12/2026 (ARARAS WORLD™ · Reino do Gelo, patrocinadores e som ambiente)
+- Mapa maior e quadrado (9,4 km): o mundo verde continua igual, com serras novas dos dois lados e o Reino do Gelo ao norte. No limite do mapa sobe uma muralha de serra (sem área preta, sem terreno cortado) e a arara faz a curva de volta sozinha.
+- Reino do Gelo: neve no chão e caindo do céu, rio e Lago Congelado, cristais espetados, esculturas de gelo (espirais e ondas congeladas) e o Caminho dos Arcos de Gelo: arcos espinhosos que dão impulso e tocam um som de cristal. Neblina e luz ficam mais frias ao entrar.
+- Floresta dos Patrocinadores: alameda de outdoors com luz à noite. Primeiro patrocinador: SET77 Labs; também tem Araras Bar, o próprio ARARAS WORLD e "Seu outdoor aqui" (cota disponível). Mais outdoors espalhados pelo mapa (saída do túnel, bar, Lagoa Dourada, chapadão, entrada do gelo).
+- Buritis refeitos: cada folha nasce de um talo preso no topo do tronco, com capitel e bainhas; acabou a separação entre tronco e copa. Nada de coqueiro ou árvore tropical na neve.
+- Minimapa e mapa grande com textura nova: profundidade da água, espuma na margem, variação do capim, mata, areia, rocha nas encostas, sombreado do relevo, curvas de nível e neve. Três lugares novos no atlas.
+- Som ambiente (todo sintetizado): chuva com pingos nas folhas, vento que acompanha a velocidade e as rajadas da tempestade, passarinhos de dia (cantoria quando a chuva passa e no amanhecer), grilos à noite, vento uivando e cristais tilintando no gelo.
+- Trovão novo: estalo seco quando o raio cai perto e ronco que rola e vai sumindo. Raio novo: canal em zigue-zague com galhos e sub-galhos, núcleo branco com halo azul, líder descendo antes do clarão, re-descargas piscando e clarão no chão.
+- Como vender uma cota: coloque a arte 2:1 do patrocinador em assets/jogo/patrocinio/ e preencha `art` na entrada "cota" de SPONSORS em assets/jogo/patrocinio.js.
+
+## 0.9.14-beta — 30/12/2026 (ARARAS WORLD™ · dia que passa, tempestade, trilhas e cachoeira)
+- O jogo sempre começa no amanhecer e o dia passa sozinho (um dia inteiro em 10 minutos de voo): amanhecer, dia, pôr do sol, anoitecer e noite, com céu, luz, cores e neblina se misturando sem salto. Relógio minimalista embaixo do minimapa (arco com sol/lua e a hora). Em Configurações dá para travar uma hora fixa.
+- Chuva sozinha de vez em quando durante o dia. À noite vem uma tempestade: aviso "Tempestade se aproximando…", trovão ao longe, depois chuva forte, rajadas de vento que empurram a arara e raios no céu. Alguns raios avisam antes com um anel no chão: quem estiver embaixo perde velocidade e pontos. Passar a tempestade dá bônus (o dobro sem levar raio). Dá para desligar em Configurações.
+- Floresta dos Buritis bem mais cheia (buritizal fechado, coqueiros, vereda com paredes de buritis) e mata mais fechada no mapa todo.
+- Cinco trilhas abertas no meio da mata (Vereda dos Buritis e outras) com fileira de penas rente ao chão e portais de impulso: passar no meio do anel dá velocidade, pontos e som. As penas das trilhas voltam depois de um tempo.
+- Cachoeira refeita: a água sai da borda em arco, em três camadas de véu com fios que aceleram na queda, bordas irregulares, espuma em anéis no poço, borrifo subindo, névoa, pedras em volta do poço e no paredão, som de água que aumenta ao chegar perto e resposta à noite e aos relâmpagos.
+- Subida da cachoeira: uma escada de penas pela frente da queda, cada uma toca a próxima nota de uma escala; pegar todas dá o bônus "SUBIDA DA CACHOEIRA". Uma corrente de ar ajuda a subir.
+- Portais desenhados numa única chamada de GPU; penas das trilhas só aparecem perto da arara (celular mais leve).
+
+## 0.9.13-beta — 30/12/2026 (ARARAS WORLD™ · flora real)
+- Mata do mapa todo com árvores reais do Poly Haven: folhas originais (textura e recorte alfa do modelo), tronco real, LOD com teto e impostor de três vistas. Ficam nas mesmas posições da mata aprovada. Ipês, coqueiros e buritis não mudaram.
+- Pinheiros (fir_tree_01) nas partes altas da serra, com a copa refeita a partir dos raminhos fotografados do próprio pinheiro.
+- Arbustos (searsia), pau-de-aljava, pedregulhos (boulder_01), troncos caídos, pedrinhas de margem.
+- Capim (grass_medium_01) e samambaia reais com recorte alfa em volta da câmera.
+- Celular: modo leve com menos instâncias e sem LOD0; a cena ficou mais leve que a 0.9.12.
+- Relatório e métricas em docs/ASSETS-POLYHAVEN.md.
+
+## 0.9.12-beta — 30/12/2026 (ARARAS WORLD™ · Asset Pipeline V2)
+- Assets do Poly Haven (CC0) baixados pela API oficial, otimizados e integrados (relatório em docs/ASSETS-POLYHAVEN.md).
+- Pedras escaneadas com musgo no mapa todo (LOD 0/1), no lugar das pedras procedurais.
+- Árvore-da-ilha na região piloto (Vale das Parreiras): LOD0 ~4,4k tri, LOD1 ~1,2k tri e impostor; samambaias e capim aos pés dos bosques.
+- Relevo de pedra nas encostas e cumes, preservando a cor aprovada do terreno.
+- Céu HDR por tema como iluminação de ambiente dos novos materiais (o céu visível não mudou).
+- Modo leve automático em celulares fracos; distâncias de LOD caem quando o jogo reduz a qualidade.
+- Correção: o ambiente da arara volta depois de uma perda de contexto WebGL.
+
+## 0.9.11-beta — 30/12/2026 (ARARAS WORLD™ · Atlas)
+- Oito lugares com nome no mapa: Araras, Vale das Parreiras, Cachoeira do Chapadão, Lagoa Dourada, Floresta dos Buritis, Lagoa das Garças, Picos da Serra Azul (o ponto mais alto) e Campo dos Ipês. Rios com nome: Rio das Araras e Córrego do Chapadão.
+- Lugares começam como "???" e se revelam ao chegar: aviso "Lugar descoberto" e pontos no modo jogo. Ao entrar num lugar já conhecido, o nome aparece na tela.
+- Destino marcado: toque num lugar ou em qualquer ponto do mapa grande. Aparece um feixe de luz no mundo, um losango com a distância (preso à borda da tela quando fora de vista), a linha no minimapa e no mapa; tocar de novo ou "Limpar destino" remove. Ao chegar, o destino se apaga sozinho. Fica guardado no aparelho.
+- Missão com dica de lugar: "Próxima lembrança perto da Lagoa Dourada".
+- Minimapa mostra os nomes dos lugares descobertos por perto.
+
+## 0.9.10-beta — 30/12/2026 (ARARAS WORLD™ · Mundo aberto W1 + voo limpo)
+- Botão do olho (no alto, e tecla H) esconde toda a interface durante o voo; os controles de toque ficam discretos. A escolha fica guardada.
+- Picos com mata e morros mais baixos espalhados pelo mapa, longe do túnel, do bar e da cachoeira; rocha nas encostas e neve nos cumes.
+- Cordilheira rochosa com neve no horizonte, fora da área de voo.
+- Pedras e rochedos nas encostas, margens do rio e cumes (um só desenho na tela).
+- A mata sobe pelas encostas dos picos.
+
 ## 0.9.9-beta — 30/12/2026 (ARARAS WORLD™ · Entrada contínua)
 - Abertura do voo no site: no lugar do vídeo, a marca 777 surge em opacidade ("bum") enquanto o jogo carrega e se abre direto no túnel de uvas. O vídeo antigo fica guardado para uma abertura nova.
 - A arara chega voando da esquerda para o centro do túnel assim que o voo começa; o túnel já anda sozinho desde o início.

@@ -48,3 +48,43 @@ Tradução para a arara: uma etapa por vez, cada uma com opção de desligar e t
 | J1 | Controle e ritmo | Sem zoom no celular, joystick livre, asas automáticas, câmera perto, partida mais rápida, sequência ×5, portais de vento, desafios-relâmpago, troféus e medalhas | IMPLEMENTED (0.9.7) |
 | J2 | Curiosidade | Segredos no mapa (ninhos, baús de lembranças), desafio do dia, recompensas visuais (rastros e cores de asa ganhos voando) | PLANNED |
 | J3 | Bar novo | Maquete do bar do responsável no lugar do bar atual | AGUARDANDO ARQUIVO |
+
+## PLANO RUMO ÀS LOJAS (Play Store e App Store) — lista viva, 30/12/2026
+Referência visual: voo em mundo aberto com cordilheira nevada, mata alta e densa, rochedos nas encostas, mergulho até o chão da floresta e HUD quase invisível.
+
+### Mundo e gráficos (TRILHA MUNDO ABERTO)
+| # | Etapa | O que entra | Status |
+|---|---|---|---|
+| W1 | Relevo | Picos com mata, morros baixos, cordilheira rochosa com neve no horizonte, pedras e rochedos | IMPLEMENTED (0.9.10) |
+| W2 | Mata alta | Árvores emergentes de 40–60 m, bosques densos nas encostas, troncos caídos, mata ciliar mais fechada | PLANNED |
+| W3 | Rochas de verdade | Textura de pedra com relevo (normal map), paredões e cânions, afloramentos nas cristas | PLANNED |
+| W4 | Cachoeira nova | Queda em degraus, névoa, arco-íris com sol, piscina com espuma, som que cresce ao chegar perto | PLANNED |
+| W5 | Chão da floresta | Mergulho até perto do chão com samambaias, cipós e luz filtrada; pouso em galhos | PLANNED |
+| W6 | Vida | Bandos de pássaros, borboletas, peixes saltando, fumaça da chaminé do bar | PLANNED |
+| W7 | Bar real | Maquete do responsável no lugar do bar atual | AGUARDANDO ARQUIVO |
+
+### Gamificação (TRILHA JOGABILIDADE)
+| # | Etapa | O que entra | Status |
+|---|---|---|---|
+| J2 | Missões do mapa | Missões com história (achar o ninho, guiar filhotes, levar a semente ao ipê), marcador no mapa e recompensa | PLANNED |
+| J3 | Desafio do dia | Uma corrida/rota nova por dia, igual para todos, com ranking do dia | PLANNED |
+| J4 | Segredos | Baús de lembrança escondidos em cânions, atrás da cachoeira e no topo dos picos; contador de segredos | PLANNED |
+| J5 | Coleção visual | Cores de asa, rastros e brilhos ganhos só voando (sem compra, sem sorteio) | PLANNED |
+| J6 | Corridas | Corrida contra o fantasma do próprio recorde; circuitos entre os picos | PLANNED |
+| J7 | Mecânica | Planar em correntes de ar quente, rasante em árvores (pontos por proximidade), pouso em qualquer galho, mergulho com estrondo | PLANNED |
+
+### Interface (TRILHA INTERFACE)
+| # | Etapa | O que entra | Status |
+|---|---|---|---|
+| U1 | Voo limpo | Botão do olho (e tecla H) esconde tudo; controles de toque ficam discretos | IMPLEMENTED (0.9.10) |
+| U2 | HUD contextual | Informação aparece só quando muda (pontos, missão) e some sozinha depois | PLANNED |
+| U3 | Menu de jogo | Tela inicial 3D com a arara pousada, carrossel de modos, perfil com coleção | PLANNED |
+| U4 | Sensação | Vibração no celular ao pegar itens e passar portais; som espacial | PLANNED |
+
+### Lançamento nas lojas (TRILHA APP)
+| # | Etapa | O que entra | Status |
+|---|---|---|---|
+| A1 | App | Empacotar o jogo como app (Capacitor) para Android e iOS, tela cheia, deitado | PLANNED |
+| A2 | Desempenho | Perfis por aparelho, carregamento por partes, teste em celulares simples e médios | PLANNED |
+| A3 | Contas e ranking | Ranking online (Supabase, com autorização do responsável) e login simples | PLANNED |
+| A4 | Lojas | Contas de desenvolvedor, ícones, capturas, política de privacidade, classificação etária infantil | PLANNED |
